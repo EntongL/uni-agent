@@ -5,10 +5,11 @@ from __future__ import annotations
 import copy
 import json
 import logging
+import math
 import re
 import uuid
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import Field, field_validator
 
@@ -18,6 +19,8 @@ from ..base import Task, TaskConfig, TaskResult
 from ..registry import register_task
 from .kernelgym_client import summarize_error
 from .reward import score_kernelgym_result
+
+_REWARD_WEIGHT_KEYS = {"ast", "compile", "correctness", "speedup", "target_speedup"}
 
 logger = logging.getLogger(__name__)
 
@@ -137,6 +140,18 @@ class TritonOpGeneratorTaskConfig(TaskConfig):
         le=10,
         description="Maximum KernelGYM verify-and-repair attempts requested inside one agent session.",
     )
+    reward_mode: Literal["staged", "kernel_bench"] = Field(
+        default="staged",
+        description=(
+            "staged keeps 1.0/0.3/0.1/0.0 and ignores speedup. "
+            "kernel_bench uses AST, compile, correctness, and speedup components; "
+            "the speedup term is full at target_speedup (default 1.2)."
+        ),
+    )
+    reward_weights: dict[str, float] = Field(
+        default_factory=dict,
+        description="Overrides for kernel_bench reward components. target_speedup defaults to 1.2.",
+    )
 
     @field_validator("agent_workdir", "episode_root")
     @classmethod
@@ -155,6 +170,21 @@ class TritonOpGeneratorTaskConfig(TaskConfig):
     def _validate_non_empty(cls, value: str, info) -> str:
         if not value.strip():
             raise ValueError(f"{info.field_name} must be non-empty")
+        return value
+
+    @field_validator("reward_weights")
+    @classmethod
+    def _validate_reward_weights(cls, value: dict[str, float]) -> dict[str, float]:
+        unknown = sorted(set(value) - _REWARD_WEIGHT_KEYS)
+        if unknown:
+            raise ValueError(f"reward_weights has unknown keys: {', '.join(unknown)}")
+        for key, number in value.items():
+            if not math.isfinite(number):
+                raise ValueError(f"reward_weights.{key} must be finite")
+            if key == "target_speedup" and number <= 0:
+                raise ValueError("reward_weights.target_speedup must be positive")
+            if key != "target_speedup" and number < 0:
+                raise ValueError(f"reward_weights.{key} must be >= 0")
         return value
 
 
@@ -720,7 +750,11 @@ class TritonOpGeneratorTask(Task):
         if not isinstance(payload, dict):
             raise RuntimeError("final KernelGYM result must be a JSON object")
 
-        result = score_kernelgym_result(payload)
+        result = score_kernelgym_result(
+            payload,
+            reward_mode=cfg.reward_mode,
+            reward_weights=cfg.reward_weights,
+        )
         result["evaluation_command"] = {
             "exit_code": response.exit_code,
             "stdout_tail": (response.stdout or "")[-2000:],

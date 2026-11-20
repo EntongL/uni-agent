@@ -82,7 +82,7 @@ echo "  logs:     ${RAY_DATA_HOME}/input/logs/${PROJECT_NAME}/${EXP_NAME}"
 bash examples/quickstart/training/train_npu_qwen35_megatron_smoke.sh \
     trainer.total_training_steps="${TOTAL_TRAINING_STEPS}" \
     trainer.total_epochs="${TOTAL_TRAINING_STEPS}" \
-    trainer.save_freq=1 \
+    trainer.save_freq="${TOTAL_TRAINING_STEPS}" \
     trainer.test_freq=-1 \
     trainer.val_before_train=False \
     'trainer.logger=["console"]' \

@@ -486,3 +486,7 @@ bash examples/ascend_triton/train_megatron_smoke.sh
 ---
 
 *文档基于本机已跑通的 smoke 与 `Uni-Agent-Qwen3.5-4B-megatron-npu-triton/20261022194344_exp`（3 step）整理。若主机 IP、容器路径或模型目录变更，优先改 `task_config_claude_code.yaml` 与脚本顶部的默认环境变量。*
+
+## 离线 Docker 迁移
+
+需要将当前环境、代码、模型和数据迁移到另一台 Ascend 机器时，见 [Docker 打包与部署指引](./docker/README.md)。该流程分别打包训练容器、resident 和 KernelGYM，并额外导出 resident 的挂载项目。
