@@ -1,0 +1,4251 @@
+{
+  "config": {
+    "experiment_id": "l1_rmsnorm_20261127",
+    "target_id": "residual_rmsnorm",
+    "eps": 1e-06,
+    "dtype": "float16",
+    "block_n": 1024,
+    "atol": 0.004,
+    "rtol": 0.002,
+    "rel_floor": 1e-06,
+    "warmup": 3,
+    "graph_captures": 20,
+    "batches": 5,
+    "host_iters": 20,
+    "host_batches": 3,
+    "seed": 0,
+    "tolerance_note": "Revised after the first full matrix. A 4-row smoke matched the CPU reference exactly, so the first gate was atol=1e-4, rtol=1e-4. On the full matrix the largest difference, including B0 eager NPU versus the CPU reference, was one FP16 ulp: max abs 2^-8 and max rel 2^-10. The official gate is atol=0.004, rtol=0.002. allclose uses atol + rtol * abs(ref). The tight-gate record is results/l1_rmsnorm_attempt1_tight_tol.json.",
+    "timing_note": "Device latency replays an NPU graph that contains 20 calls. torch.npu.Event time is divided by 20. Five replays are interleaved across B0, B1, B2 and B3; the reported value is the median. An eager event loop stays near one host enqueue and hides kernel growth, so it is not the device result. Host latency is a separate synchronized eager loop of 20 calls, median of 3 interleaved batches, and includes enqueue gaps.",
+    "main_shapes": [
+      [
+        1,
+        1024
+      ],
+      [
+        1,
+        4096
+      ],
+      [
+        1,
+        8192
+      ],
+      [
+        32,
+        1024
+      ],
+      [
+        32,
+        4096
+      ],
+      [
+        32,
+        8192
+      ],
+      [
+        512,
+        1024
+      ],
+      [
+        512,
+        4096
+      ],
+      [
+        512,
+        8192
+      ]
+    ],
+    "holdout_shapes": [
+      [
+        7,
+        1536
+      ],
+      [
+        127,
+        3072
+      ],
+      [
+        513,
+        4097
+      ]
+    ],
+    "replacement_shapes": [
+      [
+        32,
+        4096
+      ],
+      [
+        513,
+        4097
+      ]
+    ]
+  },
+  "device_caps": {
+    "chip": "Ascend910_9382",
+    "chip_family": "Ascend910",
+    "layouts": [
+      "row_major_contiguous"
+    ],
+    "domains": [
+      "vector"
+    ],
+    "dtypes": [
+      "fp16"
+    ]
+  },
+  "contract_checks": [
+    {
+      "name": "accept_default",
+      "passed": true,
+      "ok": true,
+      "expected_code": null,
+      "diagnostics": []
+    },
+    {
+      "name": "skip_reduction",
+      "passed": true,
+      "ok": false,
+      "expected_code": "E_REDUCTION_SCOPE",
+      "diagnostics": [
+        {
+          "code": "E_REDUCTION_SCOPE",
+          "message": "weight_cast_store consumes r before any selected stage produces it",
+          "stage_id": "weight_cast_store",
+          "edge": "r"
+        },
+        {
+          "code": "E_REDUCTION_SCOPE",
+          "message": "weight_cast_store needs reduction completion 'row_complete'",
+          "stage_id": "weight_cast_store",
+          "edge": "row_complete"
+        }
+      ]
+    },
+    {
+      "name": "fp32_store",
+      "passed": true,
+      "ok": false,
+      "expected_code": "E_DTYPE",
+      "diagnostics": [
+        {
+          "code": "E_DTYPE",
+          "message": "fp32_store writes fp32, target output is fp16",
+          "stage_id": "fp32_store",
+          "edge": "y"
+        }
+      ]
+    },
+    {
+      "name": "grid_barrier",
+      "passed": true,
+      "ok": false,
+      "expected_code": "E_SYNC_UNSUPPORTED",
+      "diagnostics": [
+        {
+          "code": "E_SYNC_UNSUPPORTED",
+          "message": "grid_barrier requests grid_barrier, which this combiner does not emit",
+          "stage_id": "grid_barrier",
+          "edge": null
+        }
+      ]
+    },
+    {
+      "name": "column_layout",
+      "passed": true,
+      "ok": false,
+      "expected_code": "E_LAYOUT",
+      "diagnostics": [
+        {
+          "code": "E_LAYOUT",
+          "message": "layout column_major is outside the contiguous row-major target",
+          "stage_id": null,
+          "edge": "plan"
+        }
+      ]
+    },
+    {
+      "name": "alias_output",
+      "passed": true,
+      "ok": false,
+      "expected_code": "E_ALIAS",
+      "diagnostics": [
+        {
+          "code": "E_ALIAS",
+          "message": "y aliases an input; the first version stores to a distinct buffer",
+          "stage_id": null,
+          "edge": null
+        }
+      ]
+    },
+    {
+      "name": "wrong_tile",
+      "passed": true,
+      "ok": false,
+      "expected_code": "E_TILE",
+      "diagnostics": [
+        {
+          "code": "E_TILE",
+          "message": "BLOCK_N 2048 is outside the frozen tile 1024",
+          "stage_id": null,
+          "edge": null
+        }
+      ]
+    }
+  ],
+  "artifacts": {
+    "B0": {
+      "group": "B0",
+      "code_path": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/targets/rmsnorm.py",
+      "code_hash": "4c03b79878711041966d0d0f6f818134b5512779e4a15b0eb956ee24e087868c",
+      "compile_options": {
+        "linkage": "pytorch_eager"
+      }
+    },
+    "B1": {
+      "group": "B1",
+      "code_path": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/kernels/rmsnorm_b1.py",
+      "code_hash": "6bc90e9138c7d7fe88ca0078e00a1fb3df8cad6d7b7f1529a5828f7cfa24087b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "stage_hashes": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      }
+    },
+    "B2": {
+      "group": "B2",
+      "code_path": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/kernels/rmsnorm_b2.py",
+      "code_hash": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "stage_hashes": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      }
+    },
+    "B3": {
+      "group": "B3",
+      "code_path": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/generated/rmsnorm_b3.py",
+      "code_hash": "d98006541be7015b23f6ef972a8cd1ffd9cb1b27bb6912aa86fe193c5799230c",
+      "plan_hash": "6da6d2bbf9b04613a9010fa4ffe9be35deb221bf1bb09a0081429a9348c0cd8b",
+      "stage_versions": {
+        "load_add": "v1",
+        "square_partial": "v1",
+        "row_mean": "v1",
+        "rsqrt_scale": "v1",
+        "weight_cast_store": "v1"
+      },
+      "stage_hashes": {
+        "load_add": "87427962da6034d9c898bb031c85d9715ea83d4d2dd737d2c33d3f9f9e05403c",
+        "square_partial": "027f189a812fa3a477888a0594ae66469f16c7d7378e956aa6b76eb19fe6c042",
+        "row_mean": "cde022e73db8a5ae7c8d018d15c800836aad2a54d5aa93994d96adf05fcf6194",
+        "rsqrt_scale": "9dbbed318a49f9b1a7a077320faab5892bb6ee7448e2d5b12f89ea53099fef6e",
+        "weight_cast_store": "de3a44de8152964eec1e14b04f0df535ad083b632034627ebea96f77355666ee"
+      },
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      }
+    }
+  },
+  "rows": [
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_1x1024",
+      "shape": [
+        1,
+        1024
+      ],
+      "split": "main",
+      "group": "B0",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "4c03b79878711041966d0d0f6f818134b5512779e4a15b0eb956ee24e087868c",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "linkage": "pytorch_eager"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": 0.1599396630190313,
+      "verification_time_s": 0.0035357040469534695,
+      "launch_count": null,
+      "workspace_bytes": 24584,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 13.731999695301056,
+      "device_latency_samples_us": [
+        28.216999769210815,
+        13.407999277114868,
+        14.70700055360794,
+        13.731999695301056,
+        13.290999829769135
+      ],
+      "host_latency_us": 98.8499989034608,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.000244140625,
+      "max_rel_error": 0.0005608525243587792,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.000244140625,
+          "max_rel_error": 0.0005608525243587792
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_1x1024",
+      "shape": [
+        1,
+        1024
+      ],
+      "split": "main",
+      "group": "B1",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "6bc90e9138c7d7fe88ca0078e00a1fb3df8cad6d7b7f1529a5828f7cfa24087b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": 0.2639654080267064,
+      "verification_time_s": 0.0032387530081905425,
+      "launch_count": 4,
+      "workspace_bytes": 4104,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 4.236999899148941,
+      "device_latency_samples_us": [
+        11.152999848127365,
+        4.236999899148941,
+        4.13299985229969,
+        4.108000174164772,
+        4.859999939799309
+      ],
+      "host_latency_us": 218.49095064681023,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0,
+      "max_rel_error": 0.0,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_1x1024",
+      "shape": [
+        1,
+        1024
+      ],
+      "split": "main",
+      "group": "B2",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": 0.004495624976698309,
+      "verification_time_s": 0.002351459988858551,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 2.215000055730343,
+      "device_latency_samples_us": [
+        9.221000224351883,
+        2.5450000539422035,
+        2.215000055730343,
+        2.0810000598430634,
+        2.0740000531077385
+      ],
+      "host_latency_us": 58.620201889425516,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0,
+      "max_rel_error": 0.0,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_1x1024",
+      "shape": [
+        1,
+        1024
+      ],
+      "split": "main",
+      "group": "B3",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "d98006541be7015b23f6ef972a8cd1ffd9cb1b27bb6912aa86fe193c5799230c",
+      "plan_hash": "6da6d2bbf9b04613a9010fa4ffe9be35deb221bf1bb09a0081429a9348c0cd8b",
+      "stage_versions": {
+        "load_add": "v1",
+        "square_partial": "v1",
+        "row_mean": "v1",
+        "rsqrt_scale": "v1",
+        "weight_cast_store": "v1"
+      },
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": 0.004022840003017336,
+      "verification_time_s": 0.0023482100223191082,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 2.501000091433525,
+      "device_latency_samples_us": [
+        8.942999690771103,
+        2.501000091433525,
+        2.095000073313713,
+        2.501000091433525,
+        2.4860000237822533
+      ],
+      "host_latency_us": 57.58175102528185,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0,
+      "max_rel_error": 0.0,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": "B1",
+      "reference_latency_us": 4.236999899148941,
+      "speedup": 1.6941222488002288,
+      "composition_overhead": 0.1291196516962978,
+      "application_speedup": 5.490603435935957
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_1x4096",
+      "shape": [
+        1,
+        4096
+      ],
+      "split": "main",
+      "group": "B0",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "4c03b79878711041966d0d0f6f818134b5512779e4a15b0eb956ee24e087868c",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "linkage": "pytorch_eager"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.003088216995820403,
+      "launch_count": null,
+      "workspace_bytes": 98312,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 15.347999334335327,
+      "device_latency_samples_us": [
+        15.759000182151794,
+        15.848000347614288,
+        15.347999334335327,
+        15.286000072956085,
+        15.167999267578125
+      ],
+      "host_latency_us": 96.17259784135967,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00048828125,
+      "max_rel_error": 0.0005724098300561309,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00048828125,
+          "max_rel_error": 0.0005724098300561309
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_1x4096",
+      "shape": [
+        1,
+        4096
+      ],
+      "split": "main",
+      "group": "B1",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "6bc90e9138c7d7fe88ca0078e00a1fb3df8cad6d7b7f1529a5828f7cfa24087b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.012226752995047718,
+      "launch_count": 4,
+      "workspace_bytes": 16392,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 6.067999824881554,
+      "device_latency_samples_us": [
+        6.067999824881554,
+        6.088000163435936,
+        6.092999875545502,
+        6.044000014662743,
+        6.024999916553497
+      ],
+      "host_latency_us": 218.10194884892553,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00048828125,
+      "max_rel_error": 0.0005724098300561309,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00048828125,
+          "max_rel_error": 0.0005724098300561309
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_1x4096",
+      "shape": [
+        1,
+        4096
+      ],
+      "split": "main",
+      "group": "B2",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.005631230946164578,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 4.108000174164772,
+      "device_latency_samples_us": [
+        4.1280001401901245,
+        5.268999934196472,
+        4.033000022172928,
+        4.108000174164772,
+        4.094000160694122
+      ],
+      "host_latency_us": 59.082702500745654,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00048828125,
+      "max_rel_error": 0.0005724098300561309,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00048828125,
+          "max_rel_error": 0.0005724098300561309
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_1x4096",
+      "shape": [
+        1,
+        4096
+      ],
+      "split": "main",
+      "group": "B3",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "d98006541be7015b23f6ef972a8cd1ffd9cb1b27bb6912aa86fe193c5799230c",
+      "plan_hash": "6da6d2bbf9b04613a9010fa4ffe9be35deb221bf1bb09a0081429a9348c0cd8b",
+      "stage_versions": {
+        "load_add": "v1",
+        "square_partial": "v1",
+        "row_mean": "v1",
+        "rsqrt_scale": "v1",
+        "weight_cast_store": "v1"
+      },
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.005013219022657722,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 4.0630001574754715,
+      "device_latency_samples_us": [
+        3.9969999343156815,
+        4.044000059366226,
+        4.0630001574754715,
+        4.684999957680702,
+        4.732000082731247
+      ],
+      "host_latency_us": 57.387250126339495,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00048828125,
+      "max_rel_error": 0.0005724098300561309,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00048828125,
+          "max_rel_error": 0.0005724098300561309
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": "B1",
+      "reference_latency_us": 6.067999824881554,
+      "speedup": 1.4934776248327493,
+      "composition_overhead": -0.010954239235992702,
+      "application_speedup": 3.7775039969163435
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_1x8192",
+      "shape": [
+        1,
+        8192
+      ],
+      "split": "main",
+      "group": "B0",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "4c03b79878711041966d0d0f6f818134b5512779e4a15b0eb956ee24e087868c",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "linkage": "pytorch_eager"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.0032593319774605334,
+      "launch_count": null,
+      "workspace_bytes": 196616,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 18.980999290943146,
+      "device_latency_samples_us": [
+        29.853999614715576,
+        18.907999992370605,
+        18.86100023984909,
+        19.09700036048889,
+        18.980999290943146
+      ],
+      "host_latency_us": 90.96229914575815,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0,
+      "max_rel_error": 0.0,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_1x8192",
+      "shape": [
+        1,
+        8192
+      ],
+      "split": "main",
+      "group": "B1",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "6bc90e9138c7d7fe88ca0078e00a1fb3df8cad6d7b7f1529a5828f7cfa24087b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.0037272180197760463,
+      "launch_count": 4,
+      "workspace_bytes": 32776,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 8.532000333070755,
+      "device_latency_samples_us": [
+        15.65999984741211,
+        9.578999876976013,
+        8.532000333070755,
+        8.51999968290329,
+        8.468999713659286
+      ],
+      "host_latency_us": 226.74519859720021,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0,
+      "max_rel_error": 0.0,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_1x8192",
+      "shape": [
+        1,
+        8192
+      ],
+      "split": "main",
+      "group": "B2",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.002882772998418659,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 6.154999881982803,
+      "device_latency_samples_us": [
+        14.034000039100647,
+        6.1330001801252365,
+        6.181000173091888,
+        6.154999881982803,
+        6.094000115990639
+      ],
+      "host_latency_us": 59.21775009483099,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0,
+      "max_rel_error": 0.0,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_1x8192",
+      "shape": [
+        1,
+        8192
+      ],
+      "split": "main",
+      "group": "B3",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "d98006541be7015b23f6ef972a8cd1ffd9cb1b27bb6912aa86fe193c5799230c",
+      "plan_hash": "6da6d2bbf9b04613a9010fa4ffe9be35deb221bf1bb09a0081429a9348c0cd8b",
+      "stage_versions": {
+        "load_add": "v1",
+        "square_partial": "v1",
+        "row_mean": "v1",
+        "rsqrt_scale": "v1",
+        "weight_cast_store": "v1"
+      },
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.002847064984962344,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 6.128000095486641,
+      "device_latency_samples_us": [
+        12.905000150203705,
+        6.128000095486641,
+        6.216999888420105,
+        6.1000000685453415,
+        6.111999973654747
+      ],
+      "host_latency_us": 58.05675173178315,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0,
+      "max_rel_error": 0.0,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": "B1",
+      "reference_latency_us": 8.532000333070755,
+      "speedup": 1.39229768278801,
+      "composition_overhead": -0.004386642894209869,
+      "application_speedup": 3.0974215070464703
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_32x1024",
+      "shape": [
+        32,
+        1024
+      ],
+      "split": "main",
+      "group": "B0",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "4c03b79878711041966d0d0f6f818134b5512779e4a15b0eb956ee24e087868c",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "linkage": "pytorch_eager"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.06692019896581769,
+      "launch_count": null,
+      "workspace_bytes": 659712,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 47.22500145435333,
+      "device_latency_samples_us": [
+        47.119998931884766,
+        47.26699888706207,
+        47.20900058746338,
+        47.360000014305115,
+        47.22500145435333
+      ],
+      "host_latency_us": 88.93635240383446,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00048828125,
+      "max_rel_error": 0.0009099181042984128,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 6.103515625e-05,
+          "max_rel_error": 0.0005605381447821856
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.00048828125,
+          "max_rel_error": 0.0009099181042984128
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_32x1024",
+      "shape": [
+        32,
+        1024
+      ],
+      "split": "main",
+      "group": "B1",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "6bc90e9138c7d7fe88ca0078e00a1fb3df8cad6d7b7f1529a5828f7cfa24087b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.015696289017796516,
+      "launch_count": 4,
+      "workspace_bytes": 131328,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 11.07100024819374,
+      "device_latency_samples_us": [
+        11.077000200748444,
+        11.817999929189682,
+        11.07100024819374,
+        11.050999909639359,
+        11.07100024819374
+      ],
+      "host_latency_us": 223.87825010810047,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00048828125,
+      "max_rel_error": 0.0009099181042984128,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 6.103515625e-05,
+          "max_rel_error": 0.0005605381447821856
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.00048828125,
+          "max_rel_error": 0.0009099181042984128
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_32x1024",
+      "shape": [
+        32,
+        1024
+      ],
+      "split": "main",
+      "group": "B2",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.019132985034957528,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 4.583000019192696,
+      "device_latency_samples_us": [
+        4.5660000294446945,
+        4.594000056385994,
+        4.588000103831291,
+        4.575999826192856,
+        4.583000019192696
+      ],
+      "host_latency_us": 57.98674828838557,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00048828125,
+      "max_rel_error": 0.0009099181042984128,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 6.103515625e-05,
+          "max_rel_error": 0.0005605381447821856
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.00048828125,
+          "max_rel_error": 0.0009099181042984128
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_32x1024",
+      "shape": [
+        32,
+        1024
+      ],
+      "split": "main",
+      "group": "B3",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "d98006541be7015b23f6ef972a8cd1ffd9cb1b27bb6912aa86fe193c5799230c",
+      "plan_hash": "6da6d2bbf9b04613a9010fa4ffe9be35deb221bf1bb09a0081429a9348c0cd8b",
+      "stage_versions": {
+        "load_add": "v1",
+        "square_partial": "v1",
+        "row_mean": "v1",
+        "rsqrt_scale": "v1",
+        "weight_cast_store": "v1"
+      },
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.016492574999574572,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 4.34500016272068,
+      "device_latency_samples_us": [
+        4.328000172972679,
+        4.380999878048897,
+        4.335999861359596,
+        4.34500016272068,
+        4.349999874830246
+      ],
+      "host_latency_us": 57.686251238919795,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00048828125,
+      "max_rel_error": 0.0009099181042984128,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 6.103515625e-05,
+          "max_rel_error": 0.0005605381447821856
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.00048828125,
+          "max_rel_error": 0.0009099181042984128
+        }
+      ],
+      "reference_group": "B1",
+      "reference_latency_us": 11.07100024819374,
+      "speedup": 2.5479861527235217,
+      "composition_overhead": -0.05193101799592392,
+      "application_speedup": 10.868814657254871
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_32x4096",
+      "shape": [
+        32,
+        4096
+      ],
+      "split": "main",
+      "group": "B0",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "4c03b79878711041966d0d0f6f818134b5512779e4a15b0eb956ee24e087868c",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "linkage": "pytorch_eager"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.5645669540390372,
+      "launch_count": null,
+      "workspace_bytes": 2638080,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 61.931997537612915,
+      "device_latency_samples_us": [
+        70.79499959945679,
+        61.754000186920166,
+        61.966997385025024,
+        61.931997537612915,
+        61.772000789642334
+      ],
+      "host_latency_us": 89.86229950096458,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0009765625,
+      "max_rel_error": 0.0009250693838112056,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0005216483841650188
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0009250693838112056
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_32x4096",
+      "shape": [
+        32,
+        4096
+      ],
+      "split": "main",
+      "group": "B1",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "6bc90e9138c7d7fe88ca0078e00a1fb3df8cad6d7b7f1529a5828f7cfa24087b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7542732440051623,
+      "launch_count": 4,
+      "workspace_bytes": 524544,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 13.975000381469727,
+      "device_latency_samples_us": [
+        21.062999963760376,
+        13.966000080108643,
+        13.966000080108643,
+        14.013999700546265,
+        13.975000381469727
+      ],
+      "host_latency_us": 215.57155123446137,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0009765625,
+      "max_rel_error": 0.0009250693838112056,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0009250693838112056
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_32x4096",
+      "shape": [
+        32,
+        4096
+      ],
+      "split": "main",
+      "group": "B2",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7044571720180102,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 5.844999849796295,
+      "device_latency_samples_us": [
+        13.41399997472763,
+        5.857999995350838,
+        5.838000029325485,
+        5.844999849796295,
+        5.804000049829483
+      ],
+      "host_latency_us": 56.26580095849931,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0009765625,
+      "max_rel_error": 0.0009250693838112056,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0009250693838112056
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_32x4096",
+      "shape": [
+        32,
+        4096
+      ],
+      "split": "main",
+      "group": "B3",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "d98006541be7015b23f6ef972a8cd1ffd9cb1b27bb6912aa86fe193c5799230c",
+      "plan_hash": "6da6d2bbf9b04613a9010fa4ffe9be35deb221bf1bb09a0081429a9348c0cd8b",
+      "stage_versions": {
+        "load_add": "v1",
+        "square_partial": "v1",
+        "row_mean": "v1",
+        "rsqrt_scale": "v1",
+        "weight_cast_store": "v1"
+      },
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.6988087110221386,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 5.793999880552292,
+      "device_latency_samples_us": [
+        12.578000128269196,
+        5.793999880552292,
+        5.770999938249588,
+        5.803000181913376,
+        5.75999990105629
+      ],
+      "host_latency_us": 56.62280018441379,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0009765625,
+      "max_rel_error": 0.0009250693838112056,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0009250693838112056
+        }
+      ],
+      "reference_group": "B1",
+      "reference_latency_us": 13.975000381469727,
+      "speedup": 2.411978023744386,
+      "composition_overhead": -0.008725401292487778,
+      "application_speedup": 10.688988404278232
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_32x8192",
+      "shape": [
+        32,
+        8192
+      ],
+      "split": "main",
+      "group": "B0",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "4c03b79878711041966d0d0f6f818134b5512779e4a15b0eb956ee24e087868c",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "linkage": "pytorch_eager"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.6419453700073063,
+      "launch_count": null,
+      "workspace_bytes": 5275904,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 62.91499733924866,
+      "device_latency_samples_us": [
+        62.835001945495605,
+        63.02099823951721,
+        62.91499733924866,
+        62.87299990653992,
+        63.138002157211304
+      ],
+      "host_latency_us": 94.0246507525444,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.001953125,
+      "max_rel_error": 0.0009671180159784853,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009671180159784853
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0009505703346803784
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_32x8192",
+      "shape": [
+        32,
+        8192
+      ],
+      "split": "main",
+      "group": "B1",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "6bc90e9138c7d7fe88ca0078e00a1fb3df8cad6d7b7f1529a5828f7cfa24087b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.6989479979965836,
+      "launch_count": 4,
+      "workspace_bytes": 1048832,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 16.276000440120697,
+      "device_latency_samples_us": [
+        16.332000494003296,
+        16.245000064373016,
+        16.276000440120697,
+        16.26099944114685,
+        16.30299985408783
+      ],
+      "host_latency_us": 219.8364003561437,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.001953125,
+      "max_rel_error": 0.0009671180159784853,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009671180159784853
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0008628127980045974
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_32x8192",
+      "shape": [
+        32,
+        8192
+      ],
+      "split": "main",
+      "group": "B2",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7476874229614623,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 7.940000295639038,
+      "device_latency_samples_us": [
+        7.941000163555145,
+        7.9259999096393585,
+        7.93600007891655,
+        7.940000295639038,
+        7.940000295639038
+      ],
+      "host_latency_us": 57.38830077461898,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.001953125,
+      "max_rel_error": 0.0009671180159784853,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009671180159784853
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0008628127980045974
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_32x8192",
+      "shape": [
+        32,
+        8192
+      ],
+      "split": "main",
+      "group": "B3",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "d98006541be7015b23f6ef972a8cd1ffd9cb1b27bb6912aa86fe193c5799230c",
+      "plan_hash": "6da6d2bbf9b04613a9010fa4ffe9be35deb221bf1bb09a0081429a9348c0cd8b",
+      "stage_versions": {
+        "load_add": "v1",
+        "square_partial": "v1",
+        "row_mean": "v1",
+        "rsqrt_scale": "v1",
+        "weight_cast_store": "v1"
+      },
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.6390725679812022,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 7.955999672412872,
+      "device_latency_samples_us": [
+        7.947999984025955,
+        7.953999936580658,
+        7.955999672412872,
+        8.00200030207634,
+        7.982999831438065
+      ],
+      "host_latency_us": 56.98629829566926,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.001953125,
+      "max_rel_error": 0.0009671180159784853,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009671180159784853
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0008628127980045974
+        }
+      ],
+      "reference_group": "B1",
+      "reference_latency_us": 16.276000440120697,
+      "speedup": 2.0457517735397994,
+      "composition_overhead": 0.0020150347831373594,
+      "application_speedup": 7.907868266687344
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_512x1024",
+      "shape": [
+        512,
+        1024
+      ],
+      "split": "main",
+      "group": "B0",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "4c03b79878711041966d0d0f6f818134b5512779e4a15b0eb956ee24e087868c",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "linkage": "pytorch_eager"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7040618549799547,
+      "launch_count": null,
+      "workspace_bytes": 10493952,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 83.49499702453613,
+      "device_latency_samples_us": [
+        93.37499737739563,
+        83.38099718093872,
+        83.49499702453613,
+        83.45400094985962,
+        83.6329996585846
+      ],
+      "host_latency_us": 94.73564859945327,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00390625,
+      "max_rel_error": 0.0009727626456879079,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.0009478672873228788
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009727626456879079
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_512x1024",
+      "shape": [
+        512,
+        1024
+      ],
+      "split": "main",
+      "group": "B1",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "6bc90e9138c7d7fe88ca0078e00a1fb3df8cad6d7b7f1529a5828f7cfa24087b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7634614109992981,
+      "launch_count": 4,
+      "workspace_bytes": 2101248,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 49.46599900722504,
+      "device_latency_samples_us": [
+        56.38200044631958,
+        49.26699995994568,
+        49.59099888801575,
+        49.46599900722504,
+        49.393001198768616
+      ],
+      "host_latency_us": 222.3823481472209,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00390625,
+      "max_rel_error": 0.0009157509193755686,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.0009157509193755686
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0008474576170556247
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_512x1024",
+      "shape": [
+        512,
+        1024
+      ],
+      "split": "main",
+      "group": "B2",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.6952365600154735,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 22.70900011062622,
+      "device_latency_samples_us": [
+        30.296000838279724,
+        22.67100065946579,
+        22.67799973487854,
+        22.763000428676605,
+        22.70900011062622
+      ],
+      "host_latency_us": 59.133750619366765,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00390625,
+      "max_rel_error": 0.0009157509193755686,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.0009157509193755686
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0008474576170556247
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_512x1024",
+      "shape": [
+        512,
+        1024
+      ],
+      "split": "main",
+      "group": "B3",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "d98006541be7015b23f6ef972a8cd1ffd9cb1b27bb6912aa86fe193c5799230c",
+      "plan_hash": "6da6d2bbf9b04613a9010fa4ffe9be35deb221bf1bb09a0081429a9348c0cd8b",
+      "stage_versions": {
+        "load_add": "v1",
+        "square_partial": "v1",
+        "row_mean": "v1",
+        "rsqrt_scale": "v1",
+        "weight_cast_store": "v1"
+      },
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7032530489959754,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 22.756999731063843,
+      "device_latency_samples_us": [
+        29.66800034046173,
+        22.745999693870544,
+        22.76100069284439,
+        22.756999731063843,
+        22.699999809265137
+      ],
+      "host_latency_us": 58.13624884467572,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00390625,
+      "max_rel_error": 0.0009157509193755686,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.0009157509193755686
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0008474576170556247
+        }
+      ],
+      "reference_group": "B1",
+      "reference_latency_us": 49.46599900722504,
+      "speedup": 2.1736608336688064,
+      "composition_overhead": 0.002113682689849572,
+      "application_speedup": 3.668980885497111
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_512x4096",
+      "shape": [
+        512,
+        4096
+      ],
+      "split": "main",
+      "group": "B0",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "4c03b79878711041966d0d0f6f818134b5512779e4a15b0eb956ee24e087868c",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "linkage": "pytorch_eager"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7004864730406553,
+      "launch_count": null,
+      "workspace_bytes": 41963520,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 103.31000089645386,
+      "device_latency_samples_us": [
+        103.2099962234497,
+        103.28799486160278,
+        103.38300466537476,
+        103.31000089645386,
+        103.33499908447266
+      ],
+      "host_latency_us": 109.35919999610633,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.001953125,
+      "max_rel_error": 0.0009765625,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009765625
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0009661835501901805
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_512x4096",
+      "shape": [
+        512,
+        4096
+      ],
+      "split": "main",
+      "group": "B1",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "6bc90e9138c7d7fe88ca0078e00a1fb3df8cad6d7b7f1529a5828f7cfa24087b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7085886499844491,
+      "launch_count": 4,
+      "workspace_bytes": 8392704,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 69.57200169563293,
+      "device_latency_samples_us": [
+        69.4670021533966,
+        69.54200267791748,
+        69.64399814605713,
+        69.60600018501282,
+        69.57200169563293
+      ],
+      "host_latency_us": 225.01875064335763,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.001953125,
+      "max_rel_error": 0.0009765625,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009765625
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0009661835501901805
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_512x4096",
+      "shape": [
+        512,
+        4096
+      ],
+      "split": "main",
+      "group": "B2",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7012032229686156,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 28.988000750541687,
+      "device_latency_samples_us": [
+        29.06000018119812,
+        28.988000750541687,
+        29.02800142765045,
+        28.891998529434204,
+        28.97000014781952
+      ],
+      "host_latency_us": 62.067151884548366,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.001953125,
+      "max_rel_error": 0.0009765625,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009765625
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0009661835501901805
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_512x4096",
+      "shape": [
+        512,
+        4096
+      ],
+      "split": "main",
+      "group": "B3",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "d98006541be7015b23f6ef972a8cd1ffd9cb1b27bb6912aa86fe193c5799230c",
+      "plan_hash": "6da6d2bbf9b04613a9010fa4ffe9be35deb221bf1bb09a0081429a9348c0cd8b",
+      "stage_versions": {
+        "load_add": "v1",
+        "square_partial": "v1",
+        "row_mean": "v1",
+        "rsqrt_scale": "v1",
+        "weight_cast_store": "v1"
+      },
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7049110810039565,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 28.863999247550964,
+      "device_latency_samples_us": [
+        28.84100079536438,
+        28.863999247550964,
+        28.84800136089325,
+        28.940999507904053,
+        28.907999396324158
+      ],
+      "host_latency_us": 60.034700436517596,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.001953125,
+      "max_rel_error": 0.0009765625,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009765625
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0009661835501901805
+        }
+      ],
+      "reference_group": "B1",
+      "reference_latency_us": 69.57200169563293,
+      "speedup": 2.4103382590524403,
+      "composition_overhead": -0.004277683861602877,
+      "application_speedup": 3.5791991265804737
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_512x8192",
+      "shape": [
+        512,
+        8192
+      ],
+      "split": "main",
+      "group": "B0",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "4c03b79878711041966d0d0f6f818134b5512779e4a15b0eb956ee24e087868c",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "linkage": "pytorch_eager"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7217559749842621,
+      "launch_count": null,
+      "workspace_bytes": 83922944,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 134.3440055847168,
+      "device_latency_samples_us": [
+        144.88400220870972,
+        134.30700302124023,
+        134.39500331878662,
+        134.3440055847168,
+        134.18099880218506
+      ],
+      "host_latency_us": 139.19335033278912,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00390625,
+      "max_rel_error": 0.0009756097570061684,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.0009718172950670123
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009756097570061684
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_512x8192",
+      "shape": [
+        512,
+        8192
+      ],
+      "split": "main",
+      "group": "B1",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "6bc90e9138c7d7fe88ca0078e00a1fb3df8cad6d7b7f1529a5828f7cfa24087b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7902777770068496,
+      "launch_count": 4,
+      "workspace_bytes": 16781312,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 88.8450026512146,
+      "device_latency_samples_us": [
+        101.93300247192383,
+        88.5450005531311,
+        88.8450026512146,
+        88.52599859237671,
+        89.02599811553955
+      ],
+      "host_latency_us": 221.19485074654222,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00390625,
+      "max_rel_error": 0.0009756097570061684,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.0009596928721293807
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009756097570061684
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_512x8192",
+      "shape": [
+        512,
+        8192
+      ],
+      "split": "main",
+      "group": "B2",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.8045731079764664,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 53.09600234031677,
+      "device_latency_samples_us": [
+        63.867002725601196,
+        52.53099799156189,
+        53.136998414993286,
+        52.61499881744385,
+        53.09600234031677
+      ],
+      "host_latency_us": 59.69119956716895,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00390625,
+      "max_rel_error": 0.0009756097570061684,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.0009596928721293807
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009756097570061684
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_512x8192",
+      "shape": [
+        512,
+        8192
+      ],
+      "split": "main",
+      "group": "B3",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "d98006541be7015b23f6ef972a8cd1ffd9cb1b27bb6912aa86fe193c5799230c",
+      "plan_hash": "6da6d2bbf9b04613a9010fa4ffe9be35deb221bf1bb09a0081429a9348c0cd8b",
+      "stage_versions": {
+        "load_add": "v1",
+        "square_partial": "v1",
+        "row_mean": "v1",
+        "rsqrt_scale": "v1",
+        "weight_cast_store": "v1"
+      },
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7774684930336662,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 52.73200273513794,
+      "device_latency_samples_us": [
+        60.0849986076355,
+        52.41600275039673,
+        52.730000019073486,
+        52.82999873161316,
+        52.73200273513794
+      ],
+      "host_latency_us": 60.034700436517596,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00390625,
+      "max_rel_error": 0.0009756097570061684,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.0009596928721293807
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009756097570061684
+        }
+      ],
+      "reference_group": "B1",
+      "reference_latency_us": 88.8450026512146,
+      "speedup": 1.6848402875472959,
+      "composition_overhead": -0.006855499268020093,
+      "application_speedup": 2.5476750097943226
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_7x1536",
+      "shape": [
+        7,
+        1536
+      ],
+      "split": "holdout",
+      "group": "B0",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "4c03b79878711041966d0d0f6f818134b5512779e4a15b0eb956ee24e087868c",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "linkage": "pytorch_eager"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.005506554036401212,
+      "launch_count": null,
+      "workspace_bytes": 221240,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 28.343001008033752,
+      "device_latency_samples_us": [
+        28.86500060558319,
+        28.18399965763092,
+        28.797000646591187,
+        28.343001008033752,
+        28.147000074386597
+      ],
+      "host_latency_us": 94.4806495681405,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0001220703125,
+      "max_rel_error": 0.0006112469709478319,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0001220703125,
+          "max_rel_error": 0.0006112469709478319
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_7x1536",
+      "shape": [
+        7,
+        1536
+      ],
+      "split": "holdout",
+      "group": "B1",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "6bc90e9138c7d7fe88ca0078e00a1fb3df8cad6d7b7f1529a5828f7cfa24087b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.0044933350291103125,
+      "launch_count": 4,
+      "workspace_bytes": 43064,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 7.27199986577034,
+      "device_latency_samples_us": [
+        7.265999913215637,
+        7.902999967336655,
+        7.226999849081039,
+        7.27199986577034,
+        7.287000119686127
+      ],
+      "host_latency_us": 220.48235114198178,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0001220703125,
+      "max_rel_error": 0.0006112469709478319,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0001220703125,
+          "max_rel_error": 0.0006112469709478319
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_7x1536",
+      "shape": [
+        7,
+        1536
+      ],
+      "split": "holdout",
+      "group": "B2",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.0032840209896676242,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 3.8019999861717224,
+      "device_latency_samples_us": [
+        3.7719998508691788,
+        3.8210000842809677,
+        3.8010001182556152,
+        3.8270000368356705,
+        3.8019999861717224
+      ],
+      "host_latency_us": 58.429749333299696,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0001220703125,
+      "max_rel_error": 0.0006112469709478319,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0001220703125,
+          "max_rel_error": 0.0006112469709478319
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_7x1536",
+      "shape": [
+        7,
+        1536
+      ],
+      "split": "holdout",
+      "group": "B3",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "d98006541be7015b23f6ef972a8cd1ffd9cb1b27bb6912aa86fe193c5799230c",
+      "plan_hash": "6da6d2bbf9b04613a9010fa4ffe9be35deb221bf1bb09a0081429a9348c0cd8b",
+      "stage_versions": {
+        "load_add": "v1",
+        "square_partial": "v1",
+        "row_mean": "v1",
+        "rsqrt_scale": "v1",
+        "weight_cast_store": "v1"
+      },
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.0031965040252543986,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 3.748999908566475,
+      "device_latency_samples_us": [
+        3.748999908566475,
+        4.078000038862228,
+        3.731999918818474,
+        3.7289999425411224,
+        4.363999888300896
+      ],
+      "host_latency_us": 57.75775061920285,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0001220703125,
+      "max_rel_error": 0.0006112469709478319,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0001220703125,
+          "max_rel_error": 0.0006112469709478319
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "reference_group": "B1",
+      "reference_latency_us": 7.27199986577034,
+      "speedup": 1.9397172694386577,
+      "composition_overhead": -0.01394005202472759,
+      "application_speedup": 7.560149826429688
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_127x3072",
+      "shape": [
+        127,
+        3072
+      ],
+      "split": "holdout",
+      "group": "B0",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "4c03b79878711041966d0d0f6f818134b5512779e4a15b0eb956ee24e087868c",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "linkage": "pytorch_eager"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.6083271240349859,
+      "launch_count": null,
+      "workspace_bytes": 7816184,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 86.92100048065186,
+      "device_latency_samples_us": [
+        98.40400218963623,
+        86.92100048065186,
+        86.80099844932556,
+        86.93199753761292,
+        86.84800267219543
+      ],
+      "host_latency_us": 99.5899987174198,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.001953125,
+      "max_rel_error": 0.0009643201483413577,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009551098337396979
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0009643201483413577
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_127x3072",
+      "shape": [
+        127,
+        3072
+      ],
+      "split": "holdout",
+      "group": "B1",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "6bc90e9138c7d7fe88ca0078e00a1fb3df8cad6d7b7f1529a5828f7cfa24087b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.6936689399881288,
+      "launch_count": 4,
+      "workspace_bytes": 1561592,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 28.06299924850464,
+      "device_latency_samples_us": [
+        35.41499972343445,
+        28.60400080680847,
+        28.03800106048584,
+        28.06299924850464,
+        28.018000721931458
+      ],
+      "host_latency_us": 222.9178004199639,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.001953125,
+      "max_rel_error": 0.0009551098337396979,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009551098337396979
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.00048828125,
+          "max_rel_error": 0.000749063678085804
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_127x3072",
+      "shape": [
+        127,
+        3072
+      ],
+      "split": "holdout",
+      "group": "B2",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.6928193059866317,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 10.79000011086464,
+      "device_latency_samples_us": [
+        18.02400052547455,
+        10.79000011086464,
+        10.794000327587128,
+        10.76200008392334,
+        10.769999772310257
+      ],
+      "host_latency_us": 58.55075141880661,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.001953125,
+      "max_rel_error": 0.0009551098337396979,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009551098337396979
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.00048828125,
+          "max_rel_error": 0.000749063678085804
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_127x3072",
+      "shape": [
+        127,
+        3072
+      ],
+      "split": "holdout",
+      "group": "B3",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "d98006541be7015b23f6ef972a8cd1ffd9cb1b27bb6912aa86fe193c5799230c",
+      "plan_hash": "6da6d2bbf9b04613a9010fa4ffe9be35deb221bf1bb09a0081429a9348c0cd8b",
+      "stage_versions": {
+        "load_add": "v1",
+        "square_partial": "v1",
+        "row_mean": "v1",
+        "rsqrt_scale": "v1",
+        "weight_cast_store": "v1"
+      },
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.6959057739586569,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 10.761000216007233,
+      "device_latency_samples_us": [
+        17.823000252246857,
+        10.761000216007233,
+        10.75500026345253,
+        10.701999813318253,
+        10.77599972486496
+      ],
+      "host_latency_us": 57.72625154349953,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.001953125,
+      "max_rel_error": 0.0009551098337396979,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009551098337396979
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.00048828125,
+          "max_rel_error": 0.000749063678085804
+        }
+      ],
+      "reference_group": "B1",
+      "reference_latency_us": 28.06299924850464,
+      "speedup": 2.607843015072176,
+      "composition_overhead": -0.00268766399994802,
+      "application_speedup": 8.077409045244222
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_513x4097",
+      "shape": [
+        513,
+        4097
+      ],
+      "split": "holdout",
+      "group": "B0",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "4c03b79878711041966d0d0f6f818134b5512779e4a15b0eb956ee24e087868c",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "linkage": "pytorch_eager"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7031119670136832,
+      "launch_count": null,
+      "workspace_bytes": 42055712,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 107.62499570846558,
+      "device_latency_samples_us": [
+        107.53699541091919,
+        108.01299810409546,
+        107.80700445175171,
+        107.56200551986694,
+        107.62499570846558
+      ],
+      "host_latency_us": 113.65909886080772,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00390625,
+      "max_rel_error": 0.0009737098589539528,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.0009643201483413577
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009737098589539528
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_513x4097",
+      "shape": [
+        513,
+        4097
+      ],
+      "split": "holdout",
+      "group": "B1",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "6bc90e9138c7d7fe88ca0078e00a1fb3df8cad6d7b7f1529a5828f7cfa24087b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.6900537199690007,
+      "launch_count": 4,
+      "workspace_bytes": 8411148,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 78.46599817276001,
+      "device_latency_samples_us": [
+        78.43300104141235,
+        78.46599817276001,
+        78.74500155448914,
+        78.67000102996826,
+        78.39900255203247
+      ],
+      "host_latency_us": 224.3047987576574,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00390625,
+      "max_rel_error": 0.000974658876657486,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.000974658876657486
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009661835501901805
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_513x4097",
+      "shape": [
+        513,
+        4097
+      ],
+      "split": "holdout",
+      "group": "B2",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b",
+      "plan_hash": null,
+      "stage_versions": null,
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.6976646109833382,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 45.20300030708313,
+      "device_latency_samples_us": [
+        45.337000489234924,
+        45.1310008764267,
+        45.20300030708313,
+        45.392000675201416,
+        44.999998807907104
+      ],
+      "host_latency_us": 62.1351005975157,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00390625,
+      "max_rel_error": 0.000974658876657486,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.000974658876657486
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009661835501901805
+        }
+      ],
+      "reference_group": null,
+      "reference_latency_us": null,
+      "speedup": null
+    },
+    {
+      "experiment_id": "l1_rmsnorm_20261127",
+      "task_id": "residual_rmsnorm",
+      "case_id": "rmsnorm_513x4097",
+      "shape": [
+        513,
+        4097
+      ],
+      "split": "holdout",
+      "group": "B3",
+      "seed": 0,
+      "env_id": "Ascend910_9382",
+      "source_hash": "d98006541be7015b23f6ef972a8cd1ffd9cb1b27bb6912aa86fe193c5799230c",
+      "plan_hash": "6da6d2bbf9b04613a9010fa4ffe9be35deb221bf1bb09a0081429a9348c0cd8b",
+      "stage_versions": {
+        "load_add": "v1",
+        "square_partial": "v1",
+        "row_mean": "v1",
+        "rsqrt_scale": "v1",
+        "weight_cast_store": "v1"
+      },
+      "compile_options": {
+        "BLOCK_N": 1024,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      },
+      "compile_ok": true,
+      "error_type": null,
+      "error_message": null,
+      "compile_time_s": null,
+      "verification_time_s": 0.7145412750542164,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "profile_path": null,
+      "resource_report_path": null,
+      "device_latency_us": 45.39499878883362,
+      "device_latency_samples_us": [
+        45.44700086116791,
+        45.39499878883362,
+        45.666998624801636,
+        45.27699947357178,
+        45.361000299453735
+      ],
+      "host_latency_us": 60.7991503784433,
+      "tolerance_spec": {
+        "atol": 0.004,
+        "rtol": 0.002,
+        "rel_floor": 1e-06
+      },
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.00390625,
+      "max_rel_error": 0.000974658876657486,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.000974658876657486
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "large",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "small",
+          "passed": true,
+          "max_abs_error": 0.001953125,
+          "max_rel_error": 0.0009661835501901805
+        }
+      ],
+      "reference_group": "B1",
+      "reference_latency_us": 78.46599817276001,
+      "speedup": 1.7285163622927837,
+      "composition_overhead": 0.004247472080308068,
+      "application_speedup": 2.3708557898439566
+    }
+  ],
+  "replacements": [
+    {
+      "replaced_role": "weight_cast_store",
+      "from_stage": "weight_cast_store",
+      "to_stage": "weight_cast_store_assoc",
+      "from_hash": "de3a44de8152964eec1e14b04f0df535ad083b632034627ebea96f77355666ee",
+      "to_hash": "6b0f6ebe164d0938692332634ea93bc0ff6f311ccf9905a76e7d2325d6ddc9bd",
+      "other_hashes_unchanged": true,
+      "artifact": {
+        "group": "B3",
+        "code_path": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/generated/rmsnorm_b3_weight_cast_store_assoc.py",
+        "code_hash": "4da49ca2d5daa0629d7303b52ec30ddcddd211e2175c6dda4a655515022b8b0e",
+        "plan_hash": "d57f24444c8ff253a7d71705eae6af83ce60225d5b63c86b04a7d32973e38ac0",
+        "stage_versions": {
+          "load_add": "v1",
+          "square_partial": "v1",
+          "row_mean": "v1",
+          "rsqrt_scale": "v1",
+          "weight_cast_store_assoc": "v1"
+        },
+        "stage_hashes": {
+          "load_add": "87427962da6034d9c898bb031c85d9715ea83d4d2dd737d2c33d3f9f9e05403c",
+          "square_partial": "027f189a812fa3a477888a0594ae66469f16c7d7378e956aa6b76eb19fe6c042",
+          "row_mean": "cde022e73db8a5ae7c8d018d15c800836aad2a54d5aa93994d96adf05fcf6194",
+          "rsqrt_scale": "9dbbed318a49f9b1a7a077320faab5892bb6ee7448e2d5b12f89ea53099fef6e",
+          "weight_cast_store_assoc": "6b0f6ebe164d0938692332634ea93bc0ff6f311ccf9905a76e7d2325d6ddc9bd"
+        },
+        "compile_options": {
+          "BLOCK_N": 1024,
+          "backend": "triton-ascend",
+          "linkage": "source_whole_compile"
+        }
+      },
+      "correctness_ok": true,
+      "cases": [
+        {
+          "shape": [
+            32,
+            4096
+          ],
+          "correctness_ok": true,
+          "correctness_case_count": 4,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0009250693838112056,
+          "cases": [
+            {
+              "kind": "random",
+              "passed": true,
+              "max_abs_error": 0.00048828125,
+              "max_rel_error": 0.000699790078215301
+            },
+            {
+              "kind": "zeros",
+              "passed": true,
+              "max_abs_error": 0.0,
+              "max_rel_error": 0.0
+            },
+            {
+              "kind": "large",
+              "passed": true,
+              "max_abs_error": 0.0,
+              "max_rel_error": 0.0
+            },
+            {
+              "kind": "small",
+              "passed": true,
+              "max_abs_error": 0.0009765625,
+              "max_rel_error": 0.0009250693838112056
+            }
+          ]
+        },
+        {
+          "shape": [
+            513,
+            4097
+          ],
+          "correctness_ok": true,
+          "correctness_case_count": 4,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.000974658876657486,
+          "cases": [
+            {
+              "kind": "random",
+              "passed": true,
+              "max_abs_error": 0.00390625,
+              "max_rel_error": 0.000974658876657486
+            },
+            {
+              "kind": "zeros",
+              "passed": true,
+              "max_abs_error": 0.0,
+              "max_rel_error": 0.0
+            },
+            {
+              "kind": "large",
+              "passed": true,
+              "max_abs_error": 0.0,
+              "max_rel_error": 0.0
+            },
+            {
+              "kind": "small",
+              "passed": true,
+              "max_abs_error": 0.001953125,
+              "max_rel_error": 0.0009661835501901805
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "replaced_role": "square_partial",
+      "from_stage": "square_partial",
+      "to_stage": "square_partial_sq",
+      "from_hash": "027f189a812fa3a477888a0594ae66469f16c7d7378e956aa6b76eb19fe6c042",
+      "to_hash": "8a26056b0c9b3733120d366fa6645e5d031937d53b0f45dd0853980492a7a257",
+      "other_hashes_unchanged": true,
+      "artifact": {
+        "group": "B3",
+        "code_path": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/generated/rmsnorm_b3_square_partial_sq.py",
+        "code_hash": "2d2f9405bf8625a4acdd4906a2411d1f05bc769f779178bc039d9902d58d25f7",
+        "plan_hash": "1f0bdf6be0930a2867ceb2e549a3d77d8dd2e7f2bda4866f80ca15d9447fa9a5",
+        "stage_versions": {
+          "load_add": "v1",
+          "square_partial_sq": "v1",
+          "row_mean": "v1",
+          "rsqrt_scale": "v1",
+          "weight_cast_store": "v1"
+        },
+        "stage_hashes": {
+          "load_add": "87427962da6034d9c898bb031c85d9715ea83d4d2dd737d2c33d3f9f9e05403c",
+          "square_partial_sq": "8a26056b0c9b3733120d366fa6645e5d031937d53b0f45dd0853980492a7a257",
+          "row_mean": "cde022e73db8a5ae7c8d018d15c800836aad2a54d5aa93994d96adf05fcf6194",
+          "rsqrt_scale": "9dbbed318a49f9b1a7a077320faab5892bb6ee7448e2d5b12f89ea53099fef6e",
+          "weight_cast_store": "de3a44de8152964eec1e14b04f0df535ad083b632034627ebea96f77355666ee"
+        },
+        "compile_options": {
+          "BLOCK_N": 1024,
+          "backend": "triton-ascend",
+          "linkage": "source_whole_compile"
+        }
+      },
+      "correctness_ok": true,
+      "cases": [
+        {
+          "shape": [
+            32,
+            4096
+          ],
+          "correctness_ok": true,
+          "correctness_case_count": 4,
+          "max_abs_error": 0.0009765625,
+          "max_rel_error": 0.0009250693838112056,
+          "cases": [
+            {
+              "kind": "random",
+              "passed": true,
+              "max_abs_error": 0.0,
+              "max_rel_error": 0.0
+            },
+            {
+              "kind": "zeros",
+              "passed": true,
+              "max_abs_error": 0.0,
+              "max_rel_error": 0.0
+            },
+            {
+              "kind": "large",
+              "passed": true,
+              "max_abs_error": 0.0,
+              "max_rel_error": 0.0
+            },
+            {
+              "kind": "small",
+              "passed": true,
+              "max_abs_error": 0.0009765625,
+              "max_rel_error": 0.0009250693838112056
+            }
+          ]
+        },
+        {
+          "shape": [
+            513,
+            4097
+          ],
+          "correctness_ok": true,
+          "correctness_case_count": 4,
+          "max_abs_error": 0.00390625,
+          "max_rel_error": 0.000974658876657486,
+          "cases": [
+            {
+              "kind": "random",
+              "passed": true,
+              "max_abs_error": 0.00390625,
+              "max_rel_error": 0.000974658876657486
+            },
+            {
+              "kind": "zeros",
+              "passed": true,
+              "max_abs_error": 0.0,
+              "max_rel_error": 0.0
+            },
+            {
+              "kind": "large",
+              "passed": true,
+              "max_abs_error": 0.0,
+              "max_rel_error": 0.0
+            },
+            {
+              "kind": "small",
+              "passed": true,
+              "max_abs_error": 0.001953125,
+              "max_rel_error": 0.0009661835501901805
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": {
+    "linkage": "L1 source composition and whole-kernel compile. Not an object-link result.",
+    "b0": "PyTorch eager FP32 accumulation on NPU, then one cast to FP16. Scratch is preallocated so the graph can replay it. Not a vendor fused RMSNorm.",
+    "profile": "No separate profiler capture. Device time is NPU graph replay. launch_count and workspace_bytes come from the implementation.",
+    "tolerance_revision": "The tight 1e-4 gate is archived in l1_rmsnorm_attempt1_tight_tol.json. Official rows use atol=0.004, rtol=0.002.",
+    "compile_time": "compile_time_s is the first synchronized call and includes one execution. Later rows leave it null because the runtime loop is not specialized per shape.",
+    "holdout": "Holdout shapes were not used to choose BLOCK_N or the tolerance."
+  }
+}

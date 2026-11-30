@@ -1,0 +1,21 @@
+{
+  "experiment_id": "l1_rmsnorm_20261127",
+  "target_id": "residual_rmsnorm",
+  "eps": 1e-6,
+  "dtype": "float16",
+  "block_n": 1024,
+  "atol": 0.004,
+  "rtol": 0.002,
+  "rel_floor": 1e-6,
+  "warmup": 3,
+  "graph_captures": 20,
+  "batches": 5,
+  "host_iters": 20,
+  "host_batches": 3,
+  "seed": 0,
+  "tolerance_note": "Revised after the first full matrix. A 4-row smoke matched the CPU reference exactly, so the first gate was atol=1e-4, rtol=1e-4. On the full matrix the largest difference, including B0 eager NPU versus the CPU reference, was one FP16 ulp: max abs 2^-8 and max rel 2^-10. The official gate is atol=0.004, rtol=0.002. allclose uses atol + rtol * abs(ref). The tight-gate record is results/l1_rmsnorm_attempt1_tight_tol.json.",
+  "timing_note": "Device latency replays an NPU graph that contains 20 calls. torch.npu.Event time is divided by 20. Five replays are interleaved across B0, B1, B2 and B3; the reported value is the median. An eager event loop stays near one host enqueue and hides kernel growth, so it is not the device result. Host latency is a separate synchronized eager loop of 20 calls, median of 3 interleaved batches, and includes enqueue gaps.",
+  "main_shapes": [[1, 1024], [1, 4096], [1, 8192], [32, 1024], [32, 4096], [32, 8192], [512, 1024], [512, 4096], [512, 8192]],
+  "holdout_shapes": [[7, 1536], [127, 3072], [513, 4097]],
+  "replacement_shapes": [[32, 4096], [513, 4097]]
+}
