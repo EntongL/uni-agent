@@ -6,6 +6,7 @@ import copy
 import json
 import logging
 import re
+import shlex
 import uuid
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -16,6 +17,7 @@ from uni_agent.agents.claude_code.agent import ClaudeCodeAgent
 
 from ..base import Task, TaskConfig, TaskResult
 from ..registry import register_task
+from .kernel_repair import repair_triton_candidate
 from .kernelgym_client import summarize_error
 from .reward import score_verifier_result
 
@@ -28,6 +30,102 @@ _CANDIDATE_RUNTIME_CONTRACT = (
     "Do not shadow npu, to, or __call__ with attributes such as self.npu = None. "
     "Pass torch.Tensor objects directly to Triton pointer parameters, not integer "
     "addresses from tensor.data_ptr(). Keep the operator computation in Triton. "
+)
+
+_PREPARED_CLAUDE_MD = """\
+# Prepared Triton rollout
+
+This directory already contains one operator. INSTRUCTIONS.md is the source of truth.
+
+1. Read reference.py once.
+2. Write class ModelNew to output/kernel_code.py.
+3. Run bash tools/verify_once.sh in the foreground with timeout 900000.
+4. Repair only from output/verify/verify_result_summary.json.
+5. Stop when correctness_ok is true, or after 3 failed verifies.
+
+Do not explore the workspace. Do not read .claude/skills, verifier source, or full logs.
+Do not invoke triton-task-extractor or triton-op-designer.
+Do not run ls, find, grep, npu-smi, sleep, or python3 -c probes.
+Do not edit tools/verify_once.sh or verifier_client.py.
+Latency optimization waits until the summary reports correctness_ok.
+"""
+
+
+def _verify_once_script(
+    cfg: "TritonOpGeneratorTaskConfig",
+    *,
+    episode_dir: str,
+    reference_path: str,
+    kernel_path: str,
+    op_name: str,
+) -> str:
+    """One foreground verifier command. Stdout is the compact summary."""
+    summary = f"{episode_dir}/output/verify/verify_result_summary.json"
+    stdout_path = f"{episode_dir}/output/verify/verify_stdout.txt"
+    result = f"{episode_dir}/output/verify/result.json"
+    verify_dir = f"{episode_dir}/output/verify/run"
+    command = " ".join(
+        [
+            shlex.quote(cfg.verifier_python),
+            shlex.quote(f"{episode_dir}/verifier_client.py"),
+            "--verify-script",
+            shlex.quote(cfg.resolved_verify_script),
+            "--benchmark-script",
+            shlex.quote(cfg.resolved_benchmark_script),
+            "--op-name",
+            shlex.quote(op_name),
+            "--reference",
+            shlex.quote(reference_path),
+            "--kernel",
+            shlex.quote(kernel_path),
+            "--verify-dir",
+            shlex.quote(verify_dir),
+            "--output",
+            shlex.quote(result),
+            "--timeout",
+            str(int(cfg.evaluation_timeout)),
+            "--triton-impl-name",
+            shlex.quote(cfg.triton_impl_name),
+            "--framework",
+            shlex.quote(cfg.framework),
+            "--dsl",
+            shlex.quote(cfg.dsl),
+            "--backend",
+            shlex.quote(cfg.backend),
+            "--warmup",
+            str(cfg.benchmark_warmup),
+            "--repeats",
+            str(cfg.benchmark_repeats),
+        ]
+    )
+    return f"""#!/bin/bash
+set -u
+kernel={shlex.quote(kernel_path)}
+if [ ! -f "$kernel" ]; then
+  echo "output/kernel_code.py does not exist. Write class ModelNew before verifying."
+  exit 2
+fi
+mkdir -p {shlex.quote(f"{episode_dir}/output/verify")} {shlex.quote(verify_dir)}
+{command} > {shlex.quote(stdout_path)}
+rc=$?
+tail -n 1 {shlex.quote(stdout_path)} > {shlex.quote(summary)}
+cat {shlex.quote(summary)}
+exit "$rc"
+"""
+
+
+_COMPILE_CONTRACT = (
+    "Write KERNEL_PATH before reading CLAUDE.md or any other Skill. "
+    "The file must already be a compilable class ModelNew.\n"
+    "Kernel parameters are plain names, or NAME: tl.constexpr with no default. "
+    "Do not annotate parameters as tl.tensor or tl.constant.\n"
+    "Call tl.load and tl.store with mask and other only. Never pass offset=.\n"
+    "On the host, build grid from Python ints with triton.cdiv. "
+    "Do not call tl.cdiv outside @triton.jit. "
+    "Every name in the grid tuple must already be assigned.\n"
+    "For elementwise math use one program id, "
+    "offsets = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE), "
+    "and mask = offsets < n_elements. Keep the arithmetic inside the kernel.\n"
 )
 
 # Fixed-grid elementwise kernel. KernelGYM accepts this shape for the smoke
@@ -145,6 +243,15 @@ class TritonOpGeneratorTaskConfig(TaskConfig):
         le=10,
         description="Maximum verifier-skill repair attempts requested inside one agent session.",
     )
+    prepared_rollout: bool = Field(
+        default=False,
+        description=(
+            "Run Claude in the episode directory with a short KernelBench-style "
+            "loop: read the staged reference, write kernel_code.py, and validate "
+            "only through tools/verify_once.sh. The skill-repo CLAUDE.md is not "
+            "the working directory."
+        ),
+    )
     use_agent_skills: bool = Field(
         default=True,
         description=(
@@ -179,6 +286,14 @@ class TritonOpGeneratorTaskConfig(TaskConfig):
         default=None,
         description="Absolute path to benchmark.py. Defaults to <skills_dir>/<verifier_skill>/scripts/benchmark.py.",
     )
+    verifier_python: str = Field(
+        default="python3",
+        description=(
+            "Python executable used for the independent skill verifier (and recommended "
+            "on PATH for agent-invoked verify/benchmark). Prefer an isolated venv so the "
+            "resident system interpreter stays unchanged for KernelGYM workflows."
+        ),
+    )
     framework: str = Field(default="torch")
     dsl: str = Field(default="triton_ascend")
     backend: str = Field(default="ascend")
@@ -198,6 +313,17 @@ class TritonOpGeneratorTaskConfig(TaskConfig):
         if value is None:
             return None
         return _container_path(value, field=info.field_name)
+
+    @field_validator("verifier_python")
+    @classmethod
+    def _validate_verifier_python(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("verifier_python must be non-empty")
+        # Allow bare interpreters such as python3; absolute paths must be safe.
+        if "/" in value or value.startswith("."):
+            return _container_path(value, field="verifier_python")
+        return value
 
     @property
     def resolved_skills_dir(self) -> str:
@@ -267,10 +393,10 @@ class TritonOpGeneratorTask(Task):
                 instructions_path = f"{episode_dir}/INSTRUCTIONS.md"
                 await self._prepare_episode(
                     sandbox, episode_dir, output_dir, reference_path, operator_src,
-                    instructions_path, cfg, evaluator_path,
+                    instructions_path, cfg, evaluator_path, op_name,
                 )
                 await self._ensure_agent_skills(sandbox, cfg)
-                claude_workdir = cfg.agent_workdir
+                claude_workdir = episode_dir if cfg.prepared_rollout else cfg.agent_workdir
                 # The agent follows CLAUDE.md and calls the skill scripts itself.
                 # Rewrite this helper before final scoring so agent edits cannot affect reward.
                 await sandbox.write_file(evaluator_path, self._verifier_client_source())
@@ -285,6 +411,7 @@ class TritonOpGeneratorTask(Task):
                     workdir=claude_workdir,
                 )
 
+                await self._materialize_kernel(sandbox, output_dir, kernel_path, instance_id)
                 if cfg.seed_reference_kernel:
                     await self._restore_seed_kernel_if_needed(sandbox, kernel_path, instance_id)
                 kernel_exists = await self._file_exists(sandbox, kernel_path)
@@ -474,8 +601,12 @@ class TritonOpGeneratorTask(Task):
     async def _prepare_episode(
         sandbox, episode_dir: str, output_dir: str, reference_path: str, operator_src: str,
         instructions_path: str, cfg: TritonOpGeneratorTaskConfig, evaluator_path: str,
+        op_name: str,
     ) -> None:
-        prepared = await sandbox.exec(["mkdir", "-p", output_dir])
+        directories = [output_dir]
+        if cfg.prepared_rollout:
+            directories.extend([f"{episode_dir}/tools", f"{episode_dir}/output/verify"])
+        prepared = await sandbox.exec(["mkdir", "-p", *directories])
         if prepared.exit_code != 0:
             raise RuntimeError(f"failed to create task episode directory {episode_dir!r}: {prepared.stderr.strip()}")
         await sandbox.write_file(reference_path, operator_src)
@@ -490,6 +621,22 @@ class TritonOpGeneratorTask(Task):
                 cfg, reference_path, kernel_path, evaluator_path,
             ),
         )
+        if cfg.prepared_rollout:
+            await sandbox.write_file(f"{episode_dir}/CLAUDE.md", _PREPARED_CLAUDE_MD)
+            script_path = f"{episode_dir}/tools/verify_once.sh"
+            await sandbox.write_file(
+                script_path,
+                _verify_once_script(
+                    cfg,
+                    episode_dir=episode_dir,
+                    reference_path=reference_path,
+                    kernel_path=kernel_path,
+                    op_name=op_name,
+                ),
+            )
+            mode = await sandbox.exec(["chmod", "755", script_path])
+            if mode.exit_code != 0:
+                raise RuntimeError(f"failed to make {script_path} executable: {mode.stderr.strip()}")
 
     @staticmethod
     async def _ensure_agent_skills(sandbox, cfg: TritonOpGeneratorTaskConfig) -> None:
@@ -506,6 +653,13 @@ class TritonOpGeneratorTask(Task):
                 f"verifier skill script {cfg.resolved_verify_script!r} is unavailable: "
                 f"{verify_script.stderr.strip()}"
             )
+        if "/" in cfg.verifier_python:
+            python_ok = await sandbox.exec(["test", "-x", cfg.verifier_python])
+            if python_ok.exit_code != 0:
+                raise RuntimeError(
+                    f"verifier_python {cfg.verifier_python!r} is unavailable: "
+                    f"{python_ok.stderr.strip()}"
+                )
 
     async def _run_agent(
         self,
@@ -526,6 +680,7 @@ class TritonOpGeneratorTask(Task):
             instructions_path=instructions_path,
             seed_reference_kernel=cfg.seed_reference_kernel,
             use_agent_skills=cfg.use_agent_skills,
+            prepared_rollout=cfg.prepared_rollout,
         )
         agent = self.build_agent()
         if (cfg.missing_kernel_retries or cfg.context_recovery_retries or cfg.evaluation_retries) and not isinstance(
@@ -722,11 +877,37 @@ class TritonOpGeneratorTask(Task):
                 f"If the file is missing, copy {template_path} onto {kernel_path} with cp. "
                 "Then stop.\n"
             )
+        if cfg.prepared_rollout:
+            return (
+                "This directory is one prepared operator. Work only here.\n"
+                "1. Read reference.py once.\n"
+                "2. Write class ModelNew to output/kernel_code.py.\n"
+                "3. Validate only with bash tools/verify_once.sh.\n"
+                "4. Repair only from output/verify/verify_result_summary.json.\n"
+                "5. Stop after correctness_ok, or after 3 failed verifies.\n"
+                "Do not invoke triton-task-extractor or triton-op-designer.\n"
+                "Do not read the skill checkout, verifier source, or full logs.\n"
+                "Do not run ls, find, grep, npu-smi, or python3 -c probes.\n"
+                "Do not edit tools/verify_once.sh or verifier_client.py.\n"
+                f"The score comes from verifier skill {cfg.verifier_skill}. "
+                f"Call latency optimizer {cfg.optimizer_skill} only after correctness_ok.\n"
+                "A plan or sketch is not completion.\n\n"
+                f"{_COMPILE_CONTRACT}\n"
+                f"REFERENCE_PATH={reference_path}\n"
+                f"KERNEL_PATH={kernel_path}\n"
+                f"The reference class is {cfg.entry_point}; write class ModelNew to KERNEL_PATH.\n\n"
+                f"{_CANDIDATE_RUNTIME_CONTRACT}\n"
+                "A pure PyTorch body such as `return A * s`, or a ModelNew that defines "
+                "__call__, is a decoy and scores 0. Import triton and triton.language as tl. "
+                "Do not import triton.module. Generate ModelNew from the reference; do not "
+                "copy a kernel from the user prompt or from another episode.\n"
+            )
         if not cfg.use_agent_skills:
             return (
                 "Read this file once. Do not preload .claude/skills or long references.\n"
                 "Read the immutable reference, write a runnable ModelNew, then evaluate.\n"
                 "A plan or sketch is not completion.\n\n"
+                f"{_COMPILE_CONTRACT}\n"
                 f"REFERENCE_PATH={reference_path}\n"
                 f"KERNEL_PATH={kernel_path}\n"
                 f"The reference class is {cfg.entry_point}; the candidate must be ModelNew.\n\n"
@@ -737,11 +918,14 @@ class TritonOpGeneratorTask(Task):
                 "copy a kernel from the user prompt or from another episode.\n"
             )
         return (
-            "Follow the agent markdown in this workdir (CLAUDE.md and/or AGENTS.md) end to end.\n"
-            "Use every Skill that workflow names: task extraction, design, coding, "
-            f"verifier ({cfg.verifier_skill}), latency optimizer ({cfg.optimizer_skill}), "
-            "and any other skill it loads. Do not skip phases and do not invent a parallel "
-            "evaluation path. The verifier Skill's verify.py / benchmark.py are the score.\n"
+            f"{_COMPILE_CONTRACT}\n"
+            "After KERNEL_PATH exists, follow the agent markdown in this workdir "
+            "(CLAUDE.md and/or AGENTS.md) only for the verifier.\n"
+            f"Run verifier ({cfg.verifier_skill}) next. "
+            f"Task extraction, design, and latency optimizer ({cfg.optimizer_skill}) "
+            "wait until verify.py reports that the kernel compiled. "
+            "Do not invent a parallel evaluation path. "
+            "The verifier Skill's verify.py / benchmark.py are the score.\n"
             "A plan or sketch is not completion.\n\n"
             f"REFERENCE_PATH={reference_path}\n"
             f"KERNEL_PATH={kernel_path}\n"
@@ -761,6 +945,7 @@ class TritonOpGeneratorTask(Task):
         reference_path: str, output_dir: str, instructions_path: str,
         seed_reference_kernel: bool = False,
         use_agent_skills: bool = True,
+        prepared_rollout: bool = False,
     ) -> list[dict[str, Any]]:
         rendered = copy.deepcopy(messages)
         user_messages = [message for message in rendered if message.get("role") == "user"]
@@ -775,13 +960,21 @@ class TritonOpGeneratorTask(Task):
                 "OUTPUT_DIR/kernel_code.py already contains class ModelNew. "
                 "Do not Read or rewrite it."
             )
+        elif prepared_rollout:
+            follow_up = (
+                "Work only in this directory. Read INSTRUCTIONS_PATH and REFERENCE_PATH. "
+                "Write class ModelNew to OUTPUT_DIR/kernel_code.py, then run "
+                "bash tools/verify_once.sh. Repair only from "
+                "output/verify/verify_result_summary.json. "
+                "Do not invoke triton-task-extractor or triton-op-designer."
+            )
         else:
             follow_up = (
-                "Read INSTRUCTIONS_PATH and the agent markdown in this workdir, then write "
-                "a new ModelNew to OUTPUT_DIR/kernel_code.py for this episode. "
+                "Read INSTRUCTIONS_PATH and write a new compilable ModelNew to "
+                "OUTPUT_DIR/kernel_code.py before opening CLAUDE.md or any other Skill. "
                 "Do not reuse another episode's file."
                 + (
-                    " Follow that markdown's full skill workflow, including the verifier Skill."
+                    " Then run the verifier Skill on that file."
                     if use_agent_skills
                     else ""
                 )
@@ -810,7 +1003,7 @@ class TritonOpGeneratorTask(Task):
     ) -> dict[str, Any]:
         verify_dir = f"{PurePosixPath(evaluation_path).parent}/verify"
         command = [
-            "python3",
+            cfg.verifier_python,
             evaluator_path,
             "--verify-script",
             cfg.resolved_verify_script,
@@ -865,6 +1058,66 @@ class TritonOpGeneratorTask(Task):
     @staticmethod
     async def _file_exists(sandbox, path: str) -> bool:
         return (await sandbox.exec(["test", "-f", path])).exit_code == 0
+
+    async def _materialize_kernel(self, sandbox, output_dir: str, kernel_path: str, instance_id: str) -> None:
+        """Copy a side-car Triton file onto kernel_code.py and strip compile blockers."""
+        source = await self._read_text(sandbox, kernel_path)
+        origin = kernel_path
+        if source is None:
+            found = await self._find_triton_candidate(sandbox, output_dir, kernel_path)
+            if found is None:
+                return
+            origin, source = found
+            logger.info(
+                "Triton operator task %s promoted %s to kernel_code.py",
+                instance_id,
+                origin,
+            )
+        repaired = repair_triton_candidate(source)
+        if origin != kernel_path or repaired != source:
+            await sandbox.write_file(kernel_path, repaired)
+            if repaired != source:
+                logger.info(
+                    "Triton operator task %s repaired compile blockers in kernel_code.py",
+                    instance_id,
+                )
+
+    async def _find_triton_candidate(
+        self, sandbox, output_dir: str, kernel_path: str,
+    ) -> tuple[str, str] | None:
+        listing = await sandbox.exec(["find", output_dir, "-type", "f", "-name", "*.py"])
+        if listing.exit_code != 0:
+            return None
+        ranked: list[tuple[tuple[int, int, str], str, str]] = []
+        for raw_path in listing.stdout.splitlines():
+            path = raw_path.strip()
+            if not path.startswith(output_dir) or not path.endswith(".py"):
+                continue
+            if path in {kernel_path, f"{output_dir}/kernel_template.py"}:
+                continue
+            text = await self._read_text(sandbox, path)
+            if text is None or "@triton.jit" not in text or "class ModelNew" not in text:
+                continue
+            score = (
+                1 if path.endswith("/generated_code.py") or path.endswith("generated_code.py") else 0,
+                len(text),
+                path,
+            )
+            ranked.append((score, path, text))
+        if not ranked:
+            return None
+        _, path, text = max(ranked)
+        return path, text
+
+    @staticmethod
+    async def _read_text(sandbox, path: str) -> str | None:
+        if not await TritonOpGeneratorTask._file_exists(sandbox, path):
+            return None
+        try:
+            return (await sandbox.read_file(path)).decode("utf-8", errors="replace")
+        except Exception:
+            logger.exception("Triton operator task failed to read %s", path)
+            return None
 
     @staticmethod
     def _verifier_client_source() -> str:

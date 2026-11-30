@@ -17,10 +17,10 @@ unset LOCAL_RANK
 
 NNODES=${NNODES:-1}
 NGPUS_PER_NODE=${NGPUS_PER_NODE:-2}
-RAY_DATA_HOME=${RAY_DATA_HOME:-/home/naie/work}
-MODEL_PATH=${MODEL_PATH:-"${RAY_DATA_HOME}/model/Qwen3.5-0.8B"}
-ASCEND_KERNELBENCH_DATA=${ASCEND_KERNELBENCH_DATA:-/home/naie/work/input/input/data/uni_agent/ascend_triton_rl_smoke_20261009152557/train.parquet}
-SMOKE_DIR=${SMOKE_DIR:-/home/naie/work/input/data/uni_agent/ascend_triton_megatron_smoke}
+RAY_DATA_HOME=${RAY_DATA_HOME:-/SharePath/ascend_triton}
+MODEL_PATH=${MODEL_PATH:-/SharePath/ascend_triton/models/Qwen3.5-0.8B}
+ASCEND_KERNELBENCH_DATA=${ASCEND_KERNELBENCH_DATA:-/SharePath/ascend_triton/data/uni_agent/ascend_triton_rl_smoke_20261009152557/train.parquet}
+SMOKE_DIR=${SMOKE_DIR:-/SharePath/ascend_triton/data/uni_agent/ascend_triton_megatron_smoke}
 RUNTIME_ENV=${RUNTIME_ENV:-examples/quickstart/training/runtime_env_npu_smoke.yaml}
 PROJECT_NAME=${PROJECT_NAME:-Uni-Agent-Qwen3.5-0.8B-megatron-npu-smoke}
 EXP_NAME=${EXP_NAME:-"$(date +%Y%m%d%H%M%S)_exp"}

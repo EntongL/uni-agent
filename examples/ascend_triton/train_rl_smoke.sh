@@ -19,6 +19,15 @@ export VERL_PLATFORM=${VERL_PLATFORM:-huawei}
 export RAY_EXPERIMENTAL_NOSET_ASCEND_RT_VISIBLE_DEVICES=${RAY_EXPERIMENTAL_NOSET_ASCEND_RT_VISIBLE_DEVICES:-1}
 unset LOCAL_RANK
 
+# /tmp is a 10G overlay. Keep Ray and other temp files off the git checkout.
+TMP_ROOT=${TMP_ROOT:-/home/naie/work/tmp_no_sync}
+RAY_TEMP_DIR=${RAY_TEMP_DIR:-${TMP_ROOT}/ray_tmp}
+export TMPDIR=${TMPDIR:-${TMP_ROOT}/tmp}
+export TEMP="${TMPDIR}"
+export TMP="${TMPDIR}"
+export RAY_TMPDIR="${RAY_TEMP_DIR}"
+mkdir -p "${TMPDIR}" "${RAY_TEMP_DIR}"
+
 if [[ -z "${ASCEND_RT_VISIBLE_DEVICES:-}" ]]; then
     visible_npus=""
     for ((npu_index = 0; npu_index < NGPUS_PER_NODE; npu_index++)); do
@@ -35,7 +44,9 @@ if ! ray status --address="${RAY_GCS_ADDRESS}" >/dev/null 2>&1; then
         echo "No Ray cluster at ${RAY_GCS_ADDRESS}; start the multi-node Ray cluster on all ${NNODES} nodes first." >&2
         exit 1
     fi
+    mkdir -p "${RAY_TEMP_DIR}"
     ray start --head \
+        --temp-dir "${RAY_TEMP_DIR}" \
         --port=6379 \
         --dashboard-host=0.0.0.0 \
         --resources="{\"NPU\": ${NGPUS_PER_NODE}}" \

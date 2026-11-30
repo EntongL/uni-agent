@@ -15,7 +15,7 @@ cd "${repo_root}"
 export DEVICE=${DEVICE:-npu}
 export VERL_PLATFORM=${VERL_PLATFORM:-huawei}
 export RAY_EXPERIMENTAL_NOSET_ASCEND_RT_VISIBLE_DEVICES=${RAY_EXPERIMENTAL_NOSET_ASCEND_RT_VISIBLE_DEVICES:-1}
-unset LOCAL_RANK
+unset LOCAL_RANK RANK WORLD_SIZE LOCAL_WORLD_SIZE GROUP_RANK MASTER_ADDR MASTER_PORT
 
 NNODES=${NNODES:-1}
 # TP=2 PP=4 CP=1 on 16 NPUs => DP=2. real_train_batch (bsz * n) must % DP == 0.
@@ -23,19 +23,20 @@ NGPUS_PER_NODE=${NGPUS_PER_NODE:-16}
 TRAIN_TP=${TRAIN_TP:-2}
 TRAIN_PP=${TRAIN_PP:-4}
 TRAIN_CP=${TRAIN_CP:-1}
-RAY_DATA_HOME=${RAY_DATA_HOME:-/home/naie/work}
-MODEL_PATH=${MODEL_PATH:-"${RAY_DATA_HOME}/model/Qwen3.5-4B"}
-ASCEND_KERNELBENCH_DATA=${ASCEND_KERNELBENCH_DATA:-/home/naie/work/input/input/data/uni_agent/ascend_triton_rl_smoke_20261009152557/train.parquet}
-SMOKE_DIR=${SMOKE_DIR:-/home/naie/work/input/data/uni_agent/ascend_triton_megatron_4b}
+RAY_DATA_HOME=${RAY_DATA_HOME:-/SharePath/ascend_triton}
+MODEL_PATH=${MODEL_PATH:-/SharePath/ascend_triton/models/Qwen3.5-4B}
+ASCEND_KERNELBENCH_DATA=${ASCEND_KERNELBENCH_DATA:-/SharePath/ascend_triton/data/uni_agent/ascend_triton_rl_smoke_20261009152557/train.parquet}
+SMOKE_DIR=${SMOKE_DIR:-/SharePath/ascend_triton/data/uni_agent/ascend_triton_megatron_4b}
 RUNTIME_ENV=${RUNTIME_ENV:-examples/quickstart/training/runtime_env_npu_smoke.yaml}
 PROJECT_NAME=${PROJECT_NAME:-Uni-Agent-Qwen3.5-4B-megatron-npu-triton}
 EXP_NAME=${EXP_NAME:-"$(date +%Y%m%d%H%M%S)_exp"}
 TOTAL_TRAINING_STEPS=${TOTAL_TRAINING_STEPS:-3}
 
-# 22016 + 2048 = 24064. Keep the Claude first-request budget.
-export MAX_PROMPT_LENGTH=${MAX_PROMPT_LENGTH:-22016}
-export MAX_RESPONSE_LENGTH=${MAX_RESPONSE_LENGTH:-2048}
-export SESSION_TIMEOUT_SECONDS=${SESSION_TIMEOUT_SECONDS:-3600}
+# 61440 + 4096 = 65536. Keep CLAUDE_CODE_MAX_CONTEXT_TOKENS in
+# task_config_claude_code.yaml aligned with this sum.
+export MAX_PROMPT_LENGTH=${MAX_PROMPT_LENGTH:-61440}
+export MAX_RESPONSE_LENGTH=${MAX_RESPONSE_LENGTH:-4096}
+export SESSION_TIMEOUT_SECONDS=${SESSION_TIMEOUT_SECONDS:-7200}
 export NUM_WARMUP_BATCHES=${NUM_WARMUP_BATCHES:-1}
 export TRAIN_PROMPT_BSZ=${TRAIN_PROMPT_BSZ:-1}
 # 1 * 2 = 2 == DP with TP=2 PP=4 on 16 NPUs.
@@ -82,7 +83,7 @@ echo "  logs:     ${RAY_DATA_HOME}/input/logs/${PROJECT_NAME}/${EXP_NAME}"
 bash examples/quickstart/training/train_npu_qwen35_megatron_smoke.sh \
     trainer.total_training_steps="${TOTAL_TRAINING_STEPS}" \
     trainer.total_epochs="${TOTAL_TRAINING_STEPS}" \
-    trainer.save_freq=1 \
+    trainer.save_freq=-1 \
     trainer.test_freq=-1 \
     trainer.val_before_train=False \
     'trainer.logger=["console"]' \
@@ -91,6 +92,8 @@ bash examples/quickstart/training/train_npu_qwen35_megatron_smoke.sh \
     actor_rollout_ref.actor.megatron.pipeline_model_parallel_size="${TRAIN_PP}" \
     actor_rollout_ref.actor.megatron.context_parallel_size="${TRAIN_CP}" \
     actor_rollout_ref.actor.megatron.sequence_parallel=True \
+    +actor_rollout_ref.actor.megatron.override_transformer_config.variable_seq_lengths=False \
+    ++actor_rollout_ref.ref.megatron.override_transformer_config.variable_seq_lengths=False \
     actor_rollout_ref.ref.megatron.tensor_model_parallel_size="${TRAIN_TP}" \
     actor_rollout_ref.ref.megatron.pipeline_model_parallel_size="${TRAIN_PP}" \
     actor_rollout_ref.ref.megatron.context_parallel_size="${TRAIN_CP}" \

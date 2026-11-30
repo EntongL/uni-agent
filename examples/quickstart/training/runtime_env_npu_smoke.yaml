@@ -3,6 +3,10 @@
 working_dir: ./
 excludes:
   - "/.git/"
+  # Ray writes its upload zip via tempfile. When /tmp is full that zip can
+  # land inside this working directory and then get packaged into itself.
+  - "/tmp*/"
+  - "**/*_ray_pkg_*.zip"
 
 # Do not add a pip section here. Ray would clone the complete NPU Python
 # environment, including large torch libraries, into /tmp and can exhaust the
@@ -22,6 +26,20 @@ env_vars:
   # not a valid way to disable it.
   RAY_EXPERIMENTAL_NOSET_ASCEND_RT_VISIBLE_DEVICES: "1"
   PYTHONNOUSERSITE: "1"
+  # Workers inherit this runtime env, not the driver's shell. /tmp is a 10G
+  # overlay, and a full disk makes Ray's working-dir zip land in the git checkout.
+  TMPDIR: "/home/naie/work/tmp_no_sync/tmp"
+  TEMP: "/home/naie/work/tmp_no_sync/tmp"
+  TMP: "/home/naie/work/tmp_no_sync/tmp"
+  RAY_TMPDIR: "/home/naie/work/tmp_no_sync/ray_tmp"
+  PIP_CACHE_DIR: "/home/naie/work/tmp_no_sync/pip-cache"
+  TRITON_CACHE_DIR: "/home/naie/work/tmp_no_sync/triton"
+  TORCHINDUCTOR_CACHE_DIR: "/home/naie/work/tmp_no_sync/torchinductor"
   TORCH_NCCL_AVOID_RECORD_STREAMS: "1"
+  # One Triton config. A full autotune on the first GDN backward compiles
+  # dozens of kernels on the last pipeline stage and the previous stage's
+  # HCCL connect (default 120s) times out.
+  MINDSPEED_TRITON_AUTOTUNE: "0"
+  HCCL_CONNECT_TIMEOUT: "1800"
   CUDA_DEVICE_MAX_CONNECTIONS: "1"
   VLLM_DISABLE_COMPILE_CACHE: "1"

@@ -17,10 +17,10 @@ RAY_ADDRESS=${RAY_ADDRESS:-"http://127.0.0.1:8265"}
 export DEVICE=${DEVICE:-npu}
 export VERL_PLATFORM=${VERL_PLATFORM:-huawei}
 # Some container launchers export LOCAL_RANK as the full visible-device list
-# (for example "0,1,...,15"). VeOmni parses this as one integer, so do not
-# pass the container-level value into the Ray job. Ray can set a per-worker
-# rank when it creates the actor.
-unset LOCAL_RANK
+# (for example "0,1,...,15"). vLLM parses LOCAL_RANK with int() while the
+# engine workers start, so a comma-separated value crashes rollout. Ray and
+# Megatron assign a per-worker rank after the cluster is up.
+unset LOCAL_RANK RANK WORLD_SIZE LOCAL_WORLD_SIZE GROUP_RANK MASTER_ADDR MASTER_PORT
 # Keep Ray and verl in the same manual device-binding mode. The current verl
 # worker checks whether this variable exists, so "0" would still enable the
 # manual path while Ray interprets it as disabled.
@@ -40,6 +40,15 @@ project_name=${PROJECT_NAME:-"Uni-Agent-Qwen3.5-0.8B-megatron-npu-smoke"}
 exp_name=${EXP_NAME:-"$(date +%Y%m%d%H%M%S)_exp"}
 
 RAY_DATA_HOME=${RAY_DATA_HOME:-"${HOME}/verl"}
+# /tmp is a 10G overlay. General temp files and the Ray session both stay
+# under the notebook-local directory, outside the uni-agent git checkout.
+TMP_ROOT=${TMP_ROOT:-/home/naie/work/tmp_no_sync}
+RAY_TEMP_DIR=${RAY_TEMP_DIR:-${TMP_ROOT}/ray_tmp}
+export TMPDIR=${TMPDIR:-${TMP_ROOT}/tmp}
+export TEMP="${TMPDIR}"
+export TMP="${TMPDIR}"
+export RAY_TMPDIR="${RAY_TEMP_DIR}"
+mkdir -p "${TMPDIR}" "${RAY_TEMP_DIR}"
 MODEL_PATH=${MODEL_PATH:-"${RAY_DATA_HOME}/model/Qwen3-0.6B"}
 RUNTIME_ENV=${RUNTIME_ENV:-"examples/quickstart/training/runtime_env_npu_smoke.yaml"}
 TASK_CONFIG=${TASK_CONFIG:-"examples/quickstart/training/task_config_react_npu_smoke.yaml"}
@@ -155,11 +164,20 @@ fi
 if [[ "${START_RAY}" == "True" ]]; then
     if ! ray status --address="${RAY_GCS_ADDRESS}" >/dev/null 2>&1; then
         total_npus=$((NNODES * NGPUS_PER_NODE))
+        # This notebook's cgroup is 128G. Ray's default object store is tens of
+        # gigabytes, and 4B cudagraph capture then crosses Ray's 95% kill line.
+        object_store_args=()
+        if [[ -n "${OBJECT_STORE_MEMORY:-}" ]]; then
+            object_store_args+=(--object-store-memory "${OBJECT_STORE_MEMORY}")
+        fi
         ray start --head \
+            --temp-dir "${RAY_TEMP_DIR}" \
             --port=6379 \
             --dashboard-host=0.0.0.0 \
+            --include-dashboard=true \
             --resources="{\"NPU\": ${total_npus}}" \
-            --disable-usage-stats
+            --disable-usage-stats \
+            "${object_store_args[@]}"
     else
         if ! ray status --address="${RAY_GCS_ADDRESS}" 2>/dev/null | grep -q "NPU"; then
             echo "Existing Ray cluster at ${RAY_GCS_ADDRESS} has no NPU resource." >&2
@@ -283,7 +301,7 @@ ray job submit --address "${RAY_ADDRESS}" --no-wait --runtime-env "${RUNTIME_ENV
     actor_rollout_ref.rollout.mode=${rollout_mode} \
     actor_rollout_ref.rollout.calculate_log_probs=True \
     actor_rollout_ref.nccl_timeout=9600 \
-    actor_rollout_ref.rollout.enforce_eager=False \
+    actor_rollout_ref.rollout.enforce_eager=${ENFORCE_EAGER:-False} \
     actor_rollout_ref.rollout.free_cache_engine=True \
     actor_rollout_ref.ref.log_prob_max_token_len_per_gpu=${infer_ppo_max_token_len} \
     reward.reward_manager.name=dapo \

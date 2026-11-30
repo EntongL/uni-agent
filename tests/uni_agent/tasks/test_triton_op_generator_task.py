@@ -11,7 +11,12 @@ from uni_agent.agents.base import AgentResult
 from uni_agent.agents.claude_code.agent import ClaudeCodeAgent, ClaudeCodeConfig
 from uni_agent.sandbox.base import ExecResult
 from uni_agent.tasks import get_task
-from uni_agent.tasks.triton_op_generator.task import TritonOpGeneratorTask, TritonOpGeneratorTaskConfig
+from uni_agent.tasks.triton_op_generator.kernel_repair import repair_triton_candidate
+from uni_agent.tasks.triton_op_generator.task import (
+    TritonOpGeneratorTask,
+    TritonOpGeneratorTaskConfig,
+    _SEEDED_KERNEL_SOURCE,
+)
 
 
 @dataclass
@@ -66,6 +71,7 @@ def _config(
     cleanup_episode: bool = False,
     missing_kernel_retries: int = 0,
     use_agent_skills: bool = True,
+    prepared_rollout: bool = False,
 ) -> TritonOpGeneratorTaskConfig:
     return TritonOpGeneratorTaskConfig(
         sandbox={"provider": "local"},
@@ -77,6 +83,7 @@ def _config(
         cleanup_episode=cleanup_episode,
         missing_kernel_retries=missing_kernel_retries,
         use_agent_skills=use_agent_skills,
+        prepared_rollout=prepared_rollout,
     )
 
 
@@ -264,6 +271,8 @@ def test_all_agent_stages_keep_reference_and_candidate_entry_points_separate(sta
     assert "Do not shadow npu" in workflow
     assert "triton-op-verifier" in workflow
     assert "triton-latency-optimizer" in workflow
+    assert "tl.constant" in workflow
+    assert "triton.cdiv" in workflow
     assert "Do not preload .claude/skills" not in workflow
     assert "KernelGYM" not in workflow
     assert TritonOpGeneratorTask._seed_kernel_rejected("import triton.module\n")
@@ -350,3 +359,156 @@ def test_disabled_skills_keep_claude_workdir_on_agent_checkout():
     assert agent.workdir == "/workspace/AscendKernelBench/agent"
     assert not any(command[:3] == ["ln", "-sfn", "--"] for command in sandbox.commands)
     assert not any(path.endswith("/CLAUDE.md") for path in sandbox.files)
+
+
+@pytest.mark.cpu
+@pytest.mark.level0
+def test_prepared_rollout_uses_the_episode_directory_and_one_verifier():
+    task = TritonOpGeneratorTask(_config(prepared_rollout=True))
+    sandbox = FakeSandbox(
+        final_payload={
+            "eval_completed": True,
+            "compile_ok": True,
+            "correctness_ok": True,
+            "passed_cases": 3,
+            "total_cases": 3,
+            "failed_cases": 0,
+            "speedup": 2.0,
+        }
+    )
+
+    class EpisodeAgent:
+        def __init__(self):
+            self.workdir = None
+
+        async def run(self, *, sandbox, messages, workdir=None):
+            self.workdir = workdir
+            prompt = messages[0]["content"]
+            assert "bash tools/verify_once.sh" in prompt
+            assert "triton-task-extractor" in prompt
+            output_dir = next(
+                line.split("=", 1)[1] for line in prompt.splitlines() if line.startswith("OUTPUT_DIR=")
+            )
+            await sandbox.write_file(f"{output_dir}/kernel_code.py", "class ModelNew: pass\n")
+            return AgentResult(info={"exit_code": 0}, finished=True)
+
+    agent = EpisodeAgent()
+    task.build_sandbox = lambda: sandbox  # type: ignore[method-assign]
+    task.build_agent = lambda: agent  # type: ignore[method-assign]
+
+    result = asyncio.run(task.run())
+
+    assert result.reward == 1.0
+    assert agent.workdir is not None
+    assert agent.workdir != "/workspace/AscendKernelBench/agent"
+    assert sandbox.files[f"{agent.workdir}/CLAUDE.md"]
+    assert b"verify_once.sh" in sandbox.files[f"{agent.workdir}/CLAUDE.md"]
+    assert b"triton-task-extractor" in sandbox.files[f"{agent.workdir}/CLAUDE.md"]
+    script = sandbox.files[f"{agent.workdir}/tools/verify_once.sh"].decode("utf-8")
+    assert "verifier_client.py" in script
+    assert "verify_result_summary.json" in script
+    assert any(command[:2] == ["chmod", "755"] for command in sandbox.commands)
+
+
+_BROKEN_KERNEL = """\
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+@triton.jit
+def matrix_scalar_kernel(
+    C_ptr: tl.tensor,
+    A_ptr: tl.tensor,
+    s: tl.constant,
+    M: tl.constexpr,
+    N: tl.constexpr,
+    BLOCK_SIZE_M: tl.constexpr = 128,
+):
+    offsets = tl.arange(0, BLOCK_SIZE_M)
+    mask = offsets < N
+    values = tl.load(A_ptr + offsets, mask=mask, offset=0)
+    tl.store(C_ptr + offsets, values * s, mask=mask)
+    blocks = tl.cdiv(M, BLOCK_SIZE_M)
+
+class ModelNew(nn.Module):
+    def forward(self, A, s):
+        M, N = A.shape
+        C = torch.empty_like(A)
+        BLOCK_SIZE_M = 128
+        grid = (BLOCK_N, tl.cdiv(M, BLOCK_SIZE_M))
+        matrix_scalar_kernel[grid](C, A, s, M, N, BLOCK_SIZE_M=BLOCK_SIZE_M)
+        return C
+"""
+
+
+@pytest.mark.cpu
+@pytest.mark.level0
+def test_repair_strips_compile_blockers_and_keeps_kernel_cdiv():
+    repaired = repair_triton_candidate(_BROKEN_KERNEL)
+
+    assert "tl.tensor" not in repaired
+    assert "tl.constant" not in repaired
+    assert "offset=" not in repaired
+    assert "BLOCK_N" not in repaired
+    assert "tl.constexpr = " not in repaired
+    assert "grid = (1, triton.cdiv(M, BLOCK_SIZE_M))" in repaired
+    assert "blocks = tl.cdiv(M, BLOCK_SIZE_M)" in repaired
+    assert repair_triton_candidate(repaired) == repaired
+    assert repair_triton_candidate(_SEEDED_KERNEL_SOURCE) == _SEEDED_KERNEL_SOURCE
+
+
+@pytest.mark.cpu
+@pytest.mark.level0
+def test_side_car_triton_file_is_promoted_and_repaired_before_scoring():
+    task = TritonOpGeneratorTask(_config())
+    sandbox = FakeSandbox(
+        final_payload={
+            "eval_completed": True,
+            "compile_ok": True,
+            "correctness_ok": False,
+            "passed_cases": 0,
+            "total_cases": 3,
+            "failed_cases": 3,
+            "speedup": None,
+        }
+    )
+
+    class ListingSandbox(FakeSandbox):
+        async def exec(self, argv, *, timeout=None, workdir=None, env=None):
+            command = [str(arg) for arg in argv]
+            if command[:2] == ["find", "-type"] or (len(command) >= 3 and command[0] == "find"):
+                paths = [
+                    path for path in self.files
+                    if path.startswith(command[1]) and path.endswith(".py")
+                ]
+                self.commands.append(command)
+                return ExecResult(0, "\n".join(paths), "")
+            return await super().exec(argv, timeout=timeout, workdir=workdir, env=env)
+
+    sandbox = ListingSandbox(final_payload=sandbox.final_payload)
+
+    class SideCarAgent:
+        async def run(self, *, sandbox, messages, workdir=None):
+            prompt = messages[0]["content"]
+            output_dir = next(
+                line.split("=", 1)[1] for line in prompt.splitlines() if line.startswith("OUTPUT_DIR=")
+            )
+            side_path = f"{output_dir}/iter_0/generated_code.py"
+            await sandbox.write_file(side_path, _BROKEN_KERNEL)
+            return AgentResult(info={"exit_code": 1, "stdout_tail": "Error: Reached max turns (80)"}, finished=False)
+
+    task.build_sandbox = lambda: sandbox  # type: ignore[method-assign]
+    task.build_agent = lambda: SideCarAgent()  # type: ignore[method-assign]
+
+    result = asyncio.run(task.run())
+
+    assert result.reward == 0.3
+    assert result.extra_info["compiled"] is True
+    evaluation = next(command for command in sandbox.commands if command[:1] == ["python3"])
+    kernel_path = evaluation[evaluation.index("--kernel") + 1]
+    repaired = sandbox.files[kernel_path].decode("utf-8")
+    assert "class ModelNew" in repaired
+    assert "tl.constant" not in repaired
+    assert "BLOCK_N" not in repaired
+    assert "triton.cdiv" in repaired

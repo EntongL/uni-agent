@@ -101,32 +101,69 @@ def evaluate(
 ) -> dict[str, Any]:
     if not verify_script.is_file():
         raise FileNotFoundError(f"verifier script not found: {verify_script}")
-    verify_dir.mkdir(parents=True, exist_ok=True)
-    reference_copy = verify_dir / f"{op_name}_{framework}.py"
-    kernel_copy = verify_dir / f"{op_name}_{triton_impl_name}.py"
+    # Skill layout expected by freeze_baseline / _baseline_integrity:
+    #   {work_dir}/{op_name}.py
+    #   {work_dir}/output/.baseline_anchor.json
+    #   {work_dir}/output/final/verify/{op}_{framework|impl}.py
+    work_dir = verify_dir
+    work_dir.mkdir(parents=True, exist_ok=True)
+    run_verify_dir = work_dir / "output" / "final" / "verify"
+    run_verify_dir.mkdir(parents=True, exist_ok=True)
+    baseline_path = work_dir / f"{op_name}.py"
+    shutil.copyfile(reference, baseline_path)
+    reference_copy = run_verify_dir / f"{op_name}_{framework}.py"
+    kernel_copy = run_verify_dir / f"{op_name}_{triton_impl_name}.py"
     shutil.copyfile(reference, reference_copy)
     shutil.copyfile(kernel, kernel_copy)
 
-    verify_output = verify_dir / "verify_result.json"
+    freeze_script = verify_script.with_name("freeze_baseline.py")
+    if freeze_script.is_file():
+        freeze_cmd = [
+            sys.executable,
+            str(freeze_script),
+            "--op_name",
+            op_name,
+            "--work_dir",
+            str(work_dir),
+            "--mode",
+            "user",
+            "--source_path",
+            str(Path(reference).resolve()),
+        ]
+        freeze_proc = _run(freeze_cmd, timeout=min(timeout, 120.0))
+        if freeze_proc.returncode not in (0, 1):
+            # 0 = wrote; 1 = anchor already exists (reuse). Anything else is fatal.
+            return {
+                "eval_completed": False,
+                "compile_ok": False,
+                "correctness_ok": False,
+                "passed_cases": 0,
+                "total_cases": 0,
+                "failed_cases": 0,
+                "speedup": None,
+                "error_message": (
+                    f"freeze_baseline.py failed (exit {freeze_proc.returncode}): "
+                    f"{(freeze_proc.stderr or freeze_proc.stdout or '')[-1200:]}"
+                ),
+                "freeze_exit_code": freeze_proc.returncode,
+            }
+
+    verify_output = run_verify_dir / "verify_result.json"
+    # File naming uses framework / triton_impl_name; verify.py itself only
+    # accepts --op_name / --verify_dir / --timeout / --triton_impl_name / --output.
     verify_cmd = [
         sys.executable,
         str(verify_script),
         "--op_name",
         op_name,
         "--verify_dir",
-        str(verify_dir),
+        str(run_verify_dir),
         "--triton_impl_name",
         triton_impl_name,
         "--timeout",
         f"{timeout:g}",
         "--output",
         str(verify_output),
-        "--dsl",
-        dsl,
-        "--backend",
-        backend,
-        "--framework",
-        framework,
         *extra_args,
     ]
     try:
@@ -144,7 +181,7 @@ def evaluate(
         }
 
     verify = _load_json(verify_output) or _first_json(
-        verify_dir, ("verify_result.json", "result.json")
+        run_verify_dir, ("verify_result.json", "result.json")
     )
     total = int((verify or {}).get("total_cases") or 0)
     passed = int((verify or {}).get("passed_cases") or 0)
@@ -179,14 +216,14 @@ def evaluate(
         result["error_message"] = f"benchmark script not found: {benchmark_script}"
         return result
 
-    perf_output = verify_dir / "perf_result.json"
+    perf_output = run_verify_dir / "perf_result.json"
     bench_cmd = [
         sys.executable,
         str(benchmark_script),
         "--op_name",
         op_name,
         "--verify_dir",
-        str(verify_dir),
+        str(run_verify_dir),
         "--triton_impl_name",
         triton_impl_name,
         "--warmup",
@@ -202,7 +239,7 @@ def evaluate(
     except subprocess.TimeoutExpired:
         result["error_message"] = f"benchmark.py exceeded {timeout:g}s"
         return result
-    perf = _load_json(perf_output) or _first_json(verify_dir, ("perf_result.json",))
+    perf = _load_json(perf_output) or _first_json(run_verify_dir, ("perf_result.json",))
     result["speedup"] = _speedup(perf)
     result["benchmark_exit_code"] = bench_proc.returncode
     if result["speedup"] is None and bench_proc.returncode != 0:
