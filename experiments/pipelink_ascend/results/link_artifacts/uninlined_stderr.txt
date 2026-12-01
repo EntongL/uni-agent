@@ -1,0 +1,3 @@
+loc("/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/vec_mul.linked.ttir":25:34): error: failed to legalize unresolved materialization from ('memref<128xf16>') to 'tensor<128xf16>' that remained live after conversion
+loc("/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/vec_mul.linked.ttir":1:1): error: failed to apply Conversion Patterns
+loc("/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/vec_mul.linked.ttir":25:1): error: type of return operand 0 ('tensor<128xf32>') doesn't match function result type ('memref<128xf32>') in function @component_scale

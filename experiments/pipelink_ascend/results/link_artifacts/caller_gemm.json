@@ -1,0 +1,19 @@
+{
+  "artifact": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/caller_gemm.ttirfunc",
+  "artifact_hash": "daa4a61e46dd4f2452dbca39733a7ca133b0fbca04ae324449894cd9bb49797e",
+  "call_symbol": "component_activation",
+  "component_domain": "vector",
+  "component_id": "caller_gemm",
+  "entry": "gemm_body",
+  "expected_signature": "(%arg0: tensor<128x128xf32>) -> tensor<128x128xf32>",
+  "requires_completion": "k_complete",
+  "role": "caller",
+  "source_file": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/link_probe/compile_component.py",
+  "source_hash": "a97e320ccbadf8256dfd444f7cb19cfc6c687baec059e59f9a5c80ce215204be",
+  "synchronization": "none",
+  "tile": {
+    "BLOCK_K": 64,
+    "BLOCK_M": 128,
+    "BLOCK_N": 128
+  }
+}

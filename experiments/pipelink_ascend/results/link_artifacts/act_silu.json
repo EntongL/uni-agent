@@ -1,0 +1,15 @@
+{
+  "artifact": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/act_silu.ttirfunc",
+  "artifact_hash": "666b3b0bee544b34c39c74c87f2763c38a8607d21eb3e276394a1ea29c61b3cc",
+  "component_id": "act_silu",
+  "consumes_completion": "k_complete",
+  "execution_domain": "vector",
+  "output_dtype": "fp32",
+  "role": "activation",
+  "sets_completion": "k_complete",
+  "signature": "(%arg0: tensor<128x128xf32>) -> tensor<128x128xf32>",
+  "source_file": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/link_probe/components/act_silu.py",
+  "source_hash": "aba9e355ea0d1fcf4294696e135d38bbfb8ae768d277a53f2212e338bd68ebb0",
+  "symbol": "act_silu__fp32S128_128S__",
+  "synchronization": "none"
+}

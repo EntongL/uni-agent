@@ -1,0 +1,16 @@
+{
+  "artifact": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/scale_add_b128.ttirfunc",
+  "artifact_hash": "52d37743fa504b64ca114132f91bbcd8196bc13c5c3ca384dad8a824b8200bdd",
+  "block": 128,
+  "component_id": "scale_add",
+  "consumes_completion": null,
+  "execution_domain": "vector",
+  "output_dtype": "fp32",
+  "role": "scale",
+  "sets_completion": null,
+  "signature": "(%arg0: tensor<128xf16>, %arg1: f32) -> tensor<128xf32>",
+  "source_file": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/link_probe/components/scale_add.py",
+  "source_hash": "3ca53b2144d7be3926f9e112557fa97f1ae52e34029ffb0d623702ff7eb21f4e",
+  "symbol": "scale_add__fp16S128S_fp32__",
+  "synchronization": "none"
+}

@@ -1,0 +1,302 @@
+{
+  "toolchain": {
+    "flags": {
+      "save_linked_ir": false,
+      "kernel_reloc_object_removed": true,
+      "inject_ir_from_file": true,
+      "link_aicore_bitcode": true,
+      "enable_bin_relocation": true,
+      "compiler": "/SharePath/lientong/venv/lib/python3.12/site-packages/triton/backends/ascend/bishengir/bin/bishengir-compile"
+    },
+    "noinline_tensor": {
+      "ok": false,
+      "error_type": "UnsupportedLanguageConstruct",
+      "error": "Function scale_noinline is marked noinline, but was called with non-scalar argument x:fp16[constexpr[128]]"
+    },
+    "private_function_compile": {
+      "returncode": 1,
+      "stderr": "loc(\"/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/scale_private_only.mlir\":2:1): error: Dialect `tt' not found for custom op 'tt.func' \n[ERROR] Failed to parse input file:  /SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/scale_private_only.mlir\n"
+    }
+  },
+  "binary_link": {
+    "ok": false,
+    "returncode": 1,
+    "stderr": "bishengir-compile: Too many positional arguments specified!\nCan specify at most 1 positional arguments: See: /SharePath/lientong/venv/lib/python3.12/site-packages/triton/backends/ascend/bishengir/bin/bishengir-compile --help\n"
+  },
+  "contracts": [
+    {
+      "name": "vec_block_64",
+      "ok": false,
+      "expect_reject": true,
+      "diagnostics": [
+        {
+          "code": "E_TILE",
+          "edge": "component_scale",
+          "message": "signature (%arg0: tensor<64xf16>, %arg1: f32) -> tensor<64xf32> does not match caller interface (%arg0: tensor<128xf16>, %arg1: f32) -> tensor<128xf32>",
+          "stage_id": "scale_mul"
+        }
+      ],
+      "source_reread": false
+    },
+    {
+      "name": "gemm_grid_barrier",
+      "ok": false,
+      "expect_reject": true,
+      "diagnostics": [
+        {
+          "code": "E_SYNC_UNSUPPORTED",
+          "message": "act_relu requests grid_barrier",
+          "stage_id": "act_relu"
+        }
+      ],
+      "source_reread": false
+    },
+    {
+      "name": "gemm_missing_completion",
+      "ok": false,
+      "expect_reject": true,
+      "diagnostics": [
+        {
+          "code": "E_REDUCTION_SCOPE",
+          "edge": "k_complete",
+          "message": "act_relu does not consume completion 'k_complete'",
+          "stage_id": "act_relu"
+        }
+      ],
+      "source_reread": false
+    },
+    {
+      "name": "gemm_f16_activation",
+      "ok": false,
+      "expect_reject": true,
+      "diagnostics": [
+        {
+          "code": "E_REDUCTION_SCOPE",
+          "edge": "k_complete",
+          "message": "act_f16 does not consume completion 'k_complete'",
+          "stage_id": "act_f16"
+        },
+        {
+          "code": "E_TILE",
+          "edge": "component_activation",
+          "message": "signature (%arg0: tensor<128x128xf32>) -> tensor<128x128xf16> does not match caller interface (%arg0: tensor<128x128xf32>) -> tensor<128x128xf32>",
+          "stage_id": "act_f16"
+        }
+      ],
+      "source_reread": false
+    },
+    {
+      "name": "vec_accept",
+      "ok": true,
+      "expect_reject": false,
+      "diagnostics": [],
+      "source_reread": false
+    }
+  ],
+  "vector": {
+    "source_reread": false,
+    "caller_hash": "c5d3d95b7efb3685a2226823763c21aba67f265ac6d40f6e77d7799a2a677a99",
+    "caller_hash_stable": true,
+    "pre_inline_calls": 1,
+    "inlined_call_count": 0,
+    "uninlined": {
+      "ok": false,
+      "elapsed_s": 0.021950760041363537,
+      "error_type": "MLIRCompilationError",
+      "error": "loc(\"/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/vec_mul.linked.ttir\":25:34): error: failed to legalize unresolved materialization from ('memref<128xf16>') to 'tensor<128xf16>' that remained live after conversion\nloc(\"/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/vec_mul.linked.ttir\":1:1): error: failed to apply Conversion Patterns\nloc(\"/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/vec_mul.linked.ttir\":25:1): error: type of return operand 0 ('tensor<128xf32>') doesn't match function result type ('memref<128xf32>') in function @component_scale"
+    },
+    "correctness": [
+      {
+        "n": 1000,
+        "kind": "mul",
+        "max_abs_error": 0.0,
+        "max_rel_error": 0.0,
+        "passed": true
+      },
+      {
+        "n": 4096,
+        "kind": "mul",
+        "max_abs_error": 0.0,
+        "max_rel_error": 0.0,
+        "passed": true
+      },
+      {
+        "n": 1048576,
+        "kind": "mul",
+        "max_abs_error": 0.0,
+        "max_rel_error": 0.0,
+        "passed": true
+      },
+      {
+        "n": 1000,
+        "kind": "add",
+        "max_abs_error": 0.0,
+        "max_rel_error": 0.0,
+        "passed": true
+      },
+      {
+        "n": 4096,
+        "kind": "add",
+        "max_abs_error": 0.0,
+        "max_rel_error": 0.0,
+        "passed": true
+      }
+    ],
+    "timing": [
+      {
+        "n": 4096,
+        "samples": {
+          "B1": {
+            "median_us": 5.970999971032143,
+            "min_us": 5.406000092625618,
+            "max_us": 20.437000691890717,
+            "samples_us": [
+              20.437000691890717,
+              6.213000044226646,
+              5.970999971032143,
+              5.641999840736389,
+              5.406000092625618
+            ],
+            "method": "npu_graph"
+          },
+          "B2": {
+            "median_us": 4.249000176787376,
+            "min_us": 4.027999937534332,
+            "max_us": 11.817999929189682,
+            "samples_us": [
+              11.817999929189682,
+              5.10299988090992,
+              4.027999937534332,
+              4.095999896526337,
+              4.249000176787376
+            ],
+            "method": "npu_graph"
+          },
+          "B3": {
+            "median_us": 5.14799989759922,
+            "min_us": 3.4919999539852142,
+            "max_us": 10.655000060796738,
+            "samples_us": [
+              10.655000060796738,
+              5.14799989759922,
+              3.4919999539852142,
+              4.55700010061264,
+              6.5710000693798065
+            ],
+            "method": "npu_graph"
+          },
+          "Blink": {
+            "median_us": 4.498999938368797,
+            "min_us": 3.807999938726425,
+            "max_us": 11.394999921321869,
+            "samples_us": [
+              11.394999921321869,
+              3.807999938726425,
+              5.345999822020531,
+              4.182999953627586,
+              4.498999938368797
+            ],
+            "method": "npu_graph"
+          }
+        }
+      },
+      {
+        "n": 1048576,
+        "samples": {
+          "B1": {
+            "median_us": 52.17599868774414,
+            "min_us": 50.9909987449646,
+            "max_us": 54.24699783325195,
+            "samples_us": [
+              54.24699783325195,
+              52.653998136520386,
+              51.848000288009644,
+              50.9909987449646,
+              52.17599868774414
+            ],
+            "method": "npu_graph"
+          },
+          "B2": {
+            "median_us": 26.210999488830566,
+            "min_us": 25.040999054908752,
+            "max_us": 28.36799919605255,
+            "samples_us": [
+              28.36799919605255,
+              26.74899995326996,
+              26.210999488830566,
+              25.071001052856445,
+              25.040999054908752
+            ],
+            "method": "npu_graph"
+          },
+          "B3": {
+            "median_us": 26.789000630378723,
+            "min_us": 25.94600021839142,
+            "max_us": 35.26400029659271,
+            "samples_us": [
+              35.26400029659271,
+              25.953000783920288,
+              25.94600021839142,
+              26.789000630378723,
+              27.210000157356262
+            ],
+            "method": "npu_graph"
+          },
+          "Blink": {
+            "median_us": 27.312999963760376,
+            "min_us": 27.00200080871582,
+            "max_us": 31.26400113105774,
+            "samples_us": [
+              31.26400113105774,
+              27.369999885559082,
+              27.00200080871582,
+              27.312999963760376,
+              27.274000644683838
+            ],
+            "method": "npu_graph"
+          }
+        }
+      }
+    ],
+    "metadata": {
+      "kernel_name": "load_scale_store",
+      "required_ub_bits": 0,
+      "mix_mode": "aiv",
+      "shared": 1
+    },
+    "build": {
+      "scale_mul_s": 2.4022554410621524,
+      "scale_add_s": 2.2885819039074704,
+      "scale_narrow_s": 2.3650322660105303,
+      "caller_s": 2.3096012860769406,
+      "link_s": 0.15696588985156268,
+      "backend_mul_s": 0.21486751502379775,
+      "backend_add_s": 1.6415146179497242
+    }
+  },
+  "gemm": {
+    "source_reread": false,
+    "caller_hash": "daa4a61e46dd4f2452dbca39733a7ca133b0fbca04ae324449894cd9bb49797e",
+    "caller_hash_stable": true,
+    "link_relu_ok": true,
+    "link_silu_ok": true,
+    "direct_jit_ok": true,
+    "backend_ok": false,
+    "backend_error": "[NOTE] Ub overflow detected; automatically set enable-code-motion to false and retrying compilation.\n[NOTE] Ub overflow detected; automatically set enable-auto-multi-buffer to false and retrying compilation.\n[NOTE] Due to Ub overflow, automatically set enable-code-motion to false, set enable-auto-multi-buffer to false; compilation still failed.\nloc(\"/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/gemm_relu.inlined.ttir\":1:1): error: Failed to run BiShengHIR pipeline\nloc(\"/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/gemm_relu.inlined.ttir\":2:3): error: ub overflow, requires 21004288 bits while 1572864 bits available! (possible reason: tiling basic block is too large or block number is more than what user expect due to multi-buffer feature is enabled and some ops need extra local buffer.)\n[ERROR] Failed to run BiShengIR pipeline",
+    "relu_inlined_calls": 0,
+    "silu_inlined_calls": null,
+    "correctness": [],
+    "timing": [],
+    "metadata": {},
+    "build": {
+      "caller_s": 2.2957888210657984,
+      "relu_s": 2.3096311138942838,
+      "silu_s": 2.3075526769971475,
+      "bad_s": 2.316248479997739,
+      "link_s": 0.16129882691893727,
+      "backend_relu_s": 0.5974134389543906,
+      "backend_silu_s": null
+    }
+  },
+  "conclusion": "Vector 上打通的是 **IR 组件组合**。caller 和 scale 分成两份 TTIR，链接进程只读产物和 manifest，没有打开组件源码，换 scale 不改 caller 的 hash。拼回去、跑过现有 inliner 和 bishengir 之后，NPU 结果和 FP32 参考一致。inliner 把 `tt.call` 消掉了，后端看到的仍是一个整模块。\n\nGEMM 没有编过。同一份 `tl.dot` + activation 源码直接 JIT 可以在 128×128×64 上跑；把函数拆成 TTIR 产物、拼回文本再交给后端，bishengir 报 UB 溢出。所以 TTIR 文本还不是 Cube–Vector kernel 的可重编译交付格式。主体产物能复用的只是前端 IR，换 epilogue 仍然要整模块重编，而且这次重编失败了。\n\n这不是 **PipeLink Ascend 适配**。`noinline` 不能传递 tile；private 函数不能单独编成可执行对象；两个 npubin 不能再链接。`--link-aicore-bitcode` 链的是 libdevice，`--inject-ir-from-file` 是一次编译内部的调试替换。\n\nH5 的结论：**当前 Triton-Ascend 3.2.2 / bishengir 可以在 Vector 上做 TTIR 文本级组件拼接，再统一后端编译；不能把组件编译成机器对象后链接，也不能把已经编好的 GEMM 主体和另一份 epilogue 对象接起来。** 要变成 PipeLink 那种独立交付，需要设备函数 ABI（能传递 tile）、可往返的编译产物，以及链接时仍能做的内联和 CV 资源分配。这是编译器工作，不是再调一版 tile。\n\n不跑 inliner 时，留下的 `tt.call` 过不了 ttadapter。组件边界只存在于前端 IR；过了 `make_ttir` 就没了。Vector 上 Blink 接近 B2，说明的是拼回去再整体编译能保住融合，不是链接器保住了融合。\n\nL1 已经说明源码组合相对手写融合没有明显额外延迟。这次补上的边界是：不回读源码的拼接只在 Vector 的 TTIR 文本上成立，Cube–Vector 在现有落盘格式上还不成立。下一步应针对设备函数 ABI 和 TTIR 往返，而不是把 L1 的融合 kernel 再调快。"
+}

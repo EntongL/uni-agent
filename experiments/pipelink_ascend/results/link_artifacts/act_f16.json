@@ -1,0 +1,15 @@
+{
+  "artifact": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/results/link_artifacts/act_f16.ttirfunc",
+  "artifact_hash": "407f8e866076e88987be610f7952796af683a8f88a832221937503ae24e40fb8",
+  "component_id": "act_f16",
+  "consumes_completion": null,
+  "execution_domain": "vector",
+  "output_dtype": "fp16",
+  "role": "activation",
+  "sets_completion": null,
+  "signature": "(%arg0: tensor<128x128xf32>) -> tensor<128x128xf16>",
+  "source_file": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/experiments/pipelink_ascend/link_probe/components/act_f16.py",
+  "source_hash": "de3843010657d79eee3bd223f375b729e666e63597bce07fe9748b73636c67d2",
+  "symbol": "act_f16__fp32S128_128S__",
+  "synchronization": "none"
+}
