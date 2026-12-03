@@ -1,0 +1,57 @@
+{
+  "status": "completed",
+  "compiled": true,
+  "correctness": false,
+  "decoy_kernel": false,
+  "speedup": null,
+  "reference_runtime": null,
+  "kernel_runtime": null,
+  "error_message": null,
+  "metadata": {
+    "latency_unit_runtime_fields": "milliseconds",
+    "device_time_unit": "microseconds",
+    "gate_atol": 0.25,
+    "gate_rtol": 0.05,
+    "gate_name": "gemm_row_scale",
+    "task_id": "gemm_row_scale",
+    "evaluator": "local-kernelgym-compatible",
+    "case_summary": {
+      "total_cases": 5,
+      "passed_cases": 0,
+      "failed_cases": 5
+    },
+    "cases": [
+      {
+        "seed": 11,
+        "passed": false,
+        "max_abs_error": 261.5625,
+        "finite": true
+      },
+      {
+        "seed": 29,
+        "passed": false,
+        "max_abs_error": 225.75,
+        "finite": true
+      },
+      {
+        "seed": 47,
+        "passed": false,
+        "max_abs_error": 317.625,
+        "finite": true
+      },
+      {
+        "seed": 71,
+        "passed": false,
+        "max_abs_error": 264.5625,
+        "finite": true
+      },
+      {
+        "seed": 83,
+        "passed": false,
+        "max_abs_error": 240.6875,
+        "finite": true
+      }
+    ],
+    "max_abs_error": 317.625
+  }
+}

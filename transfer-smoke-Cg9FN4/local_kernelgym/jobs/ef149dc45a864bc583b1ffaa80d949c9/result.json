@@ -1,0 +1,64 @@
+{
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": false,
+  "speedup": 3.9114299237701298,
+  "reference_runtime": 0.020976999402046205,
+  "kernel_runtime": 0.005363000184297561,
+  "error_message": null,
+  "metadata": {
+    "latency_unit_runtime_fields": "milliseconds",
+    "device_time_unit": "microseconds",
+    "gate_atol": 0.01,
+    "gate_rtol": 0.01,
+    "gate_name": "row_center",
+    "task_id": "row_center",
+    "evaluator": "local-kernelgym-compatible",
+    "case_summary": {
+      "total_cases": 5,
+      "passed_cases": 5,
+      "failed_cases": 0
+    },
+    "cases": [
+      {
+        "seed": 11,
+        "passed": true,
+        "max_abs_error": 0.0,
+        "finite": true
+      },
+      {
+        "seed": 29,
+        "passed": true,
+        "max_abs_error": 5.960464477539063e-08,
+        "finite": true
+      },
+      {
+        "seed": 47,
+        "passed": true,
+        "max_abs_error": 0.0,
+        "finite": true
+      },
+      {
+        "seed": 71,
+        "passed": true,
+        "max_abs_error": 0.0,
+        "finite": true
+      },
+      {
+        "seed": 83,
+        "passed": true,
+        "max_abs_error": 4.76837158203125e-07,
+        "finite": true
+      }
+    ],
+    "max_abs_error": 4.76837158203125e-07,
+    "reference_device_us": 20.976999402046204,
+    "kernel_device_us": 5.363000184297562,
+    "timing": {
+      "reference": "npu_graph captures=20 replays=5 median_us",
+      "kernel": "npu_graph captures=20 replays=5 median_us",
+      "baseline": "pytorch_eager_npu"
+    }
+  }
+}

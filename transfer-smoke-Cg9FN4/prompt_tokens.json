@@ -1,0 +1,21 @@
+{
+  "tokenizer": "/SharePath/models/Qwen3.8-27B",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "note": "Counts use the checkpoint tokenizer and the same system/user text as requests.json. Server default_chat_template_kwargs disables thinking for every arm.",
+  "prompts": {
+    "row_center-71-A": 1483,
+    "row_center-71-C": 2927,
+    "row_center-71-Z": 159,
+    "row_center-71-B": 2935,
+    "gemm_row_scale-71-A": 1504,
+    "gemm_row_scale-71-C": 2948,
+    "gemm_row_scale-71-Z": 180,
+    "gemm_row_scale-71-B": 2956
+  },
+  "bc_abs_diff_over_mean": {
+    "row_center": 0.002729443875810304,
+    "gemm_row_scale": 0.0027100271002710027
+  }
+}
