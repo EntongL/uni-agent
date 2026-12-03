@@ -1,0 +1,1565 @@
+{
+  "cells": [
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 2,
+      "quartet_id": "g_gemm_01",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 1,
+      "quartet_id": "g_gemm_01",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 2,
+      "quartet_id": "g_gemm_01",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 1,
+      "quartet_id": "g_gemm_01",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 2,
+      "quartet_id": "g_gemm_02",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 1,
+      "quartet_id": "g_gemm_02",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 2,
+      "quartet_id": "g_gemm_02",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 1,
+      "quartet_id": "g_gemm_02",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 2,
+      "quartet_id": "g_gemm_03",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 1,
+      "quartet_id": "g_gemm_03",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 2,
+      "quartet_id": "g_gemm_03",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 1,
+      "quartet_id": "g_gemm_03",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 2,
+      "quartet_id": "g_gemm_04",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 1,
+      "quartet_id": "g_gemm_04",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 2,
+      "quartet_id": "g_gemm_04",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 1,
+      "quartet_id": "g_gemm_04",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 2,
+      "quartet_id": "g_gemm_05",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 1,
+      "quartet_id": "g_gemm_05",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 2,
+      "quartet_id": "g_gemm_05",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 1,
+      "quartet_id": "g_gemm_05",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 2,
+      "quartet_id": "g_gemm_06",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 1,
+      "quartet_id": "g_gemm_06",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 2,
+      "quartet_id": "g_gemm_06",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 1,
+      "quartet_id": "g_gemm_06",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 2,
+      "quartet_id": "g_hold_01",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 1,
+      "quartet_id": "g_hold_01",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 2,
+      "quartet_id": "g_hold_01",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 1,
+      "quartet_id": "g_hold_01",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 2,
+      "quartet_id": "g_hold_02",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 1,
+      "quartet_id": "g_hold_02",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 2,
+      "quartet_id": "g_hold_02",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 1,
+      "quartet_id": "g_hold_02",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 2,
+      "quartet_id": "g_hold_03",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 1,
+      "quartet_id": "g_hold_03",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 2,
+      "quartet_id": "g_hold_03",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 1,
+      "quartet_id": "g_hold_03",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 1,
+      "quartet_id": "r_main_1x1024",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 2,
+      "quartet_id": "r_main_1x1024",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 1,
+      "quartet_id": "r_main_1x1024",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 2,
+      "quartet_id": "r_main_1x1024",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 1,
+      "quartet_id": "r_main_1x4096",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 2,
+      "quartet_id": "r_main_1x4096",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 1,
+      "quartet_id": "r_main_1x4096",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 2,
+      "quartet_id": "r_main_1x4096",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 1,
+      "quartet_id": "r_main_1x8192",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 2,
+      "quartet_id": "r_main_1x8192",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 1,
+      "quartet_id": "r_main_1x8192",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 2,
+      "quartet_id": "r_main_1x8192",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 1,
+      "quartet_id": "r_main_32x1024",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 2,
+      "quartet_id": "r_main_32x1024",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 1,
+      "quartet_id": "r_main_32x1024",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 2,
+      "quartet_id": "r_main_32x1024",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 1,
+      "quartet_id": "r_main_32x4096",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 2,
+      "quartet_id": "r_main_32x4096",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 1,
+      "quartet_id": "r_main_32x4096",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 2,
+      "quartet_id": "r_main_32x4096",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 1,
+      "quartet_id": "r_main_32x8192",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 2,
+      "quartet_id": "r_main_32x8192",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 1,
+      "quartet_id": "r_main_32x8192",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 2,
+      "quartet_id": "r_main_32x8192",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 1,
+      "quartet_id": "r_main_512x1024",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 2,
+      "quartet_id": "r_main_512x1024",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 1,
+      "quartet_id": "r_main_512x1024",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 2,
+      "quartet_id": "r_main_512x1024",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 1,
+      "quartet_id": "r_main_512x4096",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 2,
+      "quartet_id": "r_main_512x4096",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 1,
+      "quartet_id": "r_main_512x4096",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 2,
+      "quartet_id": "r_main_512x4096",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 1,
+      "quartet_id": "r_main_512x8192",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 2,
+      "quartet_id": "r_main_512x8192",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 1,
+      "quartet_id": "r_main_512x8192",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 2,
+      "quartet_id": "r_main_512x8192",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 1,
+      "quartet_id": "r_holdout_7x1536",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 2,
+      "quartet_id": "r_holdout_7x1536",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 1,
+      "quartet_id": "r_holdout_7x1536",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 2,
+      "quartet_id": "r_holdout_7x1536",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 1,
+      "quartet_id": "r_holdout_127x3072",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 2,
+      "quartet_id": "r_holdout_127x3072",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 1,
+      "quartet_id": "r_holdout_127x3072",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 2,
+      "quartet_id": "r_holdout_127x3072",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 1,
+      "quartet_id": "r_holdout_513x4097",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 2,
+      "quartet_id": "r_holdout_513x4097",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 1,
+      "quartet_id": "r_holdout_513x4097",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 2,
+      "quartet_id": "r_holdout_513x4097",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 2,
+      "quartet_id": "smoke_g",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 1,
+      "quartet_id": "smoke_g",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": 1024
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 2,
+      "quartet_id": "smoke_g",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128,
+        "vector_block": null
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 1,
+      "quartet_id": "smoke_g",
+      "source": "interaction/gemm_cells.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c0e0",
+      "launches": 1,
+      "quartet_id": "smoke_r",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 0,
+      "compile_args": {
+        "BLOCK": 1024,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c0e1",
+      "launches": 2,
+      "quartet_id": "smoke_r",
+      "source": "interaction/rmsnorm_cells.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 0,
+      "label": "c1e0",
+      "launches": 1,
+      "quartet_id": "smoke_r",
+      "source": "kernels/rmsnorm_b2.py"
+    },
+    {
+      "c": 1,
+      "compile_args": {
+        "BLOCK": 512,
+        "eps": 1e-06
+      },
+      "e": 1,
+      "label": "c1e1",
+      "launches": 2,
+      "quartet_id": "smoke_r",
+      "source": "interaction/rmsnorm_cells.py"
+    }
+  ],
+  "contexts": {
+    "G": {
+      "c0": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 128,
+        "BLOCK_N": 128
+      },
+      "c1": {
+        "BLOCK_K": 64,
+        "BLOCK_M": 64,
+        "BLOCK_N": 128
+      },
+      "e0": "fp32_gemm_plus_one_vector_epilogue",
+      "e1": "fused_epilogue"
+    },
+    "R": {
+      "c0_block": 1024,
+      "c1_block": 512,
+      "e0": "one_kernel_two_passes",
+      "e1": "two_kernels_partial_sums"
+    }
+  },
+  "experiment": "p1_conditional_optimization",
+  "g_kinds": [
+    "random",
+    "zeros",
+    "relu_cutoff",
+    "bias_only"
+  ],
+  "manifest_hash": "171a303cd37a2de63a12ee00d6c092356df411664339b68a917ac248b4904cd6",
+  "order_seeds": {
+    "discovery": 1702,
+    "replication": 1703,
+    "smoke": 1700
+  },
+  "plan_seed": 1701,
+  "protocol": {
+    "blocks": 12,
+    "captures": 20,
+    "cycle": 4,
+    "delta_floor": 0.02955880224154443,
+    "infra_retries": 1,
+    "timeout_s": 300,
+    "timing_case": {
+      "kind": "random",
+      "seed": 11
+    },
+    "warmup": 3
+  },
+  "protocol_version": 1,
+  "quartets": [
+    {
+      "M": 32,
+      "case_id": "gemm_01",
+      "family": "G",
+      "m_band": "le32",
+      "quartet_id": "g_gemm_01",
+      "shape": [
+        32,
+        1024,
+        1024
+      ],
+      "split": "main"
+    },
+    {
+      "M": 128,
+      "case_id": "gemm_02",
+      "family": "G",
+      "m_band": "33_256",
+      "quartet_id": "g_gemm_02",
+      "shape": [
+        128,
+        1024,
+        4096
+      ],
+      "split": "main"
+    },
+    {
+      "M": 256,
+      "case_id": "gemm_03",
+      "family": "G",
+      "m_band": "33_256",
+      "quartet_id": "g_gemm_03",
+      "shape": [
+        256,
+        4096,
+        1024
+      ],
+      "split": "main"
+    },
+    {
+      "M": 1024,
+      "case_id": "gemm_04",
+      "family": "G",
+      "m_band": "gt256",
+      "quartet_id": "g_gemm_04",
+      "shape": [
+        1024,
+        1024,
+        1024
+      ],
+      "split": "main"
+    },
+    {
+      "M": 1024,
+      "case_id": "gemm_05",
+      "family": "G",
+      "m_band": "gt256",
+      "quartet_id": "g_gemm_05",
+      "shape": [
+        1024,
+        4096,
+        4096
+      ],
+      "split": "main"
+    },
+    {
+      "M": 65,
+      "case_id": "gemm_06",
+      "family": "G",
+      "m_band": "33_256",
+      "quartet_id": "g_gemm_06",
+      "shape": [
+        65,
+        1000,
+        257
+      ],
+      "split": "main"
+    },
+    {
+      "M": 17,
+      "case_id": "hold_01",
+      "family": "G",
+      "m_band": "le32",
+      "quartet_id": "g_hold_01",
+      "shape": [
+        17,
+        768,
+        1024
+      ],
+      "split": "holdout"
+    },
+    {
+      "M": 384,
+      "case_id": "hold_02",
+      "family": "G",
+      "m_band": "gt256",
+      "quartet_id": "g_hold_02",
+      "shape": [
+        384,
+        2048,
+        1536
+      ],
+      "split": "holdout"
+    },
+    {
+      "M": 129,
+      "case_id": "hold_03",
+      "family": "G",
+      "m_band": "33_256",
+      "quartet_id": "g_hold_03",
+      "shape": [
+        129,
+        1025,
+        513
+      ],
+      "split": "holdout"
+    },
+    {
+      "M": 1,
+      "case_id": "1x1024",
+      "family": "R",
+      "m_band": "le32",
+      "quartet_id": "r_main_1x1024",
+      "shape": [
+        1,
+        1024
+      ],
+      "split": "main"
+    },
+    {
+      "M": 1,
+      "case_id": "1x4096",
+      "family": "R",
+      "m_band": "le32",
+      "quartet_id": "r_main_1x4096",
+      "shape": [
+        1,
+        4096
+      ],
+      "split": "main"
+    },
+    {
+      "M": 1,
+      "case_id": "1x8192",
+      "family": "R",
+      "m_band": "le32",
+      "quartet_id": "r_main_1x8192",
+      "shape": [
+        1,
+        8192
+      ],
+      "split": "main"
+    },
+    {
+      "M": 32,
+      "case_id": "32x1024",
+      "family": "R",
+      "m_band": "le32",
+      "quartet_id": "r_main_32x1024",
+      "shape": [
+        32,
+        1024
+      ],
+      "split": "main"
+    },
+    {
+      "M": 32,
+      "case_id": "32x4096",
+      "family": "R",
+      "m_band": "le32",
+      "quartet_id": "r_main_32x4096",
+      "shape": [
+        32,
+        4096
+      ],
+      "split": "main"
+    },
+    {
+      "M": 32,
+      "case_id": "32x8192",
+      "family": "R",
+      "m_band": "le32",
+      "quartet_id": "r_main_32x8192",
+      "shape": [
+        32,
+        8192
+      ],
+      "split": "main"
+    },
+    {
+      "M": 512,
+      "case_id": "512x1024",
+      "family": "R",
+      "m_band": "gt256",
+      "quartet_id": "r_main_512x1024",
+      "shape": [
+        512,
+        1024
+      ],
+      "split": "main"
+    },
+    {
+      "M": 512,
+      "case_id": "512x4096",
+      "family": "R",
+      "m_band": "gt256",
+      "quartet_id": "r_main_512x4096",
+      "shape": [
+        512,
+        4096
+      ],
+      "split": "main"
+    },
+    {
+      "M": 512,
+      "case_id": "512x8192",
+      "family": "R",
+      "m_band": "gt256",
+      "quartet_id": "r_main_512x8192",
+      "shape": [
+        512,
+        8192
+      ],
+      "split": "main"
+    },
+    {
+      "M": 7,
+      "case_id": "7x1536",
+      "family": "R",
+      "m_band": "le32",
+      "quartet_id": "r_holdout_7x1536",
+      "shape": [
+        7,
+        1536
+      ],
+      "split": "holdout"
+    },
+    {
+      "M": 127,
+      "case_id": "127x3072",
+      "family": "R",
+      "m_band": "33_256",
+      "quartet_id": "r_holdout_127x3072",
+      "shape": [
+        127,
+        3072
+      ],
+      "split": "holdout"
+    },
+    {
+      "M": 513,
+      "case_id": "513x4097",
+      "family": "R",
+      "m_band": "gt256",
+      "quartet_id": "r_holdout_513x4097",
+      "shape": [
+        513,
+        4097
+      ],
+      "split": "holdout"
+    },
+    {
+      "M": 128,
+      "case_id": "smoke_128x128x128",
+      "family": "G",
+      "m_band": "33_256",
+      "quartet_id": "smoke_g",
+      "shape": [
+        128,
+        128,
+        128
+      ],
+      "split": "smoke"
+    },
+    {
+      "M": 4,
+      "case_id": "smoke_4x1024",
+      "family": "R",
+      "m_band": "le32",
+      "quartet_id": "smoke_r",
+      "shape": [
+        4,
+        1024
+      ],
+      "split": "smoke"
+    }
+  ],
+  "r_kinds": [
+    "random",
+    "zeros",
+    "large",
+    "small"
+  ],
+  "random_seeds": [
+    11,
+    29,
+    47
+  ],
+  "sessions": [
+    "smoke",
+    "discovery",
+    "replication"
+  ],
+  "source_hashes": {
+    "configs/l1_gemm_relu.json": "f91848ba0b7fb02cef80cda3467eeb35ab2359bc3518da857fe9128ae464fd91",
+    "configs/l1_rmsnorm.json": "15c366acbabc8332be756d83758b80e192709bda9c0edd9cd0aab867abe08016",
+    "evaluate.py": "df36d3e6624d575da574a51777f4edffe5f0fe48eb5bbdea0c47eb93b3e98ba8",
+    "interaction/design.py": "47688d5dff2b2837443e077e18e92566b7e6be3862a0e67608867965e33ecc05",
+    "interaction/gemm_cells.py": "0e3b9bb83cd1df732b9efd90b4ce04d73878e1830654916000868320770c28ea",
+    "interaction/pilot.py": "27873a2a11587ac7df5a9be3ee3254f86525b133c3c1274f497ccdc947ef4ae9",
+    "interaction/rmsnorm_cells.py": "9eec354d291db7d3ccf8591a62cb3a00bf75cbbb3cd1b9b859568840508f85b9",
+    "interaction/runner.py": "1e7c7df4447ae02d9758a090545003118f5026702f819789f000ac094fed8355",
+    "kernels/gemm_relu_b1.py": "c15c8d9f1a9339b5c21032d780d7f3b1e3d8584843b26b8222bc50bb2837a597",
+    "kernels/gemm_relu_b2.py": "eb15d8a443f7912e9550746bf0045336b7c76177571dc32e0764ab4358af3975",
+    "kernels/rmsnorm_b2.py": "8d8763e309ea36f806cfe5c87e923d8d8ea6f251c2fb6d32637c5b863238375b"
+  },
+  "tolerances": {
+    "G": {
+      "atol": 0.25,
+      "rtol": 0.05
+    },
+    "R": {
+      "atol": 0.004,
+      "rtol": 0.002
+    }
+  }
+}

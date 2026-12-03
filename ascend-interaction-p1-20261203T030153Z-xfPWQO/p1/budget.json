@@ -1,0 +1,11 @@
+{
+  "cap_card_s": 1741.6665716171265,
+  "extrapolated_matrix_card_s": 435.4166429042816,
+  "formula": "cap = max(4 * smoke_card_s / 2 * 21 * 2, extrapolation + 900). Smoke shapes are smaller than gemm_05; the multiplier covers that and compile cache misses.",
+  "matrix_wall_start": 1796267001.8151534,
+  "per_quartet_card_s": 10.36706292629242,
+  "smoke_card_s": 20.73412585258484,
+  "smoke_quartets": 2,
+  "tokens": 0,
+  "wall_cap_s": 10800
+}

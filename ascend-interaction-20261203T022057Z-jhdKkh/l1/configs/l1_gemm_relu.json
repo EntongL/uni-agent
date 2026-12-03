@@ -1,0 +1,40 @@
+{
+  "experiment_id": "l1_gemm_relu_20261130",
+  "target_id": "gemm_bias_relu",
+  "dtype": "float16",
+  "block_m": 128,
+  "block_n": 128,
+  "block_k": 64,
+  "atol": 0.25,
+  "rtol": 0.05,
+  "rel_floor": 1e-6,
+  "warmup": 3,
+  "graph_captures": 20,
+  "batches": 5,
+  "host_iters": 10,
+  "host_batches": 3,
+  "seed": 0,
+  "tolerance_note": "Frozen from a pre-matrix smoke of the fused kernel against the CPU FP32 reference. Shapes (128,128,128), (128,256,1024), (128,256,4096) and (65,1000,257) reached max abs 0.125 and max rel 0.024 at K=4096. The gate atol=0.25, rtol=0.05 leaves headroom for a larger output tensor. allclose is atol + rtol * abs(ref). Tile 128x128x64 was chosen because it compiled, and was not searched on the six official shapes.",
+  "timing_note": "Device latency is an NPU graph replay of 20 calls, divided by 20, median of 5 interleaved batches. Host latency is a separate eager loop.",
+  "main_shapes": [
+    {"case_id": "gemm_01", "M": 32, "N": 1024, "K": 1024},
+    {"case_id": "gemm_02", "M": 128, "N": 1024, "K": 4096},
+    {"case_id": "gemm_03", "M": 256, "N": 4096, "K": 1024},
+    {"case_id": "gemm_04", "M": 1024, "N": 1024, "K": 1024},
+    {"case_id": "gemm_05", "M": 1024, "N": 4096, "K": 4096},
+    {"case_id": "gemm_06", "M": 65, "N": 1000, "K": 257}
+  ],
+  "holdout_shapes": [
+    {"case_id": "hold_01", "M": 17, "N": 768, "K": 1024},
+    {"case_id": "hold_02", "M": 384, "N": 2048, "K": 1536},
+    {"case_id": "hold_03", "M": 129, "N": 1025, "K": 513}
+  ],
+  "replacement_shapes": [
+    {"case_id": "gemm_02", "M": 128, "N": 1024, "K": 4096},
+    {"case_id": "gemm_06", "M": 65, "N": 1000, "K": 257}
+  ],
+  "silu_shapes": [
+    {"case_id": "gemm_01", "M": 32, "N": 1024, "K": 1024},
+    {"case_id": "gemm_06", "M": 65, "N": 1000, "K": 257}
+  ]
+}

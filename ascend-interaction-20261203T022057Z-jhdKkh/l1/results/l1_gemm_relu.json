@@ -1,0 +1,2434 @@
+{
+  "config": {
+    "experiment_id": "l1_gemm_relu_20261130",
+    "target_id": "gemm_bias_relu",
+    "dtype": "float16",
+    "block_m": 128,
+    "block_n": 128,
+    "block_k": 64,
+    "atol": 0.25,
+    "rtol": 0.05,
+    "rel_floor": 1e-06,
+    "warmup": 3,
+    "graph_captures": 20,
+    "batches": 5,
+    "host_iters": 10,
+    "host_batches": 3,
+    "seed": 0,
+    "tolerance_note": "Frozen from a pre-matrix smoke of the fused kernel against the CPU FP32 reference. Shapes (128,128,128), (128,256,1024), (128,256,4096) and (65,1000,257) reached max abs 0.125 and max rel 0.024 at K=4096. The gate atol=0.25, rtol=0.05 leaves headroom for a larger output tensor. allclose is atol + rtol * abs(ref). Tile 128x128x64 was chosen because it compiled, and was not searched on the six official shapes.",
+    "timing_note": "Device latency is an NPU graph replay of 20 calls, divided by 20, median of 5 interleaved batches. Host latency is a separate eager loop.",
+    "main_shapes": [
+      {
+        "case_id": "gemm_01",
+        "M": 32,
+        "N": 1024,
+        "K": 1024
+      },
+      {
+        "case_id": "gemm_02",
+        "M": 128,
+        "N": 1024,
+        "K": 4096
+      },
+      {
+        "case_id": "gemm_03",
+        "M": 256,
+        "N": 4096,
+        "K": 1024
+      },
+      {
+        "case_id": "gemm_04",
+        "M": 1024,
+        "N": 1024,
+        "K": 1024
+      },
+      {
+        "case_id": "gemm_05",
+        "M": 1024,
+        "N": 4096,
+        "K": 4096
+      },
+      {
+        "case_id": "gemm_06",
+        "M": 65,
+        "N": 1000,
+        "K": 257
+      }
+    ],
+    "holdout_shapes": [
+      {
+        "case_id": "hold_01",
+        "M": 17,
+        "N": 768,
+        "K": 1024
+      },
+      {
+        "case_id": "hold_02",
+        "M": 384,
+        "N": 2048,
+        "K": 1536
+      },
+      {
+        "case_id": "hold_03",
+        "M": 129,
+        "N": 1025,
+        "K": 513
+      }
+    ],
+    "replacement_shapes": [
+      {
+        "case_id": "gemm_02",
+        "M": 128,
+        "N": 1024,
+        "K": 4096
+      },
+      {
+        "case_id": "gemm_06",
+        "M": 65,
+        "N": 1000,
+        "K": 257
+      }
+    ],
+    "silu_shapes": [
+      {
+        "case_id": "gemm_01",
+        "M": 32,
+        "N": 1024,
+        "K": 1024
+      },
+      {
+        "case_id": "gemm_06",
+        "M": 65,
+        "N": 1000,
+        "K": 257
+      }
+    ]
+  },
+  "device_caps": {
+    "chip": "Ascend910_9382",
+    "chip_family": "Ascend910",
+    "layouts": [
+      "row_major_contiguous"
+    ],
+    "domains": [
+      "vector",
+      "cube"
+    ],
+    "dtypes": [
+      "fp16"
+    ]
+  },
+  "contract_checks": [
+    {
+      "name": "accept_default",
+      "passed": true,
+      "ok": true,
+      "expected_code": null,
+      "diagnostics": []
+    },
+    {
+      "name": "skip_gemm",
+      "passed": true,
+      "ok": false,
+      "expected_code": "E_REDUCTION_SCOPE",
+      "diagnostics": [
+        {
+          "code": "E_REDUCTION_SCOPE",
+          "message": "bias consumes acc before it is produced",
+          "stage_id": "bias",
+          "edge": "acc"
+        },
+        {
+          "code": "E_REDUCTION_SCOPE",
+          "message": "bias needs reduction completion 'k_complete'",
+          "stage_id": "bias",
+          "edge": "k_complete"
+        }
+      ]
+    },
+    {
+      "name": "fp32_store",
+      "passed": true,
+      "ok": false,
+      "expected_code": "E_DTYPE",
+      "diagnostics": [
+        {
+          "code": "E_DTYPE",
+          "message": "fp32_store writes fp32",
+          "stage_id": "fp32_store",
+          "edge": "y"
+        }
+      ]
+    },
+    {
+      "name": "grid_barrier",
+      "passed": true,
+      "ok": false,
+      "expected_code": "E_SYNC_UNSUPPORTED",
+      "diagnostics": [
+        {
+          "code": "E_SYNC_UNSUPPORTED",
+          "message": "grid_barrier requests grid_barrier",
+          "stage_id": "grid_barrier",
+          "edge": null
+        }
+      ]
+    },
+    {
+      "name": "column_layout",
+      "passed": true,
+      "ok": false,
+      "expected_code": "E_LAYOUT",
+      "diagnostics": [
+        {
+          "code": "E_LAYOUT",
+          "message": "layout column_major is outside row-major contiguous",
+          "stage_id": null,
+          "edge": "plan"
+        }
+      ]
+    },
+    {
+      "name": "alias_output",
+      "passed": true,
+      "ok": false,
+      "expected_code": "E_ALIAS",
+      "diagnostics": [
+        {
+          "code": "E_ALIAS",
+          "message": "y aliases an input; the epilogue stores to a distinct buffer",
+          "stage_id": null,
+          "edge": null
+        }
+      ]
+    },
+    {
+      "name": "wrong_tile",
+      "passed": true,
+      "ok": false,
+      "expected_code": "E_TILE",
+      "diagnostics": [
+        {
+          "code": "E_TILE",
+          "message": "BLOCK_K 32 is outside the frozen tile",
+          "stage_id": null,
+          "edge": "BLOCK_K"
+        }
+      ]
+    }
+  ],
+  "artifacts": {
+    "B1": {
+      "group": "B1",
+      "code_path": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/ascend-interaction-20261203T022057Z-jhdKkh/l1/kernels/gemm_relu_b1.py",
+      "code_hash": "c15c8d9f1a9339b5c21032d780d7f3b1e3d8584843b26b8222bc50bb2837a597",
+      "plan_hash": null,
+      "compile_options": {
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      }
+    },
+    "B2": {
+      "group": "B2",
+      "code_path": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/ascend-interaction-20261203T022057Z-jhdKkh/l1/kernels/gemm_relu_b2.py",
+      "code_hash": "eb15d8a443f7912e9550746bf0045336b7c76177571dc32e0764ab4358af3975",
+      "plan_hash": null,
+      "compile_options": {
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "backend": "triton-ascend",
+        "linkage": "handwritten"
+      }
+    },
+    "B3": {
+      "group": "B3",
+      "code_path": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/ascend-interaction-20261203T022057Z-jhdKkh/l1/results/generated/gemm_relu_b3.py",
+      "code_hash": "433ed34db6f753a627693cfa407966149916510321d9e0e3cba6e35d6745f3ba",
+      "plan_hash": "d2e9d9e084dc9231f0c8081879a6a74b47fcbc5f7b4c3f30d113fbb1b7f2c01e",
+      "stage_versions": {
+        "gemm_dot": "v1",
+        "bias": "v1",
+        "relu": "v1",
+        "cast_store": "v1"
+      },
+      "stage_hashes": {
+        "gemm_dot": "5f176b9e8b2e5c4064fd1007cc9f61956067bb87f0f229bf0eecb01ea5a5b22e",
+        "bias": "d2439e2d8577f3d500a2f0ae06edb24e48adea168edd5ae896dcc96a1de84c8b",
+        "relu": "6b9a84d9c4e815950de6af2a0c537dd02a0327cdfc555e9ccc601911e3574454",
+        "cast_store": "0cd3e029f98e16f74bbf7f59fa21a3f1cb581a53d4cbb99fa0fe50a6f725ea6f"
+      },
+      "compile_options": {
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      }
+    }
+  },
+  "rows": [
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_01",
+      "shape": [
+        32,
+        1024,
+        1024
+      ],
+      "split": "main",
+      "group": "B0",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.03125,
+      "max_rel_error": 0.00187265919521451,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.03125,
+          "max_rel_error": 0.00187265919521451
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.22753809206187725,
+      "error_type": null,
+      "launch_count": null,
+      "workspace_bytes": 4460544,
+      "device_latency_us": 24.650000035762787,
+      "device_latency_samples_us": [
+        37.34999895095825,
+        24.669000506401062,
+        24.623000621795654,
+        24.609999358654022,
+        24.650000035762787
+      ],
+      "host_latency_us": 60.96919532865286,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_01",
+      "shape": [
+        32,
+        1024,
+        1024
+      ],
+      "split": "main",
+      "group": "B1",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.03125,
+      "max_rel_error": 0.000936329597607255,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.03125,
+          "max_rel_error": 0.000936329597607255
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.29154899693094194,
+      "error_type": null,
+      "launch_count": 4,
+      "workspace_bytes": 393216,
+      "device_latency_us": 17.966000735759735,
+      "device_latency_samples_us": [
+        24.765999615192413,
+        17.8849995136261,
+        17.872999608516693,
+        17.966000735759735,
+        17.969000339508057
+      ],
+      "host_latency_us": 231.35340306907892,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_01",
+      "shape": [
+        32,
+        1024,
+        1024
+      ],
+      "split": "main",
+      "group": "B2",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.03125,
+      "max_rel_error": 0.000936329597607255,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.03125,
+          "max_rel_error": 0.000936329597607255
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.005444675916805863,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 17.291000485420227,
+      "device_latency_samples_us": [
+        24.108999967575073,
+        17.291000485420227,
+        17.328999936580658,
+        17.252999544143677,
+        17.264999449253082
+      ],
+      "host_latency_us": 81.54060924425721,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_01",
+      "shape": [
+        32,
+        1024,
+        1024
+      ],
+      "split": "main",
+      "group": "B3",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.03125,
+      "max_rel_error": 0.000936329597607255,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.03125,
+          "max_rel_error": 0.000936329597607255
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0045920879347249866,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 17.369000613689423,
+      "device_latency_samples_us": [
+        75.30199885368347,
+        17.441999912261963,
+        17.350000143051147,
+        17.369000613689423,
+        17.35900044441223
+      ],
+      "host_latency_us": 80.39870299398899,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_02",
+      "shape": [
+        128,
+        1024,
+        4096
+      ],
+      "split": "main",
+      "group": "B0",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.125,
+      "max_rel_error": 0.11234568059444427,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.125,
+          "max_rel_error": 0.11234568059444427
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.001525206957012415,
+      "error_type": null,
+      "launch_count": null,
+      "workspace_bytes": 19402752,
+      "device_latency_us": 52.473002672195435,
+      "device_latency_samples_us": [
+        52.47899889945984,
+        52.49699950218201,
+        52.473002672195435,
+        52.448999881744385,
+        52.39199995994568
+      ],
+      "host_latency_us": 83.01070192828774,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_02",
+      "shape": [
+        128,
+        1024,
+        4096
+      ],
+      "split": "main",
+      "group": "B1",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.125,
+      "max_rel_error": 0.03950617462396622,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.125,
+          "max_rel_error": 0.03950617462396622
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0032156589441001415,
+      "error_type": null,
+      "launch_count": 4,
+      "workspace_bytes": 1572864,
+      "device_latency_us": 39.84000086784363,
+      "device_latency_samples_us": [
+        39.768001437187195,
+        39.92199897766113,
+        39.8279994726181,
+        39.84000086784363,
+        39.96100127696991
+      ],
+      "host_latency_us": 253.27180046588182,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_02",
+      "shape": [
+        128,
+        1024,
+        4096
+      ],
+      "split": "main",
+      "group": "B2",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.125,
+      "max_rel_error": 0.03950617462396622,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.125,
+          "max_rel_error": 0.03950617462396622
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0017285399371758103,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 34.10300016403198,
+      "device_latency_samples_us": [
+        34.112000465393066,
+        35.05899906158447,
+        33.97800028324127,
+        34.03800129890442,
+        34.10300016403198
+      ],
+      "host_latency_us": 92.32340380549431,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_02",
+      "shape": [
+        128,
+        1024,
+        4096
+      ],
+      "split": "main",
+      "group": "B3",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.125,
+      "max_rel_error": 0.03950617462396622,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.125,
+          "max_rel_error": 0.03950617462396622
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0015704449033364654,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 34.196001291275024,
+      "device_latency_samples_us": [
+        34.196001291275024,
+        34.025999903678894,
+        34.12199914455414,
+        34.74000096321106,
+        34.898000955581665
+      ],
+      "host_latency_us": 88.02650263532996,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_03",
+      "shape": [
+        256,
+        4096,
+        1024
+      ],
+      "split": "main",
+      "group": "B0",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0625,
+      "max_rel_error": 0.09185303747653961,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0625,
+          "max_rel_error": 0.09185303747653961
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0033558820141479373,
+      "error_type": null,
+      "launch_count": null,
+      "workspace_bytes": 22036480,
+      "device_latency_us": 86.76199913024902,
+      "device_latency_samples_us": [
+        100.26400089263916,
+        86.55099868774414,
+        86.76199913024902,
+        86.6349995136261,
+        87.28200197219849
+      ],
+      "host_latency_us": 95.54020361974835,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_03",
+      "shape": [
+        256,
+        4096,
+        1024
+      ],
+      "split": "main",
+      "group": "B1",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0625,
+      "max_rel_error": 0.057507988065481186,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0625,
+          "max_rel_error": 0.057507988065481186
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.012516674003563821,
+      "error_type": null,
+      "launch_count": 4,
+      "workspace_bytes": 12582912,
+      "device_latency_us": 62.20499873161316,
+      "device_latency_samples_us": [
+        68.50900053977966,
+        61.80599927902222,
+        62.20499873161316,
+        61.62300109863281,
+        62.30499744415283
+      ],
+      "host_latency_us": 232.3233988136053,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_03",
+      "shape": [
+        256,
+        4096,
+        1024
+      ],
+      "split": "main",
+      "group": "B2",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0625,
+      "max_rel_error": 0.057507988065481186,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0625,
+          "max_rel_error": 0.057507988065481186
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.006518114125356078,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 42.78700053691864,
+      "device_latency_samples_us": [
+        49.18299913406372,
+        42.24500060081482,
+        42.78700053691864,
+        42.135998606681824,
+        42.91499853134155
+      ],
+      "host_latency_us": 89.83239531517029,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_03",
+      "shape": [
+        256,
+        4096,
+        1024
+      ],
+      "split": "main",
+      "group": "B3",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0625,
+      "max_rel_error": 0.057507988065481186,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0625,
+          "max_rel_error": 0.057507988065481186
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.002017191145569086,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 43.10599863529205,
+      "device_latency_samples_us": [
+        49.14700090885162,
+        42.583999037742615,
+        43.16200017929077,
+        42.62399971485138,
+        43.10599863529205
+      ],
+      "host_latency_us": 85.17160313203931,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_04",
+      "shape": [
+        1024,
+        1024,
+        1024
+      ],
+      "split": "main",
+      "group": "B0",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0625,
+      "max_rel_error": 0.23000000417232513,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0625,
+          "max_rel_error": 0.23000000417232513
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0021292190067470074,
+      "error_type": null,
+      "launch_count": null,
+      "workspace_bytes": 12587008,
+      "device_latency_us": 71.89800143241882,
+      "device_latency_samples_us": [
+        73.31100106239319,
+        71.94799780845642,
+        71.697998046875,
+        71.84699773788452,
+        71.89800143241882
+      ],
+      "host_latency_us": 81.57859556376934,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_04",
+      "shape": [
+        1024,
+        1024,
+        1024
+      ],
+      "split": "main",
+      "group": "B1",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0625,
+      "max_rel_error": 0.14000000059604645,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0625,
+          "max_rel_error": 0.14000000059604645
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0032615071395412087,
+      "error_type": null,
+      "launch_count": 4,
+      "workspace_bytes": 12582912,
+      "device_latency_us": 78.80899906158447,
+      "device_latency_samples_us": [
+        78.69700193405151,
+        78.80600094795227,
+        78.90700101852417,
+        78.80899906158447,
+        79.30600047111511
+      ],
+      "host_latency_us": 224.0436035208404,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_04",
+      "shape": [
+        1024,
+        1024,
+        1024
+      ],
+      "split": "main",
+      "group": "B2",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0625,
+      "max_rel_error": 0.14000000059604645,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0625,
+          "max_rel_error": 0.14000000059604645
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0023142138961702585,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 32.853999733924866,
+      "device_latency_samples_us": [
+        32.8029990196228,
+        32.930999994277954,
+        32.958000898361206,
+        32.642000913619995,
+        32.853999733924866
+      ],
+      "host_latency_us": 83.73060263693333,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_04",
+      "shape": [
+        1024,
+        1024,
+        1024
+      ],
+      "split": "main",
+      "group": "B3",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0625,
+      "max_rel_error": 0.14000000059604645,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0625,
+          "max_rel_error": 0.14000000059604645
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.003106973017565906,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 33.04600119590759,
+      "device_latency_samples_us": [
+        32.81500041484833,
+        33.04600119590759,
+        33.070001006126404,
+        32.85300135612488,
+        33.076998591423035
+      ],
+      "host_latency_us": 81.21570572257042,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_05",
+      "shape": [
+        1024,
+        4096,
+        4096
+      ],
+      "split": "main",
+      "group": "B0",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.125,
+      "max_rel_error": 0.6951219439506531,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.125,
+          "max_rel_error": 0.6951219439506531
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0035892471205443144,
+      "error_type": null,
+      "launch_count": null,
+      "workspace_bytes": 100679680,
+      "device_latency_us": 526.9760131835938,
+      "device_latency_samples_us": [
+        541.963005065918,
+        527.7090072631836,
+        523.7370014190674,
+        526.9760131835938,
+        525.4990100860596
+      ],
+      "host_latency_us": 542.3794966191053,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_05",
+      "shape": [
+        1024,
+        4096,
+        4096
+      ],
+      "split": "main",
+      "group": "B1",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.125,
+      "max_rel_error": 1.2653061151504517,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.125,
+          "max_rel_error": 1.2653061151504517
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0034515311708673835,
+      "error_type": null,
+      "launch_count": 4,
+      "workspace_bytes": 50331648,
+      "device_latency_us": 385.4979991912842,
+      "device_latency_samples_us": [
+        390.1700019836426,
+        390.3599977493286,
+        385.4979991912842,
+        383.23700428009033,
+        384.8249912261963
+      ],
+      "host_latency_us": 404.6415095217526,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_05",
+      "shape": [
+        1024,
+        4096,
+        4096
+      ],
+      "split": "main",
+      "group": "B2",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.125,
+      "max_rel_error": 1.2653061151504517,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.125,
+          "max_rel_error": 1.2653061151504517
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.003666123142465949,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 311.78600788116455,
+      "device_latency_samples_us": [
+        319.3229913711548,
+        311.78600788116455,
+        310.6250047683716,
+        312.034010887146,
+        309.6829891204834
+      ],
+      "host_latency_us": 328.21769127622247,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_05",
+      "shape": [
+        1024,
+        4096,
+        4096
+      ],
+      "split": "main",
+      "group": "B3",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.125,
+      "max_rel_error": 1.2653061151504517,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.125,
+          "max_rel_error": 1.2653061151504517
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0027816599467769265,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 310.59300899505615,
+      "device_latency_samples_us": [
+        318.03200244903564,
+        313.1659984588623,
+        310.5020046234131,
+        309.0790033340454,
+        310.59300899505615
+      ],
+      "host_latency_us": 324.5286992751062,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_06",
+      "shape": [
+        65,
+        1000,
+        257
+      ],
+      "split": "main",
+      "group": "B0",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.03125,
+      "max_rel_error": 0.0027681661304086447,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.03125,
+          "max_rel_error": 0.0027681661304086447
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.003826810047030449,
+      "error_type": null,
+      "launch_count": null,
+      "workspace_bytes": 1358820,
+      "device_latency_us": 31.90700113773346,
+      "device_latency_samples_us": [
+        32.6310008764267,
+        31.89600110054016,
+        31.984999775886536,
+        31.90700113773346,
+        31.839999556541443
+      ],
+      "host_latency_us": 97.1051980741322,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_06",
+      "shape": [
+        65,
+        1000,
+        257
+      ],
+      "split": "main",
+      "group": "B1",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.03125,
+      "max_rel_error": 0.0015923567116260529,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.03125,
+          "max_rel_error": 0.0015923567116260529
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.028431740240193903,
+      "error_type": null,
+      "launch_count": 4,
+      "workspace_bytes": 780000,
+      "device_latency_us": 24.163000285625458,
+      "device_latency_samples_us": [
+        24.44700002670288,
+        24.567000567913055,
+        24.104000627994537,
+        24.09600019454956,
+        24.163000285625458
+      ],
+      "host_latency_us": 268.60139332711697,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_06",
+      "shape": [
+        65,
+        1000,
+        257
+      ],
+      "split": "main",
+      "group": "B2",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.03125,
+      "max_rel_error": 0.0015923567116260529,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.03125,
+          "max_rel_error": 0.0015923567116260529
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.005582200945354998,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 14.158999919891357,
+      "device_latency_samples_us": [
+        14.16500061750412,
+        14.08499926328659,
+        14.110000431537628,
+        14.21000063419342,
+        14.158999919891357
+      ],
+      "host_latency_us": 100.22619972005486,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "gemm_06",
+      "shape": [
+        65,
+        1000,
+        257
+      ],
+      "split": "main",
+      "group": "B3",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.03125,
+      "max_rel_error": 0.0015923567116260529,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.03125,
+          "max_rel_error": 0.0015923567116260529
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.03826681792270392,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 14.223000407218933,
+      "device_latency_samples_us": [
+        14.166000485420227,
+        14.268000423908234,
+        14.223000407218933,
+        14.189000427722931,
+        14.268000423908234
+      ],
+      "host_latency_us": 96.52930311858654,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "hold_01",
+      "shape": [
+        17,
+        768,
+        1024
+      ],
+      "split": "holdout",
+      "group": "B0",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.015625,
+      "max_rel_error": 0.013212795369327068,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.015625,
+          "max_rel_error": 0.013212795369327068
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0014136199606582522,
+      "error_type": null,
+      "launch_count": null,
+      "workspace_bytes": 3270656,
+      "device_latency_us": 21.03399932384491,
+      "device_latency_samples_us": [
+        34.35699939727783,
+        20.87000012397766,
+        21.03399932384491,
+        21.251000463962555,
+        20.999999344348907
+      ],
+      "host_latency_us": 100.89910356327891,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "hold_01",
+      "shape": [
+        17,
+        768,
+        1024
+      ],
+      "split": "holdout",
+      "group": "B1",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.015625,
+      "max_rel_error": 0.009735744446516037,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.015625,
+          "max_rel_error": 0.009735744446516037
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.00591795111540705,
+      "error_type": null,
+      "launch_count": 4,
+      "workspace_bytes": 156672,
+      "device_latency_us": 17.07800030708313,
+      "device_latency_samples_us": [
+        23.582999408245087,
+        16.777999699115753,
+        16.77500009536743,
+        17.11300015449524,
+        17.07800030708313
+      ],
+      "host_latency_us": 281.38000052422285,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "hold_01",
+      "shape": [
+        17,
+        768,
+        1024
+      ],
+      "split": "holdout",
+      "group": "B2",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.015625,
+      "max_rel_error": 0.009735744446516037,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.015625,
+          "max_rel_error": 0.009735744446516037
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0036055579548701644,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 17.48500019311905,
+      "device_latency_samples_us": [
+        25.240999460220337,
+        17.156000435352325,
+        17.292000353336334,
+        17.490999400615692,
+        17.48500019311905
+      ],
+      "host_latency_us": 96.43930243328214,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "hold_01",
+      "shape": [
+        17,
+        768,
+        1024
+      ],
+      "split": "holdout",
+      "group": "B3",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.015625,
+      "max_rel_error": 0.009735744446516037,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.015625,
+          "max_rel_error": 0.009735744446516037
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.003346306155435741,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 17.39400029182434,
+      "device_latency_samples_us": [
+        23.419000208377838,
+        17.128999531269073,
+        17.017999291419983,
+        17.39400029182434,
+        17.43600070476532
+      ],
+      "host_latency_us": 88.95449573174119,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "hold_02",
+      "shape": [
+        384,
+        2048,
+        1536
+      ],
+      "split": "holdout",
+      "group": "B0",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0625,
+      "max_rel_error": 0.1640625,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0625,
+          "max_rel_error": 0.1640625
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0017273699631914496,
+      "error_type": null,
+      "launch_count": null,
+      "workspace_bytes": 18096128,
+      "device_latency_us": 77.17000246047974,
+      "device_latency_samples_us": [
+        78.15999984741211,
+        77.17000246047974,
+        76.99400186538696,
+        77.02999711036682,
+        77.20299959182739
+      ],
+      "host_latency_us": 96.8281994573772,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "hold_02",
+      "shape": [
+        384,
+        2048,
+        1536
+      ],
+      "split": "holdout",
+      "group": "B1",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0625,
+      "max_rel_error": 0.06640625,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0625,
+          "max_rel_error": 0.06640625
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.007071467814967036,
+      "error_type": null,
+      "launch_count": 4,
+      "workspace_bytes": 9437184,
+      "device_latency_us": 59.00200009346008,
+      "device_latency_samples_us": [
+        59.0719997882843,
+        59.165000915527344,
+        58.80399942398071,
+        58.934998512268066,
+        59.00200009346008
+      ],
+      "host_latency_us": 258.9195966720581,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "hold_02",
+      "shape": [
+        384,
+        2048,
+        1536
+      ],
+      "split": "holdout",
+      "group": "B2",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0625,
+      "max_rel_error": 0.06640625,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0625,
+          "max_rel_error": 0.06640625
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.004457022994756699,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 37.30100095272064,
+      "device_latency_samples_us": [
+        37.12199926376343,
+        37.34399974346161,
+        37.490999698638916,
+        37.30100095272064,
+        37.220001220703125
+      ],
+      "host_latency_us": 97.64019632712007,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "hold_02",
+      "shape": [
+        384,
+        2048,
+        1536
+      ],
+      "split": "holdout",
+      "group": "B3",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.0625,
+      "max_rel_error": 0.06640625,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.0625,
+          "max_rel_error": 0.06640625
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.004492209991440177,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 37.39599883556366,
+      "device_latency_samples_us": [
+        37.39599883556366,
+        37.13900148868561,
+        37.47600018978119,
+        37.22299933433533,
+        37.55199909210205
+      ],
+      "host_latency_us": 92.3032988794148,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "hold_03",
+      "shape": [
+        129,
+        1025,
+        513
+      ],
+      "split": "holdout",
+      "group": "B0",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.03125,
+      "max_rel_error": 0.17307692766189575,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.03125,
+          "max_rel_error": 0.17307692766189575
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0030279739294201136,
+      "error_type": null,
+      "launch_count": null,
+      "workspace_bytes": 2901008,
+      "device_latency_us": 44.65000033378601,
+      "device_latency_samples_us": [
+        58.04799795150757,
+        44.84100043773651,
+        44.65000033378601,
+        44.6289986371994,
+        44.523000717163086
+      ],
+      "host_latency_us": 93.27230509370565,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "hold_03",
+      "shape": [
+        129,
+        1025,
+        513
+      ],
+      "split": "holdout",
+      "group": "B1",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.015625,
+      "max_rel_error": 0.26442307233810425,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.015625,
+          "max_rel_error": 0.26442307233810425
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.013162664836272597,
+      "error_type": null,
+      "launch_count": 4,
+      "workspace_bytes": 1586700,
+      "device_latency_us": 30.2729994058609,
+      "device_latency_samples_us": [
+        38.743001222610474,
+        30.454999208450317,
+        30.2729994058609,
+        30.118998885154724,
+        30.18999993801117
+      ],
+      "host_latency_us": 266.50140061974525,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "hold_03",
+      "shape": [
+        129,
+        1025,
+        513
+      ],
+      "split": "holdout",
+      "group": "B2",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.015625,
+      "max_rel_error": 0.26442307233810425,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.015625,
+          "max_rel_error": 0.26442307233810425
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.0028527179965749383,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 21.02700024843216,
+      "device_latency_samples_us": [
+        27.559000253677368,
+        21.21800035238266,
+        20.97499966621399,
+        21.02700024843216,
+        20.99599987268448
+      ],
+      "host_latency_us": 97.21419773995876,
+      "profile_path": null
+    },
+    {
+      "experiment_id": "l1_gemm_relu_20261130",
+      "task_id": "gemm_bias_relu",
+      "case_id": "hold_03",
+      "shape": [
+        129,
+        1025,
+        513
+      ],
+      "split": "holdout",
+      "group": "B3",
+      "correctness_ok": true,
+      "correctness_case_count": 4,
+      "max_abs_error": 0.015625,
+      "max_rel_error": 0.26442307233810425,
+      "cases": [
+        {
+          "kind": "random",
+          "passed": true,
+          "max_abs_error": 0.015625,
+          "max_rel_error": 0.26442307233810425
+        },
+        {
+          "kind": "zeros",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "relu_cutoff",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        },
+        {
+          "kind": "bias_only",
+          "passed": true,
+          "max_abs_error": 0.0,
+          "max_rel_error": 0.0
+        }
+      ],
+      "verification_time_s": 0.002672912902198732,
+      "error_type": null,
+      "launch_count": 1,
+      "workspace_bytes": 0,
+      "device_latency_us": 21.028999984264374,
+      "device_latency_samples_us": [
+        27.322998642921448,
+        21.028999984264374,
+        20.95700055360794,
+        21.06900066137314,
+        20.71000039577484
+      ],
+      "host_latency_us": 93.17640215158463,
+      "profile_path": null
+    }
+  ],
+  "replacements": [
+    {
+      "replaced_role": "activation",
+      "from_stage": "relu",
+      "to_stage": "relu_where",
+      "other_hashes_unchanged": true,
+      "correctness_ok": true,
+      "cases": [
+        {
+          "case_id": "gemm_02",
+          "passed": true,
+          "max_abs_error": 0.125,
+          "max_rel_error": 0.03950617462396622
+        },
+        {
+          "case_id": "gemm_06",
+          "passed": true,
+          "max_abs_error": 0.03125,
+          "max_rel_error": 0.0015923567116260529
+        }
+      ],
+      "artifact": {
+        "group": "B3",
+        "code_path": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/ascend-interaction-20261203T022057Z-jhdKkh/l1/results/generated/gemm_b3_relu_where.py",
+        "code_hash": "c74167af04cb28a0003367970e0e8e3b1075350a3bebf84d53b18ca42c76fee4",
+        "plan_hash": "dfcb8e417ca83ee05acb13f4832c67a824743079d3a0335fd5bbc8f7c8fa992c",
+        "stage_versions": {
+          "gemm_dot": "v1",
+          "bias": "v1",
+          "relu_where": "v1",
+          "cast_store": "v1"
+        },
+        "stage_hashes": {
+          "gemm_dot": "5f176b9e8b2e5c4064fd1007cc9f61956067bb87f0f229bf0eecb01ea5a5b22e",
+          "bias": "d2439e2d8577f3d500a2f0ae06edb24e48adea168edd5ae896dcc96a1de84c8b",
+          "relu_where": "ed43c6c4e6a968d7d0d640300e65a836bb57ae0ecfdd0b5ebe35c2880814be00",
+          "cast_store": "0cd3e029f98e16f74bbf7f59fa21a3f1cb581a53d4cbb99fa0fe50a6f725ea6f"
+        },
+        "compile_options": {
+          "BLOCK_M": 128,
+          "BLOCK_N": 128,
+          "BLOCK_K": 64,
+          "backend": "triton-ascend",
+          "linkage": "source_whole_compile"
+        }
+      }
+    },
+    {
+      "replaced_role": "bias",
+      "from_stage": "bias",
+      "to_stage": "bias_commuted",
+      "other_hashes_unchanged": true,
+      "correctness_ok": true,
+      "cases": [
+        {
+          "case_id": "gemm_02",
+          "passed": true,
+          "max_abs_error": 0.125,
+          "max_rel_error": 0.03950617462396622
+        },
+        {
+          "case_id": "gemm_06",
+          "passed": true,
+          "max_abs_error": 0.03125,
+          "max_rel_error": 0.0015923567116260529
+        }
+      ],
+      "artifact": {
+        "group": "B3",
+        "code_path": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/ascend-interaction-20261203T022057Z-jhdKkh/l1/results/generated/gemm_b3_bias_commuted.py",
+        "code_hash": "943e8a78f6faca3c50e1b9a047d5a9208dc2e66282f1cee4720999d82c1c2045",
+        "plan_hash": "c1d23f03d6869d8393a338e8456e3ee92adf2fa0a09fed4945cf3a81e135c3ea",
+        "stage_versions": {
+          "gemm_dot": "v1",
+          "bias_commuted": "v1",
+          "relu": "v1",
+          "cast_store": "v1"
+        },
+        "stage_hashes": {
+          "gemm_dot": "5f176b9e8b2e5c4064fd1007cc9f61956067bb87f0f229bf0eecb01ea5a5b22e",
+          "bias_commuted": "5ef382c599c07302e6db7213d6e24f488a8599c58d065aee5e24962e5e5c9918",
+          "relu": "6b9a84d9c4e815950de6af2a0c537dd02a0327cdfc555e9ccc601911e3574454",
+          "cast_store": "0cd3e029f98e16f74bbf7f59fa21a3f1cb581a53d4cbb99fa0fe50a6f725ea6f"
+        },
+        "compile_options": {
+          "BLOCK_M": 128,
+          "BLOCK_N": 128,
+          "BLOCK_K": 64,
+          "backend": "triton-ascend",
+          "linkage": "source_whole_compile"
+        }
+      }
+    }
+  ],
+  "silu": {
+    "ok": true,
+    "cases": [
+      {
+        "case_id": "gemm_01",
+        "passed": true,
+        "max_abs_error": 0.03125,
+        "max_rel_error": 0.005769230891019106
+      },
+      {
+        "case_id": "gemm_06",
+        "passed": true,
+        "max_abs_error": 0.03125,
+        "max_rel_error": 0.059604644775390625
+      }
+    ],
+    "artifact": {
+      "group": "B3",
+      "code_path": "/SharePath/lientong/codes/uni_agent_br_dsl_demo/ascend-interaction-20261203T022057Z-jhdKkh/l1/results/generated/gemm_b3_silu.py",
+      "code_hash": "3ded7c415aef089e79599b937d1cb65cd08f4df34adcac0642db2d60c342ffe0",
+      "plan_hash": "6f05d73de85d0bb36c68e23c13ac283c7f1e3cf0157c775dbfa9f4ac3c910965",
+      "stage_versions": {
+        "gemm_dot": "v1",
+        "bias": "v1",
+        "silu": "v1",
+        "cast_store": "v1"
+      },
+      "stage_hashes": {
+        "gemm_dot": "5f176b9e8b2e5c4064fd1007cc9f61956067bb87f0f229bf0eecb01ea5a5b22e",
+        "bias": "d2439e2d8577f3d500a2f0ae06edb24e48adea168edd5ae896dcc96a1de84c8b",
+        "silu": "7cc541d7b11e5dd6297c47f3020129978d9f1185cb5077083e019c67e16d543f",
+        "cast_store": "0cd3e029f98e16f74bbf7f59fa21a3f1cb581a53d4cbb99fa0fe50a6f725ea6f"
+      },
+      "compile_options": {
+        "BLOCK_M": 128,
+        "BLOCK_N": 128,
+        "BLOCK_K": 64,
+        "backend": "triton-ascend",
+        "linkage": "source_whole_compile"
+      }
+    },
+    "summary": "Same GEMM and bias stages, activation replaced by SiLU, correct=True on 2 shapes."
+  },
+  "notes": {
+    "linkage": "L1 source composition. B2 and B3 share the 128x128x64 tile. B1's vector stages use 1024-wide row chunks because a standalone 128x128 FP32 tile overflowed UB.",
+    "b0_graph": null,
+    "profile": "No profiler capture. Device time is NPU graph replay.",
+    "holdout": "Holdout shapes were not used to choose the tile or the tolerance."
+  }
+}

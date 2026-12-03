@@ -1,0 +1,15 @@
+{
+  "target_id": "residual_rmsnorm",
+  "dtype_in": "fp16",
+  "output_dtype": "fp16",
+  "accumulator_dtype": "fp32",
+  "layout": "row_major_contiguous",
+  "eps": 1e-06,
+  "outputs": [
+    "y"
+  ],
+  "tile": {
+    "BLOCK_N": 1024
+  },
+  "reduction_axis": -1
+}

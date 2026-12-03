@@ -1,0 +1,18 @@
+{
+  "ab_effects_computed": false,
+  "computed_from": "aa_only",
+  "families": {
+    "G": {
+      "delta": 0.05861831789122836,
+      "n": 216,
+      "noise_scale": 0.05861831789122836
+    },
+    "R": {
+      "delta": 0.2587770059064471,
+      "n": 288,
+      "noise_scale": 0.2587770059064471
+    }
+  },
+  "session": "replication",
+  "timestamp": "2026-12-03T03:06:31Z"
+}

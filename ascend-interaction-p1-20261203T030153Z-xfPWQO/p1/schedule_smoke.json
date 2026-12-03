@@ -1,0 +1,1931 @@
+{
+  "blocks": [
+    {
+      "block_id": 0,
+      "cycle_id": 0,
+      "order": [
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_g",
+      "type": "block"
+    },
+    {
+      "block_id": 1,
+      "cycle_id": 0,
+      "order": [
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_g",
+      "type": "block"
+    },
+    {
+      "block_id": 2,
+      "cycle_id": 0,
+      "order": [
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_g",
+      "type": "block"
+    },
+    {
+      "block_id": 3,
+      "cycle_id": 0,
+      "order": [
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_g",
+      "type": "block"
+    },
+    {
+      "block_id": 4,
+      "cycle_id": 1,
+      "order": [
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_g",
+      "type": "block"
+    },
+    {
+      "block_id": 5,
+      "cycle_id": 1,
+      "order": [
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_g",
+      "type": "block"
+    },
+    {
+      "block_id": 6,
+      "cycle_id": 1,
+      "order": [
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_g",
+      "type": "block"
+    },
+    {
+      "block_id": 7,
+      "cycle_id": 1,
+      "order": [
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_g",
+      "type": "block"
+    },
+    {
+      "block_id": 8,
+      "cycle_id": 2,
+      "order": [
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_g",
+      "type": "block"
+    },
+    {
+      "block_id": 9,
+      "cycle_id": 2,
+      "order": [
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_g",
+      "type": "block"
+    },
+    {
+      "block_id": 10,
+      "cycle_id": 2,
+      "order": [
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_g",
+      "type": "block"
+    },
+    {
+      "block_id": 11,
+      "cycle_id": 2,
+      "order": [
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_g",
+      "type": "block"
+    },
+    {
+      "block_id": 0,
+      "cycle_id": 0,
+      "order": [
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_r",
+      "type": "block"
+    },
+    {
+      "block_id": 1,
+      "cycle_id": 0,
+      "order": [
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_r",
+      "type": "block"
+    },
+    {
+      "block_id": 2,
+      "cycle_id": 0,
+      "order": [
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_r",
+      "type": "block"
+    },
+    {
+      "block_id": 3,
+      "cycle_id": 0,
+      "order": [
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_r",
+      "type": "block"
+    },
+    {
+      "block_id": 4,
+      "cycle_id": 1,
+      "order": [
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_r",
+      "type": "block"
+    },
+    {
+      "block_id": 5,
+      "cycle_id": 1,
+      "order": [
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_r",
+      "type": "block"
+    },
+    {
+      "block_id": 6,
+      "cycle_id": 1,
+      "order": [
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_r",
+      "type": "block"
+    },
+    {
+      "block_id": 7,
+      "cycle_id": 1,
+      "order": [
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_r",
+      "type": "block"
+    },
+    {
+      "block_id": 8,
+      "cycle_id": 2,
+      "order": [
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_r",
+      "type": "block"
+    },
+    {
+      "block_id": 9,
+      "cycle_id": 2,
+      "order": [
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_r",
+      "type": "block"
+    },
+    {
+      "block_id": 10,
+      "cycle_id": 2,
+      "order": [
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_r",
+      "type": "block"
+    },
+    {
+      "block_id": 11,
+      "cycle_id": 2,
+      "order": [
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c0e0",
+          "label": "c0e0",
+          "position": 0,
+          "rank": 0
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g1",
+          "label": "aa-c0-g1",
+          "position": 1,
+          "rank": 0
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c1e1",
+          "label": "c1e1",
+          "position": 2,
+          "rank": 1
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g0",
+          "label": "aa-c1-g0",
+          "position": 3,
+          "rank": 1
+        },
+        {
+          "c": 0,
+          "control_kind": "ab",
+          "e": 1,
+          "graph_id": "c0e1",
+          "label": "c0e1",
+          "position": 4,
+          "rank": 2
+        },
+        {
+          "c": 0,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c0-g0",
+          "label": "aa-c0-g0",
+          "position": 5,
+          "rank": 2
+        },
+        {
+          "c": 1,
+          "control_kind": "ab",
+          "e": 0,
+          "graph_id": "c1e0",
+          "label": "c1e0",
+          "position": 6,
+          "rank": 3
+        },
+        {
+          "c": 1,
+          "control_kind": "aa",
+          "e": 0,
+          "graph_id": "aa-c1-g1",
+          "label": "aa-c1-g1",
+          "position": 7,
+          "rank": 3
+        }
+      ],
+      "quartet_id": "smoke_r",
+      "type": "block"
+    }
+  ],
+  "manifest_hash": "171a303cd37a2de63a12ee00d6c092356df411664339b68a917ac248b4904cd6",
+  "order_seed": 1700,
+  "quartet_order": [
+    "smoke_g",
+    "smoke_r"
+  ],
+  "session": "smoke"
+}
