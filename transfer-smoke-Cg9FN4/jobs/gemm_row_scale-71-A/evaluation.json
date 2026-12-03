@@ -1,64 +1,33 @@
 {
+  "task_id": "transfer-smoke-gemm_row_scale-71-A",
   "status": "completed",
   "compiled": true,
   "correctness": true,
   "decoy_kernel": false,
-  "speedup": 2.2049109836768075,
-  "reference_runtime": 0.022898000478744508,
-  "kernel_runtime": 0.010384999960660935,
-  "error_message": null,
+  "reference_runtime": 0.0212,
+  "kernel_runtime": 0.0068,
+  "speedup": 3.1176470588235294,
   "metadata": {
-    "latency_unit_runtime_fields": "milliseconds",
-    "device_time_unit": "microseconds",
-    "gate_atol": 0.25,
-    "gate_rtol": 0.05,
-    "gate_name": "gemm_row_scale",
-    "task_id": "gemm_row_scale",
-    "evaluator": "local-kernelgym-compatible",
-    "case_summary": {
-      "total_cases": 5,
-      "passed_cases": 5,
-      "failed_cases": 0
+    "device": "npu:5",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_perf_trials": 100,
+    "hardware": "Ascend910_9382",
+    "kernels": {
+      "aten::empty": 0.0,
+      "empty_tensor": 0.0,
+      "gemm_scale_kernel": 6.84486125
     },
-    "cases": [
-      {
-        "seed": 11,
-        "passed": true,
-        "max_abs_error": 0.0625,
-        "finite": true
-      },
-      {
-        "seed": 29,
-        "passed": true,
-        "max_abs_error": 0.0625,
-        "finite": true
-      },
-      {
-        "seed": 47,
-        "passed": true,
-        "max_abs_error": 0.0625,
-        "finite": true
-      },
-      {
-        "seed": 71,
-        "passed": true,
-        "max_abs_error": 0.03125,
-        "finite": true
-      },
-      {
-        "seed": 83,
-        "passed": true,
-        "max_abs_error": 0.0625,
-        "finite": true
-      }
-    ],
-    "max_abs_error": 0.0625,
-    "reference_device_us": 22.898000478744507,
-    "kernel_device_us": 10.384999960660934,
-    "timing": {
-      "reference": "npu_graph captures=20 replays=5 median_us",
-      "kernel": "npu_graph captures=20 replays=5 median_us",
-      "baseline": "pytorch_eager_npu"
-    }
-  }
+    "peak_memory": 3.0,
+    "correctness_trials": "(1 / 1)",
+    "peak_memory_mb": 1.44,
+    "num_correct_trials": 5,
+    "reference_task_id": "transfer-smoke-gemm_row_scale-71-A_ref",
+    "kernel_task_id": "transfer-smoke-gemm_row_scale-71-A_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
 }

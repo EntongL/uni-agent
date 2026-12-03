@@ -1,57 +1,26 @@
 {
+  "task_id": "transfer-smoke-gemm_row_scale-71-Z",
   "status": "completed",
   "compiled": true,
   "correctness": false,
   "decoy_kernel": false,
-  "speedup": null,
-  "reference_runtime": null,
-  "kernel_runtime": null,
-  "error_message": null,
+  "reference_runtime": -1.0,
+  "kernel_runtime": -1.0,
+  "speedup": 0.0,
   "metadata": {
-    "latency_unit_runtime_fields": "milliseconds",
-    "device_time_unit": "microseconds",
-    "gate_atol": 0.25,
-    "gate_rtol": 0.05,
-    "gate_name": "gemm_row_scale",
-    "task_id": "gemm_row_scale",
-    "evaluator": "local-kernelgym-compatible",
-    "case_summary": {
-      "total_cases": 5,
-      "passed_cases": 0,
-      "failed_cases": 5
-    },
-    "cases": [
-      {
-        "seed": 11,
-        "passed": false,
-        "max_abs_error": 227.875,
-        "finite": true
-      },
-      {
-        "seed": 29,
-        "passed": false,
-        "max_abs_error": 202.22216796875,
-        "finite": true
-      },
-      {
-        "seed": 47,
-        "passed": false,
-        "max_abs_error": 252.021484375,
-        "finite": true
-      },
-      {
-        "seed": 71,
-        "passed": false,
-        "max_abs_error": 199.2763671875,
-        "finite": true
-      },
-      {
-        "seed": 83,
-        "passed": false,
-        "max_abs_error": 157.662109375,
-        "finite": true
-      }
-    ],
-    "max_abs_error": 252.021484375
-  }
+    "hardware": "Ascend910_9382",
+    "device": "npu:5",
+    "runtime_error": "Traceback (most recent call last):\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 455, in run_and_check_correctness_fornpukernel\n    torch.npu.synchronize(device=device)\n  File \"/usr/local/python3.11.15/lib/python3.11/site-packages/torch_npu/npu/utils.py\", line 72, in synchronize\n    return torch_npu._C._npu_synchronize()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: The Inner error is reported as above. The process exits for this inner error, and the current working operator name is _matmul_row_scale_kernel.\nSince the operator is called asynchronously, the stacktrace may be inaccurate. If you want to get the accurate stacktrace, please set the environment variable ASCEND_LAUNCH_BLOCKING=1.\nNote: ASCEND_LAUNCH_BLOCKING=1 will force ops to run in synchronous mode, resulting in performance degradation. Please unset ASCEND_LAUNCH_BLOCKING in time after debugging.\n[ERROR] 2026-12-03-08:34:02 (PID:3995497, Device:5, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 3995497] 2026-12-03-08:34:02.494.290 Invalid_Argument(EE1003): KernelLaunch failed because value 98304 for parameter coreDim is invalid. Expected value: less than or equal to 65535.\n        Solution: 1.Check the input parameter range of the function. 2.Check the function invocation relationship.\n        TraceBack (most recent call last):\n        The argument is invalid.Reason: rtKernelLaunch execution failed.\n\n",
+    "runtime_error_name": "builtins.RuntimeError",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_correct_trials": 5,
+    "num_perf_trials": 100,
+    "kernel_task_id": "transfer-smoke-gemm_row_scale-71-Z_kernel"
+  },
+  "error_message": "Kernel execution failed: Traceback (most recent call last):\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 455, in run_and_check_correctness_fornpukernel\n    torch.npu.synchronize(device=device)\n  File \"/usr/local/python3.11.15/lib/python3.11/site-packages/torch_npu/npu/utils.py\", line 72, in synchronize\n    return torch_npu._C._npu_synchronize()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: The Inner error is reported as above. The process exits for this inner error, and the current working operator name is _matmul_row_scale_kernel.\nSince the operator is called asynchronously, the stacktrace may be inaccurate. If you want to get the accurate stacktrace, please set the environment variable ASCEND_LAUNCH_BLOCKING=1.\nNote: ASCEND_LAUNCH_BLOCKING=1 will force ops to run in synchronous mode, resulting in performance degradation. Please unset ASCEND_LAUNCH_BLOCKING in time after debugging.\n[ERROR] 2026-12-03-08:34:02 (PID:3995497, Device:5, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 3995497] 2026-12-03-08:34:02.494.290 Invalid_Argument(EE1003): KernelLaunch failed because value 98304 for parameter coreDim is invalid. Expected value: less than or equal to 65535.\n        Solution: 1.Check the input parameter range of the function. 2.Check the function invocation relationship.\n        TraceBack (most recent call last):\n        The argument is invalid.Reason: rtKernelLaunch execution failed.\n\n",
+  "error_code": "RUNTIME_ERROR",
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
 }

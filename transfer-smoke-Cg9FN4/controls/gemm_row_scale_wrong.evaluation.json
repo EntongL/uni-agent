@@ -1,57 +1,26 @@
 {
+  "task_id": "transfer-smoke-control-gemm_row_scale-wrong",
   "status": "completed",
   "compiled": true,
   "correctness": false,
   "decoy_kernel": false,
-  "speedup": null,
-  "reference_runtime": null,
-  "kernel_runtime": null,
-  "error_message": null,
+  "reference_runtime": -1.0,
+  "kernel_runtime": -1.0,
+  "speedup": 0.0,
   "metadata": {
-    "latency_unit_runtime_fields": "milliseconds",
-    "device_time_unit": "microseconds",
-    "gate_atol": 0.25,
-    "gate_rtol": 0.05,
-    "gate_name": "gemm_row_scale",
-    "task_id": "gemm_row_scale",
-    "evaluator": "local-kernelgym-compatible",
-    "case_summary": {
-      "total_cases": 5,
-      "passed_cases": 0,
-      "failed_cases": 5
-    },
-    "cases": [
-      {
-        "seed": 11,
-        "passed": false,
-        "max_abs_error": 261.5625,
-        "finite": true
-      },
-      {
-        "seed": 29,
-        "passed": false,
-        "max_abs_error": 225.75,
-        "finite": true
-      },
-      {
-        "seed": 47,
-        "passed": false,
-        "max_abs_error": 317.625,
-        "finite": true
-      },
-      {
-        "seed": 71,
-        "passed": false,
-        "max_abs_error": 264.5625,
-        "finite": true
-      },
-      {
-        "seed": 83,
-        "passed": false,
-        "max_abs_error": 240.6875,
-        "finite": true
-      }
-    ],
-    "max_abs_error": 317.625
-  }
+    "hardware": "Ascend910_9382",
+    "device": "npu:5",
+    "runtime_error": "Traceback (most recent call last):\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 488, in run_and_check_correctness_fornpukernel\n    compare(fw_out, impl_out, limit, data_type)\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 111, in compare\n    _check_accuracy_allclose(fw_finite, impl_finite, data_type)\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 309, in _check_accuracy_allclose\n    raise AssertionError(error_msg)\nAssertionError: Validation failed: output mismatch:\n  dtype=torch.float16\n  numel=98304\n  allclose_ok=False\n  pass_rate=0.010173%\n  failed_close_count=98294/98304\n\nThreshold Configuration:\n  rtol=9.765625000000e-04\n  atol=1.000000000000e-03\n  rel_denom_floor=atol/rtol=1.024000000000e+00  # For relative error in logs only\n\nError Statistics:\n  max_abs_err=2.935625000000e+02\n  mean_abs_err=2.146540260315e+01\n  max_rel_err=1.008498916626e+02  # For logs only\n  mean_rel_err=3.546353340149e+00  # For logs only\n  max_allowed_err=2.071767598391e-01\n  mean_allowed_err=1.365731656551e-02\n\nFirst 10 allclose failure points:\n  Position [0]: golden=2.605468750000e+00, actual=-1.360156250000e+01, abs_err=1.620703125000e+01, allowed=3.544403240085e-03, rel_err=6.220389842987e+00\n  Position [1]: golden=-3.779296875000e+00, actual=1.973437500000e+01, abs_err=2.351367187500e+01, allowed=4.690719768405e-03, rel_err=6.221705436707e+00\n  Position [2]: golden=-1.747070312500e+00, actual=9.117187500000e+00, abs_err=1.086425781250e+01, allowed=2.706123515964e-03, rel_err=6.218557834625e+00\n  Position [3]: golden=3.335937500000e+00, actual=-1.740625000000e+01, abs_err=2.074218750000e+01, allowed=4.257751628757e-03, rel_err=6.217798709869e+00\n  Position [4]: golden=6.730468750000e+00, actual=-3.515625000000e+01, abs_err=4.188671875000e+01, allowed=7.572723552585e-03, rel_err=6.223447322845e+00\n  Position [5]: golden=4.523437500000e+00, actual=-2.362500000000e+01, abs_err=2.814843750000e+01, allowed=5.417419597507e-03, rel_err=6.222797870636e+00\n  Position [6]: golden=3.183593750000e+00, actual=-1.662500000000e+01, abs_err=1.980859375000e+01, allowed=4.108978435397e-03, rel_err=6.222085952759e+00\n  Position [7]: golden=-4.343750000000e+00, actual=2.267187500000e+01, abs_err=2.701562500000e+01, allowed=5.241943523288e-03, rel_err=6.219424247742e+00\n  Position [8]: golden=-3.203125000000e+00, actual=1.673437500000e+01, abs_err=1.993750000000e+01, allowed=4.128051921725e-03, rel_err=6.224390029907e+00\n  Position [9]: golden=-3.357421875000e+00, actual=1.753125000000e+01, abs_err=2.088867187500e+01, allowed=4.278732463717e-03, rel_err=6.221640586853e+00\n\nTop 10 points with maximum relative error (note: for diagnosis only, not used for judgment):\n  Position [39723]: golden=4.220581054688e-02, actual=1.033125000000e+02, abs_err=1.032702941895e+02, allowed=1.041216659360e-03, rel_err=1.008498916626e+02\n  Position [68077]: golden=-6.997070312500e-01, actual=9.287500000000e+01, abs_err=9.357470703125e+01, allowed=1.683307695203e-03, rel_err=9.138154602051e+01\n  Position [67861]: golden=6.625976562500e-01, actual=-8.800000000000e+01, abs_err=8.866259765625e+01, allowed=1.647068071179e-03, rel_err=8.658456420898e+01\n  Position [68175]: golden=6.103515625000e-01, actual=-8.106250000000e+01, abs_err=8.167285156250e+01, allowed=1.596046495251e-03, rel_err=7.975864410400e+01\n  Position [67936]: golden=-5.283203125000e-01, actual=7.012500000000e+01, abs_err=7.065332031250e+01, allowed=1.515937852673e-03, rel_err=6.899738311768e+01\n  Position [67690]: golden=4.997558593750e-01, actual=-6.637500000000e+01, abs_err=6.687475585938e+01, allowed=1.488042878918e-03, rel_err=6.530737304688e+01\n  Position [39589]: golden=-2.722167968750e-02, actual=-6.662500000000e+01, abs_err=6.659777832031e+01, allowed=1.026583719067e-03, rel_err=6.503688812256e+01\n  Position [39876]: golden=-2.702331542969e-02, actual=-6.618750000000e+01, abs_err=6.616047668457e+01, allowed=1.026390003972e-03, rel_err=6.460984039307e+01\n  Position [39742]: golden=-2.685546875000e-02, actual=-6.575000000000e+01, abs_err=6.572314453125e+01, allowed=1.026226091199e-03, rel_err=6.418275451660e+01\n  Position [67746]: golden=4.904785156250e-01, actual=-6.512500000000e+01, abs_err=6.561547851562e+01, allowed=1.478982972912e-03, rel_err=6.407761383057e+01\n\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 490, in run_and_check_correctness_fornpukernel\n    max_diff = torch.max(torch.abs(output - output_new)).item()\n                                   ~~~~~~~^~~~~~~~~~~~\nTypeError: unsupported operand type(s) for -: 'list' and 'list'\n",
+    "runtime_error_name": "builtins.TypeError",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_correct_trials": 5,
+    "num_perf_trials": 100,
+    "kernel_task_id": "transfer-smoke-control-gemm_row_scale-wrong_kernel"
+  },
+  "error_message": "Kernel execution failed: Traceback (most recent call last):\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 488, in run_and_check_correctness_fornpukernel\n    compare(fw_out, impl_out, limit, data_type)\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 111, in compare\n    _check_accuracy_allclose(fw_finite, impl_finite, data_type)\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 309, in _check_accuracy_allclose\n    raise AssertionError(error_msg)\nAssertionError: Validation failed: output mismatch:\n  dtype=torch.float16\n  numel=98304\n  allclose_ok=False\n  pass_rate=0.010173%\n  failed_close_count=98294/98304\n\nThreshold Configuration:\n  rtol=9.765625000000e-04\n  atol=1.000000000000e-03\n  rel_denom_floor=atol/rtol=1.024000000000e+00  # For relative error in logs only\n\nError Statistics:\n  max_abs_err=2.935625000000e+02\n  mean_abs_err=2.146540260315e+01\n  max_rel_err=1.008498916626e+02  # For logs only\n  mean_rel_err=3.546353340149e+00  # For logs only\n  max_allowed_err=2.071767598391e-01\n  mean_allowed_err=1.365731656551e-02\n\nFirst 10 allclose failure points:\n  Position [0]: golden=2.605468750000e+00, actual=-1.360156250000e+01, abs_err=1.620703125000e+01, allowed=3.544403240085e-03, rel_err=6.220389842987e+00\n  Position [1]: golden=-3.779296875000e+00, actual=1.973437500000e+01, abs_err=2.351367187500e+01, allowed=4.690719768405e-03, rel_err=6.221705436707e+00\n  Position [2]: golden=-1.747070312500e+00, actual=9.117187500000e+00, abs_err=1.086425781250e+01, allowed=2.706123515964e-03, rel_err=6.218557834625e+00\n  Position [3]: golden=3.335937500000e+00, actual=-1.740625000000e+01, abs_err=2.074218750000e+01, allowed=4.257751628757e-03, rel_err=6.217798709869e+00\n  Position [4]: golden=6.730468750000e+00, actual=-3.515625000000e+01, abs_err=4.188671875000e+01, allowed=7.572723552585e-03, rel_err=6.223447322845e+00\n  Position [5]: golden=4.523437500000e+00, actual=-2.362500000000e+01, abs_err=2.814843750000e+01, allowed=5.417419597507e-03, rel_err=6.222797870636e+00\n  Position [6]: golden=3.183593750000e+00, actual=-1.662500000000e+01, abs_err=1.980859375000e+01, allowed=4.108978435397e-03, rel_err=6.222085952759e+00\n  Position [7]: golden=-4.343750000000e+00, actual=2.267187500000e+01, abs_err=2.701562500000e+01, allowed=5.241943523288e-03, rel_err=6.219424247742e+00\n  Position [8]: golden=-3.203125000000e+00, actual=1.673437500000e+01, abs_err=1.993750000000e+01, allowed=4.128051921725e-03, rel_err=6.224390029907e+00\n  Position [9]: golden=-3.357421875000e+00, actual=1.753125000000e+01, abs_err=2.088867187500e+01, allowed=4.278732463717e-03, rel_err=6.221640586853e+00\n\nTop 10 points with maximum relative error (note: for diagnosis only, not used for judgment):\n  Position [39723]: golden=4.220581054688e-02, actual=1.033125000000e+02, abs_err=1.032702941895e+02, allowed=1.041216659360e-03, rel_err=1.008498916626e+02\n  Position [68077]: golden=-6.997070312500e-01, actual=9.287500000000e+01, abs_err=9.357470703125e+01, allowed=1.683307695203e-03, rel_err=9.138154602051e+01\n  Position [67861]: golden=6.625976562500e-01, actual=-8.800000000000e+01, abs_err=8.866259765625e+01, allowed=1.647068071179e-03, rel_err=8.658456420898e+01\n  Position [68175]: golden=6.103515625000e-01, actual=-8.106250000000e+01, abs_err=8.167285156250e+01, allowed=1.596046495251e-03, rel_err=7.975864410400e+01\n  Position [67936]: golden=-5.283203125000e-01, actual=7.012500000000e+01, abs_err=7.065332031250e+01, allowed=1.515937852673e-03, rel_err=6.899738311768e+01\n  Position [67690]: golden=4.997558593750e-01, actual=-6.637500000000e+01, abs_err=6.687475585938e+01, allowed=1.488042878918e-03, rel_err=6.530737304688e+01\n  Position [39589]: golden=-2.722167968750e-02, actual=-6.662500000000e+01, abs_err=6.659777832031e+01, allowed=1.026583719067e-03, rel_err=6.503688812256e+01\n  Position [39876]: golden=-2.702331542969e-02, actual=-6.618750000000e+01, abs_err=6.616047668457e+01, allowed=1.026390003972e-03, rel_err=6.460984039307e+01\n  Position [39742]: golden=-2.685546875000e-02, actual=-6.575000000000e+01, abs_err=6.572314453125e+01, allowed=1.026226091199e-03, rel_err=6.418275451660e+01\n  Position [67746]: golden=4.904785156250e-01, actual=-6.512500000000e+01, abs_err=6.561547851562e+01, allowed=1.478982972912e-03, rel_err=6.407761383057e+01\n\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 490, in run_and_check_correctness_fornpukernel\n    max_diff = torch.max(torch.abs(output - output_new)).item()\n                                   ~~~~~~~^~~~~~~~~~~~\nTypeError: unsupported operand type(s) for -: 'list' and 'list'\n",
+  "error_code": "RUNTIME_ERROR",
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
 }
