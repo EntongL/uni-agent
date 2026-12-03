@@ -1,0 +1,13 @@
+{
+  "tokenizer": "http://127.0.0.1:18000/tokenize",
+  "model": "Qwen3.8-27B",
+  "counts": {
+    "row_softmax_m32": {"B": 2938, "C": 2930, "C-hide": 2877},
+    "row_softmax_m1": {"B": 2937, "C": 2929, "C-hide": 2876},
+    "gemm_silu_m128": {"B": 2963, "C": 2955, "C-hide": 2902},
+    "gemm_silu_m32": {"B": 2961, "C": 2953, "C-hide": 2900},
+    "gemm_res_m256": {"B": 2978, "C": 2970, "C-hide": 2917},
+    "gemm_res_m16": {"B": 2975, "C": 2967, "C-hide": 2914}
+  },
+  "bc_relative_gap_max": 0.00272
+}

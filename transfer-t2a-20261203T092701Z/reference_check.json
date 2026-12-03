@@ -1,0 +1,231 @@
+{
+  "session": 0,
+  "device": "Ascend910_9382",
+  "check_only": true,
+  "captures": 20,
+  "replays": 8,
+  "shapes": {
+    "row_softmax_m32": {
+      "correct": true,
+      "checks": {
+        "single:random": {
+          "passed": true,
+          "max_abs": 9.5367431640625e-07
+        },
+        "two:random": {
+          "passed": true,
+          "max_abs": 9.5367431640625e-07
+        },
+        "single:zeros": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "two:zeros": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "single:large": {
+          "passed": true,
+          "max_abs": 3.814697265625e-06
+        },
+        "two:large": {
+          "passed": true,
+          "max_abs": 3.814697265625e-06
+        },
+        "single:peaked": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "two:peaked": {
+          "passed": true,
+          "max_abs": 0.0
+        }
+      }
+    },
+    "row_softmax_m1": {
+      "correct": true,
+      "checks": {
+        "single:random": {
+          "passed": true,
+          "max_abs": 5.960464477539063e-08
+        },
+        "two:random": {
+          "passed": true,
+          "max_abs": 5.960464477539063e-08
+        },
+        "single:zeros": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "two:zeros": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "single:large": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "two:large": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "single:peaked": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "two:peaked": {
+          "passed": true,
+          "max_abs": 0.0
+        }
+      }
+    },
+    "gemm_silu_m128": {
+      "correct": true,
+      "checks": {
+        "split:random": {
+          "passed": true,
+          "max_abs": 0.0625
+        },
+        "fused:random": {
+          "passed": true,
+          "max_abs": 0.0625
+        },
+        "split:zeros": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "fused:zeros": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "split:large": {
+          "passed": true,
+          "max_abs": 0.25
+        },
+        "fused:large": {
+          "passed": true,
+          "max_abs": 0.25
+        },
+        "split:negative": {
+          "passed": true,
+          "max_abs": 0.03125
+        },
+        "fused:negative": {
+          "passed": true,
+          "max_abs": 0.03125
+        }
+      }
+    },
+    "gemm_silu_m32": {
+      "correct": true,
+      "checks": {
+        "split:random": {
+          "passed": true,
+          "max_abs": 0.03125
+        },
+        "fused:random": {
+          "passed": true,
+          "max_abs": 0.03125
+        },
+        "split:zeros": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "fused:zeros": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "split:large": {
+          "passed": true,
+          "max_abs": 0.0625
+        },
+        "fused:large": {
+          "passed": true,
+          "max_abs": 0.0625
+        },
+        "split:negative": {
+          "passed": true,
+          "max_abs": 0.0625
+        },
+        "fused:negative": {
+          "passed": true,
+          "max_abs": 0.0625
+        }
+      }
+    },
+    "gemm_res_m256": {
+      "correct": true,
+      "checks": {
+        "split:random": {
+          "passed": true,
+          "max_abs": 0.0625
+        },
+        "fused:random": {
+          "passed": true,
+          "max_abs": 0.0625
+        },
+        "split:zeros": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "fused:zeros": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "split:large": {
+          "passed": true,
+          "max_abs": 0.25
+        },
+        "fused:large": {
+          "passed": true,
+          "max_abs": 0.25
+        },
+        "split:negative": {
+          "passed": true,
+          "max_abs": 0.0625
+        },
+        "fused:negative": {
+          "passed": true,
+          "max_abs": 0.0625
+        }
+      }
+    },
+    "gemm_res_m16": {
+      "correct": true,
+      "checks": {
+        "split:random": {
+          "passed": true,
+          "max_abs": 0.0625
+        },
+        "fused:random": {
+          "passed": true,
+          "max_abs": 0.0625
+        },
+        "split:zeros": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "fused:zeros": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "split:large": {
+          "passed": true,
+          "max_abs": 0.5
+        },
+        "fused:large": {
+          "passed": true,
+          "max_abs": 0.5
+        },
+        "split:negative": {
+          "passed": true,
+          "max_abs": 0.0625
+        },
+        "fused:negative": {
+          "passed": true,
+          "max_abs": 0.0625
+        }
+      }
+    }
+  }
+}

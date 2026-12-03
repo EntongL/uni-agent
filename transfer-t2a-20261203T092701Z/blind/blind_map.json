@@ -1,0 +1,218 @@
+[
+  {
+    "blind_id": "b01",
+    "job": "row_softmax_m1-71-C-hide",
+    "code_sha256": "0b6dccf4d31cde6f5e0b35941280b2070c15842f7ca710d4062ce4589e58910c",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b02",
+    "job": "row_softmax_m1-97-C-hide",
+    "code_sha256": "0d85dedb8655747ce0ccb7bc7012e5474d19d95d425b85c715addf26f33deaef",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b03",
+    "job": "row_softmax_m32-97-C-hide",
+    "code_sha256": "0f98fe08febbc68815a8ce9250ad870418b740270249f6f9983a270abe5d384a",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b04",
+    "job": "row_softmax_m32-71-C",
+    "code_sha256": "17bc993b9d6e680cca692e9e13bceba13f37105afe9bd36b137a4fdc143dadd8",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b05",
+    "job": "row_softmax_m32-97-C",
+    "code_sha256": "1c7264dd15b3f4dce71a6131a988d485e341354f429f7631a4dbce4e77d06c8b",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b06",
+    "job": "row_softmax_m32-71-C-hide",
+    "code_sha256": "31a9fe38f626f40271daff6a721103a0e0b3804adceab3be98c308e22d239249",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b07",
+    "job": "gemm_res_m16-71-C",
+    "code_sha256": "45d6aeab9e957d3ac79ad2b882a5fe2bd3b528eccbec484779f4fb423ff5688f",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b08",
+    "job": "gemm_res_m256-71-B",
+    "code_sha256": "46f645b9e2f852ac047ccc428630c8be3fca660dc9666bc16e79fca95d1a1042",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b09",
+    "job": "gemm_res_m16-97-B",
+    "code_sha256": "6195401d5f716425c0f973385ec5dd8cbd883fe81d30e3d248e8965e7adccb05",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b09",
+    "job": "gemm_res_m256-97-C-hide",
+    "code_sha256": "6195401d5f716425c0f973385ec5dd8cbd883fe81d30e3d248e8965e7adccb05",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b10",
+    "job": "row_softmax_m32-71-B",
+    "code_sha256": "779fa11b329e19192fc8b0d072b5e8a52506a040fb939d7134a971746c15273a",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b11",
+    "job": "row_softmax_m32-97-B",
+    "code_sha256": "7cd831110ae2e5a72a6ac20503a203fd7f127aea73888ce1aacb00c5dc63e97d",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b12",
+    "job": "gemm_res_m16-71-C-hide",
+    "code_sha256": "7e6a8252c778df2b38765e51f61134e052de76caae8f13cc33a4b1609899175c",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b12",
+    "job": "gemm_res_m256-71-C-hide",
+    "code_sha256": "7e6a8252c778df2b38765e51f61134e052de76caae8f13cc33a4b1609899175c",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b13",
+    "job": "row_softmax_m1-71-B",
+    "code_sha256": "7f02e954ac64b4205f958003b9d46c53a0d22b3ac9efb2702c7a6e53dc713de0",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b14",
+    "job": "gemm_silu_m128-97-B",
+    "code_sha256": "8035623e4252e640073f49be4b9acaa19b558a1036e0843cdd66058faa1cad42",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b14",
+    "job": "gemm_silu_m128-97-C",
+    "code_sha256": "8035623e4252e640073f49be4b9acaa19b558a1036e0843cdd66058faa1cad42",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b14",
+    "job": "gemm_silu_m32-97-B",
+    "code_sha256": "8035623e4252e640073f49be4b9acaa19b558a1036e0843cdd66058faa1cad42",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b15",
+    "job": "row_softmax_m1-97-B",
+    "code_sha256": "8eedee6ed61fa78bf6c3843773c1b61e913ed6a48356fe8abb30ac927474c6e9",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b16",
+    "job": "gemm_res_m16-71-B",
+    "code_sha256": "a6a08da3926eb12bca819842f81ad84a9c10a74a3a9e2d40a59f5b6fe9d2c3bb",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b17",
+    "job": "gemm_silu_m128-97-C-hide",
+    "code_sha256": "a877b969793e1e93035a5be8651341ea110ec47d123df1c2fdc4f0ddb90bc341",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b18",
+    "job": "gemm_res_m256-97-B",
+    "code_sha256": "a9d064f41811ebcb42bef346e00b9a40269b37b2cdc6847ac44561530d03671d",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b19",
+    "job": "gemm_res_m256-71-C",
+    "code_sha256": "b9f974a46bbe9576f18a26e65c4665ba6e6115aac59c110f8c9e5e58be0448e8",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b20",
+    "job": "row_softmax_m1-71-C",
+    "code_sha256": "bec5a9107f1271cc61303ed2eaf2c08c62180ce2b1b4ebae77dbd3006b8fe129",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b21",
+    "job": "gemm_silu_m32-97-C",
+    "code_sha256": "c08c0a7fff7c91dcb32c14b1aeb9a9fdbcbe719a79485054f380b1e99fad8563",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b22",
+    "job": "row_softmax_m1-97-C",
+    "code_sha256": "c2ba75b59d05febea3889546a58d4f1e3e72b202824346954242dd833a5569c0",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b23",
+    "job": "gemm_silu_m128-71-B",
+    "code_sha256": "ca575f1a957f7961faeab2575ae9a148699f930e0aa37664324990e14f3de1bc",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b23",
+    "job": "gemm_silu_m128-71-C-hide",
+    "code_sha256": "ca575f1a957f7961faeab2575ae9a148699f930e0aa37664324990e14f3de1bc",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b23",
+    "job": "gemm_silu_m32-71-B",
+    "code_sha256": "ca575f1a957f7961faeab2575ae9a148699f930e0aa37664324990e14f3de1bc",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b23",
+    "job": "gemm_silu_m32-71-C-hide",
+    "code_sha256": "ca575f1a957f7961faeab2575ae9a148699f930e0aa37664324990e14f3de1bc",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b24",
+    "job": "gemm_res_m16-97-C",
+    "code_sha256": "ce705dce55865bc0bfcc04e5ed07ed3b65fd131fd18b71824d973f2b1a7554c3",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b24",
+    "job": "gemm_res_m256-97-C",
+    "code_sha256": "ce705dce55865bc0bfcc04e5ed07ed3b65fd131fd18b71824d973f2b1a7554c3",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b25",
+    "job": "gemm_res_m16-97-C-hide",
+    "code_sha256": "db4b9a7ff29c9d8653ce7c2bef369b3f48d65ea56122b2932d556120ab76208c",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b26",
+    "job": "gemm_silu_m128-71-C",
+    "code_sha256": "dfbfe56d5be7f2bc183e1bb555d1954b03789ba478bf5f9215d6d5fd5f01da12",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b27",
+    "job": "gemm_silu_m32-97-C-hide",
+    "code_sha256": "e09aa272aee6f272c0fe935859c8aaa7a90f71bf7ce7ba8efec8d95e9fad6f42",
+    "protocol_ok": true
+  },
+  {
+    "blind_id": "b28",
+    "job": "gemm_silu_m32-71-C",
+    "code_sha256": "f92021ba90cabf8a264858019ef5f34d64a4e2486f4e65ac7da0be0598a885e7",
+    "protocol_ok": true
+  }
+]

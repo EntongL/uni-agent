@@ -1,0 +1,18 @@
+{
+  "/SharePath/lientong/codes/uni_agent_br_dsl_demo/transfer-t2a-20261203T092701Z/packs.json": "1b738bcc16395939364ace0180c4435e57e6ba10b0426aea7a64716e5990ad8a",
+  "experiments/pipelink_ascend/transfer/first_pass.py": "e8d47852f4f5af942292d10b8bdf9ee3d17fbb343500b419a2dc2375deddf776",
+  "experiments/pipelink_ascend/transfer/t2a/kernelgym/gemm_res_m16.py": "255d003b2389c1569963572f0e8d07fee8f3c6745dbdcdca6168bbb68d1b88b5",
+  "experiments/pipelink_ascend/transfer/t2a/kernelgym/gemm_res_m256.py": "1323cefde87e7182b594752cab6657abf0c92b186894532eca1b6d1f0a2b0bc9",
+  "experiments/pipelink_ascend/transfer/t2a/kernelgym/gemm_silu_m128.py": "5f743fa2ab178f27e9acf314a47d751329a02838e9003fa016892075f7ccb290",
+  "experiments/pipelink_ascend/transfer/t2a/kernelgym/gemm_silu_m32.py": "12c7b0565e66ec176fcdc72ab23f6930aa50a5cb862bd78afd846ad5ab237190",
+  "experiments/pipelink_ascend/transfer/t2a/kernelgym/row_softmax_m1.py": "05f72ca52a26ce45896b204eb1f288961b7ef1df2e4a21e946e3dacae7ed2fc9",
+  "experiments/pipelink_ascend/transfer/t2a/kernelgym/row_softmax_m32.py": "e5419538254cfc3cfe356316969b453eb275827eef1140a1c003e102a5bd7c13",
+  "experiments/pipelink_ascend/transfer/t2a/manifest.json": "f99e07face9ac3f1ceb2f0232fbccc2f9cb715e893168ede0de145759adc1ce8",
+  "experiments/pipelink_ascend/transfer/t2a/schedules/residual_fused.py": "6077a2b7566b57a7204bb3836e17a650fe28e3277543fa4347085d7a110580be",
+  "experiments/pipelink_ascend/transfer/t2a/schedules/residual_split.py": "b41965cf3e8610c98ec384baf9cec26c8891baf99f7c105d0467c890f057bae9",
+  "experiments/pipelink_ascend/transfer/t2a/schedules/silu_fused.py": "a5d29c168f6c0292e877a60e2712f2d7a17ce144aea306a24eb91c065b9be90d",
+  "experiments/pipelink_ascend/transfer/t2a/schedules/silu_split.py": "ee63e7269a18291615f625ec55404c99b75ef6599c13a7543391d5daa2fc24d3",
+  "experiments/pipelink_ascend/transfer/t2a/schedules/softmax_single.py": "54afd4d4700ef971839455908458afa1d58dc16f128d2a272dcc7b0af5922b22",
+  "experiments/pipelink_ascend/transfer/t2a/schedules/softmax_two.py": "c2da8eeeab3351bb256db84143a3e31f836579f09c1e63c508d1f50030f1dc6b",
+  "experiments/pipelink_ascend/transfer/t2a/tasks.json": "925e12fbcf48d27f314135f69c5ee063d3b468118bc0979d3fcd42318dc61934"
+}

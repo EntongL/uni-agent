@@ -1,0 +1,33 @@
+{
+  "task_id": "row_softmax_m32-97-C",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": false,
+  "reference_runtime": 0.0226,
+  "kernel_runtime": 0.0092,
+  "speedup": 2.4565217391304346,
+  "metadata": {
+    "device": "npu:4",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_perf_trials": 100,
+    "hardware": "Ascend910_9382",
+    "kernels": {
+      "aten::empty_like": 0.0,
+      "empty_tensor": 0.0,
+      "softmax_kernel": 9.204600000000001
+    },
+    "peak_memory": 2.5,
+    "correctness_trials": "(1 / 1)",
+    "peak_memory_mb": 1.0,
+    "num_correct_trials": 5,
+    "reference_task_id": "row_softmax_m32-97-C_ref",
+    "kernel_task_id": "row_softmax_m32-97-C_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

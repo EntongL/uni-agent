@@ -1,0 +1,38 @@
+{
+  "id": "chatcmpl-95451899ab912b7e",
+  "object": "chat.completion",
+  "created": 1796290086,
+  "model": "Qwen3.8-27B",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```python\nimport torch\nimport triton\nimport triton.language as tl\n\n\n@triton.jit\ndef softmax_kernel(\n    x_ptr, y_ptr,\n    M, N,\n    stride_xm, stride_xn,\n    stride_ym, stride_yn,\n    BLOCK: tl.constexpr,\n):\n    row = tl.program_id(0)\n    x_row = x_ptr + row * stride_xm\n    y_row = y_ptr + row * stride_ym\n\n    # Find max for numerical stability\n    max_val = tl.full((1,), float('-inf'), dtype=tl.float32)\n    for blk in range(0, tl.cdiv(N, BLOCK)):\n        offs = blk * BLOCK + tl.arange(0, BLOCK)\n        mask = offs < N\n        x = tl.load(x_row + offs * stride_xn, mask=mask, other=float('-inf')).to(tl.float32)\n        max_val = tl.maximum(max_val, tl.max(x, axis=0))\n\n    # Compute exp(x - max) and sum\n    exp_sum = 0.0\n    for blk in range(0, tl.cdiv(N, BLOCK)):\n        offs = blk * BLOCK + tl.arange(0, BLOCK)\n        mask = offs < N\n        x = tl.load(x_row + offs * stride_xn, mask=mask, other=float('-inf')).to(tl.float32)\n        exp_val = tl.exp(x - max_val)\n        exp_sum += tl.sum(exp_val, axis=0)\n\n    # Store normalized result\n    for blk in range(0, tl.cdiv(N, BLOCK)):\n        offs = blk * BLOCK + tl.arange(0, BLOCK)\n        mask = offs < N\n        x = tl.load(x_row + offs * stride_xn, mask=mask, other=float('-inf')).to(tl.float32)\n        exp_val = tl.exp(x - max_val)\n        y = (exp_val / exp_sum).to(tl.float16)\n        tl.store(y_row + offs * stride_yn, y, mask=mask)\n\n\nclass ModelNew(torch.nn.Module):\n    def __init__(self):\n        super().__init__()\n\n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        assert x.is_contiguous(), \"Input must be contiguous\"\n        assert x.dtype == torch.float16, \"Input must be FP16\"\n        assert x.dim() == 2, \"Input must be 2D\"\n\n        M, N = x.shape\n        y = torch.empty_like(x)\n\n        BLOCK = 1024\n        grid = (M,)\n\n        softmax_kernel[grid](\n            x, y,\n            M, N,\n            x.stride(0), x.stride(1),\n            y.stride(0), y.stride(1),\n            BLOCK=BLOCK,\n        )\n\n        return y\n```",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.23.0-tp2-dc2fe271",
+  "usage": {
+    "prompt_tokens": 2877,
+    "total_tokens": 3519,
+    "completion_tokens": 642,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null
+}

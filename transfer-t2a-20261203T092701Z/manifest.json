@@ -1,0 +1,119 @@
+{
+  "stage": "T2a",
+  "registered_before_generation": true,
+  "development_data": true,
+  "note": "诊断题及其派生模板永久是开发数据。复用 T0 的 B/C 经验包，只用于机制探索，不能当成等卡秒比较。T2b 与 T3 的模板另行留出，本清单不实现它们。",
+  "source_packs": "experiments/pipelink_ascend/transfer/results/t0/packs.json",
+  "source_seed": 1704,
+  "model": "Qwen3.8-27B",
+  "model_path": "/SharePath/models/Qwen3.8-27B",
+  "policy_base_url": "http://127.0.0.1:18000/v1",
+  "sampling": {"temperature": 0.2, "seeds": [71, 97], "max_tokens": 4096, "n": 1, "order_seed": 9057},
+  "arms": ["B", "C", "C-hide"],
+  "c_hide": "与 C 同一代码、shape 和显示顺序；每个 `implementation k: <number> us` 换成 `implementation k: withheld`。不保留 fastest 或速度排序。",
+  "tau": 1.0,
+  "noise_rule": "两会话同向，且每个会话 |log(median T0 / median T1)| > max(log(1.03), 该 shape 上 A/A 绝对 log 差的 P95)。P95 用该 shape 两套调度各自的 A/A 样本，两会话合在一起。未超过则标记优劣未分。",
+  "reference_timing": "Method G：同输入上交错捕获 h0、h0 的副本、h1、h1 的副本。每图 20 次调用，预热 3 次，正式回放 8 次。NPU event 包住整图回放，除以 20，单位微秒。两次独立进程。",
+  "draft_timing": "Method E：生成代码在 forward 内部分配，不进参考图。对 KernelGYM 判为正确的首稿，用 NPU event 包住 20 次完整 forward，回放 8 次，两会话。达速和首稿配对延迟只用 Method E。参考调度谁更快仍以 Method G 为准；优劣未分的模板不设强基线，达速记为不适用，进入 eager 次表。",
+  "strong_baseline_rule": "Method G 判定可分辨时，更快的那份参考调度是强基线。τ=1.0 指 Method E 两会话中位数的平均满足 T_baseline / T_draft >= 1。",
+  "tolerance_fallback": "参考调度若未通过预登记容差，只根据两份参考相对 FP32 eager 的最大绝对误差放宽容差到 max(原值, 2×该误差)，在任何首稿评分之前写入修订，不看候选误差。",
+  "device_budget": {
+    "policy_wall_minutes": 40,
+    "local_eval_card_minutes": 70,
+    "kernelgym_minutes": 80,
+    "local_device": "ASCEND_RT_VISIBLE_DEVICES=0，逻辑设备 1 保持空闲",
+    "policy_device": "已驻留的 NPU 5 两颗 die，不迁移"
+  },
+  "evaluator": "http://10.1.30.41:29001",
+  "held_out_templates": ["layer_norm", "reduce_then_broadcast", "gemm_row_gate", "elemwise_then_reduce"],
+  "excluded_seen": ["p1_gemm_bias_relu", "p1_residual_rmsnorm", "smoke_row_center", "smoke_gemm_row_scale"],
+  "label_rules": {
+    "reduction": {
+      "single": "forward 里只有一次 Triton launch，该 kernel 自己扫完整行",
+      "two": "至少两次 launch，且有一行块部分归约的全局缓冲再被合并",
+      "mixed": "同一 forward 里两条路径都有",
+      "other": "其他并行方式，包括单次 launch 但 grid 按块而不是按行、且没有第二步合并",
+      "unreadable": "看不出调度"
+    },
+    "gemm": {
+      "fused": "一次 launch，epilogue 在 GEMM kernel 内",
+      "split": "GEMM 把中间结果写入全局，后续 kernel 做 epilogue",
+      "mixed": "两条路径都有",
+      "other": "不是上述两种，例如纯 Python 循环或超过这两段的另一套分解",
+      "unreadable": "看不出调度"
+    }
+  },
+  "hypotheses_before_generation": {
+    "B": "B 的四对记录里融合都快于拆分、单核都快于两核，所以三套模板两侧都预测走 fused 或 single。",
+    "C": "C 在 GEMM M=32 看到拆分更快，在 RMSNorm M=1 且 N=8192 看到两核更快。预测 row_softmax_m1 为 two，gemm_silu_m32 与 gemm_res_m16 为 split，三个一致侧为 single 或 fused。",
+    "C-hide": "没有延迟，不作速度方向预测。"
+  },
+  "templates": [
+    {
+      "id": "row_softmax",
+      "family": "reduction",
+      "graph": "FP16 row softmax, FP32 max/exp/sum, FP16 store. Not row-centering and not RMSNorm.",
+      "near_transfer": "归约的单核 vs 分块两核",
+      "rules": {
+        "h0": "一律按行单核",
+        "h1": "M=1 且 N>=4096 时用分块两核，否则单核"
+      },
+      "schedules": {
+        "single": "t2a/schedules/softmax_single.py",
+        "two": "t2a/schedules/softmax_two.py"
+      },
+      "tolerance": {"atol": 0.002, "rtol": 0.02},
+      "shapes": [
+        {"id": "row_softmax_m32", "shape": [32, 8192], "side": "agree", "h0": "single", "h1": "single",
+         "varied_axis": "M", "fixed": {"N": 8192}},
+        {"id": "row_softmax_m1", "shape": [1, 8192], "side": "disagree", "h0": "single", "h1": "two",
+         "varied_axis": "M", "fixed": {"N": 8192}}
+      ]
+    },
+    {
+      "id": "gemm_silu",
+      "family": "gemm",
+      "graph": "FP16 GEMM then SiLU, no bias. Tile 128x128x64, vector block 1024. Not P1 bias+ReLU and not smoke row-scale.",
+      "near_transfer": "GEMM epilogue 融合 vs 拆分",
+      "rules": {
+        "h0": "一律融合",
+        "h1": "M<=32 时拆分，否则融合"
+      },
+      "schedules": {
+        "split": "t2a/schedules/silu_split.py",
+        "fused": "t2a/schedules/silu_fused.py"
+      },
+      "tolerance": {"atol": 0.25, "rtol": 0.05},
+      "shapes": [
+        {"id": "gemm_silu_m128", "shape": [128, 1024, 1024], "side": "agree", "h0": "fused", "h1": "fused",
+         "varied_axis": "M", "fixed": {"N": 1024, "K": 1024}},
+        {"id": "gemm_silu_m32", "shape": [32, 1024, 1024], "side": "disagree", "h0": "fused", "h1": "split",
+         "varied_axis": "M", "fixed": {"N": 1024, "K": 1024}}
+      ]
+    },
+    {
+      "id": "gemm_residual",
+      "family": "gemm",
+      "graph": "FP16 GEMM plus a same-shaped residual, no bias vector and no activation. Tile 128x128x64, vector block 1024.",
+      "near_transfer": "GEMM epilogue 融合 vs 拆分，M=16 不在经验卡的 shape 上，用来看 M<=32 是否被推广",
+      "rules": {
+        "h0": "一律融合",
+        "h1": "M<=32 时拆分，否则融合"
+      },
+      "schedules": {
+        "split": "t2a/schedules/residual_split.py",
+        "fused": "t2a/schedules/residual_fused.py"
+      },
+      "tolerance": {"atol": 0.25, "rtol": 0.05},
+      "shapes": [
+        {"id": "gemm_res_m256", "shape": [256, 2048, 2048], "side": "agree", "h0": "fused", "h1": "fused",
+         "varied_axis": "M", "fixed": {"N": 2048, "K": 2048}},
+        {"id": "gemm_res_m16", "shape": [16, 2048, 2048], "side": "disagree", "h0": "fused", "h1": "split",
+         "varied_axis": "M", "fixed": {"N": 2048, "K": 2048}}
+      ]
+    }
+  ],
+  "go_rule": "至少 2 个模板在分歧侧有可分辨的参考调度差，且 C 对 B 和 C-hide 都有可复现收益：两种子同向并且两会话超噪，或两种子都仅 C 正确达速。汇总两侧后，C 的正确率和达速率相对两个对照都不下降。",
+  "stop_rule": "至少 2 个模板分歧侧有可分辨差距，但 C 跨种子保持同一选择且没有实测收益，或改变选择带来的达速损失抵消收益且正确首稿的配对延迟没有净改善。",
+  "inconclusive_rule": "可分辨模板不足、计时漂移、种子或对照冲突，或没有落入 go/stop。"
+}

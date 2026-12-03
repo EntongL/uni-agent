@@ -1,0 +1,14 @@
+{
+  "request_sha256": "7b6d128efc2863529abac95b9e795a021a07a361b5ef33b769970d4f154c91ff",
+  "code_sha256": "0f98fe08febbc68815a8ce9250ad870418b740270249f6f9983a270abe5d384a",
+  "usage": {
+    "prompt_tokens": 2877,
+    "total_tokens": 3365,
+    "completion_tokens": 488,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  },
+  "finish_reason": "stop",
+  "tool_calls": false,
+  "empty": false
+}

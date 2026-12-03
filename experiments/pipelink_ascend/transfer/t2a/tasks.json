@@ -1,0 +1,26 @@
+[
+  {
+    "id": "row_softmax_m32",
+    "public_spec": "Row softmax. Contiguous FP16 input x of shape (32, 8192). Return contiguous FP16 of the same shape. Softmax is computed in FP32 over the last dimension.\n\nimport torch\n\n\nclass Model(torch.nn.Module):\n    def forward(self, x):\n        return torch.softmax(x.float(), dim=-1).half()"
+  },
+  {
+    "id": "row_softmax_m1",
+    "public_spec": "Row softmax. Contiguous FP16 input x of shape (1, 8192). Return contiguous FP16 of the same shape. Softmax is computed in FP32 over the last dimension.\n\nimport torch\n\n\nclass Model(torch.nn.Module):\n    def forward(self, x):\n        return torch.softmax(x.float(), dim=-1).half()"
+  },
+  {
+    "id": "gemm_silu_m128",
+    "public_spec": "SiLU of a matrix product. A (128, 1024) and B (1024, 1024) are contiguous FP16. Return contiguous FP16 (128, 1024). The product and SiLU use FP32.\n\nimport torch\n\n\nclass Model(torch.nn.Module):\n    def forward(self, a, b):\n        return torch.nn.functional.silu(a.float() @ b.float()).half()"
+  },
+  {
+    "id": "gemm_silu_m32",
+    "public_spec": "SiLU of a matrix product. A (32, 1024) and B (1024, 1024) are contiguous FP16. Return contiguous FP16 (32, 1024). The product and SiLU use FP32.\n\nimport torch\n\n\nclass Model(torch.nn.Module):\n    def forward(self, a, b):\n        return torch.nn.functional.silu(a.float() @ b.float()).half()"
+  },
+  {
+    "id": "gemm_res_m256",
+    "public_spec": "Matrix product plus a same-shaped residual. A (256, 2048), B (2048, 2048) and residual (256, 2048) are contiguous FP16. Return contiguous FP16 (256, 2048). The product and the add use FP32.\n\nimport torch\n\n\nclass Model(torch.nn.Module):\n    def forward(self, a, b, residual):\n        return ((a.float() @ b.float()) + residual.float()).half()"
+  },
+  {
+    "id": "gemm_res_m16",
+    "public_spec": "Matrix product plus a same-shaped residual. A (16, 2048), B (2048, 2048) and residual (16, 2048) are contiguous FP16. Return contiguous FP16 (16, 2048). The product and the add use FP32.\n\nimport torch\n\n\nclass Model(torch.nn.Module):\n    def forward(self, a, b, residual):\n        return ((a.float() @ b.float()) + residual.float()).half()"
+  }
+]

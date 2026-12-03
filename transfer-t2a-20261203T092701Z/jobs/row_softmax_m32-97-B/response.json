@@ -1,0 +1,38 @@
+{
+  "id": "chatcmpl-8f7550072ad509a2",
+  "object": "chat.completion",
+  "created": 1796290141,
+  "model": "Qwen3.8-27B",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```python\nimport torch\nimport triton\nimport triton.language as tl\n\n\n@triton.jit\ndef softmax_kernel(\n    x_ptr, y_ptr, N,\n    BLOCK: tl.constexpr,\n):\n    row = tl.program_id(0)\n    x_row = x_ptr + row * N\n    y_row = y_ptr + row * N\n\n    # First pass: find max and compute sum of exp(x - max)\n    max_val = tl.full((1,), float('-inf'), dtype=tl.float32)\n    sum_exp = tl.zeros((1,), dtype=tl.float32)\n\n    num_blocks = tl.cdiv(N, BLOCK)\n\n    # Find max\n    for blk in range(num_blocks):\n        offs = blk * BLOCK + tl.arange(0, BLOCK)\n        mask = offs < N\n        x = tl.load(x_row + offs, mask=mask, other=float('-inf')).to(tl.float32)\n        max_val = tl.maximum(max_val, tl.max(x, axis=0))\n\n    # Compute sum of exp(x - max)\n    for blk in range(num_blocks):\n        offs = blk * BLOCK + tl.arange(0, BLOCK)\n        mask = offs < N\n        x = tl.load(x_row + offs, mask=mask, other=float('-inf')).to(tl.float32)\n        exp_val = tl.exp(x - max_val)\n        sum_exp += tl.sum(exp_val, axis=0)\n\n    # Second pass: compute softmax and store\n    for blk in range(num_blocks):\n        offs = blk * BLOCK + tl.arange(0, BLOCK)\n        mask = offs < N\n        x = tl.load(x_row + offs, mask=mask, other=float('-inf')).to(tl.float32)\n        exp_val = tl.exp(x - max_val)\n        softmax_val = exp_val / sum_exp\n        tl.store(y_row + offs, softmax_val.to(tl.float16), mask=mask)\n\n\nclass ModelNew(torch.nn.Module):\n    def __init__(self):\n        super().__init__()\n\n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        assert x.is_contiguous(), \"Input must be contiguous\"\n        assert x.dtype == torch.float16, \"Input must be FP16\"\n        assert x.dim() == 2, \"Input must be 2D\"\n\n        m, n = x.shape\n        y = torch.empty_like(x)\n\n        BLOCK = 1024\n        grid = (m,)\n\n        softmax_kernel[grid](\n            x, y, n,\n            BLOCK=BLOCK,\n        )\n\n        return y\n```",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.23.0-tp2-dc2fe271",
+  "usage": {
+    "prompt_tokens": 2938,
+    "total_tokens": 3524,
+    "completion_tokens": 586,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null
+}

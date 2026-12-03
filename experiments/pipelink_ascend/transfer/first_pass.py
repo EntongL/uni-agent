@@ -14,10 +14,38 @@ def write_new(path, value):
         json.dump(value, output, ensure_ascii=False, indent=2)
 
 
+DEFAULT_ARMS = ("Z", "A", "B", "C")
+LATENCY_FIELD = re.compile(r"implementation (\d+): [0-9]+(?:\.[0-9]+)? us")
+SYSTEM = ("Write a complete Python module defining "
+          "torch.nn.Module subclass ModelNew using Ascend Triton for the operator. "
+          "Return only source code. Implement every supported input. No PyTorch "
+          "compute fallback. The caller will independently verify your first submission.")
+
+
+def hide_latencies(text):
+    """C-hide keeps C's code, shapes and order, and drops every latency field."""
+    hidden, count = LATENCY_FIELD.subn(r"implementation \1: withheld", text)
+    if count < 1 or "fastest" in hidden.lower() or LATENCY_FIELD.search(hidden):
+        raise ValueError("C-hide did not remove latency fields")
+    return hidden
+
+
+def evidence_for(evidence, arm):
+    if arm == "C-hide":
+        return hide_latencies(evidence["C"])
+    if arm not in evidence:
+        raise KeyError(arm)
+    return evidence[arm]
+
+
 def render(args):
     packs = json.loads(args.packs.read_text(encoding="utf-8"))
     evidence = packs["evidence"]
-    arms = ["Z", "A", "B", "C"]
+    arms = list(args.arms) if args.arms else list(DEFAULT_ARMS)
+    if not arms or len(set(arms)) != len(arms):
+        raise ValueError("Need distinct arms")
+    for arm in arms:
+        evidence_for(evidence, arm)
     tasks = json.loads(args.tasks.read_text(encoding="utf-8"))
     if not tasks or len(set(args.seeds)) != len(args.seeds):
         raise ValueError("Need tasks and distinct seeds")
@@ -30,16 +58,13 @@ def render(args):
         for seed in args.seeds:
             order = rng.sample(arms, len(arms))
             for arm in order:
-                user = ("Source-task observations on Ascend:\n" + evidence[arm] +
+                user = ("Source-task observations on Ascend:\n" + evidence_for(evidence, arm) +
                         "\n\nNew PyTorch target:\n" + task["public_spec"])
                 requests.append({
                     "id": f"{task['id']}-{seed}-{arm}", "task": task["id"], "arm": arm,
                     "payload": {"model": args.model, "temperature": args.temperature, "seed": seed,
                                 "max_tokens": args.max_tokens, "n": 1, "messages": [
-                                    {"role": "system", "content": "Write a complete Python module defining "
-                                     "torch.nn.Module subclass ModelNew using Ascend Triton for the operator. "
-                                     "Return only source code. Implement every supported input. No PyTorch "
-                                     "compute fallback. The caller will independently verify your first submission."},
+                                    {"role": "system", "content": SYSTEM},
                                     {"role": "user", "content": user}]}})
     args.out.mkdir(parents=True, exist_ok=False)
     write_new(args.out / "requests.json", requests)
@@ -85,6 +110,8 @@ if __name__ == "__main__":
     p = commands.add_parser("render")
     p.add_argument("--packs", required=True, type=Path)
     p.add_argument("--tasks", required=True, type=Path, help="Public task manifest, without evaluation data")
+    p.add_argument("--arms", nargs="+", default=None,
+                   help="Default Z A B C. C-hide reuses C with latencies replaced by one placeholder.")
     p.add_argument("--model", required=True)
     p.add_argument("--seeds", nargs="+", type=int, default=[71])
     p.add_argument("--order-seed", type=int, default=4241)

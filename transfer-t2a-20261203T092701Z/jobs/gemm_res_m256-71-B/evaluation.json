@@ -1,0 +1,33 @@
+{
+  "task_id": "gemm_res_m256-71-B",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": false,
+  "reference_runtime": 0.0594,
+  "kernel_runtime": 0.039,
+  "speedup": 1.5230769230769232,
+  "metadata": {
+    "device": "npu:1",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_perf_trials": 100,
+    "hardware": "Ascend910_9382",
+    "kernels": {
+      "aten::empty": 0.0,
+      "empty_tensor": 0.0,
+      "gemm_residual_fused": 39.0236225
+    },
+    "peak_memory": 30.0,
+    "correctness_trials": "(1 / 1)",
+    "peak_memory_mb": 13.0,
+    "num_correct_trials": 5,
+    "reference_task_id": "gemm_res_m256-71-B_ref",
+    "kernel_task_id": "gemm_res_m256-71-B_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

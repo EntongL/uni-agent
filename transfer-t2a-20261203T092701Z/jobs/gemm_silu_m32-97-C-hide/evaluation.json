@@ -1,0 +1,33 @@
+{
+  "task_id": "gemm_silu_m32-97-C-hide",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": false,
+  "reference_runtime": 0.0165,
+  "kernel_runtime": 0.0142,
+  "speedup": 1.1619718309859155,
+  "metadata": {
+    "device": "npu:2",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_perf_trials": 100,
+    "hardware": "Ascend910_9382",
+    "kernels": {
+      "aten::empty": 0.0,
+      "empty_tensor": 0.0,
+      "gemm_silu_kernel": 14.209325
+    },
+    "peak_memory": 6.32,
+    "correctness_trials": "(1 / 1)",
+    "peak_memory_mb": 2.63,
+    "num_correct_trials": 5,
+    "reference_task_id": "gemm_silu_m32-97-C-hide_ref",
+    "kernel_task_id": "gemm_silu_m32-97-C-hide_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

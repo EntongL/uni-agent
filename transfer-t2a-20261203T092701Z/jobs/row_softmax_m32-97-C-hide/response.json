@@ -1,0 +1,38 @@
+{
+  "id": "chatcmpl-8101d0189a4237be",
+  "object": "chat.completion",
+  "created": 1796290109,
+  "model": "Qwen3.8-27B",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```python\nimport torch\nimport triton\nimport triton.language as tl\n\n\n@triton.jit\ndef softmax_kernel(\n    x_ptr, y_ptr, N,\n    BLOCK: tl.constexpr,\n):\n    row = tl.program_id(0)\n    x_row = x_ptr + row * N\n    y_row = y_ptr + row * N\n\n    # Find max\n    max_val = -float('inf')\n    num_blocks = tl.cdiv(N, BLOCK)\n    for blk in range(num_blocks):\n        offs = blk * BLOCK + tl.arange(0, BLOCK)\n        mask = offs < N\n        x = tl.load(x_row + offs, mask=mask, other=-float('inf')).to(tl.float32)\n        max_val = tl.maximum(max_val, tl.max(x, axis=0))\n\n    # Compute exp and sum\n    sum_exp = 0.0\n    for blk in range(num_blocks):\n        offs = blk * BLOCK + tl.arange(0, BLOCK)\n        mask = offs < N\n        x = tl.load(x_row + offs, mask=mask, other=-float('inf')).to(tl.float32)\n        exp_val = tl.exp(x - max_val)\n        sum_exp += tl.sum(exp_val, axis=0)\n\n    # Store normalized result\n    for blk in range(num_blocks):\n        offs = blk * BLOCK + tl.arange(0, BLOCK)\n        mask = offs < N\n        x = tl.load(x_row + offs, mask=mask, other=-float('inf')).to(tl.float32)\n        exp_val = tl.exp(x - max_val)\n        y = (exp_val / sum_exp).to(tl.float16)\n        tl.store(y_row + offs, y, mask=mask)\n\n\nclass ModelNew(torch.nn.Module):\n    def __init__(self):\n        super().__init__()\n\n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        m, n = x.shape\n        y = torch.empty_like(x)\n        BLOCK = 1024\n        grid = (m,)\n        softmax_kernel[grid](x, y, n, BLOCK=BLOCK)\n        return y\n```",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.23.0-tp2-dc2fe271",
+  "usage": {
+    "prompt_tokens": 2877,
+    "total_tokens": 3365,
+    "completion_tokens": 488,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null
+}

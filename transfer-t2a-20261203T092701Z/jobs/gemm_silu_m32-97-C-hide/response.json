@@ -1,0 +1,38 @@
+{
+  "id": "chatcmpl-b96e6f4824db92de",
+  "object": "chat.completion",
+  "created": 1796290521,
+  "model": "Qwen3.8-27B",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```python\nimport torch\nimport triton\nimport triton.language as tl\n\n\n@triton.jit\ndef gemm_silu_kernel(\n    a_ptr, b_ptr, y_ptr, M, N, K,\n    stride_am, stride_ak, stride_bk, stride_bn, stride_ym, stride_yn,\n    num_k, BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr,\n):\n    pid = tl.program_id(0)\n    num_pid_n = tl.cdiv(N, BLOCK_N)\n    pid_m = pid // num_pid_n\n    pid_n = pid % num_pid_n\n    offs_m = pid_m * BLOCK_M + tl.arange(0, BLOCK_M)\n    offs_n = pid_n * BLOCK_N + tl.arange(0, BLOCK_N)\n    offs_k = tl.arange(0, BLOCK_K)\n    a_ptrs = a_ptr + offs_m[:, None] * stride_am + offs_k[None, :] * stride_ak\n    b_ptrs = b_ptr + offs_k[:, None] * stride_bk + offs_n[None, :] * stride_bn\n    acc = tl.zeros((BLOCK_M, BLOCK_N), dtype=tl.float32)\n    for step in range(num_k):\n        k_left = K - step * BLOCK_K\n        a = tl.load(a_ptrs, mask=(offs_m[:, None] < M) & (offs_k[None, :] < k_left), other=0.0)\n        b = tl.load(b_ptrs, mask=(offs_k[:, None] < k_left) & (offs_n[None, :] < N), other=0.0)\n        acc = tl.dot(a, b, acc)\n        a_ptrs += BLOCK_K * stride_ak\n        b_ptrs += BLOCK_K * stride_bk\n    # SiLU: x * sigmoid(x) = x / (1 + exp(-x))\n    silu = acc * tl.sigmoid(acc)\n    mask = (offs_m[:, None] < M) & (offs_n[None, :] < N)\n    tl.store(y_ptr + offs_m[:, None] * stride_ym + offs_n[None, :] * stride_yn, silu.to(tl.float16), mask=mask)\n\n\nclass ModelNew(torch.nn.Module):\n    def __init__(self):\n        super().__init__()\n\n    def forward(self, a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:\n        m, k = a.shape\n        n = b.shape[1]\n        y = torch.empty((m, n), dtype=torch.float16, device=a.device)\n\n        BLOCK_M = 128\n        BLOCK_N = 128\n        BLOCK_K = 64\n\n        grid = (triton.cdiv(m, BLOCK_M) * triton.cdiv(n, BLOCK_N),)\n        gemm_silu_kernel[grid](\n            a, b, y, m, n, k,\n            a.stride(0), a.stride(1), b.stride(0), b.stride(1), y.stride(0), y.stride(1),\n            triton.cdiv(k, BLOCK_K),\n            BLOCK_M=BLOCK_M, BLOCK_N=BLOCK_N, BLOCK_K=BLOCK_K,\n        )\n        return y\n```",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null,
+      "routed_experts": null
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.23.0-tp2-dc2fe271",
+  "usage": {
+    "prompt_tokens": 2900,
+    "total_tokens": 3618,
+    "completion_tokens": 718,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null
+}
