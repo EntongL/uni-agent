@@ -33,6 +33,8 @@
 
 随机种子 `1704` 下，B 对应的额外 probes 是 GEMM `(1024,4096,4096)` 和 RMSNorm `(512,4096)`。A/B/C 各使用 4 个源 shape、每 shape 测过 2 个候选；A 只显示 4 个赢家，B/C 各显示 8 个耗时，且展示同一套实现。B/C 的经验分别为 7666/7658 个字符，**实际 token 与卡秒尚未配平**。P1 的共享采集开销含其他格和 A/A，本次重放不能证明同卡秒收益。独立抽到与 C 相同的 probe 时保留；禁止为了放大差距更换随机种子。离线检查已通过源码哈希、公开目标与参考类一致性、单次请求格式；未生成模型答案。
 
+**T0 归档。** [经验包](results/t0/packs.json)含选样种子、源任务 ID、P1 manifest 哈希和 Z/A/B/C 的完整提示材料。[离线请求清单](results/t0/requests.json)含两题四臂的 8 条请求，模型字段为占位名 `offline-validation`。T1 上机时用真实服务的模型名重新渲染请求。已同步经验包的环境可在步骤 A 用 `cp "$T/results/t0/packs.json" "$RUN/packs.json"` 代替运行 `prepare.py`。
+
 ## 3. T1 · 两题 smoke，可直接运行
 
 需要可读的仓库、Python 3、允许使用的内网模型服务（本脚本用兼容 `/v1/chat/completions` 的接口）以及 KernelGYM。源数据准备和请求渲染只需标准库。服务必须支持固定模型版本、`seed`、`n=1`、至少 4096 个输出 token 和足够的上下文。若目标机只有 checkpoint，可在其已配置的推理环境提供等价的单轮服务。不要套用已有多轮“生成—验证—修复”的 harness；直接复用它的独立终评客户端。[首次生成入口](first_pass.py) · [仓库的评测接口](../../../uni_agent/tasks/triton_op_generator/kernelgym_client.py)
