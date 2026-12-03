@@ -1,0 +1,10 @@
+[
+  {
+    "id": "row_center",
+    "public_spec": "Row centering. Contiguous FP16 input x of shape (32,4096), FP16 output of the same shape.\n\nimport torch\n\n\nclass Model(torch.nn.Module):\n    def forward(self, x):\n        f = x.float()\n        return (f - f.mean(dim=-1, keepdim=True)).half()"
+  },
+  {
+    "id": "gemm_row_scale",
+    "public_spec": "Matrix product and row scaling. A (128,512), B (512,768), and scale (128,) are contiguous FP16. Return contiguous FP16 (128,768).\n\nimport torch\n\n\nclass Model(torch.nn.Module):\n    def forward(self, a, b, scale):\n        return ((a.float() @ b.float()) * scale.float()[:, None]).half()"
+  }
+]
