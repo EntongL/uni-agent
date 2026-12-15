@@ -1,0 +1,7 @@
+Device_id,Level,API Name,Time(us),Count,Avg(us),Min(us),Max(us),Variance
+host,acl,aclnnGelu,87.41,10,8.741,7.88,11.72,1.171
+host,acl,aclrtGetDeviceCount,1.76,1,1.76,1.76,1.76,0
+host,acl,aclrtGetStreamAttribute,4.8,10,0.48,0.4,0.84,0.015
+host,acl,aclrtLaunchKernelWithHostArgs,47.47,10,4.747,4.21,7.11,0.672
+host,acl,aclrtSynchronizeDeviceWithTimeout,907.25,11,82.477,6,93.96,588.427
+host,node,launch,57.88,10,5.788,5.2,8.35,0.822

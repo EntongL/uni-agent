@@ -1,0 +1,22 @@
+{
+  "name": "abs_triton",
+  "definition": "Abs",
+  "author": "npukb_smoke",
+  "description": "Naive Triton abs over a flattened tensor.",
+  "spec": {
+    "languages": [
+      "triton"
+    ],
+    "target_hardware": [
+      "ascend910b"
+    ],
+    "entry_point": "kernel.py::run",
+    "destination_passing_style": false
+  },
+  "sources": [
+    {
+      "path": "kernel.py",
+      "content": "import torch\nimport triton\nimport triton.language as tl\nimport triton.runtime.driver as driver\n\n\ndef _num_cores() -> int:\n    props = driver.active.utils.get_device_properties(torch.npu.current_device())\n    return int(props[\"num_aicore\"])\n\n\n@triton.jit\ndef abs_kernel(x_ptr, y_ptr, n, BLOCK: tl.constexpr):\n    pid = tl.program_id(0)\n    nprog = tl.num_programs(0)\n    for start in range(pid * BLOCK, n, nprog * BLOCK):\n        offs = start + tl.arange(0, BLOCK)\n        mask = offs < n\n        val = tl.load(x_ptr + offs, mask=mask, other=0)\n        tl.store(y_ptr + offs, tl.abs(val), mask=mask)\n\n\ndef run(x):\n    x = x.contiguous()\n    y = torch.empty_like(x)\n    n = x.numel()\n    if n == 0:\n        return y\n    abs_kernel[(_num_cores(),)](x, y, n, BLOCK=1024)\n    return y\n"
+    }
+  ]
+}

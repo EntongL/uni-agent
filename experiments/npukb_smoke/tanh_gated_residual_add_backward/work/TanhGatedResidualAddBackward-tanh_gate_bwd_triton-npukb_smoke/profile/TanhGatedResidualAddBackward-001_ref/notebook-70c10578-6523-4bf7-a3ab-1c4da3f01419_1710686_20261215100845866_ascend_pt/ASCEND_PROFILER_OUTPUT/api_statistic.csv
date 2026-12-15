@@ -1,0 +1,14 @@
+Device_id,Level,API Name,Time(us),Count,Avg(us),Min(us),Max(us),Variance
+host,acl,aclnnInplaceCopy,96.4,10,9.64,8.59,13.26,1.703
+host,acl,aclnnInplaceCopyGetWorkspaceSize,118.16,10,11.816,11.35,12.78,0.176
+host,acl,aclnnMul,457.55,60,7.626,5.95,9.17,0.283
+host,acl,aclnnPowTensorScalar,70.97,10,7.097,6.65,7.87,0.16
+host,acl,aclnnRsubs,84.64,10,8.464,8.17,8.72,0.042
+host,acl,aclnnTanh,88.16,10,8.816,7.55,10.07,0.582
+host,acl,aclrtGetDeviceCount,1.91,1,1.91,1.91,1.91,0
+host,acl,aclrtGetResInCurrentThread,19.44,20,0.972,0.28,1.77,0.458
+host,acl,aclrtGetStreamAttribute,43.31,100,0.433,0.35,0.87,0.01
+host,acl,aclrtLaunchKernelWithHostArgs,423.64,90,4.707,3.07,6.04,0.253
+host,acl,aclrtMemcpyAsync,63.31,10,6.331,5.39,9.95,1.558
+host,acl,aclrtSynchronizeDeviceWithTimeout,127.13,11,11.557,6.11,13.33,3.355
+host,node,launch,488.8,90,5.431,3.7,7.02,0.299

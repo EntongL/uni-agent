@@ -1,0 +1,2 @@
+Device_id,OP Type,Core Type,Count,Total Time(us),Min Time(us),Avg Time(us),Max Time(us),Ratio(%)
+7,tanh_gate_bwd_kernel,AI_VECTOR_CORE,10,301.828,30.039,30.183,30.359,100

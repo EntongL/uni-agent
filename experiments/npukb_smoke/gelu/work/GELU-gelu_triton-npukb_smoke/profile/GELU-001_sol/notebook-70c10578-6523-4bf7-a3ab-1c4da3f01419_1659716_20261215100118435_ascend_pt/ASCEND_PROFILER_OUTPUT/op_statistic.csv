@@ -1,0 +1,2 @@
+Device_id,OP Type,Core Type,Count,Total Time(us),Min Time(us),Avg Time(us),Max Time(us),Ratio(%)
+7,gelu_tanh_kernel,AI_VECTOR_CORE,10,652.814,65.177,65.281,65.397,100

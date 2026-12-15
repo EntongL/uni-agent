@@ -1,0 +1,22 @@
+{
+  "name": "fused_add_rmsnorm_triton",
+  "definition": "FusedAddRmsnorm",
+  "author": "npukb_smoke",
+  "description": "Naive Triton add + RMSNorm, row-wise, fp32 accumulation.",
+  "spec": {
+    "languages": [
+      "triton"
+    ],
+    "target_hardware": [
+      "ascend910b"
+    ],
+    "entry_point": "kernel.py::run",
+    "destination_passing_style": false
+  },
+  "sources": [
+    {
+      "path": "kernel.py",
+      "content": "import torch\nimport triton\nimport triton.language as tl\nimport triton.runtime.driver as driver\n\n\ndef _num_cores() -> int:\n    props = driver.active.utils.get_device_properties(torch.npu.current_device())\n    return int(props[\"num_aicore\"])\n\n\n@triton.jit\ndef add_rmsnorm_kernel(\n    x_ptr,\n    r_ptr,\n    w_ptr,\n    y_ptr,\n    rows,\n    cols,\n    eps,\n    BLOCK: tl.constexpr,\n    OUT_CODE: tl.constexpr,\n):\n    pid = tl.program_id(0)\n    nprog = tl.num_programs(0)\n    for row in range(pid, rows, nprog):\n        base = row * cols\n        acc = tl.zeros((), dtype=tl.float32)\n        for col in range(0, cols, BLOCK):\n            offs = col + tl.arange(0, BLOCK)\n            mask = offs < cols\n            h = tl.load(x_ptr + base + offs, mask=mask, other=0).to(tl.float32)\n            residual = tl.load(r_ptr + base + offs, mask=mask, other=0).to(tl.float32)\n            val = h + residual\n            acc += tl.sum(val * val, axis=0)\n        inv_rms = tl.rsqrt(acc / cols + eps)\n        for col in range(0, cols, BLOCK):\n            offs = col + tl.arange(0, BLOCK)\n            mask = offs < cols\n            h = tl.load(x_ptr + base + offs, mask=mask, other=0).to(tl.float32)\n            residual = tl.load(r_ptr + base + offs, mask=mask, other=0).to(tl.float32)\n            weight = tl.load(w_ptr + offs, mask=mask, other=0).to(tl.float32)\n            out = (h + residual) * inv_rms * weight\n            if OUT_CODE == 0:\n                stored = out.to(tl.float32)\n            elif OUT_CODE == 1:\n                stored = out.to(tl.float16)\n            else:\n                stored = out.to(tl.bfloat16)\n            tl.store(y_ptr + base + offs, stored, mask=mask)\n\n\ndef run(hidden_states, residual, weight, eps=1e-6):\n    hidden_states = hidden_states.contiguous()\n    residual = residual.contiguous()\n    weight = weight.contiguous()\n    cols = weight.numel()\n    rows = hidden_states.numel() // cols\n    y = torch.empty_like(hidden_states)\n    if hidden_states.numel() == 0:\n        return y\n    code = {torch.float32: 0, torch.float16: 1, torch.bfloat16: 2}[hidden_states.dtype]\n    add_rmsnorm_kernel[(_num_cores(),)](\n        hidden_states,\n        residual,\n        weight,\n        y,\n        rows,\n        cols,\n        float(eps),\n        BLOCK=256,\n        OUT_CODE=code,\n    )\n    return y\n"
+    }
+  ]
+}

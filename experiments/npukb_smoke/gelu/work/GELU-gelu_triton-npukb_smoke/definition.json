@@ -1,0 +1,28 @@
+{
+  "name": "GELU",
+  "op_type": null,
+  "axes": {},
+  "custom_inputs_entrypoint": null,
+  "inputs": {
+    "x": {
+      "shape": null,
+      "dtype": null,
+      "description": "Input tensor, any shape (1D-4D). Supports float32, float16, bfloat16."
+    },
+    "approximate": {
+      "shape": null,
+      "dtype": null,
+      "description": "str, GELU approximation: 'none' (exact) or 'tanh'."
+    }
+  },
+  "outputs": {
+    "y": {
+      "shape": null,
+      "dtype": null,
+      "description": "Output tensor, same shape and dtype as input x."
+    }
+  },
+  "reference": "import torch\n\ndef run(x, approximate='none'):\n    return torch.nn.functional.gelu(x, approximate=approximate)\n",
+  "reference_hash": "",
+  "description": "GELU activation function.\n\nWhen approximate='none': GELU(x) = x * Phi(x).\nWhen approximate='tanh': GELU(x) = 0.5 * x * (1 + Tanh(sqrt(2/pi) * (x + 0.044715 * x^3))).\n\nArgs: x (Tensor, any shape), approximate ('none'|'tanh'). Returns: Tensor, same shape."
+}

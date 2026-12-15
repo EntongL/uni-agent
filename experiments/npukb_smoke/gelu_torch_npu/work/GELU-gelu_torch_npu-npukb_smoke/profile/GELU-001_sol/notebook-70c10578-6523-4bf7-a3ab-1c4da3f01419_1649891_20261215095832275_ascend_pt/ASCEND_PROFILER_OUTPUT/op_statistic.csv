@@ -1,0 +1,2 @@
+Device_id,OP Type,Core Type,Count,Total Time(us),Min Time(us),Avg Time(us),Max Time(us),Ratio(%)
+7,GeluV2,AI_VECTOR_CORE,10,126.595,12.499,12.659,12.86,100

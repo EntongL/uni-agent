@@ -1,0 +1,23 @@
+{
+  "name": "Abs",
+  "op_type": "elementwise",
+  "axes": {},
+  "custom_inputs_entrypoint": null,
+  "inputs": {
+    "x": {
+      "shape": null,
+      "dtype": null,
+      "description": "Input tensor of any shape (1D-4D seen in workloads). Supports float32, float16, bfloat16."
+    }
+  },
+  "outputs": {
+    "y": {
+      "shape": null,
+      "dtype": null,
+      "description": "Output tensor, same shape and dtype as input x."
+    }
+  },
+  "reference": "import torch\n\ndef run(x):\n    return torch.abs(x)\n",
+  "reference_hash": "",
+  "description": "Abs: Computes the absolute value of each element.\n\ntorch.abs = abs(input, *, out=None) -> Tensor\n\nout_i = |input_i|\n\nArgs:\n    input (Tensor): the input tensor.\n\nKeyword args:\n    out (Tensor, optional): the output tensor.\n\nExample:\n    >>> torch.abs(torch.tensor([-1, -2, 3]))\n    tensor([1, 2, 3])\n\nReturns: Tensor, same shape as input."
+}

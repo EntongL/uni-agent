@@ -1,0 +1,2 @@
+Device_id,OP Type,Core Type,Count,Total Time(us),Min Time(us),Avg Time(us),Max Time(us),Ratio(%)
+7,add_rmsnorm_kernel,AI_VECTOR_CORE,10,534.479,53.138,53.448,53.818,100

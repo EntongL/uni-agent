@@ -1,0 +1,2 @@
+Device_id,OP Type,Core Type,Count,Total Time(us),Min Time(us),Avg Time(us),Max Time(us),Ratio(%)
+7,MatMulV2,AI_CORE,10,43.078,4.08,4.308,4.5,100

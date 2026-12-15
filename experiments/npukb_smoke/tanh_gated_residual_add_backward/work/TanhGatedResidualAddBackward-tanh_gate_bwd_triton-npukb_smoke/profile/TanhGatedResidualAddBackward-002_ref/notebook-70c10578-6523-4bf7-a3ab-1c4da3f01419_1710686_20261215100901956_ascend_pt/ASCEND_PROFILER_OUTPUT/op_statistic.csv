@@ -1,0 +1,6 @@
+Device_id,OP Type,Core Type,Count,Total Time(us),Min Time(us),Avg Time(us),Max Time(us),Ratio(%)
+7,Mul,AI_VECTOR_CORE,60,187.093,2.9,3.118,3.4,39.965
+7,Pows,AI_VECTOR_CORE,10,91.756,9.14,9.176,9.24,19.6
+7,Tanh,AI_VECTOR_CORE,10,76.157,7.58,7.616,7.64,16.268
+7,Sub,AI_VECTOR_CORE,10,60.818,5.44,6.082,6.72,12.991
+7,TensorMove,AI_VECTOR_CORE,10,52.318,5.1,5.232,6.1,11.176

@@ -1,0 +1,28 @@
+{
+  "name": "matmul_triton",
+  "op_type": "matmul",
+  "axes": {},
+  "custom_inputs_entrypoint": null,
+  "inputs": {
+    "a": {
+      "shape": null,
+      "dtype": null,
+      "description": "shape (M, K); supports float32, float16, bfloat16"
+    },
+    "b": {
+      "shape": null,
+      "dtype": null,
+      "description": "shape (K, N); supports float32, float16, bfloat16"
+    }
+  },
+  "outputs": {
+    "c": {
+      "shape": null,
+      "dtype": null,
+      "description": "shape (M, N); same dtype as inputs"
+    }
+  },
+  "reference": "import torch\ndef run(a, b):\n    return torch.mm(a, b)\n",
+  "reference_hash": "",
+  "description": null
+}

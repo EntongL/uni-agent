@@ -1,0 +1,26 @@
+{
+  "name": "tanh_gate_bwd_triton",
+  "definition": "TanhGatedResidualAddBackward",
+  "author": "npukb_smoke",
+  "spec": {
+    "languages": [
+      "triton"
+    ],
+    "target_hardware": [
+      "ascend910b"
+    ],
+    "entry_point": "kernel.py::run",
+    "dependencies": [],
+    "destination_passing_style": false,
+    "build_method": null,
+    "bisheng_cflags": [],
+    "ld_flags": []
+  },
+  "sources": [
+    {
+      "path": "kernel.py",
+      "content": "import torch\nimport triton\nimport triton.language as tl\nimport triton.runtime.driver as driver\n\n\ndef _num_cores() -> int:\n    props = driver.active.utils.get_device_properties(torch.npu.current_device())\n    return int(props[\"num_aicore\"])\n\n\n@triton.jit\ndef tanh_gate_bwd_kernel(\n    go_ptr, gate_ptr, h_ptr, m_ptr, gr_ptr, gh_ptr, gg_ptr, n, BLOCK: tl.constexpr\n):\n    pid = tl.program_id(0)\n    nprog = tl.num_programs(0)\n    for start in range(pid * BLOCK, n, nprog * BLOCK):\n        offs = start + tl.arange(0, BLOCK)\n        mask = offs < n\n        # Match the reference's bf16 op chain: round back to bf16 after each mul.\n        # A single fp32 product then one cast misses the 99% matched-ratio bar.\n        go = tl.load(go_ptr + offs, mask=mask, other=0).to(tl.bfloat16)\n        gate = tl.load(gate_ptr + offs, mask=mask, other=0).to(tl.bfloat16)\n        hidden = tl.load(h_ptr + offs, mask=mask, other=0).to(tl.bfloat16)\n        m = tl.load(m_ptr + offs, mask=mask, other=0).to(tl.bfloat16)\n        t = tl.math.tanh(gate.to(tl.float32)).to(tl.bfloat16)\n        t2 = (t.to(tl.float32) * t.to(tl.float32)).to(tl.bfloat16)\n        one_m = (1.0 - t2.to(tl.float32)).to(tl.bfloat16)\n        grad_residual = (go.to(tl.float32) * m.to(tl.float32)).to(tl.bfloat16)\n        grad_hidden = (\n            (go.to(tl.float32) * t.to(tl.float32)).to(tl.bfloat16).to(tl.float32)\n            * m.to(tl.float32)\n        ).to(tl.bfloat16)\n        prod = (go.to(tl.float32) * hidden.to(tl.float32)).to(tl.bfloat16)\n        prod = (prod.to(tl.float32) * one_m.to(tl.float32)).to(tl.bfloat16)\n        grad_gate = (prod.to(tl.float32) * m.to(tl.float32)).to(tl.bfloat16)\n        tl.store(gr_ptr + offs, grad_residual, mask=mask)\n        tl.store(gh_ptr + offs, grad_hidden, mask=mask)\n        tl.store(gg_ptr + offs, grad_gate, mask=mask)\n\n\ndef run(grad_output, gate, hidden_states, mask):\n    grad_output = grad_output.contiguous()\n    gate = gate.contiguous()\n    hidden_states = hidden_states.contiguous()\n    mask = mask.contiguous()\n    n = grad_output.numel()\n    grad_residual = torch.empty_like(grad_output)\n    grad_hidden = torch.empty_like(grad_output)\n    grad_gate = torch.empty_like(grad_output)\n    if n == 0:\n        return grad_residual, grad_hidden, grad_gate\n    tanh_gate_bwd_kernel[(_num_cores(),)](\n        grad_output,\n        gate,\n        hidden_states,\n        mask,\n        grad_residual,\n        grad_hidden,\n        grad_gate,\n        n,\n        BLOCK=1024,\n    )\n    return grad_residual, grad_hidden, grad_gate\n"
+    }
+  ],
+  "description": "Naive Triton elementwise backward of tanh-gated residual add."
+}

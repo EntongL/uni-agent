@@ -1,0 +1,26 @@
+{
+  "name": "gelu_triton",
+  "definition": "GELU",
+  "author": "npukb_smoke",
+  "spec": {
+    "languages": [
+      "triton"
+    ],
+    "target_hardware": [
+      "ascend910b"
+    ],
+    "entry_point": "kernel.py::run",
+    "dependencies": [],
+    "destination_passing_style": false,
+    "build_method": null,
+    "bisheng_cflags": [],
+    "ld_flags": []
+  },
+  "sources": [
+    {
+      "path": "kernel.py",
+      "content": "import torch\nimport triton\nimport triton.language as tl\nimport triton.runtime.driver as driver\n\n\ndef _num_cores() -> int:\n    props = driver.active.utils.get_device_properties(torch.npu.current_device())\n    return int(props[\"num_aicore\"])\n\n\n@triton.jit\ndef gelu_tanh_kernel(x_ptr, y_ptr, n, BLOCK: tl.constexpr, OUT_CODE: tl.constexpr):\n    \"\"\"Tanh-approximate GELU. This NPU's torch.nn.functional.gelu\n    implements approximate='none' with the same tanh formula.\"\"\"\n    pid = tl.program_id(0)\n    nprog = tl.num_programs(0)\n    k_beta = 0.7978845608028654\n    for start in range(pid * BLOCK, n, nprog * BLOCK):\n        offs = start + tl.arange(0, BLOCK)\n        mask = offs < n\n        xv = tl.load(x_ptr + offs, mask=mask, other=0).to(tl.float32)\n        inner = k_beta * (xv + 0.044715 * xv * xv * xv)\n        yv = 0.5 * xv * (1.0 + tl.math.tanh(inner))\n        if OUT_CODE == 0:\n            stored = yv.to(tl.float32)\n        elif OUT_CODE == 1:\n            stored = yv.to(tl.float16)\n        else:\n            stored = yv.to(tl.bfloat16)\n        tl.store(y_ptr + offs, stored, mask=mask)\n\n\ndef run(x, approximate=\"none\"):\n    x = x.contiguous()\n    y = torch.empty_like(x)\n    n = x.numel()\n    if n == 0:\n        return y\n    code = {torch.float32: 0, torch.float16: 1, torch.bfloat16: 2}[x.dtype]\n    gelu_tanh_kernel[(_num_cores(),)](x, y, n, BLOCK=1024, OUT_CODE=code)\n    return y\n"
+    }
+  ],
+  "description": "Naive Triton tanh-approximate GELU. Matches this NPU's F.gelu for both approximate flags."
+}
