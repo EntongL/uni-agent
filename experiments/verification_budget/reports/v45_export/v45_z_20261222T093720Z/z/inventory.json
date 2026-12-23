@@ -1,0 +1,306 @@
+{
+  "aa_ops": [
+    "level1/10_FrobeniusNorm_.py",
+    "level1/21_Max_reduction_over_a_dimension.py",
+    "level1/6_Swish.py",
+    "level3/4_Gemm_Add_ReLU.py"
+  ],
+  "audit": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571",
+  "code": {
+    "p2_score.py": "e833f0c0ca3e35497db88a05cc98f5cebef22780290f0a2593291d8d9a19d80d",
+    "v45_offline.py": "0de3653e931919a084f07787c93f926d96ad8d801c4ca380e1ecb295fc95a9b6",
+    "v4_protocol.py": "31137596a500d6cdf050f8cdc964271c6c72dbc323ae73c0811447c7c9a9b497"
+  },
+  "config_hash_match": true,
+  "created_at": "2026-12-22T09:43:35Z",
+  "deltas": {
+    "elementwise": 0.18438441588973586,
+    "gemm": 0.04456763178063718,
+    "loss": 0.18438441588973586,
+    "norm": 0.09719537931692117,
+    "reduce": 0.037719988930849546,
+    "scan": 0.18438441588973586,
+    "softmax": 0.18438441588973586
+  },
+  "expected_config_hash": "0b588af650fec2cd8fcaed4c0d3c4983d6d1beef53cd4c4b71cb1b92c3b8f539",
+  "files": {
+    "audit_ablations": {
+      "bytes": 1699,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/ablations.csv",
+      "role": "audit_ablations",
+      "rows": 24,
+      "sha256": "42fcf031034e922ed87570452a33f159b2fd79e83824f715deaf5b0235db509f"
+    },
+    "audit_action_value": {
+      "bytes": 38056,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/action_value.csv",
+      "role": "audit_action_value",
+      "rows": 141,
+      "sha256": "b47901e627d652912bf7f004d7998255c86d3df2724072efa25948f48be6eebc"
+    },
+    "audit_candidates": {
+      "bytes": 61286,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/candidates.jsonl",
+      "role": "audit_candidates",
+      "rows": 56,
+      "sha256": "b22b888ef9cf26c312f91fa83174152c0ac18efbc0a023a92449bf6c6c85df13"
+    },
+    "audit_causes": {
+      "bytes": 1924,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/causes.csv",
+      "role": "audit_causes",
+      "rows": 24,
+      "sha256": "d9a437c47b8fe2be2fde9c2a34336861b0dbead91b030d69bf60dcbf49254948"
+    },
+    "audit_contracts": {
+      "bytes": 288834,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p0/contracts.jsonl",
+      "role": "audit_contracts",
+      "rows": 28,
+      "sha256": "e289e219a743807dff6082fbe3d68e9fb9ad07659b48a55a7925799daac5063b"
+    },
+    "audit_gate": {
+      "bytes": 339,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/gate.json",
+      "role": "audit_gate",
+      "sha256": "b2af6d3d5b503d118aeabcf99bccdffd0e53a46071bbb92d68cb3787d19eb300"
+    },
+    "audit_groups": {
+      "bytes": 20810,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/groups.jsonl",
+      "role": "audit_groups",
+      "rows": 28,
+      "sha256": "91182d4af028017a8734fa5b0e4afacae2c63bdb01604e6a4656236e334fc817"
+    },
+    "audit_manifest": {
+      "bytes": 1121,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/manifest.json",
+      "role": "audit_manifest",
+      "sha256": "fb4b791b3bb0efe801dceaad4e25b228b33c29d57e1be5e1822629230936dc46"
+    },
+    "audit_profile": {
+      "bytes": 13311,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/group_profile.csv",
+      "role": "audit_profile",
+      "rows": 24,
+      "sha256": "b94f689e654666a2a5edacb4052268935c02c222b01771a1831f22e68817ec29"
+    },
+    "audit_recipe": {
+      "bytes": 10464,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/fixed_recipe.json",
+      "role": "audit_recipe",
+      "sha256": "dc32d980c6b2f1aaf0908469e578e58ac5d7d0209aa6da626c13bf5a8348d59d"
+    },
+    "audit_reference_cases": {
+      "bytes": 262509,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/reference_cases.jsonl",
+      "role": "audit_reference_cases",
+      "rows": 364,
+      "sha256": "3bb4712ad96ab4101cec219ee79b10f36820ab09a026f48d34129b7304c0627a"
+    },
+    "audit_reuse": {
+      "bytes": 13735,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/reuse.csv",
+      "role": "audit_reuse",
+      "rows": 28,
+      "sha256": "797be3c0eda6d51915d6f02d678f974a58a505028a357cbff739e34db7abd883"
+    },
+    "audit_screen": {
+      "bytes": 10015,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/screen.jsonl",
+      "role": "audit_screen",
+      "rows": 24,
+      "sha256": "afd5642527dead9c7a0b9a8b2964796708ae5c60160c4f6a55b3f7bb17f1dc27"
+    },
+    "audit_sessions": {
+      "entries": 26,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/sessions",
+      "role": "audit_sessions"
+    },
+    "missing_blocks": {
+      "exists": false,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/blocks.jsonl",
+      "role": "missing_blocks"
+    },
+    "missing_cases": {
+      "exists": false,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/cases.jsonl",
+      "role": "missing_cases"
+    },
+    "missing_costs": {
+      "exists": false,
+      "path": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T090130Z_0a33571/p2/costs.jsonl",
+      "role": "missing_costs"
+    },
+    "src_gate": {
+      "bytes": 338,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/gate.json",
+      "role": "src_gate",
+      "sha256": "cf263ac95066ba5d01a504624f4a4ff036b0ab6121d03b014d9bd86903043e0a"
+    },
+    "src_screen": {
+      "bytes": 6293,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/screen.jsonl",
+      "role": "src_screen",
+      "rows": 24,
+      "sha256": "f668abaa0c59ac591d44ba76bdd01312b414b5cf1b484097ab4ebc5f2a3705c0"
+    },
+    "src_task_config": {
+      "bytes": 6276,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/task_config.yaml",
+      "role": "src_task_config",
+      "sha256": "e7ec7619daaa44ec2bda16f06e7b659c75bd54fd2c4647e221c3b0df236ac3e7"
+    },
+    "src_trainer": {
+      "bytes": 50888,
+      "exists": true,
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/trainer_advantages.json",
+      "role": "src_trainer",
+      "sha256": "513ef435568cc4860fc0ea598893cebaeeb1ac7f0d61db91d1e083d43fd3512c"
+    }
+  },
+  "missing_tables": [
+    "missing_cases",
+    "missing_blocks",
+    "missing_costs"
+  ],
+  "notes": [
+    "p2/cases.jsonl, blocks.jsonl and costs.jsonl were not written; session JSON holds per-input status and paired log-speed blocks.",
+    "A/A exists only for the four pilot operators.",
+    "Original response_mask tensors were not dumped.",
+    "V4 gate.json is read-only and is not rewritten."
+  ],
+  "observed_config_hash": "0b588af650fec2cd8fcaed4c0d3c4983d6d1beef53cd4c4b71cb1b92c3b8f539",
+  "out": "/mnt/model/lientong/v4_runs/v45_z_20261222T093720Z",
+  "schema_version": "v45.z.1",
+  "sessions": {
+    "level1_10_FrobeniusNorm_.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_11_L1Norm_.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_12_L2Norm_.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_1_Matrix_scalar_multiplication.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_20_Mean_reduction_over_a_dimension.py": [
+      "A.attempt1.log",
+      "A.attempt2.log",
+      "B.attempt1.log",
+      "B.attempt2.log"
+    ],
+    "level1_21_Max_reduction_over_a_dimension.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_22_Argmax_over_a_dimension.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_23_Argmin_over_a_dimension.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_24_Min_reduction_over_a_dimension.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_28_MSELoss.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_29_HuberLoss.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_2_ReLU.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_4_Sigmoid.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_5_Tanh.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_6_Swish.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_8_Softmax.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level1_9_LogSoftmax.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level2_10_CrossEntropyLoss.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level2_1_Square_matrix_multiplication_.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level2_3_Batched_matrix_multiplication.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level2_4_Matrix_vector_multiplication_.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level2_7_BatchNorm.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level2_9_RMSNorm_.py": [
+      "A.attempt1.log",
+      "A.attempt2.log",
+      "B.attempt1.log",
+      "B.attempt2.log"
+    ],
+    "level3_3_Gemm_BatchNorm_GELU_ReLU.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level3_4_Gemm_Add_ReLU.py": [
+      "A.json",
+      "B.json"
+    ],
+    "level3_6_Matmul_Dropout_Softmax.py": [
+      "A.attempt1.log",
+      "A.attempt2.log",
+      "B.attempt1.log",
+      "B.attempt2.log"
+    ]
+  },
+  "src": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec"
+}

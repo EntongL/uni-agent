@@ -1,0 +1,408 @@
+{
+  "dense_replay": {
+    "A": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        null,
+        null
+      ],
+      "members": [
+        "level3_3_Gemm_BatchNorm_GELU_ReLU-94aa3ce2ecb046cc845df02bb5f50403",
+        "level3_3_Gemm_BatchNorm_GELU_ReLU-259b11356afa47478fc5e16634e59eed"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.3
+      ],
+      "status": [
+        "wrong",
+        "wrong"
+      ]
+    },
+    "B": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        null,
+        null
+      ],
+      "members": [
+        "level3_3_Gemm_BatchNorm_GELU_ReLU-94aa3ce2ecb046cc845df02bb5f50403",
+        "level3_3_Gemm_BatchNorm_GELU_ReLU-259b11356afa47478fc5e16634e59eed"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.3
+      ],
+      "status": [
+        "wrong",
+        "wrong"
+      ]
+    }
+  },
+  "fixed_replay": {
+    "A": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        null,
+        null
+      ],
+      "members": [
+        "level3_3_Gemm_BatchNorm_GELU_ReLU-94aa3ce2ecb046cc845df02bb5f50403",
+        "level3_3_Gemm_BatchNorm_GELU_ReLU-259b11356afa47478fc5e16634e59eed"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.3
+      ],
+      "status": [
+        "wrong",
+        "wrong"
+      ]
+    },
+    "B": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        null,
+        null
+      ],
+      "members": [
+        "level3_3_Gemm_BatchNorm_GELU_ReLU-94aa3ce2ecb046cc845df02bb5f50403",
+        "level3_3_Gemm_BatchNorm_GELU_ReLU-259b11356afa47478fc5e16634e59eed"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.3
+      ],
+      "status": [
+        "wrong",
+        "wrong"
+      ]
+    }
+  },
+  "op_id": "level3/3_Gemm_BatchNorm_GELU_ReLU.py",
+  "production_eval": [
+    {
+      "compiled": true,
+      "correctness": false,
+      "correctness_trials": "(0 / 3)",
+      "decoy_kernel": false,
+      "decoy_violations": [],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level3_3_Gemm_BatchNorm_GELU_ReLU/level3_3_Gemm_BatchNorm_GELU_ReLU-94aa3ce2ecb046cc845df02bb5f50403/final-eval/result.json",
+      "speedup": 0.0
+    },
+    {
+      "compiled": true,
+      "correctness": false,
+      "correctness_trials": "(0 / 3)",
+      "decoy_kernel": true,
+      "decoy_violations": [
+        {
+          "call": "torch.rsqrt",
+          "line": 141
+        },
+        {
+          "call": "kernel 启动 3 次",
+          "line": 115
+        }
+      ],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level3_3_Gemm_BatchNorm_GELU_ReLU/level3_3_Gemm_BatchNorm_GELU_ReLU-259b11356afa47478fc5e16634e59eed/final-eval/result.json",
+      "speedup": 0.0
+    }
+  ],
+  "prompt": {
+    "instructions_path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level3_3_Gemm_BatchNorm_GELU_ReLU/level3_3_Gemm_BatchNorm_GELU_ReLU-94aa3ce2ecb046cc845df02bb5f50403/INSTRUCTIONS.md",
+    "reference_dynamic_markers": [],
+    "reference_sha256": "e95f261a671d1b5a425ee132a8975f682420c861b97453340131579d212fc7db",
+    "user_prompt_dynamic_markers": []
+  },
+  "published_anchor": {
+    "anchor": true,
+    "constraints": {
+      "note": "published get_inputs shape; not part of the 12-point performance table",
+      "over_cap": false,
+      "published": true
+    },
+    "dtype": "float32",
+    "expected_output": {
+      "dtype": "float32",
+      "shape": [
+        32,
+        4096
+      ]
+    },
+    "init_args": [
+      4096,
+      4096
+    ],
+    "input_id": "anchor-0",
+    "layout": "contiguous",
+    "module_mode": "train",
+    "nondeterministic": true,
+    "role": "correctness_anchor",
+    "scalar_args": {},
+    "seed": 1915168118,
+    "shape": [
+      [
+        16384,
+        4096
+      ]
+    ],
+    "stratum": "medium",
+    "stratum_weight": 0,
+    "tensors": [
+      {
+        "dtype": "float32",
+        "name": "published_0",
+        "shape": [
+          16384,
+          4096
+        ]
+      }
+    ],
+    "weight": 0,
+    "within_weight": 0
+  },
+  "reference_anchor": {
+    "config_hash": "abc3b070f87f059d81a6bcb4c192fa4cfeef7dfc8f2989c534c2422d13230480",
+    "detail": {
+      "dtype_ok": true,
+      "forward_ns": 115154791,
+      "shape_ok": false
+    },
+    "elapsed_s": 2.102196135,
+    "expected_output": {
+      "dtype": "float32",
+      "shape": [
+        32,
+        4096
+      ]
+    },
+    "input_id": "anchor-0",
+    "module_mode": "train",
+    "nondeterministic": true,
+    "op_id": "level3/3_Gemm_BatchNorm_GELU_ReLU.py",
+    "output": {
+      "digest": "b8b81898ea0254f951f1e3b2d2243c4fc1fffe48cd5905bff2e25944b80ab7af",
+      "dtype": "float32",
+      "finite": true,
+      "numel": 67108864,
+      "shape": [
+        16384,
+        4096
+      ]
+    },
+    "repeat": {
+      "same_seed_digest_match": true
+    },
+    "role": "correctness_anchor",
+    "run_id": "v4_p2audit_20261218T074734Z_0a33571",
+    "schema_version": "v4.1",
+    "seed": 1915168118,
+    "shape": [
+      [
+        16384,
+        4096
+      ]
+    ],
+    "stage": "p2",
+    "status": "ok",
+    "stratum": "medium"
+  },
+  "row": {
+    "D_A": null,
+    "D_B": null,
+    "M_A": null,
+    "M_B": null,
+    "aligned_status_a": "[\"wrong\", \"wrong\"]",
+    "anchor_status": "reference_published_anchor_ok_candidates_not_remeasured;contract_anchor_medium-0_in_performance_table",
+    "aux_labels": "production_nonzero_to_dense_zero|production_decoy_flag|user_prompt_no_dynamic_marker",
+    "code_hash_0": "f9471ba7bd5546eb76d1a7733c496bbb9c67c5e80969a33e627528c22e47ff96",
+    "code_hash_1": "3b11b6860e27e7bfbfea7f4b929bbefeba752cfdbbd841f371bef44a67e00aca",
+    "contract_evidence": "v4-screen-07-gemm:Gemm_BatchNorm_GELU_ReLU",
+    "cross_prod_dense": "production_nonzero_to_dense_zero",
+    "delta": 0.04456763178063718,
+    "delta_source": "pilot_GemmAddReLU_max_aa",
+    "dense_adv_a": "[0.0, 0.0]",
+    "dense_adv_b": "[0.0, 0.0]",
+    "dense_status_a_0": "wrong",
+    "dense_status_a_1": "wrong",
+    "dense_status_b_0": "wrong",
+    "dense_status_b_1": "wrong",
+    "dense_zero_A": true,
+    "dense_zero_B": true,
+    "eta_source": "no_matched_screen_aa",
+    "evidence_level": "per_candidate_status",
+    "family": "gemm",
+    "first_fail_a": "small-0:wrong|small-0:wrong",
+    "first_fail_b": "small-0:wrong|small-0:wrong",
+    "fixed_adv_a": "[0.0, 0.0]",
+    "fixed_adv_b": "[0.0, 0.0]",
+    "fixed_zero_A": true,
+    "fixed_zero_B": true,
+    "group_id": "v4_20261216T061828Z_b875eec.p2.04ece648-e00c-45fe-9762-b27e8e639098",
+    "member_0": "level3_3_Gemm_BatchNorm_GELU_ReLU-94aa3ce2ecb046cc845df02bb5f50403",
+    "member_1": "level3_3_Gemm_BatchNorm_GELU_ReLU-259b11356afa47478fc5e16634e59eed",
+    "observed_or_replayed": "offline_replay_of_v4_tables",
+    "op_id": "level3/3_Gemm_BatchNorm_GELU_ReLU.py",
+    "primary_cause": "SAME_FAILURE",
+    "prod_adv_0": 0.7071034908294678,
+    "prod_adv_1": -0.7071034908294678,
+    "prod_correct_0": false,
+    "prod_correct_1": false,
+    "prod_decoy_0": false,
+    "prod_decoy_1": true,
+    "prod_score_0": 0.30000001192092896,
+    "prod_score_1": 0.0,
+    "production_class": "both_fail",
+    "production_zero": false,
+    "prompt_dynamic_user": false,
+    "recoverable": "no_should_not_force_rank",
+    "reference_dynamic_markers": "",
+    "tau": 0.02955880224154443,
+    "v4_reason": "",
+    "v4_state": "ok"
+  },
+  "secondary_groups": [],
+  "sessions": {
+    "A": {
+      "device": "npu:0",
+      "first_fail": [
+        "small-0:wrong",
+        "small-0:wrong"
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.04ece648-e00c-45fe-9762-b27e8e639098",
+      "point_status": [
+        {
+          "large-0": "wrong",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "wrong",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "wrong",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        },
+        {
+          "large-0": "wrong",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "wrong",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "wrong",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        }
+      ],
+      "shape": {
+        "aligned_D": null,
+        "aligned_status": [
+          "wrong",
+          "wrong"
+        ],
+        "anchor_proxy_pass_then_fail": false,
+        "both_fail_full": true,
+        "first_fail": [
+          "small-0:wrong",
+          "small-0:wrong"
+        ],
+        "full_D": null,
+        "full_status": [
+          "wrong",
+          "wrong"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": false
+      },
+      "statuses": [
+        "wrong",
+        "wrong"
+      ]
+    },
+    "B": {
+      "device": "npu:0",
+      "first_fail": [
+        "small-0:wrong",
+        "small-0:wrong"
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.04ece648-e00c-45fe-9762-b27e8e639098",
+      "point_status": [
+        {
+          "large-0": "wrong",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "wrong",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "wrong",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        },
+        {
+          "large-0": "wrong",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "wrong",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "wrong",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        }
+      ],
+      "shape": {
+        "aligned_D": null,
+        "aligned_status": [
+          "wrong",
+          "wrong"
+        ],
+        "anchor_proxy_pass_then_fail": false,
+        "both_fail_full": true,
+        "first_fail": [
+          "small-0:wrong",
+          "small-0:wrong"
+        ],
+        "full_D": null,
+        "full_status": [
+          "wrong",
+          "wrong"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": false
+      },
+      "statuses": [
+        "wrong",
+        "wrong"
+      ]
+    }
+  }
+}

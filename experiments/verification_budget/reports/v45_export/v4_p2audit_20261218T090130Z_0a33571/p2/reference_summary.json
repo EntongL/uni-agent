@@ -1,0 +1,12 @@
+{
+  "anchor_ok": 5,
+  "anchor_rows": 28,
+  "anchor_skipped": 23,
+  "failed": 0,
+  "generator_hash_match": true,
+  "inherited_from": "/mnt/model/lientong/v4_runs/v4_p2audit_20261218T074734Z_0a33571",
+  "nondeterministic_ops": [],
+  "operators": 28,
+  "performance_ok": 336,
+  "performance_rows": 336
+}

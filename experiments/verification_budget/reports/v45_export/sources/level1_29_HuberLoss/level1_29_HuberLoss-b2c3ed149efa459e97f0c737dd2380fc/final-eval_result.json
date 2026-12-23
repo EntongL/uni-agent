@@ -1,0 +1,82 @@
+{
+  "task_id": "uni-agent-level1_29_HuberLoss-5c3024c494284bf6be40f3822c2b71c1",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": false,
+  "reference_runtime": 13.997110000000001,
+  "kernel_runtime": 6.82224,
+  "speedup": 2.051688301789442,
+  "metadata": {
+    "device": "npu:12",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_perf_trials": 10,
+    "hardware": "Ascend910_9382",
+    "kernels": {
+      "aten::zeros": 0.0,
+      "empty_tensor": 0.0,
+      "aten::zero_": 0.0,
+      "aclnnInplaceZero": 1.3177343750000001,
+      "_smooth_l1_sum": 6819.2424265624995,
+      "aten::select": 0.0,
+      "aten::as_strided": 0.0,
+      "aten::div": 0.0,
+      "aten::item": 0.0,
+      "aten::_local_scalar_dense": 0.0,
+      "aclnnDivs": 1.6816609374999998
+    },
+    "peak_memory": 8192.02,
+    "correctness_requested": 3,
+    "correctness_attempted": 3,
+    "correctness_passed": 3,
+    "input_seeds": [
+      42,
+      43,
+      44
+    ],
+    "groups_per_draw": 1,
+    "correctness_trials": "(3 / 3)",
+    "triton_profiler_used": true,
+    "triton_profiler_matches": "['_smooth_l1_sum grid=(256,) module=temp_module file=/tmp/tmp7eo1okp6.py', 'function grid=(256,) module=temp_module file=/tmp/tmp7eo1okp6.py']",
+    "peak_memory_mb": 8192.0,
+    "num_correct_trials": 3,
+    "measurements": {
+      "reference": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 13.997110000000001
+      },
+      "kernel": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 6.82224
+      }
+    },
+    "reference_kernels": {
+      "aten::broadcast_tensors": 0.0,
+      "aten::smooth_l1_loss": 0.0,
+      "empty_tensor": 0.0,
+      "aclnnSmoothL1Loss": 13997.11
+    },
+    "timing": {
+      "reference": "profiler",
+      "kernel": "profiler"
+    },
+    "reference_task_id": "uni-agent-level1_29_HuberLoss-5c3024c494284bf6be40f3822c2b71c1_ref",
+    "kernel_task_id": "uni-agent-level1_29_HuberLoss-5c3024c494284bf6be40f3822c2b71c1_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

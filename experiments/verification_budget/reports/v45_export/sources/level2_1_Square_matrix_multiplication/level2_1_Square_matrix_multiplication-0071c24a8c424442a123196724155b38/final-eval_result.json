@@ -1,0 +1,73 @@
+{
+  "task_id": "uni-agent-level2_1_Square_matrix_multiplication-14aa414aad3f453eace15e005dcf4527",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": false,
+  "reference_runtime": 1.613812,
+  "kernel_runtime": 1742.971636,
+  "speedup": 0.000925896880171606,
+  "metadata": {
+    "device": "npu:1",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_perf_trials": 10,
+    "hardware": "Ascend910_9382",
+    "kernels": {
+      "aten::empty": 0.0,
+      "empty_tensor": 0.0,
+      "matmul_kernel": 1742971.636
+    },
+    "peak_memory": 212.0,
+    "correctness_requested": 3,
+    "correctness_attempted": 3,
+    "correctness_passed": 3,
+    "input_seeds": [
+      42,
+      43,
+      44
+    ],
+    "groups_per_draw": 1,
+    "correctness_trials": "(3 / 3)",
+    "triton_profiler_used": true,
+    "triton_profiler_matches": "['function grid=(1024,) module=temp_module file=/tmp/tmpq5ovd0mx.py', 'matmul_kernel grid=(1024,) module=temp_module file=/tmp/tmpq5ovd0mx.py']",
+    "peak_memory_mb": 224.0,
+    "num_correct_trials": 3,
+    "measurements": {
+      "reference": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 1.613812
+      },
+      "kernel": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 1742.971636
+      }
+    },
+    "reference_kernels": {
+      "aten::matmul": 0.0,
+      "empty_tensor": 0.0,
+      "aclnnMatmul": 1613.8120000000004
+    },
+    "timing": {
+      "reference": "profiler",
+      "kernel": "profiler"
+    },
+    "reference_task_id": "uni-agent-level2_1_Square_matrix_multiplication-14aa414aad3f453eace15e005dcf4527_ref",
+    "kernel_task_id": "uni-agent-level2_1_Square_matrix_multiplication-14aa414aad3f453eace15e005dcf4527_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

@@ -1,0 +1,82 @@
+{
+  "ops": {
+    "level1/11_L1Norm_.py": "z/ops/level1_11_L1Norm_.py.json",
+    "level1/12_L2Norm_.py": "z/ops/level1_12_L2Norm_.py.json",
+    "level1/1_Matrix_scalar_multiplication.py": "z/ops/level1_1_Matrix_scalar_multiplication.py.json",
+    "level1/20_Mean_reduction_over_a_dimension.py": "z/ops/level1_20_Mean_reduction_over_a_dimension.py.json",
+    "level1/22_Argmax_over_a_dimension.py": "z/ops/level1_22_Argmax_over_a_dimension.py.json",
+    "level1/23_Argmin_over_a_dimension.py": "z/ops/level1_23_Argmin_over_a_dimension.py.json",
+    "level1/24_Min_reduction_over_a_dimension.py": "z/ops/level1_24_Min_reduction_over_a_dimension.py.json",
+    "level1/26_cumprod.py": "z/ops/level1_26_cumprod.py.json",
+    "level1/28_MSELoss.py": "z/ops/level1_28_MSELoss.py.json",
+    "level1/29_HuberLoss.py": "z/ops/level1_29_HuberLoss.py.json",
+    "level1/2_ReLU.py": "z/ops/level1_2_ReLU.py.json",
+    "level1/30_HingeLoss.py": "z/ops/level1_30_HingeLoss.py.json",
+    "level1/4_Sigmoid.py": "z/ops/level1_4_Sigmoid.py.json",
+    "level1/5_Tanh.py": "z/ops/level1_5_Tanh.py.json",
+    "level1/8_Softmax.py": "z/ops/level1_8_Softmax.py.json",
+    "level1/9_LogSoftmax.py": "z/ops/level1_9_LogSoftmax.py.json",
+    "level2/10_CrossEntropyLoss.py": "z/ops/level2_10_CrossEntropyLoss.py.json",
+    "level2/1_Square_matrix_multiplication_.py": "z/ops/level2_1_Square_matrix_multiplication_.py.json",
+    "level2/3_Batched_matrix_multiplication.py": "z/ops/level2_3_Batched_matrix_multiplication.py.json",
+    "level2/4_Matrix_vector_multiplication_.py": "z/ops/level2_4_Matrix_vector_multiplication_.py.json",
+    "level2/7_BatchNorm.py": "z/ops/level2_7_BatchNorm.py.json",
+    "level2/9_RMSNorm_.py": "z/ops/level2_9_RMSNorm_.py.json",
+    "level3/3_Gemm_BatchNorm_GELU_ReLU.py": "z/ops/level3_3_Gemm_BatchNorm_GELU_ReLU.py.json",
+    "level3/6_Matmul_Dropout_Softmax.py": "z/ops/level3_6_Matmul_Dropout_Softmax.py.json"
+  },
+  "summary": {
+    "counts": {
+      "cross": {
+        "both_zero": 2,
+        "opposite_sign": 2,
+        "production_nonzero_to_dense_zero": 10,
+        "production_zero_to_dense_nonzero": 2,
+        "same_sign": 2,
+        "unresolved": 6
+      },
+      "decidable": 17,
+      "dense_nonzero": 6,
+      "dense_zero": 11,
+      "expected": {
+        "decidable": 17,
+        "dense_nonzero": 6,
+        "dense_zero": 11,
+        "dual_dense_zero": 8,
+        "unresolved": 7
+      },
+      "n": 24,
+      "primary_cause": {
+        "BAND_SUPPRESSED": 1,
+        "NEAR_TIE": 6,
+        "NONZERO": 6,
+        "SAME_FAILURE": 3,
+        "UNKNOWN": 7,
+        "UNSTABLE": 1
+      },
+      "production_both_pass_decidable": 10,
+      "production_both_pass_dense_zero": 8,
+      "production_both_pass_different": 11,
+      "unresolved": 7
+    },
+    "created_at": "2026-12-22T09:43:35Z",
+    "n_ops": 24,
+    "pad_rows": 1,
+    "primary_causes_dual_pass_subset": {
+      "BAND_SUPPRESSED": 1,
+      "NEAR_TIE": 5,
+      "SAME_FAILURE": 1,
+      "UNSTABLE": 1
+    },
+    "primary_causes_zero_dense": {
+      "BAND_SUPPRESSED": 1,
+      "NEAR_TIE": 6,
+      "SAME_FAILURE": 3,
+      "UNSTABLE": 1
+    },
+    "replay_mismatches": [],
+    "schema_version": "v45.z.1",
+    "v4_gate_decision": "HOLD_REFERENCE",
+    "v4_gate_unchanged_expected": "HOLD_REFERENCE"
+  }
+}

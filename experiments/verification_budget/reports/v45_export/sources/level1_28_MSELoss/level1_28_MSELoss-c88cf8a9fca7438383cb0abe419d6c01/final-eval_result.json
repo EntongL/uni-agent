@@ -1,0 +1,81 @@
+{
+  "task_id": "uni-agent-level1_28_MSELoss-c5b9b5769d924364a00908e07e8d994d",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": false,
+  "reference_runtime": 20.4037061,
+  "kernel_runtime": 5.976488,
+  "speedup": 3.4139959956415877,
+  "metadata": {
+    "device": "npu:1",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_perf_trials": 10,
+    "hardware": "Ascend910_9382",
+    "kernels": {
+      "aten::zeros": 0.0,
+      "empty_tensor": 0.0,
+      "aten::zero_": 0.0,
+      "aclnnInplaceZero": 1.468,
+      "aten::empty": 0.0,
+      "_mse_kernel": 5975.02
+    },
+    "peak_memory": 16384.0,
+    "correctness_requested": 3,
+    "correctness_attempted": 3,
+    "correctness_passed": 3,
+    "input_seeds": [
+      42,
+      43,
+      44
+    ],
+    "groups_per_draw": 1,
+    "correctness_trials": "(3 / 3)",
+    "triton_profiler_used": true,
+    "triton_profiler_matches": "['_mse_kernel grid=(256,) module=temp_module file=/tmp/tmpua8eo2rz.py', 'function grid=(256,) module=temp_module file=/tmp/tmpua8eo2rz.py']",
+    "peak_memory_mb": 8192.0,
+    "num_correct_trials": 3,
+    "measurements": {
+      "reference": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 20.4037061
+      },
+      "kernel": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 5.976488
+      }
+    },
+    "reference_kernels": {
+      "aten::sub": 0.0,
+      "empty_tensor": 0.0,
+      "aclnnSub": 10744.206668750001,
+      "aten::pow": 0.0,
+      "aten::result_type": 0.0,
+      "aclnnPowTensorScalar": 6717.536215625,
+      "aten::mean": 0.0,
+      "aclnnMean": 2941.9647812499998
+    },
+    "timing": {
+      "reference": "profiler",
+      "kernel": "profiler"
+    },
+    "reference_task_id": "uni-agent-level1_28_MSELoss-c5b9b5769d924364a00908e07e8d994d_ref",
+    "kernel_task_id": "uni-agent-level1_28_MSELoss-c5b9b5769d924364a00908e07e8d994d_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

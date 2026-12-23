@@ -1,0 +1,144 @@
+{
+  "dense_replay": {},
+  "fixed_replay": {},
+  "op_id": "level1/26_cumprod.py",
+  "production_eval": [],
+  "prompt": {
+    "reference_dynamic_markers": [],
+    "user_prompt_dynamic_markers": []
+  },
+  "published_anchor": {
+    "anchor": true,
+    "constraints": {
+      "note": "published get_inputs shape; not part of the 12-point performance table",
+      "over_cap": true,
+      "published": true
+    },
+    "dtype": "float32",
+    "expected_output": {
+      "dtype": "float32",
+      "shape": [
+        64,
+        512
+      ]
+    },
+    "init_args": [
+      1
+    ],
+    "input_id": "anchor-0",
+    "layout": "contiguous",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "role": "correctness_anchor",
+    "scalar_args": {},
+    "seed": 1915158111,
+    "shape": [
+      [
+        32768,
+        32768
+      ]
+    ],
+    "stratum": "medium",
+    "stratum_weight": 0,
+    "tensors": [
+      {
+        "dtype": "float32",
+        "name": "published_0",
+        "shape": [
+          32768,
+          32768
+        ]
+      }
+    ],
+    "weight": 0,
+    "within_weight": 0
+  },
+  "reference_anchor": {
+    "config_hash": "abc3b070f87f059d81a6bcb4c192fa4cfeef7dfc8f2989c534c2422d13230480",
+    "detail": {
+      "elements": 1073741824
+    },
+    "expected_output": {
+      "dtype": "float32",
+      "shape": [
+        64,
+        512
+      ]
+    },
+    "input_id": "anchor-0",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "op_id": "level1/26_cumprod.py",
+    "output": null,
+    "repeat": null,
+    "role": "correctness_anchor",
+    "run_id": "v4_p2audit_20261218T074734Z_0a33571",
+    "schema_version": "v4.1",
+    "seed": 1915158111,
+    "shape": [
+      [
+        32768,
+        32768
+      ]
+    ],
+    "stage": "p2",
+    "status": "skipped_memory_guard",
+    "stratum": "medium"
+  },
+  "row": {
+    "D_A": null,
+    "D_B": null,
+    "M_A": null,
+    "M_B": null,
+    "aligned_status_a": "null",
+    "anchor_status": "published_anchor_skipped_memory_guard",
+    "aux_labels": "episode_without_trajectory_or_trainer_row|user_prompt_no_dynamic_marker|published_anchor_skipped_memory|family_delta_is_fallback_0.184",
+    "code_hash_0": "",
+    "code_hash_1": "",
+    "contract_evidence": "v4-screen-06-scan:cumprod",
+    "cross_prod_dense": "unresolved",
+    "delta": 0.18438441588973586,
+    "delta_source": "fallback_max_pilot_delta",
+    "dense_adv_a": "",
+    "dense_adv_b": "",
+    "dense_status_a_0": "unknown",
+    "dense_status_a_1": "unknown",
+    "dense_status_b_0": "unknown",
+    "dense_status_b_1": "unknown",
+    "dense_zero_A": null,
+    "dense_zero_B": null,
+    "eta_source": "no_matched_screen_aa",
+    "evidence_level": "summary_only",
+    "family": "scan",
+    "first_fail_a": "",
+    "first_fail_b": "",
+    "fixed_adv_a": "",
+    "fixed_adv_b": "",
+    "fixed_zero_A": null,
+    "fixed_zero_B": null,
+    "group_id": "v4_20261216T061828Z_b875eec.p2.level1/26_cumprod.py",
+    "member_0": "",
+    "member_1": "",
+    "observed_or_replayed": "offline_replay_of_v4_tables",
+    "op_id": "level1/26_cumprod.py",
+    "primary_cause": "UNKNOWN",
+    "prod_adv_0": null,
+    "prod_adv_1": null,
+    "prod_correct_0": "",
+    "prod_correct_1": "",
+    "prod_decoy_0": "",
+    "prod_decoy_1": "",
+    "prod_score_0": null,
+    "prod_score_1": null,
+    "production_class": "unresolved",
+    "production_zero": null,
+    "prompt_dynamic_user": false,
+    "recoverable": "not_this_round",
+    "reference_dynamic_markers": "",
+    "tau": 0.02955880224154443,
+    "v4_reason": "episode_without_trajectory_or_trainer_row",
+    "v4_state": "unresolved"
+  },
+  "secondary_groups": [],
+  "sessions": {}
+}

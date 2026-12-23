@@ -1,0 +1,387 @@
+{
+  "dense_replay": {
+    "A": {
+      "advantage": [
+        -0.7071049809455872,
+        0.7071048617362976
+      ],
+      "log_speed": [
+        null,
+        -0.48405375941690876
+      ],
+      "members": [
+        "level1_22_Argmax_over_a_dimension-83665f447eff4daf98bc97fc04c6fce9",
+        "level1_22_Argmax_over_a_dimension-5adbb5eab05141399c9e52c23c4c8963"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.85
+      ],
+      "status": [
+        "wrong",
+        "pass"
+      ]
+    },
+    "B": {
+      "advantage": [
+        -0.7071049809455872,
+        0.7071048617362976
+      ],
+      "log_speed": [
+        null,
+        -0.4303452245214688
+      ],
+      "members": [
+        "level1_22_Argmax_over_a_dimension-83665f447eff4daf98bc97fc04c6fce9",
+        "level1_22_Argmax_over_a_dimension-5adbb5eab05141399c9e52c23c4c8963"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.85
+      ],
+      "status": [
+        "wrong",
+        "pass"
+      ]
+    }
+  },
+  "fixed_replay": {
+    "A": {
+      "advantage": [
+        -0.7071049809455872,
+        0.7071048617362976
+      ],
+      "log_speed": [
+        null,
+        -0.4179939500123
+      ],
+      "members": [
+        "level1_22_Argmax_over_a_dimension-83665f447eff4daf98bc97fc04c6fce9",
+        "level1_22_Argmax_over_a_dimension-5adbb5eab05141399c9e52c23c4c8963"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.85
+      ],
+      "status": [
+        "wrong",
+        "pass"
+      ]
+    },
+    "B": {
+      "advantage": [
+        -0.7071049809455872,
+        0.7071048617362976
+      ],
+      "log_speed": [
+        null,
+        -0.419943575397363
+      ],
+      "members": [
+        "level1_22_Argmax_over_a_dimension-83665f447eff4daf98bc97fc04c6fce9",
+        "level1_22_Argmax_over_a_dimension-5adbb5eab05141399c9e52c23c4c8963"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.85
+      ],
+      "status": [
+        "wrong",
+        "pass"
+      ]
+    }
+  },
+  "op_id": "level1/22_Argmax_over_a_dimension.py",
+  "production_eval": [
+    {
+      "compiled": true,
+      "correctness": false,
+      "correctness_trials": "(0 / 3)",
+      "decoy_kernel": false,
+      "decoy_violations": [],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_22_Argmax_over_a_dimension/level1_22_Argmax_over_a_dimension-83665f447eff4daf98bc97fc04c6fce9/final-eval/result.json",
+      "speedup": 0.0
+    },
+    {
+      "compiled": true,
+      "correctness": true,
+      "correctness_trials": "(3 / 3)",
+      "decoy_kernel": false,
+      "decoy_violations": [],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_22_Argmax_over_a_dimension/level1_22_Argmax_over_a_dimension-5adbb5eab05141399c9e52c23c4c8963/final-eval/result.json",
+      "speedup": 0.2519296677756748
+    }
+  ],
+  "prompt": {
+    "instructions_path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_22_Argmax_over_a_dimension/level1_22_Argmax_over_a_dimension-83665f447eff4daf98bc97fc04c6fce9/INSTRUCTIONS.md",
+    "reference_dynamic_markers": [],
+    "reference_sha256": "d6a2057c4c95a9737985b2b8ffda23595f812557c26a2263fec8edd594c61fbe",
+    "user_prompt_dynamic_markers": []
+  },
+  "published_anchor": {
+    "anchor": true,
+    "constraints": {
+      "note": "published get_inputs shape; not part of the 12-point performance table",
+      "over_cap": true,
+      "published": true
+    },
+    "dtype": "float32",
+    "expected_output": {
+      "dtype": "int64",
+      "shape": [
+        16,
+        64
+      ]
+    },
+    "init_args": [
+      1
+    ],
+    "input_id": "anchor-0",
+    "layout": "contiguous",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "role": "correctness_anchor",
+    "scalar_args": {},
+    "seed": 1915298209,
+    "shape": [
+      [
+        128,
+        4096,
+        4095
+      ]
+    ],
+    "stratum": "medium",
+    "stratum_weight": 0,
+    "tensors": [
+      {
+        "dtype": "float32",
+        "name": "published_0",
+        "shape": [
+          128,
+          4096,
+          4095
+        ]
+      }
+    ],
+    "weight": 0,
+    "within_weight": 0
+  },
+  "reference_anchor": {
+    "config_hash": "abc3b070f87f059d81a6bcb4c192fa4cfeef7dfc8f2989c534c2422d13230480",
+    "detail": {
+      "elements": 2146959360
+    },
+    "expected_output": {
+      "dtype": "int64",
+      "shape": [
+        16,
+        64
+      ]
+    },
+    "input_id": "anchor-0",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "op_id": "level1/22_Argmax_over_a_dimension.py",
+    "output": null,
+    "repeat": null,
+    "role": "correctness_anchor",
+    "run_id": "v4_p2audit_20261218T074734Z_0a33571",
+    "schema_version": "v4.1",
+    "seed": 1915298209,
+    "shape": [
+      [
+        128,
+        4096,
+        4095
+      ]
+    ],
+    "stage": "p2",
+    "status": "skipped_memory_guard",
+    "stratum": "medium"
+  },
+  "row": {
+    "D_A": null,
+    "D_B": null,
+    "M_A": null,
+    "M_B": null,
+    "aligned_status_a": "[\"wrong\", \"pass\"]",
+    "anchor_status": "published_anchor_skipped_memory_guard",
+    "aux_labels": "status_or_mapping_collapsed|user_prompt_no_dynamic_marker|published_anchor_skipped_memory",
+    "code_hash_0": "32112921f4508932477535a36ce57cba78335609bb865dbb9b58c0f9cb327214",
+    "code_hash_1": "adee900d675c0c3ded8771b860c1f0e602d6c1c710aa86ee51f5406f25193fdf",
+    "contract_evidence": "v4-screen-20-reduce:Argmax_over_a_dimension",
+    "cross_prod_dense": "same_sign",
+    "delta": 0.037719988930849546,
+    "delta_source": "pilot_Max_max_aa",
+    "dense_adv_a": "[-0.7071049809455872, 0.7071048617362976]",
+    "dense_adv_b": "[-0.7071049809455872, 0.7071048617362976]",
+    "dense_status_a_0": "wrong",
+    "dense_status_a_1": "pass",
+    "dense_status_b_0": "wrong",
+    "dense_status_b_1": "pass",
+    "dense_zero_A": false,
+    "dense_zero_B": false,
+    "eta_source": "no_matched_screen_aa",
+    "evidence_level": "per_candidate_status",
+    "family": "reduce",
+    "first_fail_a": "small-0:wrong|",
+    "first_fail_b": "small-0:wrong|",
+    "fixed_adv_a": "[-0.7071049809455872, 0.7071048617362976]",
+    "fixed_adv_b": "[-0.7071049809455872, 0.7071048617362976]",
+    "fixed_zero_A": false,
+    "fixed_zero_B": false,
+    "group_id": "v4_20261216T061828Z_b875eec.p2.21950ec1-467d-4eaa-82aa-1b5d34ab603e",
+    "member_0": "level1_22_Argmax_over_a_dimension-83665f447eff4daf98bc97fc04c6fce9",
+    "member_1": "level1_22_Argmax_over_a_dimension-5adbb5eab05141399c9e52c23c4c8963",
+    "observed_or_replayed": "offline_replay_of_v4_tables",
+    "op_id": "level1/22_Argmax_over_a_dimension.py",
+    "primary_cause": "NONZERO",
+    "prod_adv_0": -0.707104504108429,
+    "prod_adv_1": 0.7071046829223633,
+    "prod_correct_0": false,
+    "prod_correct_1": true,
+    "prod_decoy_0": false,
+    "prod_decoy_1": false,
+    "prod_score_0": 0.30000001192092896,
+    "prod_score_1": 0.7630000114440918,
+    "production_class": "one_pass",
+    "production_zero": false,
+    "prompt_dynamic_user": false,
+    "recoverable": "already_nonzero",
+    "reference_dynamic_markers": "",
+    "tau": 0.02955880224154443,
+    "v4_reason": "",
+    "v4_state": "ok"
+  },
+  "secondary_groups": [],
+  "sessions": {
+    "A": {
+      "device": "npu:0",
+      "first_fail": [
+        "small-0:wrong",
+        ""
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.21950ec1-467d-4eaa-82aa-1b5d34ab603e",
+      "point_status": [
+        {
+          "large-0": "wrong",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "wrong",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "wrong",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        },
+        {
+          "large-0": "pass",
+          "large-1": "pass",
+          "large-2": "pass",
+          "large-3": "pass",
+          "medium-0": "pass",
+          "medium-1": "pass",
+          "medium-2": "pass",
+          "medium-3": "pass",
+          "small-0": "pass",
+          "small-1": "pass",
+          "small-2": "pass",
+          "small-3": "pass"
+        }
+      ],
+      "shape": {
+        "aligned_D": null,
+        "aligned_status": [
+          "wrong",
+          "pass"
+        ],
+        "anchor_proxy_pass_then_fail": false,
+        "both_fail_full": false,
+        "first_fail": [
+          "small-0:wrong",
+          ""
+        ],
+        "full_D": null,
+        "full_status": [
+          "wrong",
+          "pass"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": false
+      },
+      "statuses": [
+        "wrong",
+        "pass"
+      ]
+    },
+    "B": {
+      "device": "npu:0",
+      "first_fail": [
+        "small-0:wrong",
+        ""
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.21950ec1-467d-4eaa-82aa-1b5d34ab603e",
+      "point_status": [
+        {
+          "large-0": "wrong",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "wrong",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "wrong",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        },
+        {
+          "large-0": "pass",
+          "large-1": "pass",
+          "large-2": "pass",
+          "large-3": "pass",
+          "medium-0": "pass",
+          "medium-1": "pass",
+          "medium-2": "pass",
+          "medium-3": "pass",
+          "small-0": "pass",
+          "small-1": "pass",
+          "small-2": "pass",
+          "small-3": "pass"
+        }
+      ],
+      "shape": {
+        "aligned_D": null,
+        "aligned_status": [
+          "wrong",
+          "pass"
+        ],
+        "anchor_proxy_pass_then_fail": false,
+        "both_fail_full": false,
+        "first_fail": [
+          "small-0:wrong",
+          ""
+        ],
+        "full_D": null,
+        "full_status": [
+          "wrong",
+          "pass"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": false
+      },
+      "statuses": [
+        "wrong",
+        "pass"
+      ]
+    }
+  }
+}

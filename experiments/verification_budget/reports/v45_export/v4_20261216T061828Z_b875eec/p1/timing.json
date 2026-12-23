@@ -1,0 +1,2820 @@
+{
+  "device": "npu:0",
+  "rtol": 0.0001220703125,
+  "atol": 1e-05,
+  "seed": 20261215,
+  "ops": {
+    "level1/6_Swish.py": {
+      "input_id": "medium-0",
+      "shape": [
+        512,
+        49152
+      ],
+      "correct_a": true,
+      "correct_b": true,
+      "max_error_a": 4.76837158203125e-07,
+      "max_error_b": 4.76837158203125e-07,
+      "aa_blocks": 40,
+      "aa_p95_abs_log": 0.020878368274881588,
+      "delta": 0.02955880224154443,
+      "pair_log_speed_a_over_b": [
+        0.2978928740700881,
+        0.24197203168908724,
+        0.21343690949755753,
+        0.25125384842148796,
+        0.2128180240969326,
+        0.2719545005350336,
+        0.23122451387492346,
+        0.25815686108308716
+      ],
+      "aa_raw": [
+        {
+          "order": [
+            "b",
+            "a",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a",
+            "b",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 237284
+            },
+            {
+              "name": "a",
+              "host_ns": 347186
+            },
+            {
+              "name": "a",
+              "host_ns": 332295
+            },
+            {
+              "name": "b",
+              "host_ns": 328395
+            },
+            {
+              "name": "b",
+              "host_ns": 326216
+            },
+            {
+              "name": "a",
+              "host_ns": 328096
+            },
+            {
+              "name": "a",
+              "host_ns": 333996
+            },
+            {
+              "name": "b",
+              "host_ns": 327095
+            },
+            {
+              "name": "a",
+              "host_ns": 334826
+            },
+            {
+              "name": "b",
+              "host_ns": 328816
+            }
+          ],
+          "median_a_ns": 333996.0,
+          "median_b_ns": 327095.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "b",
+            "b",
+            "a",
+            "b",
+            "a",
+            "a",
+            "a",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 330816
+            },
+            {
+              "name": "b",
+              "host_ns": 323756
+            },
+            {
+              "name": "b",
+              "host_ns": 323705
+            },
+            {
+              "name": "b",
+              "host_ns": 333105
+            },
+            {
+              "name": "a",
+              "host_ns": 326996
+            },
+            {
+              "name": "b",
+              "host_ns": 329446
+            },
+            {
+              "name": "a",
+              "host_ns": 325315
+            },
+            {
+              "name": "a",
+              "host_ns": 327836
+            },
+            {
+              "name": "a",
+              "host_ns": 331446
+            },
+            {
+              "name": "a",
+              "host_ns": 328006
+            }
+          ],
+          "median_a_ns": 327836.0,
+          "median_b_ns": 329446.0
+        },
+        {
+          "order": [
+            "b",
+            "a",
+            "b",
+            "a",
+            "a",
+            "a",
+            "a",
+            "b",
+            "b",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 327835
+            },
+            {
+              "name": "a",
+              "host_ns": 331385
+            },
+            {
+              "name": "b",
+              "host_ns": 326096
+            },
+            {
+              "name": "a",
+              "host_ns": 349326
+            },
+            {
+              "name": "a",
+              "host_ns": 325886
+            },
+            {
+              "name": "a",
+              "host_ns": 337146
+            },
+            {
+              "name": "a",
+              "host_ns": 327135
+            },
+            {
+              "name": "b",
+              "host_ns": 325865
+            },
+            {
+              "name": "b",
+              "host_ns": 331386
+            },
+            {
+              "name": "b",
+              "host_ns": 327906
+            }
+          ],
+          "median_a_ns": 331385.0,
+          "median_b_ns": 327835.0
+        },
+        {
+          "order": [
+            "a",
+            "b",
+            "b",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 349556
+            },
+            {
+              "name": "b",
+              "host_ns": 334755
+            },
+            {
+              "name": "b",
+              "host_ns": 331806
+            },
+            {
+              "name": "a",
+              "host_ns": 366556
+            },
+            {
+              "name": "b",
+              "host_ns": 457337
+            },
+            {
+              "name": "b",
+              "host_ns": 330765
+            },
+            {
+              "name": "a",
+              "host_ns": 322345
+            },
+            {
+              "name": "a",
+              "host_ns": 317276
+            },
+            {
+              "name": "a",
+              "host_ns": 317915
+            },
+            {
+              "name": "b",
+              "host_ns": 311275
+            }
+          ],
+          "median_a_ns": 322345.0,
+          "median_b_ns": 331806.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "b",
+            "b",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 324015
+            },
+            {
+              "name": "b",
+              "host_ns": 314035
+            },
+            {
+              "name": "a",
+              "host_ns": 314825
+            },
+            {
+              "name": "a",
+              "host_ns": 312715
+            },
+            {
+              "name": "a",
+              "host_ns": 319875
+            },
+            {
+              "name": "a",
+              "host_ns": 315346
+            },
+            {
+              "name": "a",
+              "host_ns": 333115
+            },
+            {
+              "name": "b",
+              "host_ns": 327945
+            },
+            {
+              "name": "b",
+              "host_ns": 322315
+            },
+            {
+              "name": "b",
+              "host_ns": 316616
+            }
+          ],
+          "median_a_ns": 315346.0,
+          "median_b_ns": 322315.0
+        },
+        {
+          "order": [
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "b",
+            "a",
+            "b",
+            "a",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 318086
+            },
+            {
+              "name": "a",
+              "host_ns": 316455
+            },
+            {
+              "name": "b",
+              "host_ns": 319826
+            },
+            {
+              "name": "a",
+              "host_ns": 313375
+            },
+            {
+              "name": "b",
+              "host_ns": 316535
+            },
+            {
+              "name": "b",
+              "host_ns": 313095
+            },
+            {
+              "name": "a",
+              "host_ns": 315265
+            },
+            {
+              "name": "b",
+              "host_ns": 318116
+            },
+            {
+              "name": "a",
+              "host_ns": 343386
+            },
+            {
+              "name": "a",
+              "host_ns": 327986
+            }
+          ],
+          "median_a_ns": 316455.0,
+          "median_b_ns": 318086.0
+        },
+        {
+          "order": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "b",
+            "b",
+            "a",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 314965
+            },
+            {
+              "name": "b",
+              "host_ns": 314045
+            },
+            {
+              "name": "a",
+              "host_ns": 316746
+            },
+            {
+              "name": "b",
+              "host_ns": 315415
+            },
+            {
+              "name": "a",
+              "host_ns": 317016
+            },
+            {
+              "name": "b",
+              "host_ns": 320125
+            },
+            {
+              "name": "b",
+              "host_ns": 316085
+            },
+            {
+              "name": "b",
+              "host_ns": 320176
+            },
+            {
+              "name": "a",
+              "host_ns": 317495
+            },
+            {
+              "name": "a",
+              "host_ns": 315065
+            }
+          ],
+          "median_a_ns": 316746.0,
+          "median_b_ns": 316085.0
+        },
+        {
+          "order": [
+            "b",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 324436
+            },
+            {
+              "name": "a",
+              "host_ns": 325676
+            },
+            {
+              "name": "b",
+              "host_ns": 323545
+            },
+            {
+              "name": "b",
+              "host_ns": 320445
+            },
+            {
+              "name": "a",
+              "host_ns": 319406
+            },
+            {
+              "name": "a",
+              "host_ns": 318285
+            },
+            {
+              "name": "b",
+              "host_ns": 319565
+            },
+            {
+              "name": "a",
+              "host_ns": 320126
+            },
+            {
+              "name": "b",
+              "host_ns": 321275
+            },
+            {
+              "name": "a",
+              "host_ns": 321455
+            }
+          ],
+          "median_a_ns": 320126.0,
+          "median_b_ns": 321275.0
+        },
+        {
+          "order": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "b",
+            "b",
+            "a",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 322115
+            },
+            {
+              "name": "b",
+              "host_ns": 316546
+            },
+            {
+              "name": "a",
+              "host_ns": 324915
+            },
+            {
+              "name": "b",
+              "host_ns": 324655
+            },
+            {
+              "name": "a",
+              "host_ns": 318856
+            },
+            {
+              "name": "b",
+              "host_ns": 321555
+            },
+            {
+              "name": "b",
+              "host_ns": 316705
+            },
+            {
+              "name": "b",
+              "host_ns": 317866
+            },
+            {
+              "name": "a",
+              "host_ns": 316975
+            },
+            {
+              "name": "a",
+              "host_ns": 316455
+            }
+          ],
+          "median_a_ns": 318856.0,
+          "median_b_ns": 317866.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 321586
+            },
+            {
+              "name": "b",
+              "host_ns": 323055
+            },
+            {
+              "name": "a",
+              "host_ns": 319795
+            },
+            {
+              "name": "b",
+              "host_ns": 333096
+            },
+            {
+              "name": "a",
+              "host_ns": 321656
+            },
+            {
+              "name": "b",
+              "host_ns": 316665
+            },
+            {
+              "name": "b",
+              "host_ns": 321025
+            },
+            {
+              "name": "a",
+              "host_ns": 322876
+            },
+            {
+              "name": "a",
+              "host_ns": 322185
+            },
+            {
+              "name": "a",
+              "host_ns": 321635
+            }
+          ],
+          "median_a_ns": 321656.0,
+          "median_b_ns": 321586.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "a",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a",
+            "b",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 317335
+            },
+            {
+              "name": "b",
+              "host_ns": 316045
+            },
+            {
+              "name": "a",
+              "host_ns": 317525
+            },
+            {
+              "name": "a",
+              "host_ns": 316546
+            },
+            {
+              "name": "b",
+              "host_ns": 317305
+            },
+            {
+              "name": "b",
+              "host_ns": 320545
+            },
+            {
+              "name": "a",
+              "host_ns": 317796
+            },
+            {
+              "name": "a",
+              "host_ns": 322325
+            },
+            {
+              "name": "b",
+              "host_ns": 324485
+            },
+            {
+              "name": "a",
+              "host_ns": 318486
+            }
+          ],
+          "median_a_ns": 317796.0,
+          "median_b_ns": 317335.0
+        },
+        {
+          "order": [
+            "b",
+            "a",
+            "a",
+            "a",
+            "a",
+            "b",
+            "b",
+            "b",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 321106
+            },
+            {
+              "name": "a",
+              "host_ns": 317095
+            },
+            {
+              "name": "a",
+              "host_ns": 316455
+            },
+            {
+              "name": "a",
+              "host_ns": 315055
+            },
+            {
+              "name": "a",
+              "host_ns": 314825
+            },
+            {
+              "name": "b",
+              "host_ns": 320706
+            },
+            {
+              "name": "b",
+              "host_ns": 318405
+            },
+            {
+              "name": "b",
+              "host_ns": 326555
+            },
+            {
+              "name": "a",
+              "host_ns": 320776
+            },
+            {
+              "name": "b",
+              "host_ns": 318145
+            }
+          ],
+          "median_a_ns": 316455.0,
+          "median_b_ns": 320706.0
+        },
+        {
+          "order": [
+            "b",
+            "a",
+            "b",
+            "a",
+            "a",
+            "b",
+            "b",
+            "a",
+            "b",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 329405
+            },
+            {
+              "name": "a",
+              "host_ns": 324315
+            },
+            {
+              "name": "b",
+              "host_ns": 323735
+            },
+            {
+              "name": "a",
+              "host_ns": 317986
+            },
+            {
+              "name": "a",
+              "host_ns": 316565
+            },
+            {
+              "name": "b",
+              "host_ns": 314835
+            },
+            {
+              "name": "b",
+              "host_ns": 321725
+            },
+            {
+              "name": "a",
+              "host_ns": 318225
+            },
+            {
+              "name": "b",
+              "host_ns": 321696
+            },
+            {
+              "name": "a",
+              "host_ns": 320175
+            }
+          ],
+          "median_a_ns": 318225.0,
+          "median_b_ns": 321725.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "b",
+            "b",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 317475
+            },
+            {
+              "name": "b",
+              "host_ns": 322945
+            },
+            {
+              "name": "a",
+              "host_ns": 317276
+            },
+            {
+              "name": "a",
+              "host_ns": 317885
+            },
+            {
+              "name": "a",
+              "host_ns": 314236
+            },
+            {
+              "name": "a",
+              "host_ns": 316385
+            },
+            {
+              "name": "a",
+              "host_ns": 316585
+            },
+            {
+              "name": "b",
+              "host_ns": 315756
+            },
+            {
+              "name": "b",
+              "host_ns": 316545
+            },
+            {
+              "name": "b",
+              "host_ns": 315466
+            }
+          ],
+          "median_a_ns": 316585.0,
+          "median_b_ns": 316545.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a",
+            "b",
+            "a",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 320266
+            },
+            {
+              "name": "b",
+              "host_ns": 317655
+            },
+            {
+              "name": "a",
+              "host_ns": 322496
+            },
+            {
+              "name": "b",
+              "host_ns": 317185
+            },
+            {
+              "name": "b",
+              "host_ns": 317595
+            },
+            {
+              "name": "a",
+              "host_ns": 317206
+            },
+            {
+              "name": "a",
+              "host_ns": 318105
+            },
+            {
+              "name": "b",
+              "host_ns": 317055
+            },
+            {
+              "name": "a",
+              "host_ns": 318426
+            },
+            {
+              "name": "a",
+              "host_ns": 313575
+            }
+          ],
+          "median_a_ns": 318105.0,
+          "median_b_ns": 317595.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "b",
+            "b",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 319955
+            },
+            {
+              "name": "b",
+              "host_ns": 317876
+            },
+            {
+              "name": "a",
+              "host_ns": 335136
+            },
+            {
+              "name": "a",
+              "host_ns": 316655
+            },
+            {
+              "name": "a",
+              "host_ns": 320116
+            },
+            {
+              "name": "a",
+              "host_ns": 326106
+            },
+            {
+              "name": "a",
+              "host_ns": 316165
+            },
+            {
+              "name": "b",
+              "host_ns": 322006
+            },
+            {
+              "name": "b",
+              "host_ns": 315135
+            },
+            {
+              "name": "b",
+              "host_ns": 316475
+            }
+          ],
+          "median_a_ns": 320116.0,
+          "median_b_ns": 317876.0
+        },
+        {
+          "order": [
+            "a",
+            "b",
+            "a",
+            "a",
+            "b",
+            "b",
+            "a",
+            "b",
+            "b",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 314686
+            },
+            {
+              "name": "b",
+              "host_ns": 317235
+            },
+            {
+              "name": "a",
+              "host_ns": 318715
+            },
+            {
+              "name": "a",
+              "host_ns": 321316
+            },
+            {
+              "name": "b",
+              "host_ns": 325365
+            },
+            {
+              "name": "b",
+              "host_ns": 321935
+            },
+            {
+              "name": "a",
+              "host_ns": 313106
+            },
+            {
+              "name": "b",
+              "host_ns": 315965
+            },
+            {
+              "name": "b",
+              "host_ns": 323876
+            },
+            {
+              "name": "a",
+              "host_ns": 318166
+            }
+          ],
+          "median_a_ns": 318166.0,
+          "median_b_ns": 321935.0
+        },
+        {
+          "order": [
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "a",
+            "b",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 320765
+            },
+            {
+              "name": "a",
+              "host_ns": 321415
+            },
+            {
+              "name": "b",
+              "host_ns": 322346
+            },
+            {
+              "name": "a",
+              "host_ns": 316155
+            },
+            {
+              "name": "b",
+              "host_ns": 325495
+            },
+            {
+              "name": "a",
+              "host_ns": 319786
+            },
+            {
+              "name": "a",
+              "host_ns": 322665
+            },
+            {
+              "name": "b",
+              "host_ns": 321725
+            },
+            {
+              "name": "a",
+              "host_ns": 322586
+            },
+            {
+              "name": "b",
+              "host_ns": 318925
+            }
+          ],
+          "median_a_ns": 321415.0,
+          "median_b_ns": 321725.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "b",
+            "a",
+            "a",
+            "a",
+            "a",
+            "b",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 319815
+            },
+            {
+              "name": "b",
+              "host_ns": 325515
+            },
+            {
+              "name": "b",
+              "host_ns": 316626
+            },
+            {
+              "name": "a",
+              "host_ns": 320915
+            },
+            {
+              "name": "a",
+              "host_ns": 314105
+            },
+            {
+              "name": "a",
+              "host_ns": 319356
+            },
+            {
+              "name": "a",
+              "host_ns": 313535
+            },
+            {
+              "name": "b",
+              "host_ns": 317066
+            },
+            {
+              "name": "a",
+              "host_ns": 324455
+            },
+            {
+              "name": "b",
+              "host_ns": 324645
+            }
+          ],
+          "median_a_ns": 319356.0,
+          "median_b_ns": 319815.0
+        },
+        {
+          "order": [
+            "b",
+            "a",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 317785
+            },
+            {
+              "name": "a",
+              "host_ns": 313246
+            },
+            {
+              "name": "a",
+              "host_ns": 321515
+            },
+            {
+              "name": "b",
+              "host_ns": 314595
+            },
+            {
+              "name": "a",
+              "host_ns": 312925
+            },
+            {
+              "name": "b",
+              "host_ns": 318915
+            },
+            {
+              "name": "a",
+              "host_ns": 315476
+            },
+            {
+              "name": "b",
+              "host_ns": 318455
+            },
+            {
+              "name": "a",
+              "host_ns": 319376
+            },
+            {
+              "name": "b",
+              "host_ns": 314595
+            }
+          ],
+          "median_a_ns": 315476.0,
+          "median_b_ns": 317785.0
+        },
+        {
+          "order": [
+            "b",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a",
+            "b",
+            "a",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 320505
+            },
+            {
+              "name": "a",
+              "host_ns": 322135
+            },
+            {
+              "name": "b",
+              "host_ns": 317466
+            },
+            {
+              "name": "b",
+              "host_ns": 318405
+            },
+            {
+              "name": "a",
+              "host_ns": 319426
+            },
+            {
+              "name": "a",
+              "host_ns": 318705
+            },
+            {
+              "name": "b",
+              "host_ns": 318875
+            },
+            {
+              "name": "a",
+              "host_ns": 320626
+            },
+            {
+              "name": "a",
+              "host_ns": 316635
+            },
+            {
+              "name": "b",
+              "host_ns": 319445
+            }
+          ],
+          "median_a_ns": 319426.0,
+          "median_b_ns": 318875.0
+        },
+        {
+          "order": [
+            "a",
+            "b",
+            "a",
+            "a",
+            "b",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 319875
+            },
+            {
+              "name": "b",
+              "host_ns": 334236
+            },
+            {
+              "name": "a",
+              "host_ns": 322915
+            },
+            {
+              "name": "a",
+              "host_ns": 322705
+            },
+            {
+              "name": "b",
+              "host_ns": 317916
+            },
+            {
+              "name": "b",
+              "host_ns": 321796
+            },
+            {
+              "name": "a",
+              "host_ns": 317935
+            },
+            {
+              "name": "b",
+              "host_ns": 317366
+            },
+            {
+              "name": "a",
+              "host_ns": 318875
+            },
+            {
+              "name": "b",
+              "host_ns": 316345
+            }
+          ],
+          "median_a_ns": 319875.0,
+          "median_b_ns": 317916.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "a",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a",
+            "b",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 320116
+            },
+            {
+              "name": "b",
+              "host_ns": 319295
+            },
+            {
+              "name": "a",
+              "host_ns": 315715
+            },
+            {
+              "name": "a",
+              "host_ns": 401097
+            },
+            {
+              "name": "b",
+              "host_ns": 328386
+            },
+            {
+              "name": "b",
+              "host_ns": 317215
+            },
+            {
+              "name": "a",
+              "host_ns": 322175
+            },
+            {
+              "name": "a",
+              "host_ns": 315146
+            },
+            {
+              "name": "b",
+              "host_ns": 319455
+            },
+            {
+              "name": "a",
+              "host_ns": 317045
+            }
+          ],
+          "median_a_ns": 317045.0,
+          "median_b_ns": 319455.0
+        },
+        {
+          "order": [
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 315736
+            },
+            {
+              "name": "a",
+              "host_ns": 321265
+            },
+            {
+              "name": "b",
+              "host_ns": 317765
+            },
+            {
+              "name": "a",
+              "host_ns": 315846
+            },
+            {
+              "name": "b",
+              "host_ns": 317865
+            },
+            {
+              "name": "a",
+              "host_ns": 320655
+            },
+            {
+              "name": "b",
+              "host_ns": 319916
+            },
+            {
+              "name": "a",
+              "host_ns": 315695
+            },
+            {
+              "name": "b",
+              "host_ns": 323876
+            },
+            {
+              "name": "a",
+              "host_ns": 325466
+            }
+          ],
+          "median_a_ns": 320655.0,
+          "median_b_ns": 317865.0
+        },
+        {
+          "order": [
+            "b",
+            "a",
+            "a",
+            "b",
+            "a",
+            "a",
+            "b",
+            "b",
+            "b",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 317895
+            },
+            {
+              "name": "a",
+              "host_ns": 315705
+            },
+            {
+              "name": "a",
+              "host_ns": 314466
+            },
+            {
+              "name": "b",
+              "host_ns": 313655
+            },
+            {
+              "name": "a",
+              "host_ns": 316996
+            },
+            {
+              "name": "a",
+              "host_ns": 312975
+            },
+            {
+              "name": "b",
+              "host_ns": 312815
+            },
+            {
+              "name": "b",
+              "host_ns": 319576
+            },
+            {
+              "name": "b",
+              "host_ns": 317755
+            },
+            {
+              "name": "a",
+              "host_ns": 311946
+            }
+          ],
+          "median_a_ns": 314466.0,
+          "median_b_ns": 317755.0
+        },
+        {
+          "order": [
+            "a",
+            "a",
+            "a",
+            "a",
+            "b",
+            "b",
+            "b",
+            "b",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 325076
+            },
+            {
+              "name": "a",
+              "host_ns": 313065
+            },
+            {
+              "name": "a",
+              "host_ns": 312126
+            },
+            {
+              "name": "a",
+              "host_ns": 318715
+            },
+            {
+              "name": "b",
+              "host_ns": 322105
+            },
+            {
+              "name": "b",
+              "host_ns": 319436
+            },
+            {
+              "name": "b",
+              "host_ns": 316195
+            },
+            {
+              "name": "b",
+              "host_ns": 316185
+            },
+            {
+              "name": "a",
+              "host_ns": 322676
+            },
+            {
+              "name": "b",
+              "host_ns": 321405
+            }
+          ],
+          "median_a_ns": 318715.0,
+          "median_b_ns": 319436.0
+        },
+        {
+          "order": [
+            "a",
+            "a",
+            "b",
+            "a",
+            "a",
+            "b",
+            "a",
+            "b",
+            "b",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 315645
+            },
+            {
+              "name": "a",
+              "host_ns": 319176
+            },
+            {
+              "name": "b",
+              "host_ns": 322135
+            },
+            {
+              "name": "a",
+              "host_ns": 318265
+            },
+            {
+              "name": "a",
+              "host_ns": 316386
+            },
+            {
+              "name": "b",
+              "host_ns": 320035
+            },
+            {
+              "name": "a",
+              "host_ns": 314285
+            },
+            {
+              "name": "b",
+              "host_ns": 317595
+            },
+            {
+              "name": "b",
+              "host_ns": 316665
+            },
+            {
+              "name": "b",
+              "host_ns": 330126
+            }
+          ],
+          "median_a_ns": 316386.0,
+          "median_b_ns": 320035.0
+        },
+        {
+          "order": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "a",
+            "b",
+            "a",
+            "b",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 334266
+            },
+            {
+              "name": "b",
+              "host_ns": 320056
+            },
+            {
+              "name": "a",
+              "host_ns": 319865
+            },
+            {
+              "name": "b",
+              "host_ns": 322865
+            },
+            {
+              "name": "a",
+              "host_ns": 316116
+            },
+            {
+              "name": "a",
+              "host_ns": 321415
+            },
+            {
+              "name": "b",
+              "host_ns": 321565
+            },
+            {
+              "name": "a",
+              "host_ns": 316326
+            },
+            {
+              "name": "b",
+              "host_ns": 322475
+            },
+            {
+              "name": "b",
+              "host_ns": 319725
+            }
+          ],
+          "median_a_ns": 319865.0,
+          "median_b_ns": 321565.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "a",
+            "a",
+            "a",
+            "b",
+            "a",
+            "b",
+            "b",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 324645
+            },
+            {
+              "name": "b",
+              "host_ns": 317576
+            },
+            {
+              "name": "a",
+              "host_ns": 335006
+            },
+            {
+              "name": "a",
+              "host_ns": 316865
+            },
+            {
+              "name": "a",
+              "host_ns": 321115
+            },
+            {
+              "name": "b",
+              "host_ns": 319836
+            },
+            {
+              "name": "a",
+              "host_ns": 317885
+            },
+            {
+              "name": "b",
+              "host_ns": 318225
+            },
+            {
+              "name": "b",
+              "host_ns": 321266
+            },
+            {
+              "name": "a",
+              "host_ns": 316575
+            }
+          ],
+          "median_a_ns": 317885.0,
+          "median_b_ns": 319836.0
+        },
+        {
+          "order": [
+            "a",
+            "a",
+            "b",
+            "b",
+            "a",
+            "b",
+            "b",
+            "b",
+            "a",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 318235
+            },
+            {
+              "name": "a",
+              "host_ns": 319486
+            },
+            {
+              "name": "b",
+              "host_ns": 314095
+            },
+            {
+              "name": "b",
+              "host_ns": 321775
+            },
+            {
+              "name": "a",
+              "host_ns": 317706
+            },
+            {
+              "name": "b",
+              "host_ns": 318395
+            },
+            {
+              "name": "b",
+              "host_ns": 320505
+            },
+            {
+              "name": "b",
+              "host_ns": 321196
+            },
+            {
+              "name": "a",
+              "host_ns": 321745
+            },
+            {
+              "name": "a",
+              "host_ns": 325165
+            }
+          ],
+          "median_a_ns": 319486.0,
+          "median_b_ns": 320505.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "a",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 323545
+            },
+            {
+              "name": "b",
+              "host_ns": 315306
+            },
+            {
+              "name": "b",
+              "host_ns": 329755
+            },
+            {
+              "name": "a",
+              "host_ns": 320505
+            },
+            {
+              "name": "b",
+              "host_ns": 313076
+            },
+            {
+              "name": "a",
+              "host_ns": 328916
+            },
+            {
+              "name": "b",
+              "host_ns": 317915
+            },
+            {
+              "name": "a",
+              "host_ns": 314056
+            },
+            {
+              "name": "a",
+              "host_ns": 318225
+            },
+            {
+              "name": "a",
+              "host_ns": 316655
+            }
+          ],
+          "median_a_ns": 318225.0,
+          "median_b_ns": 317915.0
+        },
+        {
+          "order": [
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 313445
+            },
+            {
+              "name": "a",
+              "host_ns": 313315
+            },
+            {
+              "name": "b",
+              "host_ns": 313805
+            },
+            {
+              "name": "a",
+              "host_ns": 316045
+            },
+            {
+              "name": "b",
+              "host_ns": 316925
+            },
+            {
+              "name": "b",
+              "host_ns": 317006
+            },
+            {
+              "name": "a",
+              "host_ns": 318065
+            },
+            {
+              "name": "a",
+              "host_ns": 319415
+            },
+            {
+              "name": "a",
+              "host_ns": 317346
+            },
+            {
+              "name": "b",
+              "host_ns": 314235
+            }
+          ],
+          "median_a_ns": 317346.0,
+          "median_b_ns": 314235.0
+        },
+        {
+          "order": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "a",
+            "b",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 318645
+            },
+            {
+              "name": "b",
+              "host_ns": 311626
+            },
+            {
+              "name": "a",
+              "host_ns": 313815
+            },
+            {
+              "name": "b",
+              "host_ns": 314006
+            },
+            {
+              "name": "a",
+              "host_ns": 314795
+            },
+            {
+              "name": "b",
+              "host_ns": 311295
+            },
+            {
+              "name": "a",
+              "host_ns": 313425
+            },
+            {
+              "name": "a",
+              "host_ns": 313105
+            },
+            {
+              "name": "b",
+              "host_ns": 313855
+            },
+            {
+              "name": "b",
+              "host_ns": 325405
+            }
+          ],
+          "median_a_ns": 313815.0,
+          "median_b_ns": 313855.0
+        },
+        {
+          "order": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a",
+            "b",
+            "b",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 319315
+            },
+            {
+              "name": "b",
+              "host_ns": 316096
+            },
+            {
+              "name": "a",
+              "host_ns": 318975
+            },
+            {
+              "name": "b",
+              "host_ns": 317775
+            },
+            {
+              "name": "b",
+              "host_ns": 315095
+            },
+            {
+              "name": "a",
+              "host_ns": 314645
+            },
+            {
+              "name": "a",
+              "host_ns": 317186
+            },
+            {
+              "name": "b",
+              "host_ns": 313715
+            },
+            {
+              "name": "b",
+              "host_ns": 316626
+            },
+            {
+              "name": "a",
+              "host_ns": 315105
+            }
+          ],
+          "median_a_ns": 317186.0,
+          "median_b_ns": 316096.0
+        },
+        {
+          "order": [
+            "a",
+            "b",
+            "b",
+            "a",
+            "b",
+            "b",
+            "a",
+            "b",
+            "a",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 315875
+            },
+            {
+              "name": "b",
+              "host_ns": 323136
+            },
+            {
+              "name": "b",
+              "host_ns": 320216
+            },
+            {
+              "name": "a",
+              "host_ns": 325605
+            },
+            {
+              "name": "b",
+              "host_ns": 324145
+            },
+            {
+              "name": "b",
+              "host_ns": 318006
+            },
+            {
+              "name": "a",
+              "host_ns": 314925
+            },
+            {
+              "name": "b",
+              "host_ns": 321285
+            },
+            {
+              "name": "a",
+              "host_ns": 321256
+            },
+            {
+              "name": "a",
+              "host_ns": 315515
+            }
+          ],
+          "median_a_ns": 315875.0,
+          "median_b_ns": 321285.0
+        },
+        {
+          "order": [
+            "a",
+            "a",
+            "a",
+            "b",
+            "b",
+            "b",
+            "a",
+            "a",
+            "b",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 318205
+            },
+            {
+              "name": "a",
+              "host_ns": 319576
+            },
+            {
+              "name": "a",
+              "host_ns": 317345
+            },
+            {
+              "name": "b",
+              "host_ns": 321155
+            },
+            {
+              "name": "b",
+              "host_ns": 319066
+            },
+            {
+              "name": "b",
+              "host_ns": 322805
+            },
+            {
+              "name": "a",
+              "host_ns": 320545
+            },
+            {
+              "name": "a",
+              "host_ns": 318456
+            },
+            {
+              "name": "b",
+              "host_ns": 317905
+            },
+            {
+              "name": "b",
+              "host_ns": 322735
+            }
+          ],
+          "median_a_ns": 318456.0,
+          "median_b_ns": 321155.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "b",
+            "a",
+            "b",
+            "a",
+            "a",
+            "a",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 323765
+            },
+            {
+              "name": "b",
+              "host_ns": 315986
+            },
+            {
+              "name": "b",
+              "host_ns": 318095
+            },
+            {
+              "name": "a",
+              "host_ns": 322575
+            },
+            {
+              "name": "b",
+              "host_ns": 315686
+            },
+            {
+              "name": "a",
+              "host_ns": 320565
+            },
+            {
+              "name": "a",
+              "host_ns": 320755
+            },
+            {
+              "name": "a",
+              "host_ns": 332266
+            },
+            {
+              "name": "a",
+              "host_ns": 327616
+            },
+            {
+              "name": "b",
+              "host_ns": 315215
+            }
+          ],
+          "median_a_ns": 322575.0,
+          "median_b_ns": 315986.0
+        },
+        {
+          "order": [
+            "a",
+            "b",
+            "b",
+            "a",
+            "a",
+            "a",
+            "a",
+            "b",
+            "b",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 317605
+            },
+            {
+              "name": "b",
+              "host_ns": 317066
+            },
+            {
+              "name": "b",
+              "host_ns": 317455
+            },
+            {
+              "name": "a",
+              "host_ns": 314225
+            },
+            {
+              "name": "a",
+              "host_ns": 316325
+            },
+            {
+              "name": "a",
+              "host_ns": 323815
+            },
+            {
+              "name": "a",
+              "host_ns": 316615
+            },
+            {
+              "name": "b",
+              "host_ns": 320816
+            },
+            {
+              "name": "b",
+              "host_ns": 345756
+            },
+            {
+              "name": "b",
+              "host_ns": 320486
+            }
+          ],
+          "median_a_ns": 316615.0,
+          "median_b_ns": 320486.0
+        },
+        {
+          "order": [
+            "a",
+            "b",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 318495
+            },
+            {
+              "name": "b",
+              "host_ns": 322465
+            },
+            {
+              "name": "b",
+              "host_ns": 320446
+            },
+            {
+              "name": "a",
+              "host_ns": 318715
+            },
+            {
+              "name": "b",
+              "host_ns": 318585
+            },
+            {
+              "name": "a",
+              "host_ns": 319586
+            },
+            {
+              "name": "b",
+              "host_ns": 314285
+            },
+            {
+              "name": "b",
+              "host_ns": 314365
+            },
+            {
+              "name": "a",
+              "host_ns": 322016
+            },
+            {
+              "name": "a",
+              "host_ns": 316705
+            }
+          ],
+          "median_a_ns": 318715.0,
+          "median_b_ns": 318585.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "b",
+            "a",
+            "a",
+            "b",
+            "a",
+            "a",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 321895
+            },
+            {
+              "name": "b",
+              "host_ns": 318706
+            },
+            {
+              "name": "b",
+              "host_ns": 319535
+            },
+            {
+              "name": "a",
+              "host_ns": 327775
+            },
+            {
+              "name": "a",
+              "host_ns": 322546
+            },
+            {
+              "name": "b",
+              "host_ns": 313045
+            },
+            {
+              "name": "a",
+              "host_ns": 316595
+            },
+            {
+              "name": "a",
+              "host_ns": 319966
+            },
+            {
+              "name": "a",
+              "host_ns": 317255
+            },
+            {
+              "name": "b",
+              "host_ns": 315675
+            }
+          ],
+          "median_a_ns": 319966.0,
+          "median_b_ns": 318706.0
+        }
+      ],
+      "pair_raw": [
+        {
+          "order": [
+            "a",
+            "b",
+            "a",
+            "a",
+            "b",
+            "b",
+            "b",
+            "a",
+            "b",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 496209
+            },
+            {
+              "name": "b",
+              "host_ns": 228514
+            },
+            {
+              "name": "a",
+              "host_ns": 206024
+            },
+            {
+              "name": "a",
+              "host_ns": 198743
+            },
+            {
+              "name": "b",
+              "host_ns": 153332
+            },
+            {
+              "name": "b",
+              "host_ns": 145683
+            },
+            {
+              "name": "b",
+              "host_ns": 146173
+            },
+            {
+              "name": "a",
+              "host_ns": 183503
+            },
+            {
+              "name": "b",
+              "host_ns": 147543
+            },
+            {
+              "name": "a",
+              "host_ns": 188273
+            }
+          ],
+          "median_a_ns": 198743.0,
+          "median_b_ns": 147543.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "a",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 155732
+            },
+            {
+              "name": "b",
+              "host_ns": 147632
+            },
+            {
+              "name": "a",
+              "host_ns": 187664
+            },
+            {
+              "name": "a",
+              "host_ns": 188073
+            },
+            {
+              "name": "b",
+              "host_ns": 144403
+            },
+            {
+              "name": "a",
+              "host_ns": 184243
+            },
+            {
+              "name": "b",
+              "host_ns": 150323
+            },
+            {
+              "name": "a",
+              "host_ns": 189933
+            },
+            {
+              "name": "a",
+              "host_ns": 193293
+            },
+            {
+              "name": "b",
+              "host_ns": 147652
+            }
+          ],
+          "median_a_ns": 188073.0,
+          "median_b_ns": 147652.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "a",
+            "b",
+            "a",
+            "a",
+            "b",
+            "a",
+            "a",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 145512
+            },
+            {
+              "name": "b",
+              "host_ns": 141723
+            },
+            {
+              "name": "a",
+              "host_ns": 180133
+            },
+            {
+              "name": "b",
+              "host_ns": 147613
+            },
+            {
+              "name": "a",
+              "host_ns": 179033
+            },
+            {
+              "name": "a",
+              "host_ns": 180513
+            },
+            {
+              "name": "b",
+              "host_ns": 137582
+            },
+            {
+              "name": "a",
+              "host_ns": 177553
+            },
+            {
+              "name": "a",
+              "host_ns": 180463
+            },
+            {
+              "name": "b",
+              "host_ns": 155242
+            }
+          ],
+          "median_a_ns": 180133.0,
+          "median_b_ns": 145512.0
+        },
+        {
+          "order": [
+            "b",
+            "a",
+            "a",
+            "a",
+            "a",
+            "b",
+            "b",
+            "a",
+            "b",
+            "b"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 141232
+            },
+            {
+              "name": "a",
+              "host_ns": 187363
+            },
+            {
+              "name": "a",
+              "host_ns": 179373
+            },
+            {
+              "name": "a",
+              "host_ns": 181573
+            },
+            {
+              "name": "a",
+              "host_ns": 181053
+            },
+            {
+              "name": "b",
+              "host_ns": 139762
+            },
+            {
+              "name": "b",
+              "host_ns": 140842
+            },
+            {
+              "name": "a",
+              "host_ns": 181763
+            },
+            {
+              "name": "b",
+              "host_ns": 155102
+            },
+            {
+              "name": "b",
+              "host_ns": 158292
+            }
+          ],
+          "median_a_ns": 181573.0,
+          "median_b_ns": 141232.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "a",
+            "b",
+            "a",
+            "a",
+            "a",
+            "b",
+            "b",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 161803
+            },
+            {
+              "name": "b",
+              "host_ns": 154032
+            },
+            {
+              "name": "a",
+              "host_ns": 198413
+            },
+            {
+              "name": "b",
+              "host_ns": 147833
+            },
+            {
+              "name": "a",
+              "host_ns": 180293
+            },
+            {
+              "name": "a",
+              "host_ns": 179703
+            },
+            {
+              "name": "a",
+              "host_ns": 182893
+            },
+            {
+              "name": "b",
+              "host_ns": 141963
+            },
+            {
+              "name": "b",
+              "host_ns": 139362
+            },
+            {
+              "name": "a",
+              "host_ns": 183993
+            }
+          ],
+          "median_a_ns": 182893.0,
+          "median_b_ns": 147833.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "a",
+            "a",
+            "a",
+            "a",
+            "b",
+            "b",
+            "b",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 141112
+            },
+            {
+              "name": "b",
+              "host_ns": 144592
+            },
+            {
+              "name": "a",
+              "host_ns": 184973
+            },
+            {
+              "name": "a",
+              "host_ns": 189723
+            },
+            {
+              "name": "a",
+              "host_ns": 186434
+            },
+            {
+              "name": "a",
+              "host_ns": 195073
+            },
+            {
+              "name": "b",
+              "host_ns": 143923
+            },
+            {
+              "name": "b",
+              "host_ns": 142042
+            },
+            {
+              "name": "b",
+              "host_ns": 140072
+            },
+            {
+              "name": "a",
+              "host_ns": 184994
+            }
+          ],
+          "median_a_ns": 186434.0,
+          "median_b_ns": 142042.0
+        },
+        {
+          "order": [
+            "b",
+            "b",
+            "b",
+            "a",
+            "a",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "b",
+              "host_ns": 149303
+            },
+            {
+              "name": "b",
+              "host_ns": 164303
+            },
+            {
+              "name": "b",
+              "host_ns": 152363
+            },
+            {
+              "name": "a",
+              "host_ns": 195463
+            },
+            {
+              "name": "a",
+              "host_ns": 186924
+            },
+            {
+              "name": "a",
+              "host_ns": 185153
+            },
+            {
+              "name": "b",
+              "host_ns": 142823
+            },
+            {
+              "name": "b",
+              "host_ns": 146132
+            },
+            {
+              "name": "a",
+              "host_ns": 188143
+            },
+            {
+              "name": "a",
+              "host_ns": 190143
+            }
+          ],
+          "median_a_ns": 188143.0,
+          "median_b_ns": 149303.0
+        },
+        {
+          "order": [
+            "a",
+            "b",
+            "b",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a",
+            "b",
+            "a"
+          ],
+          "samples": [
+            {
+              "name": "a",
+              "host_ns": 193433
+            },
+            {
+              "name": "b",
+              "host_ns": 149543
+            },
+            {
+              "name": "b",
+              "host_ns": 144903
+            },
+            {
+              "name": "a",
+              "host_ns": 296985
+            },
+            {
+              "name": "b",
+              "host_ns": 151803
+            },
+            {
+              "name": "b",
+              "host_ns": 141142
+            },
+            {
+              "name": "a",
+              "host_ns": 187583
+            },
+            {
+              "name": "a",
+              "host_ns": 184213
+            },
+            {
+              "name": "b",
+              "host_ns": 142432
+            },
+            {
+              "name": "a",
+              "host_ns": 183073
+            }
+          ],
+          "median_a_ns": 187583.0,
+          "median_b_ns": 144903.0
+        }
+      ]
+    }
+  }
+}

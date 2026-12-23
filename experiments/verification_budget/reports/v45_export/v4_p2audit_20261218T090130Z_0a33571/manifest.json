@@ -1,0 +1,14 @@
+{
+  "schema_version": "v4.1",
+  "run_id": "v4_p2audit_20261218T090130Z_0a33571",
+  "source_run": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec",
+  "source_contracts_sha256": "71116fc7806ee7180e905702c1bd3da008d4305fbc79811069100405a1d3ab81",
+  "config_hash": "0b588af650fec2cd8fcaed4c0d3c4983d6d1beef53cd4c4b71cb1b92c3b8f539",
+  "plan": "/mnt/model/lientong/uni-agent-dsl-demo/ascend_dsl_evolution_exp_plan_v4.md",
+  "created_at": "2026-12-18T09:01:30Z",
+  "repo_head": "0a33571ac4acebb66689f7674522a50b1468de96",
+  "repo_status": " M uni_agent/tasks/triton_op_generator/task.py\n m verl\n?? examples/ascend_triton/task_config_claude_code_local_smoke.yaml\n?? experiments/verification_budget/legal_domain.py\n?? experiments/verification_budget/p2_followup.py\n?? experiments/verification_budget/p2_measure.py\n?? experiments/verification_budget/p2_score.py\n?? experiments/verification_budget/reports/P2_followup_v4_p2audit_20261218T074734Z_0a33571.md\n?? tests/experiments/test_v4_domain.py\n?? tests/experiments/test_v4_score.py\n",
+  "weights_updated": false,
+  "rl_started": false,
+  "p3_started": false
+}

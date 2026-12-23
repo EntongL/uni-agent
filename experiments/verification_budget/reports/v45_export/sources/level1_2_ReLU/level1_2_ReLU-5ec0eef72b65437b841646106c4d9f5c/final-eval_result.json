@@ -1,0 +1,73 @@
+{
+  "task_id": "uni-agent-level1_2_ReLU-1d08c3d130b6463fa762775aaa31afcf",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": false,
+  "reference_runtime": 10.143094000000001,
+  "kernel_runtime": 11.294055,
+  "speedup": 0.8980914295175649,
+  "metadata": {
+    "device": "npu:15",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_perf_trials": 10,
+    "hardware": "Ascend910_9382",
+    "kernels": {
+      "aten::empty_like": 0.0,
+      "empty_tensor": 0.0,
+      "relu_kernel": 11294.055654687501
+    },
+    "peak_memory": 12288.0,
+    "correctness_requested": 3,
+    "correctness_attempted": 3,
+    "correctness_passed": 3,
+    "input_seeds": [
+      42,
+      43,
+      44
+    ],
+    "groups_per_draw": 1,
+    "correctness_trials": "(3 / 3)",
+    "triton_profiler_used": true,
+    "triton_profiler_matches": "['function grid=(256,) module=temp_module file=/tmp/tmp45b3xqkm.py', 'relu_kernel grid=(256,) module=temp_module file=/tmp/tmp45b3xqkm.py']",
+    "peak_memory_mb": 12288.0,
+    "num_correct_trials": 3,
+    "measurements": {
+      "reference": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 10.143094000000001
+      },
+      "kernel": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 11.294055
+      }
+    },
+    "reference_kernels": {
+      "aten::relu": 0.0,
+      "empty_tensor": 0.0,
+      "aclnnRelu": 10143.094000000001
+    },
+    "timing": {
+      "reference": "profiler",
+      "kernel": "profiler"
+    },
+    "reference_task_id": "uni-agent-level1_2_ReLU-1d08c3d130b6463fa762775aaa31afcf_ref",
+    "kernel_task_id": "uni-agent-level1_2_ReLU-1d08c3d130b6463fa762775aaa31afcf_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

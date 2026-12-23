@@ -1,0 +1,73 @@
+{
+  "task_id": "uni-agent-level1_4_Sigmoid-51b7b88cff464370889132a75301f21c",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": false,
+  "reference_runtime": 10.178038899999999,
+  "kernel_runtime": 10.9094053,
+  "speedup": 0.9329600120365864,
+  "metadata": {
+    "device": "npu:2",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_perf_trials": 10,
+    "hardware": "Ascend910_9382",
+    "kernels": {
+      "aten::empty_like": 0.0,
+      "empty_tensor": 0.0,
+      "_sigmoid_kernel": 10909.405967187498
+    },
+    "peak_memory": 12288.0,
+    "correctness_requested": 3,
+    "correctness_attempted": 3,
+    "correctness_passed": 3,
+    "input_seeds": [
+      42,
+      43,
+      44
+    ],
+    "groups_per_draw": 1,
+    "correctness_trials": "(3 / 3)",
+    "triton_profiler_used": true,
+    "triton_profiler_matches": "['_sigmoid_kernel grid=(256,) module=temp_module file=/tmp/tmp_5zd__06.py', 'function grid=(256,) module=temp_module file=/tmp/tmp_5zd__06.py']",
+    "peak_memory_mb": 12288.0,
+    "num_correct_trials": 3,
+    "measurements": {
+      "reference": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 10.178038899999999
+      },
+      "kernel": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 10.9094053
+      }
+    },
+    "reference_kernels": {
+      "aten::sigmoid": 0.0,
+      "empty_tensor": 0.0,
+      "aclnnSigmoid": 10178.03935625
+    },
+    "timing": {
+      "reference": "profiler",
+      "kernel": "profiler"
+    },
+    "reference_task_id": "uni-agent-level1_4_Sigmoid-51b7b88cff464370889132a75301f21c_ref",
+    "kernel_task_id": "uni-agent-level1_4_Sigmoid-51b7b88cff464370889132a75301f21c_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

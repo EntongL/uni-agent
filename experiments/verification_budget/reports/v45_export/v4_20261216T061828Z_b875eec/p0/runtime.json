@@ -1,0 +1,123 @@
+{
+  "cohort": {
+    "eligible_groups": 31,
+    "observation": [
+      "level3/5_BMM_InstanceNorm_Sum_ResidualAdd_Multiply.py",
+      "level1/3_LeakyReLU.py",
+      "level1/19_Sum_reduction_over_a_dimension.py"
+    ],
+    "pilot": [
+      "level1/6_Swish.py",
+      "level1/21_Max_reduction_over_a_dimension.py",
+      "level1/10_FrobeniusNorm_.py",
+      "level3/4_Gemm_Add_ReLU.py"
+    ],
+    "pilot_families": [
+      "elementwise",
+      "gemm",
+      "norm",
+      "reduce"
+    ],
+    "screen": [
+      "level3/6_Matmul_Dropout_Softmax.py",
+      "level1/5_Tanh.py",
+      "level1/24_Min_reduction_over_a_dimension.py",
+      "level1/28_MSELoss.py",
+      "level2/9_RMSNorm_.py",
+      "level1/9_LogSoftmax.py",
+      "level1/26_cumprod.py",
+      "level3/3_Gemm_BatchNorm_GELU_ReLU.py",
+      "level1/1_Matrix_scalar_multiplication.py",
+      "level1/23_Argmin_over_a_dimension.py",
+      "level1/29_HuberLoss.py",
+      "level1/11_L1Norm_.py",
+      "level1/8_Softmax.py",
+      "level2/4_Matrix_vector_multiplication_.py",
+      "level1/4_Sigmoid.py",
+      "level1/20_Mean_reduction_over_a_dimension.py",
+      "level2/10_CrossEntropyLoss.py",
+      "level2/7_BatchNorm.py",
+      "level2/3_Batched_matrix_multiplication.py",
+      "level1/2_ReLU.py",
+      "level1/22_Argmax_over_a_dimension.py",
+      "level1/30_HingeLoss.py",
+      "level1/12_L2Norm_.py",
+      "level2/1_Square_matrix_multiplication_.py"
+    ],
+    "screen_families": [
+      "elementwise",
+      "gemm",
+      "loss",
+      "norm",
+      "reduce",
+      "scan",
+      "softmax"
+    ],
+    "substitutions": [],
+    "training_ops": 50
+  },
+  "collected_at": "2026-12-16T06:21:53Z",
+  "config_hash": "e8c388952bf06966ebeb79d1738f594d36ed0c41e33577e6132c255a29c5e5bb",
+  "host": "dev-env-55-r62-master-0",
+  "packages": {
+    "pyarrow": "24.0.0",
+    "ray": "2.61.0",
+    "torch": "2.10.0+cpu",
+    "torch_npu": "2.10.0.post7",
+    "triton": "3.2.0"
+  },
+  "policy_endpoint": {
+    "MODEL_API_KEY": "unset",
+    "V4_BASE_URL": null
+  },
+  "pool_counts_v3": {
+    "excluded_attention": 95,
+    "final_confirm": 30,
+    "holdout_family": 10,
+    "reserve": 7,
+    "unseen_test": 40
+  },
+  "pool_counts_v4": {
+    "dev_diagnostic": 4,
+    "excluded_attention": 95,
+    "final_confirm": 31,
+    "holdout_family": 10,
+    "sealed_holdout_conflict": 2,
+    "unseen_test": 40
+  },
+  "python": "3.12.16",
+  "repo": {
+    "branch": "dsl_demo",
+    "commit": "b875eec0e3620a340edd445821d51391ed05b19f",
+    "path": "/mnt/model/lientong/uni-agent-dsl-demo",
+    "status_short": "M uni_agent/tasks/triton_op_generator/task.py\n?? experiments/verification_budget/reports/\n?? experiments/verification_budget/run_v4.py\n?? experiments/verification_budget/v4_precheck.py\n?? tests/experiments/",
+    "uncommitted_patch_sha256": "1d10f88404fb813d40c3ac44aeb74babcfab120c69bba0421ad4b2292ef5031c",
+    "verl_commit": "7de6697d139aac7c6c626fb3d94ddd4433fca985",
+    "verl_path": "/mnt/model/lientong/uni-agent-dsl-demo/verl/verl"
+  },
+  "schema_version": "v4.1",
+  "trainer": {
+    "advantage": "verl.trainer.ppo.core_algos.compute_grpo_outcome_advantage",
+    "context_smoke": {
+      "prompt": 22016,
+      "response": 2048
+    },
+    "epsilon": 1e-06,
+    "estimator": "grpo",
+    "group_size_smoke_default": 2,
+    "kl_in_reward_smoke_default": false,
+    "norm_adv_by_std_in_grpo_default": true,
+    "parallel_smoke": "TP=2 PP=4 CP=1 on 16 NPUs; this host currently exposes 4 NPUs",
+    "reward_adapter": "uni_agent.framework.task_runner.score_from_runner_result",
+    "reward_manager_in_smoke_script": "dapo",
+    "single_member_group": "mean 0 and std 1, so the advantage is the reward rather than zero",
+    "smoke_script_note": "examples/ascend_triton/train_megatron_4b_multistep_rollout_n.sh slices a parquet and is not a production recipe. No 27B two-node launch was found or started.",
+    "std": "torch.std unbiased correction=1",
+    "task_reward": "kernel_bench with target_speedup 1.2 in examples/ascend_triton/task_config_claude_code.yaml"
+  },
+  "weights": {
+    "candidate_path_not_verified": "/mnt/model/models/Qwen3.8-27B",
+    "loaded": false,
+    "reason": "no authorized policy endpoint and no recovered training checkpoint"
+  }
+}

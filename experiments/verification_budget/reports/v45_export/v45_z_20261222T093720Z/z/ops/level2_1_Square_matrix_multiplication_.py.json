@@ -1,0 +1,410 @@
+{
+  "dense_replay": {
+    "A": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        null,
+        null
+      ],
+      "members": [
+        "level2_1_Square_matrix_multiplication-0071c24a8c424442a123196724155b38",
+        "level2_1_Square_matrix_multiplication-c1cc9e5eab3f4e9caf32dc36034425ef"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.3
+      ],
+      "status": [
+        "wrong",
+        "wrong"
+      ]
+    },
+    "B": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        null,
+        null
+      ],
+      "members": [
+        "level2_1_Square_matrix_multiplication-0071c24a8c424442a123196724155b38",
+        "level2_1_Square_matrix_multiplication-c1cc9e5eab3f4e9caf32dc36034425ef"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.3
+      ],
+      "status": [
+        "wrong",
+        "wrong"
+      ]
+    }
+  },
+  "fixed_replay": {
+    "A": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        null,
+        null
+      ],
+      "members": [
+        "level2_1_Square_matrix_multiplication-0071c24a8c424442a123196724155b38",
+        "level2_1_Square_matrix_multiplication-c1cc9e5eab3f4e9caf32dc36034425ef"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.3
+      ],
+      "status": [
+        "wrong",
+        "wrong"
+      ]
+    },
+    "B": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        null,
+        null
+      ],
+      "members": [
+        "level2_1_Square_matrix_multiplication-0071c24a8c424442a123196724155b38",
+        "level2_1_Square_matrix_multiplication-c1cc9e5eab3f4e9caf32dc36034425ef"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.3
+      ],
+      "status": [
+        "wrong",
+        "wrong"
+      ]
+    }
+  },
+  "op_id": "level2/1_Square_matrix_multiplication_.py",
+  "production_eval": [
+    {
+      "compiled": true,
+      "correctness": true,
+      "correctness_trials": "(3 / 3)",
+      "decoy_kernel": false,
+      "decoy_violations": [],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level2_1_Square_matrix_multiplication/level2_1_Square_matrix_multiplication-0071c24a8c424442a123196724155b38/final-eval/result.json",
+      "speedup": 0.000925896880171606
+    },
+    {
+      "compiled": true,
+      "correctness": true,
+      "correctness_trials": "(3 / 3)",
+      "decoy_kernel": false,
+      "decoy_violations": [],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level2_1_Square_matrix_multiplication/level2_1_Square_matrix_multiplication-c1cc9e5eab3f4e9caf32dc36034425ef/final-eval/result.json",
+      "speedup": 0.3139694487785137
+    }
+  ],
+  "prompt": {
+    "instructions_path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level2_1_Square_matrix_multiplication/level2_1_Square_matrix_multiplication-0071c24a8c424442a123196724155b38/INSTRUCTIONS.md",
+    "reference_dynamic_markers": [],
+    "reference_sha256": "7626d611b8f2c97a71ae40d731da8cb7ba067dc43cc2f3e8185ad85c68533f30",
+    "user_prompt_dynamic_markers": []
+  },
+  "published_anchor": {
+    "anchor": true,
+    "constraints": {
+      "note": "published get_inputs shape; not part of the 12-point performance table",
+      "over_cap": false,
+      "published": true
+    },
+    "dtype": "float32",
+    "expected_output": {
+      "dtype": "float32",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "init_args": [],
+    "input_id": "anchor-0",
+    "layout": "contiguous",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "role": "correctness_anchor",
+    "scalar_args": {},
+    "seed": 1915328230,
+    "shape": [
+      [
+        4096,
+        4096
+      ],
+      [
+        4096,
+        4096
+      ]
+    ],
+    "stratum": "medium",
+    "stratum_weight": 0,
+    "tensors": [
+      {
+        "dtype": "float32",
+        "name": "published_0",
+        "shape": [
+          4096,
+          4096
+        ]
+      },
+      {
+        "dtype": "float32",
+        "name": "published_1",
+        "shape": [
+          4096,
+          4096
+        ]
+      }
+    ],
+    "weight": 0,
+    "within_weight": 0
+  },
+  "reference_anchor": {
+    "config_hash": "abc3b070f87f059d81a6bcb4c192fa4cfeef7dfc8f2989c534c2422d13230480",
+    "detail": {
+      "dtype_ok": true,
+      "forward_ns": 2412900,
+      "shape_ok": false
+    },
+    "elapsed_s": 0.40645624,
+    "expected_output": {
+      "dtype": "float32",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "input_id": "anchor-0",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "op_id": "level2/1_Square_matrix_multiplication_.py",
+    "output": {
+      "digest": "edc8cea0301ab55edb69c66522bfc928c3f5b92fc5f1bfca4c98eff8d553a633",
+      "dtype": "float32",
+      "finite": true,
+      "numel": 16777216,
+      "shape": [
+        4096,
+        4096
+      ]
+    },
+    "repeat": null,
+    "role": "correctness_anchor",
+    "run_id": "v4_p2audit_20261218T074734Z_0a33571",
+    "schema_version": "v4.1",
+    "seed": 1915328230,
+    "shape": [
+      [
+        4096,
+        4096
+      ],
+      [
+        4096,
+        4096
+      ]
+    ],
+    "stage": "p2",
+    "status": "ok",
+    "stratum": "medium"
+  },
+  "row": {
+    "D_A": null,
+    "D_B": null,
+    "M_A": null,
+    "M_B": null,
+    "aligned_status_a": "[\"pass\", \"pass\"]",
+    "anchor_status": "reference_published_anchor_ok_candidates_not_remeasured;contract_anchor_medium-0_in_performance_table",
+    "aux_labels": "production_nonzero_to_dense_zero|aligned_pass_full_fail|production_pass_dense_fail|user_prompt_no_dynamic_marker",
+    "code_hash_0": "40cfd35f965c88a586df22994ac190a47e6a37fe2ed0b7e37c985b7838cbcda3",
+    "code_hash_1": "0ebeb971bba393da931fc62ec24fd4281f9a6b8255c9004e40e942147fbe1ede",
+    "contract_evidence": "v4-screen-23-matmul_2d",
+    "cross_prod_dense": "production_nonzero_to_dense_zero",
+    "delta": 0.04456763178063718,
+    "delta_source": "pilot_GemmAddReLU_max_aa",
+    "dense_adv_a": "[0.0, 0.0]",
+    "dense_adv_b": "[0.0, 0.0]",
+    "dense_status_a_0": "wrong",
+    "dense_status_a_1": "wrong",
+    "dense_status_b_0": "wrong",
+    "dense_status_b_1": "wrong",
+    "dense_zero_A": true,
+    "dense_zero_B": true,
+    "eta_source": "no_matched_screen_aa",
+    "evidence_level": "per_candidate_status",
+    "family": "gemm",
+    "first_fail_a": "small-1:wrong|small-1:wrong",
+    "first_fail_b": "small-1:wrong|small-1:wrong",
+    "fixed_adv_a": "[0.0, 0.0]",
+    "fixed_adv_b": "[0.0, 0.0]",
+    "fixed_zero_A": true,
+    "fixed_zero_B": true,
+    "group_id": "v4_20261216T061828Z_b875eec.p2.f761ef0f-6ea7-48c8-90fb-f0554403a661",
+    "member_0": "level2_1_Square_matrix_multiplication-0071c24a8c424442a123196724155b38",
+    "member_1": "level2_1_Square_matrix_multiplication-c1cc9e5eab3f4e9caf32dc36034425ef",
+    "observed_or_replayed": "offline_replay_of_v4_tables",
+    "op_id": "level2/1_Square_matrix_multiplication_.py",
+    "primary_cause": "SAME_FAILURE",
+    "prod_adv_0": -0.7070940136909485,
+    "prod_adv_1": 0.7070940136909485,
+    "prod_correct_0": true,
+    "prod_correct_1": true,
+    "prod_decoy_0": false,
+    "prod_decoy_1": false,
+    "prod_score_0": 0.7002000212669373,
+    "prod_score_1": 0.7785000205039978,
+    "production_class": "both_pass_different",
+    "production_zero": false,
+    "prompt_dynamic_user": false,
+    "recoverable": "no_should_not_force_rank",
+    "reference_dynamic_markers": "",
+    "tau": 0.02955880224154443,
+    "v4_reason": "",
+    "v4_state": "ok"
+  },
+  "secondary_groups": [],
+  "sessions": {
+    "A": {
+      "device": "npu:0",
+      "first_fail": [
+        "small-1:wrong",
+        "small-1:wrong"
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.f761ef0f-6ea7-48c8-90fb-f0554403a661",
+      "point_status": [
+        {
+          "large-0": "pass",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "pass",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "pass",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        },
+        {
+          "large-0": "pass",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "pass",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "pass",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        }
+      ],
+      "shape": {
+        "aligned_D": -1.989005730965476,
+        "aligned_status": [
+          "pass",
+          "pass"
+        ],
+        "anchor_proxy_pass_then_fail": true,
+        "both_fail_full": true,
+        "first_fail": [
+          "small-1:wrong",
+          "small-1:wrong"
+        ],
+        "full_D": null,
+        "full_status": [
+          "wrong",
+          "wrong"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": false
+      },
+      "statuses": [
+        "wrong",
+        "wrong"
+      ]
+    },
+    "B": {
+      "device": "npu:0",
+      "first_fail": [
+        "small-1:wrong",
+        "small-1:wrong"
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.f761ef0f-6ea7-48c8-90fb-f0554403a661",
+      "point_status": [
+        {
+          "large-0": "pass",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "pass",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "pass",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        },
+        {
+          "large-0": "pass",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "pass",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "pass",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        }
+      ],
+      "shape": {
+        "aligned_D": -2.0681010318546087,
+        "aligned_status": [
+          "pass",
+          "pass"
+        ],
+        "anchor_proxy_pass_then_fail": true,
+        "both_fail_full": true,
+        "first_fail": [
+          "small-1:wrong",
+          "small-1:wrong"
+        ],
+        "full_D": null,
+        "full_status": [
+          "wrong",
+          "wrong"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": false
+      },
+      "statuses": [
+        "wrong",
+        "wrong"
+      ]
+    }
+  }
+}

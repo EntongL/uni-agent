@@ -1,0 +1,73 @@
+{
+  "task_id": "uni-agent-level2_4_Matrix_vector_multiplication-c1dca806c1764f35bdd497092fb2452c",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": false,
+  "reference_runtime": 36.063536,
+  "kernel_runtime": 9.7018413,
+  "speedup": 3.7171846956515355,
+  "metadata": {
+    "device": "npu:14",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_perf_trials": 10,
+    "hardware": "Ascend910_9382",
+    "kernels": {
+      "aten::empty": 0.0,
+      "empty_tensor": 0.0,
+      "_mv_kernel": 9701.8418453125
+    },
+    "peak_memory": 16472.08,
+    "correctness_requested": 3,
+    "correctness_attempted": 3,
+    "correctness_passed": 3,
+    "input_seeds": [
+      42,
+      43,
+      44
+    ],
+    "groups_per_draw": 1,
+    "correctness_trials": "(3 / 3)",
+    "triton_profiler_used": true,
+    "triton_profiler_matches": "['_mv_kernel grid=(2048,) module=temp_module file=/tmp/tmpiesffzz9.py', 'function grid=(2048,) module=temp_module file=/tmp/tmpiesffzz9.py']",
+    "peak_memory_mb": 8196.01,
+    "num_correct_trials": 3,
+    "measurements": {
+      "reference": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 36.063536
+      },
+      "kernel": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 9.7018413
+      }
+    },
+    "reference_kernels": {
+      "aten::matmul": 0.0,
+      "empty_tensor": 0.0,
+      "aclnnMatmul": 36063.536
+    },
+    "timing": {
+      "reference": "profiler",
+      "kernel": "profiler"
+    },
+    "reference_task_id": "uni-agent-level2_4_Matrix_vector_multiplication-c1dca806c1764f35bdd497092fb2452c_ref",
+    "kernel_task_id": "uni-agent-level2_4_Matrix_vector_multiplication-c1dca806c1764f35bdd497092fb2452c_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

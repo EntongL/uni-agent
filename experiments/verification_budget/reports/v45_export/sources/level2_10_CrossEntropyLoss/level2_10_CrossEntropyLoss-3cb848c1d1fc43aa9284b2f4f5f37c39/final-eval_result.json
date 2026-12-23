@@ -1,0 +1,34 @@
+{
+  "task_id": "uni-agent-level2_10_CrossEntropyLoss-9293b03533b849d0a39fdb7e89f726e0",
+  "status": "completed",
+  "compiled": true,
+  "correctness": false,
+  "decoy_kernel": false,
+  "reference_runtime": -1.0,
+  "kernel_runtime": -1.0,
+  "speedup": 0.0,
+  "metadata": {
+    "hardware": "Ascend910_9382",
+    "device": "npu:13",
+    "correctness_requested": 3,
+    "correctness_attempted": 1,
+    "correctness_passed": 0,
+    "input_seeds": [
+      42
+    ],
+    "groups_per_draw": 1,
+    "correctness_trials": "(0 / 3)",
+    "runtime_error": "Traceback (most recent call last):\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 506, in run_and_check_correctness_fornpukernel\n    _compare_outputs(expected, actual)\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 425, in _compare_outputs\n    compare(expected, actual, get_limit(expected.dtype), expected.dtype)\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 111, in compare\n    _check_accuracy_allclose(fw_finite, impl_finite, data_type)\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 309, in _check_accuracy_allclose\n    raise AssertionError(error_msg)\nAssertionError: Validation failed: output mismatch:\n  dtype=torch.float32\n  numel=1\n  allclose_ok=False\n  pass_rate=0.000000%\n  failed_close_count=1/1\n\nThreshold Configuration:\n  rtol=1.220703125000e-04\n  atol=1.000000000000e-05\n  rel_denom_floor=atol/rtol=8.192000000000e-02  # For relative error in logs only\n\nError Statistics:\n  max_abs_err=4.810794677734e+02\n  mean_abs_err=4.810794677734e+02\n  max_rel_err=5.753790283203e+01  # For logs only\n  mean_rel_err=5.753790283203e+01  # For logs only\n  max_allowed_err=1.030640560202e-03\n  mean_allowed_err=1.030640560202e-03\n\nFirst 1 allclose failure points:\n  Position [0]: golden=8.361087799072e+00, actual=4.894405517578e+02, abs_err=4.810794677734e+02, allowed=1.030640560202e-03, rel_err=5.753790283203e+01\n\nTop 1 points with maximum relative error (note: for diagnosis only, not used for judgment):\n  Position [0]: golden=8.361087799072e+00, actual=4.894405517578e+02, abs_err=4.810794677734e+02, allowed=1.030640560202e-03, rel_err=5.753790283203e+01\n\n",
+    "runtime_error_name": "builtins.AssertionError",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_correct_trials": 3,
+    "num_perf_trials": 10,
+    "kernel_task_id": "uni-agent-level2_10_CrossEntropyLoss-9293b03533b849d0a39fdb7e89f726e0_kernel"
+  },
+  "error_message": "Kernel execution failed: Traceback (most recent call last):\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 506, in run_and_check_correctness_fornpukernel\n    _compare_outputs(expected, actual)\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 425, in _compare_outputs\n    compare(expected, actual, get_limit(expected.dtype), expected.dtype)\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 111, in compare\n    _check_accuracy_allclose(fw_finite, impl_finite, data_type)\n  File \"/opt/kernelgym/kernelgym/toolkit/sandbox_v3/correctness.py\", line 309, in _check_accuracy_allclose\n    raise AssertionError(error_msg)\nAssertionError: Validation failed: output mismatch:\n  dtype=torch.float32\n  numel=1\n  allclose_ok=False\n  pass_rate=0.000000%\n  failed_close_count=1/1\n\nThreshold Configuration:\n  rtol=1.220703125000e-04\n  atol=1.000000000000e-05\n  rel_denom_floor=atol/rtol=8.192000000000e-02  # For relative error in logs only\n\nError Statistics:\n  max_abs_err=4.810794677734e+02\n  mean_abs_err=4.810794677734e+02\n  max_rel_err=5.753790283203e+01  # For logs only\n  mean_rel_err=5.753790283203e+01  # For logs only\n  max_allowed_err=1.030640560202e-03\n  mean_allowed_err=1.030640560202e-03\n\nFirst 1 allclose failure points:\n  Position [0]: golden=8.361087799072e+00, actual=4.894405517578e+02, abs_err=4.810794677734e+02, allowed=1.030640560202e-03, rel_err=5.753790283203e+01\n\nTop 1 points with maximum relative error (note: for diagnosis only, not used for judgment):\n  Position [0]: golden=8.361087799072e+00, actual=4.894405517578e+02, abs_err=4.810794677734e+02, allowed=1.030640560202e-03, rel_err=5.753790283203e+01\n\n",
+  "error_code": "RUNTIME_ERROR",
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

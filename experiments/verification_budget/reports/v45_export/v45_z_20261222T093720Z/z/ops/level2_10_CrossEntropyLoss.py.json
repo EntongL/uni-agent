@@ -1,0 +1,407 @@
+{
+  "dense_replay": {
+    "A": {
+      "advantage": [
+        0.7071048617362976,
+        -0.7071049809455872
+      ],
+      "log_speed": [
+        -0.18070860154064083,
+        null
+      ],
+      "members": [
+        "level2_10_CrossEntropyLoss-6a80135cc1b1424184cda8fa83906ac6",
+        "level2_10_CrossEntropyLoss-3cb848c1d1fc43aa9284b2f4f5f37c39"
+      ],
+      "ok": true,
+      "reward": [
+        0.85,
+        0.3
+      ],
+      "status": [
+        "pass",
+        "wrong"
+      ]
+    },
+    "B": {
+      "advantage": [
+        0.7071048617362976,
+        -0.7071049809455872
+      ],
+      "log_speed": [
+        -0.11118040728004946,
+        null
+      ],
+      "members": [
+        "level2_10_CrossEntropyLoss-6a80135cc1b1424184cda8fa83906ac6",
+        "level2_10_CrossEntropyLoss-3cb848c1d1fc43aa9284b2f4f5f37c39"
+      ],
+      "ok": true,
+      "reward": [
+        0.85,
+        0.3
+      ],
+      "status": [
+        "pass",
+        "wrong"
+      ]
+    }
+  },
+  "fixed_replay": {
+    "A": {
+      "advantage": [
+        0.7071048617362976,
+        -0.7071049809455872
+      ],
+      "log_speed": [
+        -0.18904005769748589,
+        null
+      ],
+      "members": [
+        "level2_10_CrossEntropyLoss-6a80135cc1b1424184cda8fa83906ac6",
+        "level2_10_CrossEntropyLoss-3cb848c1d1fc43aa9284b2f4f5f37c39"
+      ],
+      "ok": true,
+      "reward": [
+        0.85,
+        0.3
+      ],
+      "status": [
+        "pass",
+        "wrong"
+      ]
+    },
+    "B": {
+      "advantage": [
+        0.7071048617362976,
+        -0.7071049809455872
+      ],
+      "log_speed": [
+        -0.09951157993511771,
+        null
+      ],
+      "members": [
+        "level2_10_CrossEntropyLoss-6a80135cc1b1424184cda8fa83906ac6",
+        "level2_10_CrossEntropyLoss-3cb848c1d1fc43aa9284b2f4f5f37c39"
+      ],
+      "ok": true,
+      "reward": [
+        0.85,
+        0.3
+      ],
+      "status": [
+        "pass",
+        "wrong"
+      ]
+    }
+  },
+  "op_id": "level2/10_CrossEntropyLoss.py",
+  "production_eval": [
+    {
+      "compiled": true,
+      "correctness": true,
+      "correctness_trials": "(3 / 3)",
+      "decoy_kernel": true,
+      "decoy_violations": [
+        {
+          "call": "loss.mean()",
+          "line": 47
+        }
+      ],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level2_10_CrossEntropyLoss/level2_10_CrossEntropyLoss-6a80135cc1b1424184cda8fa83906ac6/final-eval/result.json",
+      "speedup": 0.0
+    },
+    {
+      "compiled": true,
+      "correctness": false,
+      "correctness_trials": "(0 / 3)",
+      "decoy_kernel": false,
+      "decoy_violations": [],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level2_10_CrossEntropyLoss/level2_10_CrossEntropyLoss-3cb848c1d1fc43aa9284b2f4f5f37c39/final-eval/result.json",
+      "speedup": 0.0
+    }
+  ],
+  "prompt": {
+    "instructions_path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level2_10_CrossEntropyLoss/level2_10_CrossEntropyLoss-6a80135cc1b1424184cda8fa83906ac6/INSTRUCTIONS.md",
+    "reference_dynamic_markers": [],
+    "reference_sha256": "4cdfaaf1c2118369987c7a0c24b4487fee4bb90fdce50f592bded59cf61ae9bd",
+    "user_prompt_dynamic_markers": []
+  },
+  "published_anchor": {
+    "anchor": true,
+    "constraints": {
+      "note": "published get_inputs shape; not part of the 12-point performance table",
+      "over_cap": true,
+      "published": true
+    },
+    "dtype": "float32",
+    "expected_output": {
+      "dtype": "float32",
+      "shape": []
+    },
+    "init_args": [],
+    "input_id": "anchor-0",
+    "layout": "contiguous",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "role": "correctness_anchor",
+    "scalar_args": {},
+    "seed": 1915258181,
+    "shape": [
+      [
+        32768,
+        4096
+      ],
+      [
+        32768
+      ]
+    ],
+    "stratum": "medium",
+    "stratum_weight": 0,
+    "tensors": [
+      {
+        "dtype": "float32",
+        "name": "published_0",
+        "shape": [
+          32768,
+          4096
+        ]
+      },
+      {
+        "dtype": "int64",
+        "name": "published_1",
+        "shape": [
+          32768
+        ],
+        "value_range": [
+          0,
+          4096
+        ]
+      }
+    ],
+    "weight": 0,
+    "within_weight": 0
+  },
+  "reference_anchor": {
+    "config_hash": "f38744bbf3ba3faccde33b8a4c0c6b6b3f6a0cbd9a983c57e9496a827a162475",
+    "detail": {
+      "dtype_ok": true,
+      "forward_ns": 91700859,
+      "shape_ok": true
+    },
+    "elapsed_s": 1.538795767,
+    "expected_output": {
+      "dtype": "float32",
+      "shape": []
+    },
+    "input_id": "anchor-0",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "op_id": "level2/10_CrossEntropyLoss.py",
+    "output": {
+      "digest": "6b6643314d206a21bfc98ba2fd598eddfdbe7147b2abcc40e3d401f33f7d295e",
+      "dtype": "float32",
+      "finite": true,
+      "numel": 1,
+      "shape": []
+    },
+    "repeat": null,
+    "role": "correctness_anchor",
+    "run_id": "v4_p2audit_20261218T074734Z_0a33571",
+    "schema_version": "v4.1",
+    "seed": 1915258181,
+    "shape": [
+      [
+        32768,
+        4096
+      ],
+      [
+        32768
+      ]
+    ],
+    "stage": "p2",
+    "status": "ok",
+    "stratum": "medium"
+  },
+  "row": {
+    "D_A": null,
+    "D_B": null,
+    "M_A": null,
+    "M_B": null,
+    "aligned_status_a": "[\"pass\", \"wrong\"]",
+    "anchor_status": "reference_published_anchor_ok_candidates_not_remeasured",
+    "aux_labels": "status_or_mapping_collapsed|production_decoy_flag|production_fail_dense_partial_or_full_pass|user_prompt_no_dynamic_marker|family_delta_is_fallback_0.184",
+    "code_hash_0": "7f06e89d3e010dfb74704f87615226f2fb75cf66551e493347476adc20c85e74",
+    "code_hash_1": "b31247d5d84f5d73dbfbdca9d2a675fde3ab96afa8c670e11d6580a65ac2622a",
+    "contract_evidence": "v4-screen-16-loss:CrossEntropyLoss",
+    "cross_prod_dense": "opposite_sign",
+    "delta": 0.18438441588973586,
+    "delta_source": "fallback_max_pilot_delta",
+    "dense_adv_a": "[0.7071048617362976, -0.7071049809455872]",
+    "dense_adv_b": "[0.7071048617362976, -0.7071049809455872]",
+    "dense_status_a_0": "pass",
+    "dense_status_a_1": "wrong",
+    "dense_status_b_0": "pass",
+    "dense_status_b_1": "wrong",
+    "dense_zero_A": false,
+    "dense_zero_B": false,
+    "eta_source": "no_matched_screen_aa",
+    "evidence_level": "per_candidate_status",
+    "family": "loss",
+    "first_fail_a": "|small-0:wrong",
+    "first_fail_b": "|small-0:wrong",
+    "fixed_adv_a": "[0.7071048617362976, -0.7071049809455872]",
+    "fixed_adv_b": "[0.7071048617362976, -0.7071049809455872]",
+    "fixed_zero_A": false,
+    "fixed_zero_B": false,
+    "group_id": "v4_20261216T061828Z_b875eec.p2.78308efd-9d31-4aa8-b63e-d773f939fef9",
+    "member_0": "level2_10_CrossEntropyLoss-6a80135cc1b1424184cda8fa83906ac6",
+    "member_1": "level2_10_CrossEntropyLoss-3cb848c1d1fc43aa9284b2f4f5f37c39",
+    "observed_or_replayed": "offline_replay_of_v4_tables",
+    "op_id": "level2/10_CrossEntropyLoss.py",
+    "primary_cause": "NONZERO",
+    "prod_adv_0": -0.7071034908294678,
+    "prod_adv_1": 0.7071034908294678,
+    "prod_correct_0": false,
+    "prod_correct_1": false,
+    "prod_decoy_0": true,
+    "prod_decoy_1": false,
+    "prod_score_0": 0.0,
+    "prod_score_1": 0.30000001192092896,
+    "production_class": "both_fail",
+    "production_zero": false,
+    "prompt_dynamic_user": false,
+    "recoverable": "already_nonzero",
+    "reference_dynamic_markers": "",
+    "tau": 0.02955880224154443,
+    "v4_reason": "",
+    "v4_state": "ok"
+  },
+  "secondary_groups": [],
+  "sessions": {
+    "A": {
+      "device": "npu:0",
+      "first_fail": [
+        "",
+        "small-0:wrong"
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.78308efd-9d31-4aa8-b63e-d773f939fef9",
+      "point_status": [
+        {
+          "large-0": "pass",
+          "large-1": "pass",
+          "large-2": "pass",
+          "large-3": "pass",
+          "medium-0": "pass",
+          "medium-1": "pass",
+          "medium-2": "pass",
+          "medium-3": "pass",
+          "small-0": "pass",
+          "small-1": "pass",
+          "small-2": "pass",
+          "small-3": "pass"
+        },
+        {
+          "large-0": "wrong",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "wrong",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "wrong",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        }
+      ],
+      "shape": {
+        "aligned_D": null,
+        "aligned_status": [
+          "pass",
+          "wrong"
+        ],
+        "anchor_proxy_pass_then_fail": false,
+        "both_fail_full": false,
+        "first_fail": [
+          "",
+          "small-0:wrong"
+        ],
+        "full_D": null,
+        "full_status": [
+          "pass",
+          "wrong"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": false
+      },
+      "statuses": [
+        "pass",
+        "wrong"
+      ]
+    },
+    "B": {
+      "device": "npu:0",
+      "first_fail": [
+        "",
+        "small-0:wrong"
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.78308efd-9d31-4aa8-b63e-d773f939fef9",
+      "point_status": [
+        {
+          "large-0": "pass",
+          "large-1": "pass",
+          "large-2": "pass",
+          "large-3": "pass",
+          "medium-0": "pass",
+          "medium-1": "pass",
+          "medium-2": "pass",
+          "medium-3": "pass",
+          "small-0": "pass",
+          "small-1": "pass",
+          "small-2": "pass",
+          "small-3": "pass"
+        },
+        {
+          "large-0": "wrong",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "wrong",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "wrong",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        }
+      ],
+      "shape": {
+        "aligned_D": null,
+        "aligned_status": [
+          "pass",
+          "wrong"
+        ],
+        "anchor_proxy_pass_then_fail": false,
+        "both_fail_full": false,
+        "first_fail": [
+          "",
+          "small-0:wrong"
+        ],
+        "full_D": null,
+        "full_status": [
+          "pass",
+          "wrong"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": false
+      },
+      "statuses": [
+        "pass",
+        "wrong"
+      ]
+    }
+  }
+}

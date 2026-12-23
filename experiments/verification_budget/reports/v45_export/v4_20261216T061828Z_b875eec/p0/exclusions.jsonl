@@ -1,0 +1,23 @@
+{"op_id": "level1/7_GELU_.py", "reason": "exact_sealed_overlap", "semantic_group": "elementwise:GELU_"}
+{"op_id": "level1/13_Max_Pooling_1D.py", "reason": "sealed_family:pool", "semantic_group": "pool"}
+{"op_id": "level1/14_Max_Pooling_2D.py", "reason": "sealed_family:pool", "semantic_group": "pool"}
+{"op_id": "level1/15_Max_Pooling_3D.py", "reason": "sealed_family:pool", "semantic_group": "pool"}
+{"op_id": "level1/16_Average_Pooling_1D.py", "reason": "sealed_family:pool", "semantic_group": "pool"}
+{"op_id": "level1/17_Average_Pooling_2D.py", "reason": "sealed_family:pool", "semantic_group": "pool"}
+{"op_id": "level1/18_Average_Pooling_3D.py", "reason": "sealed_family:pool", "semantic_group": "pool"}
+{"op_id": "level1/25_cumsum.py", "reason": "exact_sealed_overlap", "semantic_group": "scan:cumsum"}
+{"op_id": "level2/6_LayerNorm.py", "reason": "exact_sealed_overlap", "semantic_group": "norm:LayerNorm"}
+{"op_id": "level2/8_GroupNorm_.py", "reason": "exact_sealed_overlap", "semantic_group": "norm:GroupNorm_"}
+{"op_id": "level3/1_ScaledDotProductAttention.py", "reason": "sealed_family:attention", "semantic_group": "attention"}
+{"op_id": "level3/2_Conv2D_ReLU_BiasAdd.py", "reason": "sealed_family:conv", "semantic_group": "conv"}
+{"op_id": "level3/7_conv_standard_2D__square_input__square_kernel.py", "reason": "sealed_family:conv", "semantic_group": "conv"}
+{"op_id": "level3/8_conv_standard_2D_square_input_asymmetric_kernel___dilated____padded__.py", "reason": "sealed_family:conv", "semantic_group": "conv"}
+{"op_id": "level3/9_conv_depthwise_separable_2D.py", "reason": "sealed_family:conv", "semantic_group": "conv"}
+{"op_id": "level3/10_conv_standard_1D.py", "reason": "sealed_family:conv", "semantic_group": "conv"}
+{"op_id": "level1/27_masked_cumsum.py", "reason": "near_duplicate_of_sealed_group", "semantic_group": "scan:cumsum"}
+{"judgment": "false_positive", "reason": "backward embedding-layernorm fusion is not forward LayerNorm", "test_op": "EmbeddingWithInitialLayernormBackward", "test_pool": "final_confirm", "train_op": "level2/6_LayerNorm.py"}
+{"judgment": "near_not_identical", "reason": "extra Swish fusion; the plain GroupNorm file is still an exact seal", "test_op": "GroupNormSwish", "test_pool": "final_confirm", "train_op": "level2/8_GroupNorm_.py"}
+{"judgment": "false_positive", "reason": "rope-cache fusion is not RMSNorm; RMSNorm stays eligible and is disclosed", "test_op": "KvRmsnormRopeCache", "test_pool": "final_confirm", "train_op": "level2/9_RMSNorm_.py"}
+{"judgment": "false_positive", "reason": "MoE routing is not the Softmax operator", "test_op": "MoeGatingTopKSoftmax", "test_pool": "final_confirm", "train_op": "level1/8_Softmax.py"}
+{"judgment": "near_not_identical", "reason": "smoked fused add-rmsnorm is not RMSNorm; disclose, do not treat as unseen", "test_op": "FusedAddRmsnorm", "test_pool": "unseen_test", "train_op": "level2/9_RMSNorm_.py"}
+{"judgment": "false_positive", "reason": "backward residual norm is not forward RMSNorm", "test_op": "FusedResidualRmsNormBackward", "test_pool": "unseen_test", "train_op": "level2/9_RMSNorm_.py"}

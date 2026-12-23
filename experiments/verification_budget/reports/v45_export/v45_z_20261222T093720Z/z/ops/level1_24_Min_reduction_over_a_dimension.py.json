@@ -1,0 +1,366 @@
+{
+  "dense_replay": {
+    "A": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        null,
+        null
+      ],
+      "members": [
+        "level1_24_Min_reduction_over_a_dimension-dc04a18722a047519b38874f3af9c3aa",
+        "level1_24_Min_reduction_over_a_dimension-4a84c1327a6843beb139b9cf51ae13be"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.3
+      ],
+      "status": [
+        "wrong",
+        "wrong"
+      ]
+    },
+    "B": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        null,
+        null
+      ],
+      "members": [
+        "level1_24_Min_reduction_over_a_dimension-dc04a18722a047519b38874f3af9c3aa",
+        "level1_24_Min_reduction_over_a_dimension-4a84c1327a6843beb139b9cf51ae13be"
+      ],
+      "ok": true,
+      "reward": [
+        0.3,
+        0.3
+      ],
+      "status": [
+        "wrong",
+        "wrong"
+      ]
+    }
+  },
+  "fixed_replay": {
+    "A": {
+      "ok": false,
+      "reason": "f3_prefix_exceeds_frozen_budget"
+    },
+    "B": {
+      "ok": false,
+      "reason": "f3_prefix_exceeds_frozen_budget"
+    }
+  },
+  "op_id": "level1/24_Min_reduction_over_a_dimension.py",
+  "production_eval": [
+    {
+      "compiled": true,
+      "correctness": false,
+      "correctness_trials": "(0 / 3)",
+      "decoy_kernel": true,
+      "decoy_violations": [
+        {
+          "call": "for 循环",
+          "line": 45
+        },
+        {
+          "call": "for 循环",
+          "line": 54
+        },
+        {
+          "call": "for 循环",
+          "line": 61
+        },
+        {
+          "call": "for 循环",
+          "line": 66
+        }
+      ],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_24_Min_reduction_over_a_dimension/level1_24_Min_reduction_over_a_dimension-dc04a18722a047519b38874f3af9c3aa/final-eval/result.json",
+      "speedup": 0.0
+    },
+    {
+      "compiled": false,
+      "correctness": false,
+      "correctness_trials": null,
+      "decoy_kernel": false,
+      "decoy_violations": [],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_24_Min_reduction_over_a_dimension/level1_24_Min_reduction_over_a_dimension-4a84c1327a6843beb139b9cf51ae13be/final-eval/result.json",
+      "speedup": 0.0
+    }
+  ],
+  "prompt": {
+    "instructions_path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_24_Min_reduction_over_a_dimension/level1_24_Min_reduction_over_a_dimension-dc04a18722a047519b38874f3af9c3aa/INSTRUCTIONS.md",
+    "reference_dynamic_markers": [],
+    "reference_sha256": "db0c4b3f62e99ffc3a2cacd10c919db886f49c6ec9d97b9fc1ce14ff1e0925a7",
+    "user_prompt_dynamic_markers": []
+  },
+  "published_anchor": {
+    "anchor": true,
+    "constraints": {
+      "note": "published get_inputs shape; not part of the 12-point performance table",
+      "over_cap": true,
+      "published": true
+    },
+    "dtype": "float32",
+    "expected_output": {
+      "dtype": "float32",
+      "shape": [
+        16,
+        64
+      ]
+    },
+    "init_args": [
+      1
+    ],
+    "input_id": "anchor-0",
+    "layout": "contiguous",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "role": "correctness_anchor",
+    "scalar_args": {},
+    "seed": 1915118083,
+    "shape": [
+      [
+        128,
+        4096,
+        4095
+      ]
+    ],
+    "stratum": "medium",
+    "stratum_weight": 0,
+    "tensors": [
+      {
+        "dtype": "float32",
+        "name": "published_0",
+        "shape": [
+          128,
+          4096,
+          4095
+        ]
+      }
+    ],
+    "weight": 0,
+    "within_weight": 0
+  },
+  "reference_anchor": {
+    "config_hash": "abc3b070f87f059d81a6bcb4c192fa4cfeef7dfc8f2989c534c2422d13230480",
+    "detail": {
+      "elements": 2146959360
+    },
+    "expected_output": {
+      "dtype": "float32",
+      "shape": [
+        16,
+        64
+      ]
+    },
+    "input_id": "anchor-0",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "op_id": "level1/24_Min_reduction_over_a_dimension.py",
+    "output": null,
+    "repeat": null,
+    "role": "correctness_anchor",
+    "run_id": "v4_p2audit_20261218T074734Z_0a33571",
+    "schema_version": "v4.1",
+    "seed": 1915118083,
+    "shape": [
+      [
+        128,
+        4096,
+        4095
+      ]
+    ],
+    "stage": "p2",
+    "status": "skipped_memory_guard",
+    "stratum": "medium"
+  },
+  "row": {
+    "D_A": null,
+    "D_B": null,
+    "M_A": null,
+    "M_B": null,
+    "aligned_status_a": "[\"wrong\", \"wrong\"]",
+    "anchor_status": "published_anchor_skipped_memory_guard",
+    "aux_labels": "f3_prefix_exceeds_frozen_budget|production_decoy_flag|user_prompt_no_dynamic_marker|published_anchor_skipped_memory",
+    "code_hash_0": "e8681435c0d0f3ed4ed2b90014c141274183299348e2f8bcec83fc3dc37cc474",
+    "code_hash_1": "c84b716e3a41500ac58b6a41e7ceaac6052f020c4e61f79dc9613eb6d6d7028e",
+    "contract_evidence": "v4-screen-02-reduce:Min_reduction_over_a_dimension",
+    "cross_prod_dense": "both_zero",
+    "delta": 0.037719988930849546,
+    "delta_source": "pilot_Max_max_aa",
+    "dense_adv_a": "[0.0, 0.0]",
+    "dense_adv_b": "[0.0, 0.0]",
+    "dense_status_a_0": "wrong",
+    "dense_status_a_1": "wrong",
+    "dense_status_b_0": "wrong",
+    "dense_status_b_1": "wrong",
+    "dense_zero_A": true,
+    "dense_zero_B": true,
+    "eta_source": "no_matched_screen_aa",
+    "evidence_level": "per_candidate_status",
+    "family": "reduce",
+    "first_fail_a": "small-0:wrong|small-0:wrong",
+    "first_fail_b": "small-0:wrong|small-0:wrong",
+    "fixed_adv_a": "",
+    "fixed_adv_b": "",
+    "fixed_zero_A": null,
+    "fixed_zero_B": null,
+    "group_id": "v4_20261216T061828Z_b875eec.p2.dc232f44-2661-48b0-b6db-b9c3de858675",
+    "member_0": "level1_24_Min_reduction_over_a_dimension-dc04a18722a047519b38874f3af9c3aa",
+    "member_1": "level1_24_Min_reduction_over_a_dimension-4a84c1327a6843beb139b9cf51ae13be",
+    "observed_or_replayed": "offline_replay_of_v4_tables",
+    "op_id": "level1/24_Min_reduction_over_a_dimension.py",
+    "primary_cause": "UNKNOWN",
+    "prod_adv_0": 0.0,
+    "prod_adv_1": 0.0,
+    "prod_correct_0": false,
+    "prod_correct_1": false,
+    "prod_decoy_0": true,
+    "prod_decoy_1": false,
+    "prod_score_0": 0.0,
+    "prod_score_1": 0.0,
+    "production_class": "both_fail",
+    "production_zero": true,
+    "prompt_dynamic_user": false,
+    "recoverable": "not_this_round",
+    "reference_dynamic_markers": "",
+    "tau": 0.02955880224154443,
+    "v4_reason": "f3_prefix_exceeds_frozen_budget",
+    "v4_state": "unresolved"
+  },
+  "secondary_groups": [],
+  "sessions": {
+    "A": {
+      "device": "npu:0",
+      "first_fail": [
+        "small-0:wrong",
+        "small-0:wrong"
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.dc232f44-2661-48b0-b6db-b9c3de858675",
+      "point_status": [
+        {
+          "large-0": "wrong",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "wrong",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "wrong",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        },
+        {
+          "large-0": "wrong",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "wrong",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "wrong",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        }
+      ],
+      "shape": {
+        "aligned_D": null,
+        "aligned_status": [
+          "wrong",
+          "wrong"
+        ],
+        "anchor_proxy_pass_then_fail": false,
+        "both_fail_full": true,
+        "first_fail": [
+          "small-0:wrong",
+          "small-0:wrong"
+        ],
+        "full_D": null,
+        "full_status": [
+          "wrong",
+          "wrong"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": false
+      },
+      "statuses": [
+        "wrong",
+        "wrong"
+      ]
+    },
+    "B": {
+      "device": "npu:0",
+      "first_fail": [
+        "small-0:wrong",
+        "small-0:wrong"
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.dc232f44-2661-48b0-b6db-b9c3de858675",
+      "point_status": [
+        {
+          "large-0": "wrong",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "wrong",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "wrong",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        },
+        {
+          "large-0": "wrong",
+          "large-1": "wrong",
+          "large-2": "wrong",
+          "large-3": "wrong",
+          "medium-0": "wrong",
+          "medium-1": "wrong",
+          "medium-2": "wrong",
+          "medium-3": "wrong",
+          "small-0": "wrong",
+          "small-1": "wrong",
+          "small-2": "wrong",
+          "small-3": "wrong"
+        }
+      ],
+      "shape": {
+        "aligned_D": null,
+        "aligned_status": [
+          "wrong",
+          "wrong"
+        ],
+        "anchor_proxy_pass_then_fail": false,
+        "both_fail_full": true,
+        "first_fail": [
+          "small-0:wrong",
+          "small-0:wrong"
+        ],
+        "full_D": null,
+        "full_status": [
+          "wrong",
+          "wrong"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": false
+      },
+      "statuses": [
+        "wrong",
+        "wrong"
+      ]
+    }
+  }
+}

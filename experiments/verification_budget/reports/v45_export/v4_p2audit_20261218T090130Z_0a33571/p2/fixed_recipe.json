@@ -1,0 +1,450 @@
+{
+  "frozen": true,
+  "recipe": "F3",
+  "table": [
+    {
+      "recipe": "F1",
+      "feasible": true,
+      "loss": 0.0,
+      "false_accepts": 0,
+      "wrong_positive": 0,
+      "cost_s": 155.46349434,
+      "per_op": [
+        {
+          "op_id": "level1/6_Swish.py",
+          "ok": true,
+          "reason": null,
+          "loss": 0.0,
+          "cost_s": 17.572049023000005,
+          "false_accepts": 0,
+          "wrong_positive": 0,
+          "advantages": {
+            "fixed_a": [
+              0.0,
+              0.0
+            ],
+            "fixed_b": [
+              0.0,
+              0.0
+            ],
+            "ref_a": [
+              0.0,
+              0.0
+            ],
+            "ref_b": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "op_id": "level1/21_Max_reduction_over_a_dimension.py",
+          "ok": true,
+          "reason": null,
+          "loss": 0.0,
+          "cost_s": 11.464950683,
+          "false_accepts": 0,
+          "wrong_positive": 0,
+          "advantages": {
+            "fixed_a": [
+              0.7071048617362976,
+              -0.7071049809455872
+            ],
+            "fixed_b": [
+              0.7071048617362976,
+              -0.7071049809455872
+            ],
+            "ref_a": [
+              0.7071048617362976,
+              -0.7071049809455872
+            ],
+            "ref_b": [
+              0.7071048617362976,
+              -0.7071049809455872
+            ]
+          }
+        },
+        {
+          "op_id": "level1/10_FrobeniusNorm_.py",
+          "ok": true,
+          "reason": null,
+          "loss": 0.0,
+          "cost_s": 18.161438841,
+          "false_accepts": 0,
+          "wrong_positive": 0,
+          "advantages": {
+            "fixed_a": [
+              0.0,
+              0.0
+            ],
+            "fixed_b": [
+              0.0,
+              0.0
+            ],
+            "ref_a": [
+              0.0,
+              0.0
+            ],
+            "ref_b": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "op_id": "level3/4_Gemm_Add_ReLU.py",
+          "ok": true,
+          "reason": null,
+          "loss": 0.0,
+          "cost_s": 108.265055793,
+          "false_accepts": 0,
+          "wrong_positive": 0,
+          "advantages": {
+            "fixed_a": [
+              -0.7071036100387573,
+              0.7071033120155334
+            ],
+            "fixed_b": [
+              -0.7071036100387573,
+              0.7071033120155334
+            ],
+            "ref_a": [
+              -0.7071036100387573,
+              0.7071033120155334
+            ],
+            "ref_b": [
+              -0.7071036100387573,
+              0.7071033120155334
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "recipe": "F2",
+      "feasible": true,
+      "loss": 0.0,
+      "false_accepts": 0,
+      "wrong_positive": 0,
+      "cost_s": 183.87626246099998,
+      "per_op": [
+        {
+          "op_id": "level1/6_Swish.py",
+          "ok": true,
+          "reason": null,
+          "loss": 0.0,
+          "cost_s": 17.579478706000003,
+          "false_accepts": 0,
+          "wrong_positive": 0,
+          "advantages": {
+            "fixed_a": [
+              0.0,
+              0.0
+            ],
+            "fixed_b": [
+              0.0,
+              0.0
+            ],
+            "ref_a": [
+              0.0,
+              0.0
+            ],
+            "ref_b": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "op_id": "level1/21_Max_reduction_over_a_dimension.py",
+          "ok": true,
+          "reason": null,
+          "loss": 0.0,
+          "cost_s": 19.545234467999997,
+          "false_accepts": 0,
+          "wrong_positive": 0,
+          "advantages": {
+            "fixed_a": [
+              0.7071048617362976,
+              -0.7071049809455872
+            ],
+            "fixed_b": [
+              0.7071048617362976,
+              -0.7071049809455872
+            ],
+            "ref_a": [
+              0.7071048617362976,
+              -0.7071049809455872
+            ],
+            "ref_b": [
+              0.7071048617362976,
+              -0.7071049809455872
+            ]
+          }
+        },
+        {
+          "op_id": "level1/10_FrobeniusNorm_.py",
+          "ok": true,
+          "reason": null,
+          "loss": 0.0,
+          "cost_s": 18.178849240999998,
+          "false_accepts": 0,
+          "wrong_positive": 0,
+          "advantages": {
+            "fixed_a": [
+              0.0,
+              0.0
+            ],
+            "fixed_b": [
+              0.0,
+              0.0
+            ],
+            "ref_a": [
+              0.0,
+              0.0
+            ],
+            "ref_b": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "op_id": "level3/4_Gemm_Add_ReLU.py",
+          "ok": true,
+          "reason": null,
+          "loss": 0.0,
+          "cost_s": 128.572700046,
+          "false_accepts": 0,
+          "wrong_positive": 0,
+          "advantages": {
+            "fixed_a": [
+              -0.7071036100387573,
+              0.7071033120155334
+            ],
+            "fixed_b": [
+              -0.7071036100387573,
+              0.7071033120155334
+            ],
+            "ref_a": [
+              -0.7071036100387573,
+              0.7071033120155334
+            ],
+            "ref_b": [
+              -0.7071036100387573,
+              0.7071033120155334
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "recipe": "F3",
+      "feasible": true,
+      "loss": 0.0,
+      "false_accepts": 0,
+      "wrong_positive": 0,
+      "cost_s": 147.641283089,
+      "per_op": [
+        {
+          "op_id": "level1/6_Swish.py",
+          "ok": true,
+          "reason": null,
+          "loss": 0.0,
+          "cost_s": 17.577606456,
+          "false_accepts": 0,
+          "wrong_positive": 0,
+          "advantages": {
+            "fixed_a": [
+              0.0,
+              0.0
+            ],
+            "fixed_b": [
+              0.0,
+              0.0
+            ],
+            "ref_a": [
+              0.0,
+              0.0
+            ],
+            "ref_b": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "op_id": "level1/21_Max_reduction_over_a_dimension.py",
+          "ok": true,
+          "reason": null,
+          "loss": 0.0,
+          "cost_s": 14.313668404,
+          "false_accepts": 0,
+          "wrong_positive": 0,
+          "advantages": {
+            "fixed_a": [
+              0.7071048617362976,
+              -0.7071049809455872
+            ],
+            "fixed_b": [
+              0.7071048617362976,
+              -0.7071049809455872
+            ],
+            "ref_a": [
+              0.7071048617362976,
+              -0.7071049809455872
+            ],
+            "ref_b": [
+              0.7071048617362976,
+              -0.7071049809455872
+            ]
+          }
+        },
+        {
+          "op_id": "level1/10_FrobeniusNorm_.py",
+          "ok": true,
+          "reason": null,
+          "loss": 0.0,
+          "cost_s": 18.1769986,
+          "false_accepts": 0,
+          "wrong_positive": 0,
+          "advantages": {
+            "fixed_a": [
+              0.0,
+              0.0
+            ],
+            "fixed_b": [
+              0.0,
+              0.0
+            ],
+            "ref_a": [
+              0.0,
+              0.0
+            ],
+            "ref_b": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "op_id": "level3/4_Gemm_Add_ReLU.py",
+          "ok": true,
+          "reason": null,
+          "loss": 0.0,
+          "cost_s": 97.57300962900001,
+          "false_accepts": 0,
+          "wrong_positive": 0,
+          "advantages": {
+            "fixed_a": [
+              -0.7071036100387573,
+              0.7071033120155334
+            ],
+            "fixed_b": [
+              -0.7071036100387573,
+              0.7071033120155334
+            ],
+            "ref_a": [
+              -0.7071036100387573,
+              0.7071033120155334
+            ],
+            "ref_b": [
+              -0.7071036100387573,
+              0.7071033120155334
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "read_ops": [
+    "level1/6_Swish.py",
+    "level1/21_Max_reduction_over_a_dimension.py",
+    "level1/10_FrobeniusNorm_.py",
+    "level3/4_Gemm_Add_ReLU.py"
+  ],
+  "reason": "minimum_advantage_mse",
+  "deltas": {
+    "elementwise": 0.18438441588973586,
+    "reduce": 0.037719988930849546,
+    "norm": 0.09719537931692117,
+    "gemm": 0.04456763178063718,
+    "loss": 0.18438441588973586,
+    "softmax": 0.18438441588973586,
+    "scan": 0.18438441588973586
+  },
+  "budgets": {
+    "elementwise": 17.579478706000003,
+    "reduce": 19.545234467999997,
+    "norm": 18.178849240999998,
+    "gemm": 128.572700046,
+    "loss": 128.572700046,
+    "softmax": 128.572700046,
+    "scan": 128.572700046
+  },
+  "aa": {
+    "level1/6_Swish.py": {
+      "small-0": {
+        "n": 40,
+        "delta": 0.10005527651862663
+      },
+      "medium-0": {
+        "n": 40,
+        "delta": 0.18438441588973586
+      },
+      "large-0": {
+        "n": 40,
+        "delta": 0.05067029760137522
+      }
+    },
+    "level1/21_Max_reduction_over_a_dimension.py": {
+      "small-0": {
+        "n": 40,
+        "delta": 0.037719988930849546
+      },
+      "medium-0": {
+        "n": 40,
+        "delta": 0.02955880224154443
+      },
+      "large-0": {
+        "n": 40,
+        "delta": 0.02955880224154443
+      }
+    },
+    "level1/10_FrobeniusNorm_.py": {
+      "small-0": {
+        "n": 40,
+        "delta": 0.09719537931692117
+      },
+      "medium-0": {
+        "n": 40,
+        "delta": 0.0782520601684134
+      },
+      "large-0": {
+        "n": 40,
+        "delta": 0.0931992431874329
+      }
+    },
+    "level3/4_Gemm_Add_ReLU.py": {
+      "small-0": {
+        "n": 40,
+        "delta": 0.04456763178063718
+      },
+      "medium-0": {
+        "n": 40,
+        "delta": 0.03335905245350767
+      },
+      "large-0": {
+        "n": 40,
+        "delta": 0.02955880224154443
+      }
+    }
+  },
+  "conservative_delta": 0.18438441588973586,
+  "two_distinct_correct": {
+    "level1/6_Swish.py": true,
+    "level1/21_Max_reduction_over_a_dimension.py": false,
+    "level1/10_FrobeniusNorm_.py": false,
+    "level3/4_Gemm_Add_ReLU.py": true
+  }
+}

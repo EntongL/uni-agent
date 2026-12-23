@@ -1,0 +1,73 @@
+{
+  "task_id": "uni-agent-level2_4_Matrix_vector_multiplication-affe1a8688094b3b93328a3469f0a6a6",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": false,
+  "reference_runtime": 36.070738299999995,
+  "kernel_runtime": 25.936206,
+  "speedup": 1.3907484502552145,
+  "metadata": {
+    "device": "npu:0",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_perf_trials": 10,
+    "hardware": "Ascend910_9382",
+    "kernels": {
+      "aten::empty": 0.0,
+      "empty_tensor": 0.0,
+      "matvec_kernel": 25936.206
+    },
+    "peak_memory": 16472.08,
+    "correctness_requested": 3,
+    "correctness_attempted": 3,
+    "correctness_passed": 3,
+    "input_seeds": [
+      42,
+      43,
+      44
+    ],
+    "groups_per_draw": 1,
+    "correctness_trials": "(3 / 3)",
+    "triton_profiler_used": true,
+    "triton_profiler_matches": "['function grid=(256,) module=temp_module file=/tmp/tmpoa1m3eg1.py', 'matvec_kernel grid=(256,) module=temp_module file=/tmp/tmpoa1m3eg1.py']",
+    "peak_memory_mb": 8196.01,
+    "num_correct_trials": 3,
+    "measurements": {
+      "reference": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 36.070738299999995
+      },
+      "kernel": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 25.936206
+      }
+    },
+    "reference_kernels": {
+      "aten::matmul": 0.0,
+      "empty_tensor": 0.0,
+      "aclnnMatmul": 36070.738690625
+    },
+    "timing": {
+      "reference": "profiler",
+      "kernel": "profiler"
+    },
+    "reference_task_id": "uni-agent-level2_4_Matrix_vector_multiplication-affe1a8688094b3b93328a3469f0a6a6_ref",
+    "kernel_task_id": "uni-agent-level2_4_Matrix_vector_multiplication-affe1a8688094b3b93328a3469f0a6a6_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

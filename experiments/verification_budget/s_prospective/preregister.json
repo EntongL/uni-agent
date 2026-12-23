@@ -1,0 +1,250 @@
+{
+  "schema_version": "v45.s.prospective.1",
+  "created_at": "2026-12-23T07:05:57Z",
+  "seed": 20261223,
+  "plan": "ascend_dsl_evolution_exp_plan_v4_5.md section 7",
+  "historical_S": "HOLD",
+  "historical_C": "HOLD",
+  "V4": "HOLD_REFERENCE",
+  "gate_sha256": "b2af6d3d5b503d118aeabcf99bccdffd0e53a46071bbb92d68cb3787d19eb300",
+  "gate_unchanged": true,
+  "selection_seed": 20261223,
+  "selected": [
+    {
+      "op_id": "level3/4_Gemm_Add_ReLU.py",
+      "family": "gemm",
+      "role_v4": "pilot",
+      "semantic_group": "gemm:Gemm_Add_ReLU",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "family_stratum:gemm"
+    },
+    {
+      "op_id": "level1/8_Softmax.py",
+      "family": "softmax",
+      "role_v4": "screen",
+      "semantic_group": "softmax:Softmax",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "family_stratum:softmax"
+    },
+    {
+      "op_id": "level1/22_Argmax_over_a_dimension.py",
+      "family": "reduce",
+      "role_v4": "screen",
+      "semantic_group": "reduce:Argmax_over_a_dimension",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "family_stratum:reduce"
+    },
+    {
+      "op_id": "level2/7_BatchNorm.py",
+      "family": "norm",
+      "role_v4": "screen",
+      "semantic_group": "norm:BatchNorm",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "family_stratum:norm"
+    },
+    {
+      "op_id": "level1/29_HuberLoss.py",
+      "family": "loss",
+      "role_v4": "screen",
+      "semantic_group": "loss:HuberLoss",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "family_stratum:loss"
+    },
+    {
+      "op_id": "level1/26_cumprod.py",
+      "family": "scan",
+      "role_v4": "screen",
+      "semantic_group": "scan:cumprod",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "family_stratum:scan"
+    },
+    {
+      "op_id": "level1/2_ReLU.py",
+      "family": "elementwise",
+      "role_v4": "screen",
+      "semantic_group": "elementwise:ReLU",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "fill:elementwise"
+    },
+    {
+      "op_id": "level1/5_Tanh.py",
+      "family": "elementwise",
+      "role_v4": "screen",
+      "semantic_group": "elementwise:Tanh",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "fill:elementwise"
+    }
+  ],
+  "excluded": [
+    {
+      "op_id": "level1/30_HingeLoss.py",
+      "reason": "revised same-shape targets change the published rank-1 ±1 calling convention"
+    },
+    {
+      "op_id": "level3/5_BMM_InstanceNorm_Sum_ResidualAdd_Multiply.py",
+      "reason": "sealed_observation"
+    },
+    {
+      "op_id": "level1/3_LeakyReLU.py",
+      "reason": "sealed_observation"
+    },
+    {
+      "op_id": "level1/19_Sum_reduction_over_a_dimension.py",
+      "reason": "sealed_observation"
+    }
+  ],
+  "n_ops": 8,
+  "n_families": 7,
+  "groups_per_op": 2,
+  "candidates_per_group": 2,
+  "max_final_sessions": 32,
+  "arms": [
+    "S0",
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "reward": "correctness_first_mean_log_speed_C0",
+  "tau": "ln(1.03)",
+  "model_sees": "legal dynamic domain plus one public example",
+  "forbidden": [
+    "NPUKernelBench hidden cases",
+    "holdout shapes in selector",
+    "historical win/loss for selection",
+    "unbounded regeneration"
+  ],
+  "holdout_split_nonce_sha256": "4c329c42dd22a3b111f0fefb158c9b488df43a156b5c7dfb91c82e3c0e9b43bb",
+  "budget": {
+    "generation_sessions_max": 32,
+    "groups_max": 16,
+    "ops": 8,
+    "estimated_generation_card_hours": 66.13,
+    "estimated_measure_card_hours": 8.0,
+    "estimated_total_card_hours": 74.13,
+    "smoke": "1 op, 1 group, 2 candidates, counted inside the 32",
+    "approved_card_hours": null,
+    "note": "Estimate only. No approved independent budget was found."
+  },
+  "npu": {
+    "available": true,
+    "raw_tail": "| 1       1                 | 3669508       | VLLM::Worker_DP    | 57220                 | 3669508                 |\n+===========================+===============+======================================================================+\n| 2       0                 | 3669496       | VLLM::Worker_DP    | 57216                 | 3669496                 |\n| 2       1                 | 3669514       | VLLM::Worker_DP    | 57212                 | 3669514                 |\n+===========================+===============+======================================================================+\n| 3       0                 | 3669515       | VLLM::Worker_DP    | 57212                 | 3669515                 |\n| 3       1                 | 3669516       | VLLM::Worker_DP    | 57220                 | 3669516                 |\n+===========================+===============+======================================================================+\n| 4       0                 | 3669488       | VLLM::Worker_DP    | 57236                 | 3669488                 |\n| 4       1                 | 3669511       | VLLM::Worker_DP    | 57232                 | 3669511                 |\n+===========================+===============+======================================================================+\n| 5       0                 | 3669512       | VLLM::Worker_DP    | 57236                 | 3669512                 |\n| 5       1                 | 3669510       | VLLM::Worker_DP    | 57240                 | 3669510                 |\n+===========================+===============+======================================================================+\n| 6       0                 | 3669498       | VLLM::Worker_DP    | 57216                 | 3669498                 |\n| 6       1                 | 3669509       | VLLM::Worker_DP    | 57216                 | 3669509                 |\n+===========================+===============+======================================================================+\n| 7       0                 | 3669493       | VLLM::Worker_DP    | 57216                 | 3669493                 |\n| 7       1                 | 3669513       | VLLM::Worker_DP    | 57220                 | 3669513                 |\n+===========================+===============+======================================================================+",
+    "vllm_mentions": 16,
+    "occupied_by_vllm": true,
+    "free_chips_observed": 0,
+    "approval_record_found": false,
+    "processes": [
+      "| 0       0                 | 3669501       | VLLM::Worker_DP    | 57216                 | 3669501                 |",
+      "| 0       1                 | 3669506       | VLLM::Worker_DP    | 57216                 | 3669506                 |",
+      "| 1       0                 | 3669507       | VLLM::Worker_DP    | 57216                 | 3669507                 |",
+      "| 1       1                 | 3669508       | VLLM::Worker_DP    | 57220                 | 3669508                 |",
+      "| 2       0                 | 3669496       | VLLM::Worker_DP    | 57216                 | 3669496                 |",
+      "| 2       1                 | 3669514       | VLLM::Worker_DP    | 57212                 | 3669514                 |",
+      "| 3       0                 | 3669515       | VLLM::Worker_DP    | 57212                 | 3669515                 |",
+      "| 3       1                 | 3669516       | VLLM::Worker_DP    | 57220                 | 3669516                 |",
+      "| 4       0                 | 3669488       | VLLM::Worker_DP    | 57236                 | 3669488                 |",
+      "| 4       1                 | 3669511       | VLLM::Worker_DP    | 57232                 | 3669511                 |",
+      "| 5       0                 | 3669512       | VLLM::Worker_DP    | 57236                 | 3669512                 |",
+      "| 5       1                 | 3669510       | VLLM::Worker_DP    | 57240                 | 3669510                 |",
+      "| 6       0                 | 3669498       | VLLM::Worker_DP    | 57216                 | 3669498                 |",
+      "| 6       1                 | 3669509       | VLLM::Worker_DP    | 57216                 | 3669509                 |",
+      "| 7       0                 | 3669493       | VLLM::Worker_DP    | 57216                 | 3669493                 |",
+      "| 7       1                 | 3669513       | VLLM::Worker_DP    | 57220                 | 3669513                 |"
+    ]
+  },
+  "cpu_reference_checks": [
+    {
+      "op_id": "level3/4_Gemm_Add_ReLU.py",
+      "ok": true,
+      "device": "cpu",
+      "output_shape": [
+        160,
+        8192
+      ],
+      "output_dtype": "torch.float32",
+      "finite": true
+    },
+    {
+      "op_id": "level1/8_Softmax.py",
+      "ok": true,
+      "device": "cpu",
+      "output_shape": [
+        48,
+        768
+      ],
+      "output_dtype": "torch.float32",
+      "finite": true
+    },
+    {
+      "op_id": "level1/22_Argmax_over_a_dimension.py",
+      "ok": true,
+      "device": "cpu",
+      "output_shape": [
+        16,
+        48
+      ],
+      "output_dtype": "torch.int64",
+      "finite": true
+    },
+    {
+      "op_id": "level2/7_BatchNorm.py",
+      "ok": true,
+      "device": "cpu",
+      "output_shape": [
+        4,
+        64,
+        12,
+        12
+      ],
+      "output_dtype": "torch.float32",
+      "finite": true
+    },
+    {
+      "op_id": "level1/29_HuberLoss.py",
+      "ok": true,
+      "device": "cpu",
+      "output_shape": [],
+      "output_dtype": "torch.float32",
+      "finite": true
+    },
+    {
+      "op_id": "level1/26_cumprod.py",
+      "ok": true,
+      "device": "cpu",
+      "output_shape": [
+        48,
+        768
+      ],
+      "output_dtype": "torch.float32",
+      "finite": true
+    },
+    {
+      "op_id": "level1/2_ReLU.py",
+      "ok": true,
+      "device": "cpu",
+      "output_shape": [
+        192,
+        3072
+      ],
+      "output_dtype": "torch.float32",
+      "finite": true
+    },
+    {
+      "op_id": "level1/5_Tanh.py",
+      "ok": true,
+      "device": "cpu",
+      "output_shape": [
+        192,
+        3072
+      ],
+      "output_dtype": "torch.float32",
+      "finite": true
+    }
+  ],
+  "smoke_ran": false,
+  "generation_ran": false,
+  "blockers": [
+    "no_approved_independent_npu_card_hours",
+    "all_local_npu_chips_occupied_by_vllm"
+  ],
+  "decision_if_blocked": "HOLD"
+}

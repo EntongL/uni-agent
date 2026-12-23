@@ -1,0 +1,444 @@
+{
+  "dense_replay": {
+    "A": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        -0.3490129611417329,
+        -0.3662353824531945
+      ],
+      "members": [
+        "level1_5_Tanh-7fe8becc123f4e74ae6060b51ea31f67",
+        "level1_5_Tanh-51ec632afba84cd599aaf906802e16d9"
+      ],
+      "ok": true,
+      "reward": [
+        0.85,
+        0.85
+      ],
+      "status": [
+        "pass",
+        "pass"
+      ]
+    },
+    "B": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        -0.38041692979628944,
+        -0.4032226962405027
+      ],
+      "members": [
+        "level1_5_Tanh-7fe8becc123f4e74ae6060b51ea31f67",
+        "level1_5_Tanh-51ec632afba84cd599aaf906802e16d9"
+      ],
+      "ok": true,
+      "reward": [
+        0.85,
+        0.85
+      ],
+      "status": [
+        "pass",
+        "pass"
+      ]
+    }
+  },
+  "fixed_replay": {
+    "A": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        -0.29546913341481146,
+        -0.32363818945496226
+      ],
+      "members": [
+        "level1_5_Tanh-7fe8becc123f4e74ae6060b51ea31f67",
+        "level1_5_Tanh-51ec632afba84cd599aaf906802e16d9"
+      ],
+      "ok": true,
+      "reward": [
+        0.85,
+        0.85
+      ],
+      "status": [
+        "pass",
+        "pass"
+      ]
+    },
+    "B": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        -0.3955976786621558,
+        -0.39988176646681795
+      ],
+      "members": [
+        "level1_5_Tanh-7fe8becc123f4e74ae6060b51ea31f67",
+        "level1_5_Tanh-51ec632afba84cd599aaf906802e16d9"
+      ],
+      "ok": true,
+      "reward": [
+        0.85,
+        0.85
+      ],
+      "status": [
+        "pass",
+        "pass"
+      ]
+    }
+  },
+  "op_id": "level1/5_Tanh.py",
+  "production_eval": [
+    {
+      "compiled": true,
+      "correctness": true,
+      "correctness_trials": "(3 / 3)",
+      "decoy_kernel": false,
+      "decoy_violations": [],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_5_Tanh/level1_5_Tanh-7fe8becc123f4e74ae6060b51ea31f67/final-eval/result.json",
+      "speedup": 1.2620790264639181
+    },
+    {
+      "compiled": true,
+      "correctness": true,
+      "correctness_trials": "(3 / 3)",
+      "decoy_kernel": false,
+      "decoy_violations": [],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_5_Tanh/level1_5_Tanh-51ec632afba84cd599aaf906802e16d9/final-eval/result.json",
+      "speedup": 0.966305921221797
+    }
+  ],
+  "prompt": {
+    "instructions_path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_5_Tanh/level1_5_Tanh-7fe8becc123f4e74ae6060b51ea31f67/INSTRUCTIONS.md",
+    "reference_dynamic_markers": [
+      "any shape"
+    ],
+    "reference_sha256": "8d47a07cbd045c944bb0bbd613e9375ca8032f7062e36f7a5d3c427c30e88490",
+    "user_prompt_dynamic_markers": []
+  },
+  "published_anchor": {
+    "anchor": true,
+    "constraints": {
+      "note": "published get_inputs shape; not part of the 12-point performance table",
+      "over_cap": true,
+      "published": true
+    },
+    "dtype": "float32",
+    "expected_output": {
+      "dtype": "float32",
+      "shape": [
+        256,
+        4096
+      ]
+    },
+    "init_args": [],
+    "input_id": "anchor-0",
+    "layout": "contiguous",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "role": "correctness_anchor",
+    "scalar_args": {},
+    "seed": 1915108076,
+    "shape": [
+      [
+        4096,
+        393216
+      ]
+    ],
+    "stratum": "medium",
+    "stratum_weight": 0,
+    "tensors": [
+      {
+        "dtype": "float32",
+        "name": "published_0",
+        "shape": [
+          4096,
+          393216
+        ]
+      }
+    ],
+    "weight": 0,
+    "within_weight": 0
+  },
+  "reference_anchor": {
+    "config_hash": "abc3b070f87f059d81a6bcb4c192fa4cfeef7dfc8f2989c534c2422d13230480",
+    "detail": {
+      "elements": 1610612736
+    },
+    "expected_output": {
+      "dtype": "float32",
+      "shape": [
+        256,
+        4096
+      ]
+    },
+    "input_id": "anchor-0",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "op_id": "level1/5_Tanh.py",
+    "output": null,
+    "repeat": null,
+    "role": "correctness_anchor",
+    "run_id": "v4_p2audit_20261218T074734Z_0a33571",
+    "schema_version": "v4.1",
+    "seed": 1915108076,
+    "shape": [
+      [
+        4096,
+        393216
+      ]
+    ],
+    "stage": "p2",
+    "status": "skipped_memory_guard",
+    "stratum": "medium"
+  },
+  "row": {
+    "D_A": 0.017222421311461553,
+    "D_B": 0.022805766444213147,
+    "M_A": 0.024176442095114062,
+    "M_B": 0.029012656157672952,
+    "aligned_status_a": "[\"pass\", \"pass\"]",
+    "anchor_status": "published_anchor_skipped_memory_guard",
+    "aux_labels": "local_point_exceeds_tau|production_nonzero_to_dense_zero|user_prompt_no_dynamic_marker|published_anchor_skipped_memory",
+    "code_hash_0": "fc55fb735d2e76d424aa1273ec2b266cd2c70da5f9e9bdd5b7c1273ba02f18eb",
+    "code_hash_1": "3eb5257550833b1a7cc14209ec49fcaf455a0adcac1aaeba430d0d11d1198b24",
+    "contract_evidence": "v4-screen-01-elementwise:Tanh",
+    "cross_prod_dense": "production_nonzero_to_dense_zero",
+    "delta": 0.18438441588973586,
+    "delta_source": "pilot_Swish_max_aa",
+    "dense_adv_a": "[0.0, 0.0]",
+    "dense_adv_b": "[0.0, 0.0]",
+    "dense_status_a_0": "pass",
+    "dense_status_a_1": "pass",
+    "dense_status_b_0": "pass",
+    "dense_status_b_1": "pass",
+    "dense_zero_A": true,
+    "dense_zero_B": true,
+    "eta_source": "no_matched_screen_aa",
+    "evidence_level": "paired_timing_and_weights",
+    "family": "elementwise",
+    "first_fail_a": "|",
+    "first_fail_b": "|",
+    "fixed_adv_a": "[0.0, 0.0]",
+    "fixed_adv_b": "[0.0, 0.0]",
+    "fixed_zero_A": true,
+    "fixed_zero_B": true,
+    "group_id": "v4_20261216T061828Z_b875eec.p2.79b1836f-7a82-4471-aced-e3d3161b367d",
+    "member_0": "level1_5_Tanh-7fe8becc123f4e74ae6060b51ea31f67",
+    "member_1": "level1_5_Tanh-51ec632afba84cd599aaf906802e16d9",
+    "observed_or_replayed": "offline_replay_of_v4_tables",
+    "op_id": "level1/5_Tanh.py",
+    "primary_cause": "NEAR_TIE",
+    "prod_adv_0": 0.7070889472961426,
+    "prod_adv_1": -0.707090437412262,
+    "prod_correct_0": true,
+    "prod_correct_1": true,
+    "prod_decoy_0": false,
+    "prod_decoy_1": false,
+    "prod_score_0": 1.0,
+    "prod_score_1": 0.9416000247001648,
+    "production_class": "both_pass_different",
+    "production_zero": false,
+    "prompt_dynamic_user": false,
+    "recoverable": "no",
+    "reference_dynamic_markers": "any shape",
+    "tau": 0.02955880224154443,
+    "v4_reason": "",
+    "v4_state": "ok"
+  },
+  "secondary_groups": [],
+  "sessions": {
+    "A": {
+      "D": 0.017222421311461553,
+      "M": 0.024176442095114062,
+      "block_pair_std": {
+        "large-0": 0.03846159703885243,
+        "large-1": 0.029672347513751158,
+        "large-2": 0.04286255106138278,
+        "large-3": 0.02732251096588906,
+        "medium-0": 0.02675804045409055,
+        "medium-1": 0.02594025440939325,
+        "medium-2": 0.049722442123261976,
+        "medium-3": 0.03483026567626297,
+        "small-0": 0.029368183276090528,
+        "small-1": 0.02101245192349826,
+        "small-2": 0.04264129193444372,
+        "small-3": 0.0506437992890393
+      },
+      "device": "npu:0",
+      "first_fail": [
+        "",
+        ""
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.79b1836f-7a82-4471-aced-e3d3161b367d",
+      "point_d": {
+        "large-0": 0.05075197186475122,
+        "large-1": 0.039132855707789044,
+        "large-2": 0.023879301593779635,
+        "large-3": 0.05184954313403699,
+        "medium-0": -0.013594548545118657,
+        "medium-1": 0.022828348793021425,
+        "medium-2": -0.023899646989707146,
+        "medium-3": -0.0017251697731375804,
+        "small-0": 0.019978277738372685,
+        "small-1": 0.020267816657079496,
+        "small-2": 0.019705064950623186,
+        "small-3": -0.002504759393951672
+      },
+      "point_status": [
+        {
+          "large-0": "pass",
+          "large-1": "pass",
+          "large-2": "pass",
+          "large-3": "pass",
+          "medium-0": "pass",
+          "medium-1": "pass",
+          "medium-2": "pass",
+          "medium-3": "pass",
+          "small-0": "pass",
+          "small-1": "pass",
+          "small-2": "pass",
+          "small-3": "pass"
+        },
+        {
+          "large-0": "pass",
+          "large-1": "pass",
+          "large-2": "pass",
+          "large-3": "pass",
+          "medium-0": "pass",
+          "medium-1": "pass",
+          "medium-2": "pass",
+          "medium-3": "pass",
+          "small-0": "pass",
+          "small-1": "pass",
+          "small-2": "pass",
+          "small-3": "pass"
+        }
+      ],
+      "shape": {
+        "aligned_D": 0.01904523368600175,
+        "aligned_status": [
+          "pass",
+          "pass"
+        ],
+        "anchor_proxy_pass_then_fail": false,
+        "both_fail_full": false,
+        "first_fail": [
+          "",
+          ""
+        ],
+        "full_D": 0.017222421311461553,
+        "full_status": [
+          "pass",
+          "pass"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": false
+      },
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "B": {
+      "D": 0.022805766444213147,
+      "M": 0.029012656157672952,
+      "block_pair_std": {
+        "large-0": 0.027726938173550004,
+        "large-1": 0.03024625707422559,
+        "large-2": 0.02829068385876901,
+        "large-3": 0.018585980555520253,
+        "medium-0": 0.025117050407509164,
+        "medium-1": 0.03383356208249743,
+        "medium-2": 0.019104435696595274,
+        "medium-3": 0.019552180261373172,
+        "small-0": 0.044931972625830985,
+        "small-1": 0.025282968079719893,
+        "small-2": 0.04980556046648493,
+        "small-3": 0.027259803460173187
+      },
+      "device": "npu:0",
+      "first_fail": [
+        "",
+        ""
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.79b1836f-7a82-4471-aced-e3d3161b367d",
+      "point_d": {
+        "large-0": 0.06267557359009267,
+        "large-1": 0.047573412630418574,
+        "large-2": 0.04764032347061981,
+        "large-3": 0.06457890120185635,
+        "medium-0": 0.001712086819634806,
+        "medium-1": 0.017744886924975667,
+        "medium-2": 0.012763258879790684,
+        "medium-3": 0.029513399058010203,
+        "small-0": -0.020355581234339448,
+        "small-1": 0.004186373987162484,
+        "small-2": -0.01688575704641937,
+        "small-3": 0.022522319048755346
+      },
+      "point_status": [
+        {
+          "large-0": "pass",
+          "large-1": "pass",
+          "large-2": "pass",
+          "large-3": "pass",
+          "medium-0": "pass",
+          "medium-1": "pass",
+          "medium-2": "pass",
+          "medium-3": "pass",
+          "small-0": "pass",
+          "small-1": "pass",
+          "small-2": "pass",
+          "small-3": "pass"
+        },
+        {
+          "large-0": "pass",
+          "large-1": "pass",
+          "large-2": "pass",
+          "large-3": "pass",
+          "medium-0": "pass",
+          "medium-1": "pass",
+          "medium-2": "pass",
+          "medium-3": "pass",
+          "small-0": "pass",
+          "small-1": "pass",
+          "small-2": "pass",
+          "small-3": "pass"
+        }
+      ],
+      "shape": {
+        "aligned_D": 0.014677359725129341,
+        "aligned_status": [
+          "pass",
+          "pass"
+        ],
+        "anchor_proxy_pass_then_fail": false,
+        "both_fail_full": false,
+        "first_fail": [
+          "",
+          ""
+        ],
+        "full_D": 0.022805766444213147,
+        "full_status": [
+          "pass",
+          "pass"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": false
+      },
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    }
+  }
+}

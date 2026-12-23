@@ -1,0 +1,20 @@
+{
+  "decision": "HOLD_REFERENCE",
+  "operators": 24,
+  "families": [
+    "elementwise",
+    "gemm",
+    "loss",
+    "norm",
+    "reduce",
+    "scan",
+    "softmax"
+  ],
+  "decidable": 17,
+  "unstable_reference": 0,
+  "unresolved": 7,
+  "zero_reference": 11,
+  "affected_operators": 0,
+  "affected_families": [],
+  "affected_members": {}
+}

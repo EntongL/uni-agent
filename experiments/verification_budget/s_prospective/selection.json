@@ -1,0 +1,278 @@
+{
+  "seed": 20261223,
+  "pool": [
+    {
+      "op_id": "level1/6_Swish.py",
+      "family": "elementwise",
+      "role_v4": "pilot",
+      "semantic_group": "elementwise:Swish",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/21_Max_reduction_over_a_dimension.py",
+      "family": "reduce",
+      "role_v4": "pilot",
+      "semantic_group": "reduce:Max_reduction_over_a_dimension",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/10_FrobeniusNorm_.py",
+      "family": "norm",
+      "role_v4": "pilot",
+      "semantic_group": "norm:FrobeniusNorm_",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level3/4_Gemm_Add_ReLU.py",
+      "family": "gemm",
+      "role_v4": "pilot",
+      "semantic_group": "gemm:Gemm_Add_ReLU",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level3/6_Matmul_Dropout_Softmax.py",
+      "family": "gemm",
+      "role_v4": "screen",
+      "semantic_group": "gemm:Matmul_Dropout_Softmax",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/5_Tanh.py",
+      "family": "elementwise",
+      "role_v4": "screen",
+      "semantic_group": "elementwise:Tanh",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/24_Min_reduction_over_a_dimension.py",
+      "family": "reduce",
+      "role_v4": "screen",
+      "semantic_group": "reduce:Min_reduction_over_a_dimension",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/28_MSELoss.py",
+      "family": "loss",
+      "role_v4": "screen",
+      "semantic_group": "loss:MSELoss",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level2/9_RMSNorm_.py",
+      "family": "norm",
+      "role_v4": "screen",
+      "semantic_group": "norm:RMSNorm_",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/9_LogSoftmax.py",
+      "family": "softmax",
+      "role_v4": "screen",
+      "semantic_group": "softmax:LogSoftmax",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/26_cumprod.py",
+      "family": "scan",
+      "role_v4": "screen",
+      "semantic_group": "scan:cumprod",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level3/3_Gemm_BatchNorm_GELU_ReLU.py",
+      "family": "gemm",
+      "role_v4": "screen",
+      "semantic_group": "gemm:Gemm_BatchNorm_GELU_ReLU",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/1_Matrix_scalar_multiplication.py",
+      "family": "elementwise",
+      "role_v4": "screen",
+      "semantic_group": "elementwise:Matrix_scalar_multiplication",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/23_Argmin_over_a_dimension.py",
+      "family": "reduce",
+      "role_v4": "screen",
+      "semantic_group": "reduce:Argmin_over_a_dimension",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/29_HuberLoss.py",
+      "family": "loss",
+      "role_v4": "screen",
+      "semantic_group": "loss:HuberLoss",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/11_L1Norm_.py",
+      "family": "norm",
+      "role_v4": "screen",
+      "semantic_group": "norm:L1Norm_",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/8_Softmax.py",
+      "family": "softmax",
+      "role_v4": "screen",
+      "semantic_group": "softmax:Softmax",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level2/4_Matrix_vector_multiplication_.py",
+      "family": "gemm",
+      "role_v4": "screen",
+      "semantic_group": "gemv",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/4_Sigmoid.py",
+      "family": "elementwise",
+      "role_v4": "screen",
+      "semantic_group": "elementwise:Sigmoid",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/20_Mean_reduction_over_a_dimension.py",
+      "family": "reduce",
+      "role_v4": "screen",
+      "semantic_group": "reduce:Mean_reduction_over_a_dimension",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level2/10_CrossEntropyLoss.py",
+      "family": "loss",
+      "role_v4": "screen",
+      "semantic_group": "loss:CrossEntropyLoss",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level2/7_BatchNorm.py",
+      "family": "norm",
+      "role_v4": "screen",
+      "semantic_group": "norm:BatchNorm",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level2/3_Batched_matrix_multiplication.py",
+      "family": "gemm",
+      "role_v4": "screen",
+      "semantic_group": "bmm",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/2_ReLU.py",
+      "family": "elementwise",
+      "role_v4": "screen",
+      "semantic_group": "elementwise:ReLU",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/22_Argmax_over_a_dimension.py",
+      "family": "reduce",
+      "role_v4": "screen",
+      "semantic_group": "reduce:Argmax_over_a_dimension",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level1/12_L2Norm_.py",
+      "family": "norm",
+      "role_v4": "screen",
+      "semantic_group": "norm:L2Norm_",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    },
+    {
+      "op_id": "level2/1_Square_matrix_multiplication_.py",
+      "family": "gemm",
+      "role_v4": "screen",
+      "semantic_group": "matmul_2d",
+      "shape_domain": "dynamic_rewrite_of_fixed_source"
+    }
+  ],
+  "selected": [
+    {
+      "op_id": "level3/4_Gemm_Add_ReLU.py",
+      "family": "gemm",
+      "role_v4": "pilot",
+      "semantic_group": "gemm:Gemm_Add_ReLU",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "family_stratum:gemm"
+    },
+    {
+      "op_id": "level1/8_Softmax.py",
+      "family": "softmax",
+      "role_v4": "screen",
+      "semantic_group": "softmax:Softmax",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "family_stratum:softmax"
+    },
+    {
+      "op_id": "level1/22_Argmax_over_a_dimension.py",
+      "family": "reduce",
+      "role_v4": "screen",
+      "semantic_group": "reduce:Argmax_over_a_dimension",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "family_stratum:reduce"
+    },
+    {
+      "op_id": "level2/7_BatchNorm.py",
+      "family": "norm",
+      "role_v4": "screen",
+      "semantic_group": "norm:BatchNorm",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "family_stratum:norm"
+    },
+    {
+      "op_id": "level1/29_HuberLoss.py",
+      "family": "loss",
+      "role_v4": "screen",
+      "semantic_group": "loss:HuberLoss",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "family_stratum:loss"
+    },
+    {
+      "op_id": "level1/26_cumprod.py",
+      "family": "scan",
+      "role_v4": "screen",
+      "semantic_group": "scan:cumprod",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "family_stratum:scan"
+    },
+    {
+      "op_id": "level1/2_ReLU.py",
+      "family": "elementwise",
+      "role_v4": "screen",
+      "semantic_group": "elementwise:ReLU",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "fill:elementwise"
+    },
+    {
+      "op_id": "level1/5_Tanh.py",
+      "family": "elementwise",
+      "role_v4": "screen",
+      "semantic_group": "elementwise:Tanh",
+      "shape_domain": "dynamic_rewrite_of_fixed_source",
+      "select_reason": "fill:elementwise"
+    }
+  ],
+  "excluded": [
+    {
+      "op_id": "level1/30_HingeLoss.py",
+      "reason": "revised same-shape targets change the published rank-1 ±1 calling convention"
+    },
+    {
+      "op_id": "level3/5_BMM_InstanceNorm_Sum_ResidualAdd_Multiply.py",
+      "reason": "sealed_observation"
+    },
+    {
+      "op_id": "level1/3_LeakyReLU.py",
+      "reason": "sealed_observation"
+    },
+    {
+      "op_id": "level1/19_Sum_reduction_over_a_dimension.py",
+      "reason": "sealed_observation"
+    }
+  ]
+}

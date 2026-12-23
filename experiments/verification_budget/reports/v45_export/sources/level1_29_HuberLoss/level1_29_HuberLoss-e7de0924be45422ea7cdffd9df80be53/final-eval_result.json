@@ -1,0 +1,43 @@
+{
+  "task_id": "uni-agent-level1_29_HuberLoss-df60fb73219841fea8e4e73f4c9bd0e2",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": true,
+  "reference_runtime": -1.0,
+  "kernel_runtime": -1.0,
+  "speedup": 0.0,
+  "metadata": {
+    "hardware": "Ascend910_9382",
+    "device": "npu:6",
+    "correctness_requested": 3,
+    "correctness_attempted": 3,
+    "correctness_passed": 3,
+    "input_seeds": [
+      42,
+      43,
+      44
+    ],
+    "groups_per_draw": 1,
+    "correctness_trials": "(3 / 3)",
+    "triton_profiler_used": true,
+    "triton_profiler_matches": "['_huber_partial_kernel grid=(256,) module=temp_module file=/tmp/tmpsx5mlqar.py', 'function grid=(256,) module=temp_module file=/tmp/tmpsx5mlqar.py']",
+    "decoy_regression_type": 3,
+    "decoy_violations": [
+      {
+        "line": 49,
+        "call": "part.sum()"
+      }
+    ],
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_correct_trials": 3,
+    "num_perf_trials": 10,
+    "kernel_task_id": "uni-agent-level1_29_HuberLoss-df60fb73219841fea8e4e73f4c9bd0e2_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

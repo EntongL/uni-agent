@@ -1,0 +1,4 @@
+recipe,feasible,loss,false_accepts,wrong_positive,cost_s
+F1,True,0.0,0,0,155.46349434
+F2,True,0.0,0,0,183.87626246099998
+F3,True,0.0,0,0,147.641283089

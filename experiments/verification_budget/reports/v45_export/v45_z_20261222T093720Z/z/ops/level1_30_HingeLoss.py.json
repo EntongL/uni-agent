@@ -1,0 +1,157 @@
+{
+  "dense_replay": {},
+  "fixed_replay": {},
+  "op_id": "level1/30_HingeLoss.py",
+  "production_eval": [
+    {
+      "compiled": false,
+      "correctness": false,
+      "correctness_trials": null,
+      "decoy_kernel": false,
+      "decoy_violations": [],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_30_HingeLoss/level1_30_HingeLoss-c8f90ff7cfa8435083539d809f08c741/final-eval/result.json",
+      "speedup": 0.0
+    },
+    {
+      "compiled": false,
+      "correctness": false,
+      "correctness_trials": null,
+      "decoy_kernel": false,
+      "decoy_violations": [],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_30_HingeLoss/level1_30_HingeLoss-35de9e496b494a7584aa4daa6f893152/final-eval/result.json",
+      "speedup": 0.0
+    }
+  ],
+  "prompt": {
+    "instructions_path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_30_HingeLoss/level1_30_HingeLoss-c8f90ff7cfa8435083539d809f08c741/INSTRUCTIONS.md",
+    "reference_dynamic_markers": [],
+    "reference_sha256": "8e7ab261247e266e1b765957db04ea6972ac5dc9544607c059848d2417d5d3a1",
+    "user_prompt_dynamic_markers": []
+  },
+  "published_anchor": {
+    "anchor": true,
+    "constraints": {
+      "note": "published get_inputs shape; not part of the 12-point performance table",
+      "over_cap": true,
+      "published": true
+    },
+    "dtype": "float32",
+    "expected_output": {
+      "dtype": "float32",
+      "shape": []
+    },
+    "init_args": [],
+    "input_id": "anchor-0",
+    "layout": "contiguous",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "role": "correctness_anchor",
+    "scalar_args": {},
+    "seed": 1915308216,
+    "shape": [
+      [
+        32768,
+        32768
+      ]
+    ],
+    "stratum": "medium",
+    "stratum_weight": 0,
+    "tensors": [
+      {
+        "dtype": "float32",
+        "name": "published_0",
+        "shape": [
+          32768,
+          32768
+        ]
+      }
+    ],
+    "weight": 0,
+    "within_weight": 0
+  },
+  "reference_anchor": {
+    "config_hash": "f38744bbf3ba3faccde33b8a4c0c6b6b3f6a0cbd9a983c57e9496a827a162475",
+    "detail": {
+      "elements": 1073741824
+    },
+    "expected_output": {
+      "dtype": "float32",
+      "shape": []
+    },
+    "input_id": "anchor-0",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "op_id": "level1/30_HingeLoss.py",
+    "output": null,
+    "repeat": null,
+    "role": "correctness_anchor",
+    "run_id": "v4_p2audit_20261218T074734Z_0a33571",
+    "schema_version": "v4.1",
+    "seed": 1915308216,
+    "shape": [
+      [
+        32768,
+        32768
+      ]
+    ],
+    "stage": "p2",
+    "status": "skipped_memory_guard",
+    "stratum": "medium"
+  },
+  "row": {
+    "D_A": null,
+    "D_B": null,
+    "M_A": null,
+    "M_B": null,
+    "aligned_status_a": "null",
+    "anchor_status": "published_anchor_skipped_memory_guard",
+    "aux_labels": "revision_changes_task_semantics|user_prompt_no_dynamic_marker|published_anchor_skipped_memory|family_delta_is_fallback_0.184",
+    "code_hash_0": "a49520d30efe120ac68198cd472671ffad989d5bc7d54a292036072f2abe4e8e",
+    "code_hash_1": "6fc38200b36cbc76536289f3330533737a620e2ae044e27b71c3713a49dfc663",
+    "contract_evidence": "v4-screen-21-loss:HingeLoss",
+    "cross_prod_dense": "unresolved",
+    "delta": 0.18438441588973586,
+    "delta_source": "fallback_max_pilot_delta",
+    "dense_adv_a": "",
+    "dense_adv_b": "",
+    "dense_status_a_0": "unknown",
+    "dense_status_a_1": "unknown",
+    "dense_status_b_0": "unknown",
+    "dense_status_b_1": "unknown",
+    "dense_zero_A": null,
+    "dense_zero_B": null,
+    "eta_source": "no_matched_screen_aa",
+    "evidence_level": "summary_only",
+    "family": "loss",
+    "first_fail_a": "",
+    "first_fail_b": "",
+    "fixed_adv_a": "",
+    "fixed_adv_b": "",
+    "fixed_zero_A": null,
+    "fixed_zero_B": null,
+    "group_id": "v4_20261216T061828Z_b875eec.p2.eb7ead38-bcef-4d0a-9795-e23c140e33ec",
+    "member_0": "level1_30_HingeLoss-c8f90ff7cfa8435083539d809f08c741",
+    "member_1": "level1_30_HingeLoss-35de9e496b494a7584aa4daa6f893152",
+    "observed_or_replayed": "offline_replay_of_v4_tables",
+    "op_id": "level1/30_HingeLoss.py",
+    "primary_cause": "UNKNOWN",
+    "prod_adv_0": 0.0,
+    "prod_adv_1": 0.0,
+    "prod_correct_0": false,
+    "prod_correct_1": false,
+    "prod_decoy_0": false,
+    "prod_decoy_1": false,
+    "prod_score_0": 0.0,
+    "prod_score_1": 0.0,
+    "production_class": "both_fail",
+    "production_zero": true,
+    "prompt_dynamic_user": false,
+    "recoverable": "not_this_round",
+    "reference_dynamic_markers": "",
+    "tau": 0.02955880224154443,
+    "v4_reason": "revision_changes_task_semantics",
+    "v4_state": "unresolved"
+  },
+  "secondary_groups": [],
+  "sessions": {}
+}

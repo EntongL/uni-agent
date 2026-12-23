@@ -1,0 +1,35 @@
+{
+  "historical_S": "HOLD",
+  "prospective_S": "HOLD",
+  "C": "HOLD",
+  "V4": "HOLD_REFERENCE",
+  "reason": [
+    "no_approved_independent_npu_card_hours",
+    "all_local_npu_chips_occupied_by_vllm"
+  ],
+  "n_ops_registered": 8,
+  "n_candidates_generated": 0,
+  "smoke_passed": false,
+  "budget": {
+    "generation_sessions_max": 32,
+    "groups_max": 16,
+    "ops": 8,
+    "estimated_generation_card_hours": 66.13,
+    "estimated_measure_card_hours": 8.0,
+    "estimated_total_card_hours": 74.13,
+    "smoke": "1 op, 1 group, 2 candidates, counted inside the 32",
+    "approved_card_hours": null,
+    "note": "Estimate only. No approved independent budget was found."
+  },
+  "next_minimum": [
+    "Approve independent NPU ids and card-hour cap for generation and measurement",
+    "Free or isolate cards from the resident 27B vLLM workers",
+    "Keep generation cards separate from verification cards",
+    "Run the registered 1-op 1-group smoke, then S-P1/P2 only if smoke passes"
+  ],
+  "evidence": {
+    "preregister": "/mnt/model/lientong/v4_runs/s_prospective_20261223T070000Z/preregister.json",
+    "contracts": "/mnt/model/lientong/v4_runs/s_prospective_20261223T070000Z/contracts.jsonl",
+    "shape_split": "/mnt/model/lientong/v4_runs/s_prospective_20261223T070000Z/shape_split.json"
+  }
+}

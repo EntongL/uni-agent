@@ -1,0 +1,41 @@
+{
+  "aa_false_nonzero": "not_estimable_without_matched_aa",
+  "bands_session_A": {
+    "0": {
+      "restored_nonzero": 8,
+      "same": 10,
+      "unknown_member_status": 1
+    },
+    "family_delta": {
+      "same": 18,
+      "unknown_member_status": 1
+    },
+    "ln1.01": {
+      "restored_nonzero": 3,
+      "same": 15,
+      "unknown_member_status": 1
+    },
+    "ln1.03": {
+      "restored_nonzero": 1,
+      "same": 17,
+      "unknown_member_status": 1
+    },
+    "ln1.05": {
+      "restored_nonzero": 1,
+      "same": 17,
+      "unknown_member_status": 1
+    },
+    "ln1.10": {
+      "same": 18,
+      "unknown_member_status": 1
+    },
+    "matched_aa": {
+      "unavailable_no_matched_aa": 19
+    }
+  },
+  "matched_aa": "unavailable_for_screen_ops",
+  "n_attribution": 24,
+  "tau_restored_ops": [
+    "level1/4_Sigmoid.py"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "v45.s.prospective.1",
+  "ops": [
+    {
+      "op_id": "level3/4_Gemm_Add_ReLU.py",
+      "visible_count": 6,
+      "visible_sha256": "434aead2a4a45a9492ba4171d26ffec96686be09687027c1d7720048561217db",
+      "holdout_count": 6,
+      "holdout_sha256": "9b99c08a5485a31cc3a08a44a50a3d4c223f8668b284c318d4ab19e287e8ba31",
+      "holdout_ids_sealed": true,
+      "public_example_id": "medium-0",
+      "public_example_in_holdout": false
+    },
+    {
+      "op_id": "level1/8_Softmax.py",
+      "visible_count": 6,
+      "visible_sha256": "10a4ac02e0b8587ac64a408eca049ffc23a56954bb9a6eeec3edd072df5d48bf",
+      "holdout_count": 6,
+      "holdout_sha256": "d0ac798a383f173378a12af40f7b3e9cdae4a626b09c26b3d034f20c3ec48d7e",
+      "holdout_ids_sealed": true,
+      "public_example_id": "medium-0",
+      "public_example_in_holdout": false
+    },
+    {
+      "op_id": "level1/22_Argmax_over_a_dimension.py",
+      "visible_count": 6,
+      "visible_sha256": "1637e71be2323f3ad783c8878bb63418f0ceb71e6ab610a71d515f3828fe2a18",
+      "holdout_count": 6,
+      "holdout_sha256": "74152a8f924284eebbc76c3fb0f354913ef584b413671e35e12e959fc90cd7ce",
+      "holdout_ids_sealed": true,
+      "public_example_id": "medium-0",
+      "public_example_in_holdout": false
+    },
+    {
+      "op_id": "level2/7_BatchNorm.py",
+      "visible_count": 6,
+      "visible_sha256": "5db7f2aa2ecb0c301adfebefb7393f5c92f2d788cf98c59f8386f668b11db307",
+      "holdout_count": 6,
+      "holdout_sha256": "108ea28c7c00dfde0779046ff66cd8af1dfdafe8d5a270732ad8f5eab973d42e",
+      "holdout_ids_sealed": true,
+      "public_example_id": "medium-0",
+      "public_example_in_holdout": false
+    },
+    {
+      "op_id": "level1/29_HuberLoss.py",
+      "visible_count": 6,
+      "visible_sha256": "307c11f411a21332bb563c809b0a188016294ffcb124a35869cf84f08b7f5547",
+      "holdout_count": 6,
+      "holdout_sha256": "4d02b583f5e831d7e5b1d719adf9fc033c7e1cec76a0bd02736c5955e6b1032c",
+      "holdout_ids_sealed": true,
+      "public_example_id": "medium-0",
+      "public_example_in_holdout": false
+    },
+    {
+      "op_id": "level1/26_cumprod.py",
+      "visible_count": 6,
+      "visible_sha256": "1ab6bc01ad07ef37218372caaa84a6bafacf67b5c1aa1d76263f3e5cd8e3a031",
+      "holdout_count": 6,
+      "holdout_sha256": "ad209a667ead541763af69a20afce1092a4769560933e2787ee5404077043252",
+      "holdout_ids_sealed": true,
+      "public_example_id": "medium-0",
+      "public_example_in_holdout": false
+    },
+    {
+      "op_id": "level1/2_ReLU.py",
+      "visible_count": 6,
+      "visible_sha256": "93d57ec905cced44dcd68d50e8117a609cd6a5695b43489e5ed4637794e85d67",
+      "holdout_count": 6,
+      "holdout_sha256": "3128148c0f7009869921138d9e004ff34454f9c01fcca1290d7d2ef38101cb49",
+      "holdout_ids_sealed": true,
+      "public_example_id": "medium-0",
+      "public_example_in_holdout": false
+    },
+    {
+      "op_id": "level1/5_Tanh.py",
+      "visible_count": 6,
+      "visible_sha256": "cc27a7db14d4abf17b953401b275ff3dde5fb6a76b5df78d64584af38b67f98f",
+      "holdout_count": 6,
+      "holdout_sha256": "43b2bbc28b8cbe03496ace471d915b35c876e50999a093c4ce58ed78154c4bb0",
+      "holdout_ids_sealed": true,
+      "public_example_id": "medium-0",
+      "public_example_in_holdout": false
+    }
+  ],
+  "holdout_details": "sealed"
+}

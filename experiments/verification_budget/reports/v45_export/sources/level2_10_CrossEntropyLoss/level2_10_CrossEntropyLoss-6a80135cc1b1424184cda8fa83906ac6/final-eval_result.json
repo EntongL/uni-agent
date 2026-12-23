@@ -1,0 +1,43 @@
+{
+  "task_id": "uni-agent-level2_10_CrossEntropyLoss-35784471ed634e46994222eed9d2a818",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": true,
+  "reference_runtime": -1.0,
+  "kernel_runtime": -1.0,
+  "speedup": 0.0,
+  "metadata": {
+    "hardware": "Ascend910_9382",
+    "device": "npu:5",
+    "correctness_requested": 3,
+    "correctness_attempted": 3,
+    "correctness_passed": 3,
+    "input_seeds": [
+      42,
+      43,
+      44
+    ],
+    "groups_per_draw": 1,
+    "correctness_trials": "(3 / 3)",
+    "triton_profiler_used": true,
+    "triton_profiler_matches": "['_ce_loss_kernel grid=(32768,) module=temp_module file=/tmp/tmpmvunfpbh.py', 'function grid=(32768,) module=temp_module file=/tmp/tmpmvunfpbh.py']",
+    "decoy_regression_type": 3,
+    "decoy_violations": [
+      {
+        "line": 47,
+        "call": "loss.mean()"
+      }
+    ],
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_correct_trials": 3,
+    "num_perf_trials": 10,
+    "kernel_task_id": "uni-agent-level2_10_CrossEntropyLoss-35784471ed634e46994222eed9d2a818_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

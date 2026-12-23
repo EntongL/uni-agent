@@ -1,0 +1,73 @@
+{
+  "task_id": "uni-agent-level2_4_Matrix_vector_multiplication-8d707a87ffda44858e4d77127640f548",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": false,
+  "reference_runtime": 36.11683,
+  "kernel_runtime": 9.571214,
+  "speedup": 3.7734847428967737,
+  "metadata": {
+    "device": "npu:5",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_perf_trials": 10,
+    "hardware": "Ascend910_9382",
+    "kernels": {
+      "aten::empty": 0.0,
+      "empty_tensor": 0.0,
+      "_matvec_kernel": 9571.214
+    },
+    "peak_memory": 16472.08,
+    "correctness_requested": 3,
+    "correctness_attempted": 3,
+    "correctness_passed": 3,
+    "input_seeds": [
+      42,
+      43,
+      44
+    ],
+    "groups_per_draw": 1,
+    "correctness_trials": "(3 / 3)",
+    "triton_profiler_used": true,
+    "triton_profiler_matches": "['_matvec_kernel grid=(2048,) module=temp_module file=/tmp/tmpu8sm6y_a.py', 'function grid=(2048,) module=temp_module file=/tmp/tmpu8sm6y_a.py']",
+    "peak_memory_mb": 8196.01,
+    "num_correct_trials": 3,
+    "measurements": {
+      "reference": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 36.11683
+      },
+      "kernel": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 9.571214
+      }
+    },
+    "reference_kernels": {
+      "aten::matmul": 0.0,
+      "empty_tensor": 0.0,
+      "aclnnMatmul": 36116.83
+    },
+    "timing": {
+      "reference": "profiler",
+      "kernel": "profiler"
+    },
+    "reference_task_id": "uni-agent-level2_4_Matrix_vector_multiplication-8d707a87ffda44858e4d77127640f548_ref",
+    "kernel_task_id": "uni-agent-level2_4_Matrix_vector_multiplication-8d707a87ffda44858e4d77127640f548_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

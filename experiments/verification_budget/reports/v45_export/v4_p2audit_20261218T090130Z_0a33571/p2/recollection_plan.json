@@ -1,0 +1,16 @@
+{
+  "status": "registered_not_started",
+  "reason": "this round scores sealed candidates; it does not generate a new 27B cohort",
+  "affected_ops": [
+    "level1/26_cumprod.py",
+    "level1/30_HingeLoss.py"
+  ],
+  "seed": 20261215,
+  "group_size": 2,
+  "policy": "frozen Qwen3.8-27B, stop before actor update",
+  "estimated_card_s": 355200,
+  "budget": "no extra card quota is recorded on the source run; recollection was not started",
+  "gate": "HOLD_REFERENCE",
+  "does_not_enter_p3": true,
+  "does_not_start_rl": true
+}

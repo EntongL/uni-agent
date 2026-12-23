@@ -1,0 +1,77 @@
+op_id,family,session,coverage,status,D,note
+level1/5_Tanh.py,elementwise,A,proxy_medium0_only,"[""pass"", ""pass""]",-0.013594548545118657,"medium-0 is a proxy, not the production published input"
+level1/5_Tanh.py,elementwise,A,aligned_three,"[""pass"", ""pass""]",0.01904523368600175,
+level1/5_Tanh.py,elementwise,A,full_twelve,"[""pass"", ""pass""]",0.017222421311461553,
+level1/5_Tanh.py,elementwise,A,f3_speed_prefix,"[""pass"", ""pass""]",0.02816905604015076,
+level1/24_Min_reduction_over_a_dimension.py,reduce,A,proxy_medium0_only,"[""wrong"", ""wrong""]",,"medium-0 is a proxy, not the production published input"
+level1/24_Min_reduction_over_a_dimension.py,reduce,A,aligned_three,"[""wrong"", ""wrong""]",,
+level1/24_Min_reduction_over_a_dimension.py,reduce,A,full_twelve,"[""wrong"", ""wrong""]",,
+level1/24_Min_reduction_over_a_dimension.py,reduce,A,f3_speed_prefix,"[""wrong"", ""wrong""]",,
+level1/28_MSELoss.py,loss,A,proxy_medium0_only,"[""pass"", ""pass""]",-2.611213556534544,"medium-0 is a proxy, not the production published input"
+level1/28_MSELoss.py,loss,A,aligned_three,"[""pass"", ""pass""]",-2.509573821762778,
+level1/28_MSELoss.py,loss,A,full_twelve,"[""pass"", ""pass""]",-2.496399699962104,
+level1/28_MSELoss.py,loss,A,f3_speed_prefix,"[""pass"", ""pass""]",-2.469009689780108,
+level1/9_LogSoftmax.py,softmax,A,proxy_medium0_only,"[""wrong"", ""pass""]",,"medium-0 is a proxy, not the production published input"
+level1/9_LogSoftmax.py,softmax,A,aligned_three,"[""wrong"", ""pass""]",,
+level1/9_LogSoftmax.py,softmax,A,full_twelve,"[""wrong"", ""pass""]",,
+level1/9_LogSoftmax.py,softmax,A,f3_speed_prefix,"[""wrong"", ""pass""]",,
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,A,proxy_medium0_only,"[""wrong"", ""wrong""]",,"medium-0 is a proxy, not the production published input"
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,A,aligned_three,"[""wrong"", ""wrong""]",,
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,A,full_twelve,"[""wrong"", ""wrong""]",,
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,A,f3_speed_prefix,"[""wrong"", ""wrong""]",,
+level1/1_Matrix_scalar_multiplication.py,elementwise,A,proxy_medium0_only,"[""pass"", ""pass""]",0.002440991947864679,"medium-0 is a proxy, not the production published input"
+level1/1_Matrix_scalar_multiplication.py,elementwise,A,aligned_three,"[""pass"", ""pass""]",0.007209654931212857,
+level1/1_Matrix_scalar_multiplication.py,elementwise,A,full_twelve,"[""pass"", ""pass""]",0.009242494141528779,
+level1/1_Matrix_scalar_multiplication.py,elementwise,A,f3_speed_prefix,"[""pass"", ""pass""]",0.021444142640366776,
+level1/23_Argmin_over_a_dimension.py,reduce,A,proxy_medium0_only,"[""pass"", ""wrong""]",,"medium-0 is a proxy, not the production published input"
+level1/23_Argmin_over_a_dimension.py,reduce,A,aligned_three,"[""pass"", ""wrong""]",,
+level1/23_Argmin_over_a_dimension.py,reduce,A,full_twelve,"[""pass"", ""wrong""]",,
+level1/23_Argmin_over_a_dimension.py,reduce,A,f3_speed_prefix,"[""pass"", ""wrong""]",,
+level1/29_HuberLoss.py,loss,A,proxy_medium0_only,"[""pass"", ""pass""]",-0.0319461979175395,"medium-0 is a proxy, not the production published input"
+level1/29_HuberLoss.py,loss,A,aligned_three,"[""pass"", ""pass""]",-0.004819041058488997,
+level1/29_HuberLoss.py,loss,A,full_twelve,"[""pass"", ""pass""]",2.078455140174888e-05,
+level1/29_HuberLoss.py,loss,A,f3_speed_prefix,"[""pass"", ""pass""]",-0.015860797070751765,
+level1/11_L1Norm_.py,norm,A,proxy_medium0_only,"[""pass"", ""pass""]",0.0014145768677180093,"medium-0 is a proxy, not the production published input"
+level1/11_L1Norm_.py,norm,A,aligned_three,"[""pass"", ""pass""]",0.012627250837207718,
+level1/11_L1Norm_.py,norm,A,full_twelve,"[""pass"", ""pass""]",0.003887835717881772,
+level1/11_L1Norm_.py,norm,A,f3_speed_prefix,"[""pass"", ""pass""]",0.004537517742498949,
+level1/8_Softmax.py,softmax,A,proxy_medium0_only,"[""pass"", ""pass""]",0.046020163445137485,"medium-0 is a proxy, not the production published input"
+level1/8_Softmax.py,softmax,A,aligned_three,"[""pass"", ""pass""]",0.03637005779672425,
+level1/8_Softmax.py,softmax,A,full_twelve,"[""pass"", ""pass""]",0.021671790007841335,
+level1/8_Softmax.py,softmax,A,f3_speed_prefix,"[""pass"", ""pass""]",-0.05763281860431777,
+level2/4_Matrix_vector_multiplication_.py,gemm,A,proxy_medium0_only,"[""pass"", ""wrong""]",,"medium-0 is a proxy, not the production published input"
+level2/4_Matrix_vector_multiplication_.py,gemm,A,aligned_three,"[""pass"", ""wrong""]",,
+level2/4_Matrix_vector_multiplication_.py,gemm,A,full_twelve,"[""pass"", ""wrong""]",,
+level2/4_Matrix_vector_multiplication_.py,gemm,A,f3_speed_prefix,"[""pass"", ""wrong""]",,
+level1/4_Sigmoid.py,elementwise,A,proxy_medium0_only,"[""pass"", ""pass""]",0.003509239974868683,"medium-0 is a proxy, not the production published input"
+level1/4_Sigmoid.py,elementwise,A,aligned_three,"[""pass"", ""pass""]",0.06592209324290071,
+level1/4_Sigmoid.py,elementwise,A,full_twelve,"[""pass"", ""pass""]",0.06792003838758186,
+level1/4_Sigmoid.py,elementwise,A,f3_speed_prefix,"[""pass"", ""pass""]",0.03273518186319788,
+level2/10_CrossEntropyLoss.py,loss,A,proxy_medium0_only,"[""pass"", ""wrong""]",,"medium-0 is a proxy, not the production published input"
+level2/10_CrossEntropyLoss.py,loss,A,aligned_three,"[""pass"", ""wrong""]",,
+level2/10_CrossEntropyLoss.py,loss,A,full_twelve,"[""pass"", ""wrong""]",,
+level2/10_CrossEntropyLoss.py,loss,A,f3_speed_prefix,"[""pass"", ""wrong""]",,
+level2/7_BatchNorm.py,norm,A,proxy_medium0_only,"[""wrong"", ""wrong""]",,"medium-0 is a proxy, not the production published input"
+level2/7_BatchNorm.py,norm,A,aligned_three,"[""wrong"", ""wrong""]",,
+level2/7_BatchNorm.py,norm,A,full_twelve,"[""wrong"", ""wrong""]",,
+level2/7_BatchNorm.py,norm,A,f3_speed_prefix,"[""wrong"", ""wrong""]",,
+level2/3_Batched_matrix_multiplication.py,gemm,A,proxy_medium0_only,"[""pass"", ""pass""]",-0.17969410379883977,"medium-0 is a proxy, not the production published input"
+level2/3_Batched_matrix_multiplication.py,gemm,A,aligned_three,"[""pass"", ""pass""]",-0.34159364696778177,
+level2/3_Batched_matrix_multiplication.py,gemm,A,full_twelve,"[""unknown"", ""pass""]",,
+level2/3_Batched_matrix_multiplication.py,gemm,A,f3_speed_prefix,"[""unknown"", ""pass""]",,
+level1/2_ReLU.py,elementwise,A,proxy_medium0_only,"[""pass"", ""pass""]",-0.005140132125656005,"medium-0 is a proxy, not the production published input"
+level1/2_ReLU.py,elementwise,A,aligned_three,"[""pass"", ""pass""]",0.0007555873450985814,
+level1/2_ReLU.py,elementwise,A,full_twelve,"[""pass"", ""pass""]",0.0025931250020890064,
+level1/2_ReLU.py,elementwise,A,f3_speed_prefix,"[""pass"", ""pass""]",0.009820950948555618,
+level1/22_Argmax_over_a_dimension.py,reduce,A,proxy_medium0_only,"[""wrong"", ""pass""]",,"medium-0 is a proxy, not the production published input"
+level1/22_Argmax_over_a_dimension.py,reduce,A,aligned_three,"[""wrong"", ""pass""]",,
+level1/22_Argmax_over_a_dimension.py,reduce,A,full_twelve,"[""wrong"", ""pass""]",,
+level1/22_Argmax_over_a_dimension.py,reduce,A,f3_speed_prefix,"[""wrong"", ""pass""]",,
+level1/12_L2Norm_.py,norm,A,proxy_medium0_only,"[""pass"", ""pass""]",0.0029989484013499546,"medium-0 is a proxy, not the production published input"
+level1/12_L2Norm_.py,norm,A,aligned_three,"[""pass"", ""pass""]",-0.024660484369733653,
+level1/12_L2Norm_.py,norm,A,full_twelve,"[""pass"", ""pass""]",-0.00938182415837388,
+level1/12_L2Norm_.py,norm,A,f3_speed_prefix,"[""pass"", ""pass""]",-0.008320740282669775,
+level2/1_Square_matrix_multiplication_.py,gemm,A,proxy_medium0_only,"[""pass"", ""pass""]",-2.0029708554821988,"medium-0 is a proxy, not the production published input"
+level2/1_Square_matrix_multiplication_.py,gemm,A,aligned_three,"[""pass"", ""pass""]",-1.989005730965476,
+level2/1_Square_matrix_multiplication_.py,gemm,A,full_twelve,"[""wrong"", ""wrong""]",,
+level2/1_Square_matrix_multiplication_.py,gemm,A,f3_speed_prefix,"[""wrong"", ""wrong""]",,

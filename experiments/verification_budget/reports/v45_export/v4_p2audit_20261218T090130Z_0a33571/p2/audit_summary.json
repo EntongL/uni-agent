@@ -1,0 +1,41 @@
+{
+  "contracts": 28,
+  "dynamic_prompts": 0,
+  "orphans": 2,
+  "p1_groups": 4,
+  "p2_groups": 24,
+  "reference_covered": 26,
+  "replays": {
+    "p1": {
+      "atol": 1e-05,
+      "compared": 8,
+      "mask_note": "replay uses the dump scores with a length-1 all-ones mask; the original response_mask tensor was not stored",
+      "max_abs_error": 0.0,
+      "missing_advantage": [
+        "padbed23f09bdd14d4186fba9e9806d3073_0_0"
+      ],
+      "ok": false
+    },
+    "p2": {
+      "atol": 1e-05,
+      "compared": 48,
+      "mask_note": "replay uses the dump scores with a length-1 all-ones mask; the original response_mask tensor was not stored",
+      "max_abs_error": 0.0,
+      "missing_advantage": [
+        "pad88478fdc865b4e77aad8f27eda6feeff_0_0"
+      ],
+      "ok": false
+    },
+    "p2_pad": {
+      "count": 1,
+      "uids": [
+        "pad88478fdc865b4e77aad8f27eda6feeff"
+      ]
+    }
+  },
+  "reuse_counts": {
+    "diagnostic_only": 1,
+    "reuse": 26,
+    "unresolved": 1
+  }
+}

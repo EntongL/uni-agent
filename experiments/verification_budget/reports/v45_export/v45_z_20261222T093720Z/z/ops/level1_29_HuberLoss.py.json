@@ -1,0 +1,457 @@
+{
+  "dense_replay": {
+    "A": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        -0.5191478735946409,
+        -0.5191686581460426
+      ],
+      "members": [
+        "level1_29_HuberLoss-e7de0924be45422ea7cdffd9df80be53",
+        "level1_29_HuberLoss-b2c3ed149efa459e97f0c737dd2380fc"
+      ],
+      "ok": true,
+      "reward": [
+        0.85,
+        0.85
+      ],
+      "status": [
+        "pass",
+        "pass"
+      ]
+    },
+    "B": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        -0.6190219332445431,
+        -0.6331219129448219
+      ],
+      "members": [
+        "level1_29_HuberLoss-e7de0924be45422ea7cdffd9df80be53",
+        "level1_29_HuberLoss-b2c3ed149efa459e97f0c737dd2380fc"
+      ],
+      "ok": true,
+      "reward": [
+        0.85,
+        0.85
+      ],
+      "status": [
+        "pass",
+        "pass"
+      ]
+    }
+  },
+  "fixed_replay": {
+    "A": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        -0.534259839225499,
+        -0.5183990421547472
+      ],
+      "members": [
+        "level1_29_HuberLoss-e7de0924be45422ea7cdffd9df80be53",
+        "level1_29_HuberLoss-b2c3ed149efa459e97f0c737dd2380fc"
+      ],
+      "ok": true,
+      "reward": [
+        0.85,
+        0.85
+      ],
+      "status": [
+        "pass",
+        "pass"
+      ]
+    },
+    "B": {
+      "advantage": [
+        0.0,
+        0.0
+      ],
+      "log_speed": [
+        -0.6194878373383396,
+        -0.6385715017646661
+      ],
+      "members": [
+        "level1_29_HuberLoss-e7de0924be45422ea7cdffd9df80be53",
+        "level1_29_HuberLoss-b2c3ed149efa459e97f0c737dd2380fc"
+      ],
+      "ok": true,
+      "reward": [
+        0.85,
+        0.85
+      ],
+      "status": [
+        "pass",
+        "pass"
+      ]
+    }
+  },
+  "op_id": "level1/29_HuberLoss.py",
+  "production_eval": [
+    {
+      "compiled": true,
+      "correctness": true,
+      "correctness_trials": "(3 / 3)",
+      "decoy_kernel": true,
+      "decoy_violations": [
+        {
+          "call": "part.sum()",
+          "line": 49
+        }
+      ],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_29_HuberLoss/level1_29_HuberLoss-e7de0924be45422ea7cdffd9df80be53/final-eval/result.json",
+      "speedup": 0.0
+    },
+    {
+      "compiled": true,
+      "correctness": true,
+      "correctness_trials": "(3 / 3)",
+      "decoy_kernel": false,
+      "decoy_violations": [],
+      "path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_29_HuberLoss/level1_29_HuberLoss-b2c3ed149efa459e97f0c737dd2380fc/final-eval/result.json",
+      "speedup": 2.051688301789442
+    }
+  ],
+  "prompt": {
+    "instructions_path": "/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/artifacts/level1_29_HuberLoss/level1_29_HuberLoss-e7de0924be45422ea7cdffd9df80be53/INSTRUCTIONS.md",
+    "reference_dynamic_markers": [],
+    "reference_sha256": "51a7c78a527206ba8da2b24cbbfd3c8a043146a9d690d4304c5e95a199425747",
+    "user_prompt_dynamic_markers": []
+  },
+  "published_anchor": {
+    "anchor": true,
+    "constraints": {
+      "note": "published get_inputs shape; not part of the 12-point performance table",
+      "over_cap": true,
+      "published": true
+    },
+    "dtype": "float32",
+    "expected_output": {
+      "dtype": "float32",
+      "shape": []
+    },
+    "init_args": [],
+    "input_id": "anchor-0",
+    "layout": "contiguous",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "role": "correctness_anchor",
+    "scalar_args": {},
+    "seed": 1915198139,
+    "shape": [
+      [
+        32768,
+        32768
+      ],
+      [
+        32768,
+        32768
+      ]
+    ],
+    "stratum": "medium",
+    "stratum_weight": 0,
+    "tensors": [
+      {
+        "dtype": "float32",
+        "name": "published_0",
+        "shape": [
+          32768,
+          32768
+        ]
+      },
+      {
+        "dtype": "float32",
+        "name": "published_1",
+        "shape": [
+          32768,
+          32768
+        ]
+      }
+    ],
+    "weight": 0,
+    "within_weight": 0
+  },
+  "reference_anchor": {
+    "config_hash": "abc3b070f87f059d81a6bcb4c192fa4cfeef7dfc8f2989c534c2422d13230480",
+    "detail": {
+      "elements": 1073741824
+    },
+    "expected_output": {
+      "dtype": "float32",
+      "shape": []
+    },
+    "input_id": "anchor-0",
+    "module_mode": "train",
+    "nondeterministic": false,
+    "op_id": "level1/29_HuberLoss.py",
+    "output": null,
+    "repeat": null,
+    "role": "correctness_anchor",
+    "run_id": "v4_p2audit_20261218T074734Z_0a33571",
+    "schema_version": "v4.1",
+    "seed": 1915198139,
+    "shape": [
+      [
+        32768,
+        32768
+      ],
+      [
+        32768,
+        32768
+      ]
+    ],
+    "stage": "p2",
+    "status": "skipped_memory_guard",
+    "stratum": "medium"
+  },
+  "row": {
+    "D_A": 2.078455140174888e-05,
+    "D_B": 0.01409997970027875,
+    "M_A": 0.025407496715081242,
+    "M_B": 0.01580593876526173,
+    "aligned_status_a": "[\"pass\", \"pass\"]",
+    "anchor_status": "published_anchor_skipped_memory_guard",
+    "aux_labels": "shape_cross_one_session|local_point_exceeds_tau|production_nonzero_to_dense_zero|production_decoy_flag|user_prompt_no_dynamic_marker|published_anchor_skipped_memory|family_delta_is_fallback_0.184",
+    "code_hash_0": "da36b97170dd394ffdf8dadf6b95852349c03f108a4ebd57d98fadd22f7e2214",
+    "code_hash_1": "ade2e28e7a627aed78cc3e1f5b8db1c4e67ac550e00a6a9429c4e03aa24dfd69",
+    "contract_evidence": "v4-screen-10-loss:HuberLoss",
+    "cross_prod_dense": "production_nonzero_to_dense_zero",
+    "delta": 0.18438441588973586,
+    "delta_source": "fallback_max_pilot_delta",
+    "dense_adv_a": "[0.0, 0.0]",
+    "dense_adv_b": "[0.0, 0.0]",
+    "dense_status_a_0": "pass",
+    "dense_status_a_1": "pass",
+    "dense_status_b_0": "pass",
+    "dense_status_b_1": "pass",
+    "dense_zero_A": true,
+    "dense_zero_B": true,
+    "eta_source": "no_matched_screen_aa",
+    "evidence_level": "paired_timing_and_weights",
+    "family": "loss",
+    "first_fail_a": "|",
+    "first_fail_b": "|",
+    "fixed_adv_a": "[0.0, 0.0]",
+    "fixed_adv_b": "[0.0, 0.0]",
+    "fixed_zero_A": true,
+    "fixed_zero_B": true,
+    "group_id": "v4_20261216T061828Z_b875eec.p2.5826474b-4251-4574-a807-5316b5c904ef",
+    "member_0": "level1_29_HuberLoss-e7de0924be45422ea7cdffd9df80be53",
+    "member_1": "level1_29_HuberLoss-b2c3ed149efa459e97f0c737dd2380fc",
+    "observed_or_replayed": "offline_replay_of_v4_tables",
+    "op_id": "level1/29_HuberLoss.py",
+    "primary_cause": "NEAR_TIE",
+    "prod_adv_0": -0.7071057558059692,
+    "prod_adv_1": 0.7071057558059692,
+    "prod_correct_0": false,
+    "prod_correct_1": true,
+    "prod_decoy_0": true,
+    "prod_decoy_1": false,
+    "prod_score_0": 0.0,
+    "prod_score_1": 1.0,
+    "production_class": "one_pass",
+    "production_zero": false,
+    "prompt_dynamic_user": false,
+    "recoverable": "no",
+    "reference_dynamic_markers": "",
+    "tau": 0.02955880224154443,
+    "v4_reason": "",
+    "v4_state": "ok"
+  },
+  "secondary_groups": [],
+  "sessions": {
+    "A": {
+      "D": 2.078455140174888e-05,
+      "M": 0.025407496715081242,
+      "block_pair_std": {
+        "large-0": 0.030172474731376533,
+        "large-1": 0.04824891226132185,
+        "large-2": 0.05271896047386166,
+        "large-3": 0.054495539333087706,
+        "medium-0": 0.044449244726966236,
+        "medium-1": 0.030779342083991603,
+        "medium-2": 0.045777267816681275,
+        "medium-3": 0.053220160376418454,
+        "small-0": 0.03350339481097505,
+        "small-1": 0.06927572456881827,
+        "small-2": 0.04436467616743479,
+        "small-3": 0.05935016682058785
+      },
+      "device": "npu:0",
+      "first_fail": [
+        "",
+        ""
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.5826474b-4251-4574-a807-5316b5c904ef",
+      "point_d": {
+        "large-0": 0.060510085433290506,
+        "large-1": -0.029787173043521742,
+        "large-2": 0.011855652511566783,
+        "large-3": -0.007810994615443323,
+        "medium-0": -0.0319461979175395,
+        "medium-1": 0.0013190875204839303,
+        "medium-2": -0.011537591541315173,
+        "medium-3": 0.050254498496766775,
+        "small-0": -0.043021010691218,
+        "small-1": -0.01625020694122814,
+        "small-2": 0.028630363636789946,
+        "small-3": -0.01196709823181108
+      },
+      "point_status": [
+        {
+          "large-0": "pass",
+          "large-1": "pass",
+          "large-2": "pass",
+          "large-3": "pass",
+          "medium-0": "pass",
+          "medium-1": "pass",
+          "medium-2": "pass",
+          "medium-3": "pass",
+          "small-0": "pass",
+          "small-1": "pass",
+          "small-2": "pass",
+          "small-3": "pass"
+        },
+        {
+          "large-0": "pass",
+          "large-1": "pass",
+          "large-2": "pass",
+          "large-3": "pass",
+          "medium-0": "pass",
+          "medium-1": "pass",
+          "medium-2": "pass",
+          "medium-3": "pass",
+          "small-0": "pass",
+          "small-1": "pass",
+          "small-2": "pass",
+          "small-3": "pass"
+        }
+      ],
+      "shape": {
+        "aligned_D": -0.004819041058488997,
+        "aligned_status": [
+          "pass",
+          "pass"
+        ],
+        "anchor_proxy_pass_then_fail": false,
+        "both_fail_full": false,
+        "first_fail": [
+          "",
+          ""
+        ],
+        "full_D": 2.078455140174888e-05,
+        "full_status": [
+          "pass",
+          "pass"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": true
+      },
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "B": {
+      "D": 0.01409997970027875,
+      "M": 0.01580593876526173,
+      "block_pair_std": {
+        "large-0": 0.03303471634121594,
+        "large-1": 0.03623166360750566,
+        "large-2": 0.03548921697578972,
+        "large-3": 0.03748138768082919,
+        "medium-0": 0.04772484366002074,
+        "medium-1": 0.03742386835269421,
+        "medium-2": 0.04318265061757534,
+        "medium-3": 0.038380458403135434,
+        "small-0": 0.01746528832821181,
+        "small-1": 0.027004863928327544,
+        "small-2": 0.029433733695863898,
+        "small-3": 0.036409160341209036
+      },
+      "device": "npu:0",
+      "first_fail": [
+        "",
+        ""
+      ],
+      "group_id": "v4_20261216T061828Z_b875eec.p2.5826474b-4251-4574-a807-5316b5c904ef",
+      "point_d": {
+        "large-0": 0.01542704659344718,
+        "large-1": 0.022607279742739128,
+        "large-2": 0.00898678654234264,
+        "large-3": 0.044748292168185266,
+        "medium-0": 0.015365631502001209,
+        "medium-1": 0.018379254419670588,
+        "medium-2": -0.008623401821325372,
+        "medium-3": 0.008632512370571055,
+        "small-0": -0.001612352568572506,
+        "small-1": 0.011919330704962428,
+        "small-2": 0.029982787239871023,
+        "small-3": 0.0033865895094523646
+      },
+      "point_status": [
+        {
+          "large-0": "pass",
+          "large-1": "pass",
+          "large-2": "pass",
+          "large-3": "pass",
+          "medium-0": "pass",
+          "medium-1": "pass",
+          "medium-2": "pass",
+          "medium-3": "pass",
+          "small-0": "pass",
+          "small-1": "pass",
+          "small-2": "pass",
+          "small-3": "pass"
+        },
+        {
+          "large-0": "pass",
+          "large-1": "pass",
+          "large-2": "pass",
+          "large-3": "pass",
+          "medium-0": "pass",
+          "medium-1": "pass",
+          "medium-2": "pass",
+          "medium-3": "pass",
+          "small-0": "pass",
+          "small-1": "pass",
+          "small-2": "pass",
+          "small-3": "pass"
+        }
+      ],
+      "shape": {
+        "aligned_D": 0.009726775175625294,
+        "aligned_status": [
+          "pass",
+          "pass"
+        ],
+        "anchor_proxy_pass_then_fail": false,
+        "both_fail_full": false,
+        "first_fail": [
+          "",
+          ""
+        ],
+        "full_D": 0.01409997970027875,
+        "full_status": [
+          "pass",
+          "pass"
+        ],
+        "seed_vs_shape": "confounded_one_seed_per_shape",
+        "winner_change": false
+      },
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    }
+  }
+}

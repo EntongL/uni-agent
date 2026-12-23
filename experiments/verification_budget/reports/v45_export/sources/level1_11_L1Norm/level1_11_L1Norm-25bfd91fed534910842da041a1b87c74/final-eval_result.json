@@ -1,0 +1,77 @@
+{
+  "task_id": "uni-agent-level1_11_L1Norm-4aacc57a51d34534a112931a5a9ce45d",
+  "status": "completed",
+  "compiled": true,
+  "correctness": true,
+  "decoy_kernel": false,
+  "reference_runtime": 33.46892750000001,
+  "kernel_runtime": 16.5769767,
+  "speedup": 2.019000696309117,
+  "metadata": {
+    "device": "npu:12",
+    "npu_name": "Ascend910_9382",
+    "backend": "triton",
+    "num_perf_trials": 10,
+    "hardware": "Ascend910_9382",
+    "kernels": {
+      "aten::empty_like": 0.0,
+      "empty_tensor": 0.0,
+      "l1norm_kernel": 16576.977265625
+    },
+    "peak_memory": 16384.13,
+    "correctness_requested": 3,
+    "correctness_attempted": 3,
+    "correctness_passed": 3,
+    "input_seeds": [
+      42,
+      43,
+      44
+    ],
+    "groups_per_draw": 1,
+    "correctness_trials": "(3 / 3)",
+    "triton_profiler_used": true,
+    "triton_profiler_matches": "['function grid=(32768,) module=temp_module file=/tmp/tmp0md5h719.py', 'l1norm_kernel grid=(32768,) module=temp_module file=/tmp/tmp0md5h719.py']",
+    "peak_memory_mb": 16384.0,
+    "num_correct_trials": 3,
+    "measurements": {
+      "reference": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 33.46892750000001
+      },
+      "kernel": {
+        "version": 2,
+        "source": "step_trace_time.Computing",
+        "requested": 10,
+        "warmup": 3,
+        "profile_steps": 10,
+        "input_group": 0,
+        "device_ms": 16.5769767
+      }
+    },
+    "reference_kernels": {
+      "aten::abs": 0.0,
+      "empty_tensor": 0.0,
+      "aclnnAbs": 13381.1353515625,
+      "aten::mean": 0.0,
+      "aclnnMean": 5995.6517921875,
+      "aten::div": 0.0,
+      "aclnnDiv": 14092.1415640625
+    },
+    "timing": {
+      "reference": "profiler",
+      "kernel": "profiler"
+    },
+    "reference_task_id": "uni-agent-level1_11_L1Norm-4aacc57a51d34534a112931a5a9ce45d_ref",
+    "kernel_task_id": "uni-agent-level1_11_L1Norm-4aacc57a51d34534a112931a5a9ce45d_kernel"
+  },
+  "error_message": null,
+  "error_code": null,
+  "submitted_at": null,
+  "completed_at": null,
+  "processing_time": null
+}

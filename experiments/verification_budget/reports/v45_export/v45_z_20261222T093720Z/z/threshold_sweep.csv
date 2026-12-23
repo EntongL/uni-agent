@@ -1,0 +1,267 @@
+op_id,family,session_observed,band_name,band,status,dense_status,reward,adv_0,adv_1,zero,vs_family_delta,wrong_positive
+level1/5_Tanh.py,elementwise,A,0,0.0,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/5_Tanh.py,elementwise,A,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/5_Tanh.py,elementwise,A,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/5_Tanh.py,elementwise,A,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/5_Tanh.py,elementwise,A,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/5_Tanh.py,elementwise,A,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/5_Tanh.py,elementwise,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/5_Tanh.py,elementwise,B,0,0.0,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/5_Tanh.py,elementwise,B,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/5_Tanh.py,elementwise,B,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/5_Tanh.py,elementwise,B,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/5_Tanh.py,elementwise,B,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/5_Tanh.py,elementwise,B,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/5_Tanh.py,elementwise,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/24_Min_reduction_over_a_dimension.py,reduce,A,0,0.0,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level1/24_Min_reduction_over_a_dimension.py,reduce,A,ln1.01,0.009950330853168092,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level1/24_Min_reduction_over_a_dimension.py,reduce,A,ln1.03,0.02955880224154443,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level1/24_Min_reduction_over_a_dimension.py,reduce,A,ln1.05,0.04879016416943205,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level1/24_Min_reduction_over_a_dimension.py,reduce,A,ln1.10,0.09531017980432493,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level1/24_Min_reduction_over_a_dimension.py,reduce,A,family_delta,0.037719988930849546,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level1/24_Min_reduction_over_a_dimension.py,reduce,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/24_Min_reduction_over_a_dimension.py,reduce,B,0,0.0,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level1/24_Min_reduction_over_a_dimension.py,reduce,B,ln1.01,0.009950330853168092,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level1/24_Min_reduction_over_a_dimension.py,reduce,B,ln1.03,0.02955880224154443,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level1/24_Min_reduction_over_a_dimension.py,reduce,B,ln1.05,0.04879016416943205,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level1/24_Min_reduction_over_a_dimension.py,reduce,B,ln1.10,0.09531017980432493,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level1/24_Min_reduction_over_a_dimension.py,reduce,B,family_delta,0.037719988930849546,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level1/24_Min_reduction_over_a_dimension.py,reduce,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/28_MSELoss.py,loss,A,0,0.0,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,same,0
+level1/28_MSELoss.py,loss,A,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,same,0
+level1/28_MSELoss.py,loss,A,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,same,0
+level1/28_MSELoss.py,loss,A,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,same,0
+level1/28_MSELoss.py,loss,A,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,same,0
+level1/28_MSELoss.py,loss,A,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,same,0
+level1/28_MSELoss.py,loss,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/28_MSELoss.py,loss,B,0,0.0,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,same,0
+level1/28_MSELoss.py,loss,B,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,same,0
+level1/28_MSELoss.py,loss,B,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,same,0
+level1/28_MSELoss.py,loss,B,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,same,0
+level1/28_MSELoss.py,loss,B,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,same,0
+level1/28_MSELoss.py,loss,B,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,same,0
+level1/28_MSELoss.py,loss,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/9_LogSoftmax.py,softmax,A,0,0.0,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/9_LogSoftmax.py,softmax,A,ln1.01,0.009950330853168092,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/9_LogSoftmax.py,softmax,A,ln1.03,0.02955880224154443,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/9_LogSoftmax.py,softmax,A,ln1.05,0.04879016416943205,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/9_LogSoftmax.py,softmax,A,ln1.10,0.09531017980432493,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/9_LogSoftmax.py,softmax,A,family_delta,0.18438441588973586,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/9_LogSoftmax.py,softmax,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/9_LogSoftmax.py,softmax,B,0,0.0,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/9_LogSoftmax.py,softmax,B,ln1.01,0.009950330853168092,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/9_LogSoftmax.py,softmax,B,ln1.03,0.02955880224154443,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/9_LogSoftmax.py,softmax,B,ln1.05,0.04879016416943205,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/9_LogSoftmax.py,softmax,B,ln1.10,0.09531017980432493,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/9_LogSoftmax.py,softmax,B,family_delta,0.18438441588973586,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/9_LogSoftmax.py,softmax,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,A,0,0.0,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,A,ln1.01,0.009950330853168092,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,A,ln1.03,0.02955880224154443,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,A,ln1.05,0.04879016416943205,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,A,ln1.10,0.09531017980432493,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,A,family_delta,0.04456763178063718,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,B,0,0.0,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,B,ln1.01,0.009950330853168092,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,B,ln1.03,0.02955880224154443,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,B,ln1.05,0.04879016416943205,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,B,ln1.10,0.09531017980432493,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,B,family_delta,0.04456763178063718,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level3/3_Gemm_BatchNorm_GELU_ReLU.py,gemm,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/1_Matrix_scalar_multiplication.py,elementwise,A,0,0.0,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/1_Matrix_scalar_multiplication.py,elementwise,A,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/1_Matrix_scalar_multiplication.py,elementwise,A,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/1_Matrix_scalar_multiplication.py,elementwise,A,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/1_Matrix_scalar_multiplication.py,elementwise,A,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/1_Matrix_scalar_multiplication.py,elementwise,A,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/1_Matrix_scalar_multiplication.py,elementwise,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/1_Matrix_scalar_multiplication.py,elementwise,B,0,0.0,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/1_Matrix_scalar_multiplication.py,elementwise,B,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/1_Matrix_scalar_multiplication.py,elementwise,B,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/1_Matrix_scalar_multiplication.py,elementwise,B,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/1_Matrix_scalar_multiplication.py,elementwise,B,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/1_Matrix_scalar_multiplication.py,elementwise,B,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/1_Matrix_scalar_multiplication.py,elementwise,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/23_Argmin_over_a_dimension.py,reduce,A,0,0.0,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level1/23_Argmin_over_a_dimension.py,reduce,A,ln1.01,0.009950330853168092,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level1/23_Argmin_over_a_dimension.py,reduce,A,ln1.03,0.02955880224154443,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level1/23_Argmin_over_a_dimension.py,reduce,A,ln1.05,0.04879016416943205,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level1/23_Argmin_over_a_dimension.py,reduce,A,ln1.10,0.09531017980432493,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level1/23_Argmin_over_a_dimension.py,reduce,A,family_delta,0.037719988930849546,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level1/23_Argmin_over_a_dimension.py,reduce,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/23_Argmin_over_a_dimension.py,reduce,B,0,0.0,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level1/23_Argmin_over_a_dimension.py,reduce,B,ln1.01,0.009950330853168092,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level1/23_Argmin_over_a_dimension.py,reduce,B,ln1.03,0.02955880224154443,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level1/23_Argmin_over_a_dimension.py,reduce,B,ln1.05,0.04879016416943205,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level1/23_Argmin_over_a_dimension.py,reduce,B,ln1.10,0.09531017980432493,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level1/23_Argmin_over_a_dimension.py,reduce,B,family_delta,0.037719988930849546,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level1/23_Argmin_over_a_dimension.py,reduce,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/29_HuberLoss.py,loss,A,0,0.0,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/29_HuberLoss.py,loss,A,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/29_HuberLoss.py,loss,A,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/29_HuberLoss.py,loss,A,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/29_HuberLoss.py,loss,A,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/29_HuberLoss.py,loss,A,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/29_HuberLoss.py,loss,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/29_HuberLoss.py,loss,B,0,0.0,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/29_HuberLoss.py,loss,B,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/29_HuberLoss.py,loss,B,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/29_HuberLoss.py,loss,B,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/29_HuberLoss.py,loss,B,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/29_HuberLoss.py,loss,B,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/29_HuberLoss.py,loss,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/11_L1Norm_.py,norm,A,0,0.0,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/11_L1Norm_.py,norm,A,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/11_L1Norm_.py,norm,A,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/11_L1Norm_.py,norm,A,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/11_L1Norm_.py,norm,A,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/11_L1Norm_.py,norm,A,family_delta,0.09719537931692117,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/11_L1Norm_.py,norm,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/11_L1Norm_.py,norm,B,0,0.0,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,restored_nonzero,0
+level1/11_L1Norm_.py,norm,B,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/11_L1Norm_.py,norm,B,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/11_L1Norm_.py,norm,B,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/11_L1Norm_.py,norm,B,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/11_L1Norm_.py,norm,B,family_delta,0.09719537931692117,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/11_L1Norm_.py,norm,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/8_Softmax.py,softmax,A,0,0.0,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/8_Softmax.py,softmax,A,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/8_Softmax.py,softmax,A,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/8_Softmax.py,softmax,A,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/8_Softmax.py,softmax,A,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/8_Softmax.py,softmax,A,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/8_Softmax.py,softmax,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/8_Softmax.py,softmax,B,0,0.0,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/8_Softmax.py,softmax,B,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/8_Softmax.py,softmax,B,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/8_Softmax.py,softmax,B,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/8_Softmax.py,softmax,B,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/8_Softmax.py,softmax,B,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/8_Softmax.py,softmax,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level2/4_Matrix_vector_multiplication_.py,gemm,A,0,0.0,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/4_Matrix_vector_multiplication_.py,gemm,A,ln1.01,0.009950330853168092,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/4_Matrix_vector_multiplication_.py,gemm,A,ln1.03,0.02955880224154443,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/4_Matrix_vector_multiplication_.py,gemm,A,ln1.05,0.04879016416943205,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/4_Matrix_vector_multiplication_.py,gemm,A,ln1.10,0.09531017980432493,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/4_Matrix_vector_multiplication_.py,gemm,A,family_delta,0.04456763178063718,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/4_Matrix_vector_multiplication_.py,gemm,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level2/4_Matrix_vector_multiplication_.py,gemm,B,0,0.0,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/4_Matrix_vector_multiplication_.py,gemm,B,ln1.01,0.009950330853168092,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/4_Matrix_vector_multiplication_.py,gemm,B,ln1.03,0.02955880224154443,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/4_Matrix_vector_multiplication_.py,gemm,B,ln1.05,0.04879016416943205,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/4_Matrix_vector_multiplication_.py,gemm,B,ln1.10,0.09531017980432493,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/4_Matrix_vector_multiplication_.py,gemm,B,family_delta,0.04456763178063718,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/4_Matrix_vector_multiplication_.py,gemm,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/4_Sigmoid.py,elementwise,A,0,0.0,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/4_Sigmoid.py,elementwise,A,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/4_Sigmoid.py,elementwise,A,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/4_Sigmoid.py,elementwise,A,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/4_Sigmoid.py,elementwise,A,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/4_Sigmoid.py,elementwise,A,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/4_Sigmoid.py,elementwise,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/4_Sigmoid.py,elementwise,B,0,0.0,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/4_Sigmoid.py,elementwise,B,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/4_Sigmoid.py,elementwise,B,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/4_Sigmoid.py,elementwise,B,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/4_Sigmoid.py,elementwise,B,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/4_Sigmoid.py,elementwise,B,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/4_Sigmoid.py,elementwise,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level2/10_CrossEntropyLoss.py,loss,A,0,0.0,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/10_CrossEntropyLoss.py,loss,A,ln1.01,0.009950330853168092,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/10_CrossEntropyLoss.py,loss,A,ln1.03,0.02955880224154443,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/10_CrossEntropyLoss.py,loss,A,ln1.05,0.04879016416943205,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/10_CrossEntropyLoss.py,loss,A,ln1.10,0.09531017980432493,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/10_CrossEntropyLoss.py,loss,A,family_delta,0.18438441588973586,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/10_CrossEntropyLoss.py,loss,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level2/10_CrossEntropyLoss.py,loss,B,0,0.0,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/10_CrossEntropyLoss.py,loss,B,ln1.01,0.009950330853168092,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/10_CrossEntropyLoss.py,loss,B,ln1.03,0.02955880224154443,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/10_CrossEntropyLoss.py,loss,B,ln1.05,0.04879016416943205,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/10_CrossEntropyLoss.py,loss,B,ln1.10,0.09531017980432493,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/10_CrossEntropyLoss.py,loss,B,family_delta,0.18438441588973586,ok,"[""pass"", ""wrong""]","[0.85, 0.3]",0.7071048617362976,-0.7071049809455872,False,same,0
+level2/10_CrossEntropyLoss.py,loss,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level2/7_BatchNorm.py,norm,A,0,0.0,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/7_BatchNorm.py,norm,A,ln1.01,0.009950330853168092,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/7_BatchNorm.py,norm,A,ln1.03,0.02955880224154443,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/7_BatchNorm.py,norm,A,ln1.05,0.04879016416943205,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/7_BatchNorm.py,norm,A,ln1.10,0.09531017980432493,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/7_BatchNorm.py,norm,A,family_delta,0.09719537931692117,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/7_BatchNorm.py,norm,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level2/7_BatchNorm.py,norm,B,0,0.0,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/7_BatchNorm.py,norm,B,ln1.01,0.009950330853168092,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/7_BatchNorm.py,norm,B,ln1.03,0.02955880224154443,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/7_BatchNorm.py,norm,B,ln1.05,0.04879016416943205,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/7_BatchNorm.py,norm,B,ln1.10,0.09531017980432493,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/7_BatchNorm.py,norm,B,family_delta,0.09719537931692117,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/7_BatchNorm.py,norm,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,A,0,0.0,unknown_member_status,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,A,ln1.01,0.009950330853168092,unknown_member_status,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,A,ln1.03,0.02955880224154443,unknown_member_status,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,A,ln1.05,0.04879016416943205,unknown_member_status,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,A,ln1.10,0.09531017980432493,unknown_member_status,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,A,family_delta,0.04456763178063718,unknown_member_status,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,B,0,0.0,unknown_member_status,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,B,ln1.01,0.009950330853168092,unknown_member_status,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,B,ln1.03,0.02955880224154443,unknown_member_status,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,B,ln1.05,0.04879016416943205,unknown_member_status,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,B,ln1.10,0.09531017980432493,unknown_member_status,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,B,family_delta,0.04456763178063718,unknown_member_status,,,,,,,
+level2/3_Batched_matrix_multiplication.py,gemm,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/2_ReLU.py,elementwise,A,0,0.0,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/2_ReLU.py,elementwise,A,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/2_ReLU.py,elementwise,A,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/2_ReLU.py,elementwise,A,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/2_ReLU.py,elementwise,A,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/2_ReLU.py,elementwise,A,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/2_ReLU.py,elementwise,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/2_ReLU.py,elementwise,B,0,0.0,ok,"[""pass"", ""pass""]","[1.0, 0.7]",0.7071033120155334,-0.7071036100387573,False,restored_nonzero,0
+level1/2_ReLU.py,elementwise,B,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/2_ReLU.py,elementwise,B,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/2_ReLU.py,elementwise,B,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/2_ReLU.py,elementwise,B,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/2_ReLU.py,elementwise,B,family_delta,0.18438441588973586,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/2_ReLU.py,elementwise,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/22_Argmax_over_a_dimension.py,reduce,A,0,0.0,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/22_Argmax_over_a_dimension.py,reduce,A,ln1.01,0.009950330853168092,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/22_Argmax_over_a_dimension.py,reduce,A,ln1.03,0.02955880224154443,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/22_Argmax_over_a_dimension.py,reduce,A,ln1.05,0.04879016416943205,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/22_Argmax_over_a_dimension.py,reduce,A,ln1.10,0.09531017980432493,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/22_Argmax_over_a_dimension.py,reduce,A,family_delta,0.037719988930849546,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/22_Argmax_over_a_dimension.py,reduce,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/22_Argmax_over_a_dimension.py,reduce,B,0,0.0,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/22_Argmax_over_a_dimension.py,reduce,B,ln1.01,0.009950330853168092,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/22_Argmax_over_a_dimension.py,reduce,B,ln1.03,0.02955880224154443,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/22_Argmax_over_a_dimension.py,reduce,B,ln1.05,0.04879016416943205,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/22_Argmax_over_a_dimension.py,reduce,B,ln1.10,0.09531017980432493,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/22_Argmax_over_a_dimension.py,reduce,B,family_delta,0.037719988930849546,ok,"[""wrong"", ""pass""]","[0.3, 0.85]",-0.7071049809455872,0.7071048617362976,False,same,0
+level1/22_Argmax_over_a_dimension.py,reduce,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/12_L2Norm_.py,norm,A,0,0.0,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,restored_nonzero,0
+level1/12_L2Norm_.py,norm,A,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/12_L2Norm_.py,norm,A,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/12_L2Norm_.py,norm,A,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/12_L2Norm_.py,norm,A,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/12_L2Norm_.py,norm,A,family_delta,0.09719537931692117,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/12_L2Norm_.py,norm,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level1/12_L2Norm_.py,norm,B,0,0.0,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,restored_nonzero,0
+level1/12_L2Norm_.py,norm,B,ln1.01,0.009950330853168092,ok,"[""pass"", ""pass""]","[0.7, 1.0]",-0.7071036100387573,0.7071033120155334,False,restored_nonzero,0
+level1/12_L2Norm_.py,norm,B,ln1.03,0.02955880224154443,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/12_L2Norm_.py,norm,B,ln1.05,0.04879016416943205,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/12_L2Norm_.py,norm,B,ln1.10,0.09531017980432493,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/12_L2Norm_.py,norm,B,family_delta,0.09719537931692117,ok,"[""pass"", ""pass""]","[0.85, 0.85]",0.0,0.0,True,same,0
+level1/12_L2Norm_.py,norm,B,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level2/1_Square_matrix_multiplication_.py,gemm,A,0,0.0,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/1_Square_matrix_multiplication_.py,gemm,A,ln1.01,0.009950330853168092,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/1_Square_matrix_multiplication_.py,gemm,A,ln1.03,0.02955880224154443,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/1_Square_matrix_multiplication_.py,gemm,A,ln1.05,0.04879016416943205,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/1_Square_matrix_multiplication_.py,gemm,A,ln1.10,0.09531017980432493,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/1_Square_matrix_multiplication_.py,gemm,A,family_delta,0.04456763178063718,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/1_Square_matrix_multiplication_.py,gemm,A,matched_aa,,unavailable_no_matched_aa,,,,,,,
+level2/1_Square_matrix_multiplication_.py,gemm,B,0,0.0,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/1_Square_matrix_multiplication_.py,gemm,B,ln1.01,0.009950330853168092,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/1_Square_matrix_multiplication_.py,gemm,B,ln1.03,0.02955880224154443,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/1_Square_matrix_multiplication_.py,gemm,B,ln1.05,0.04879016416943205,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/1_Square_matrix_multiplication_.py,gemm,B,ln1.10,0.09531017980432493,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/1_Square_matrix_multiplication_.py,gemm,B,family_delta,0.04456763178063718,ok,"[""wrong"", ""wrong""]","[0.3, 0.3]",0.0,0.0,True,same,0
+level2/1_Square_matrix_multiplication_.py,gemm,B,matched_aa,,unavailable_no_matched_aa,,,,,,,

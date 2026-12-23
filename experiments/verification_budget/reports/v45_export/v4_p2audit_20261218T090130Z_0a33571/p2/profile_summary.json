@@ -1,0 +1,13 @@
+{
+  "class_counts": {
+    "both_fail": 8,
+    "both_pass_different": 11,
+    "one_pass": 3,
+    "unresolved": 2
+  },
+  "denominator": 24,
+  "k": 11,
+  "k_high": 13,
+  "k_low": 11,
+  "profiles_written_at": "2026-12-18T09:02:01Z"
+}
