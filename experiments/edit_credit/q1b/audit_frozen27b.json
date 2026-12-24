@@ -1,0 +1,8 @@
+{
+  "created_utc": "2026-12-24T09:11:18Z",
+  "n_sessions": 58,
+  "n_hit_sessions": 2,
+  "npu_used": false,
+  "candidate_code_executed": false,
+  "note": "Baseline audit of frozen 27B P1/P2 sessions. Hits are listed, not dropped from historical Q1."
+}

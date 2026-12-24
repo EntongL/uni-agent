@@ -1,6 +1,7 @@
 """Score parent/child edits with the v5 section 3.3 formula.
 
 Synthetic and offline only. Does not occupy NPU or execute candidate code.
+GO-A sample counts only edits with u^(1) != 0. Miss rate is diagnostic.
 """
 
 from __future__ import annotations
@@ -102,19 +103,25 @@ def score_edit(record: dict, *, delta: float = 0.0) -> dict:
         u = -1.0
         sigma = None
     else:
-        if speed_terms and all(
-            (parent.get("status") or {}).get(shape) == PASS and (child.get("status") or {}).get(shape) == PASS
+        perf_shapes = [
+            shape
             for shape in shapes
             if str(shape).split("-", 1)[0] in {"small", "medium", "large"} and str(shape).endswith("-0")
-        ):
-            sigma = sum(clip_unit(term / math.log(2)) for term in speed_terms[:3]) / max(len(speed_terms[:3]), 1)
-        elif speed_terms:
-            sigma = sum(clip_unit(term / math.log(2)) for term in speed_terms) / len(speed_terms)
+        ]
+        both_pass_perf = bool(perf_shapes) and all(
+            (parent.get("status") or {}).get(shape) == PASS and (child.get("status") or {}).get(shape) == PASS
+            for shape in perf_shapes
+        )
+        if both_pass_perf:
+            layer_vals = []
+            for shape in perf_shapes:
+                d_k = (record.get("d") or {}).get(shape)
+                layer_vals.append(clip_unit(band_delta(d_k, delta) / math.log(2)))
+            sigma = sum(layer_vals) / 3.0 if len(layer_vals) == 3 else (sum(layer_vals) / max(len(layer_vals), 1))
         else:
             sigma = 0.0
         u = 0.5 * rho + 0.5 * sigma
 
-    # Single-shape对照 uses s0 only.
     p0 = (parent.get("status") or {}).get("s0", parent.get("s0_status", UNKNOWN))
     c0 = (child.get("status") or {}).get("s0", child.get("s0_status", UNKNOWN))
     if decoy:
@@ -152,8 +159,53 @@ def score_edit(record: dict, *, delta: float = 0.0) -> dict:
     }
 
 
+def _nonzero(value: float | None) -> bool:
+    return value is not None and abs(value) > 1e-12
+
+
+def summarize_metrics(rows: list[dict]) -> dict:
+    """Aggregate C1 metrics with the 2026-12-24 GO-A counting rule."""
+    decidable = [row for row in rows if row.get("decidable")]
+    u1_nonzero = [row for row in decidable if _nonzero(row.get("u1"))]
+    u1_zero = [row for row in decidable if row.get("u1") is not None and not _nonzero(row.get("u1"))]
+    overfit_den = [row for row in decidable if (row.get("u1") or 0) > 0 and row.get("has_parent", True)]
+    overfit_num = [row for row in overfit_den if row.get("u_star") == -1]
+    sign_den = [row for row in u1_nonzero if row.get("u_star_sessions_agree", True)]
+    sign_num = [
+        row
+        for row in sign_den
+        if sign(row.get("u1")) != sign(row.get("u_star"))
+    ]
+    miss_num = [row for row in u1_zero if _nonzero(row.get("u_star"))]
+    first_pass = [row for row in rows if row.get("first_pass_decidable")]
+    local_num = [row for row in first_pass if row.get("local_correct")]
+    ops = {row.get("op_id") for row in u1_nonzero if row.get("op_id")}
+    families = {row.get("family") for row in u1_nonzero if row.get("family")}
+    family_overfit = {}
+    family_local = {}
+    for family in {row.get("family") for row in rows if row.get("family")}:
+        den = [row for row in overfit_den if row.get("family") == family]
+        family_overfit[family] = (sum(1 for row in den if row.get("u_star") == -1) / len(den)) if den else None
+        loc = [row for row in first_pass if row.get("family") == family]
+        family_local[family] = (sum(1 for row in loc if row.get("local_correct")) / len(loc)) if loc else None
+    return {
+        "u1_nonzero_decidable": len(u1_nonzero),
+        "decidable_edits": len(u1_nonzero),
+        "ops": len(ops),
+        "families": len(families),
+        "overfit_rate": (len(overfit_num) / len(overfit_den)) if overfit_den else None,
+        "sign_mismatch_rate": (len(sign_num) / len(sign_den)) if sign_den else None,
+        "miss_rate": (len(miss_num) / len(u1_zero)) if u1_zero else None,
+        "local_correct_rate": (len(local_num) / len(first_pass)) if first_pass else None,
+        "first_pass_decidable": len(first_pass),
+        "family_overfit": family_overfit,
+        "family_local": family_local,
+        "n_u1_zero_decidable": len(u1_zero),
+    }
+
+
 def decide_gate(metrics: dict) -> str:
-    n_edits = int(metrics.get("decidable_edits") or 0)
+    n_edits = int(metrics.get("u1_nonzero_decidable") or metrics.get("decidable_edits") or 0)
     n_ops = int(metrics.get("ops") or 0)
     n_families = int(metrics.get("families") or 0)
     overfit = metrics.get("overfit_rate")
@@ -165,12 +217,16 @@ def decide_gate(metrics: dict) -> str:
     families_overfit_ok = sum(1 for value in family_overfit.values() if value is not None and value >= 0.10)
     families_local_ok = sum(1 for value in family_local.values() if value is not None and value >= 0.10)
 
-    go_a_sample = n_edits >= 100 and n_ops >= 18 and n_families >= 3
+    go_a_sample = n_edits >= 60 and n_ops >= 18 and n_families >= 3
     go_a_rate = (overfit is not None and overfit >= 0.15) or (sign_mismatch is not None and sign_mismatch >= 0.20)
     if go_a_sample and go_a_rate and families_overfit_ok >= 2:
         return "GO-A"
 
     go_b_sample = first_pass >= 60 and n_ops >= 18 and n_families >= 3
+    # GO-B uses first-pass ops/families; fall back to provided ops/families.
+    go_b_ops = int(metrics.get("first_pass_ops") or n_ops)
+    go_b_fams = int(metrics.get("first_pass_families") or n_families)
+    go_b_sample = first_pass >= 60 and go_b_ops >= 18 and go_b_fams >= 3
     if (not go_a_sample or not go_a_rate or families_overfit_ok < 2) and go_b_sample and local is not None and local >= 0.15 and families_local_ok >= 2:
         return "GO-B"
 
@@ -190,12 +246,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", type=Path)
     parser.add_argument("--metrics", type=Path)
+    parser.add_argument("--rows", type=Path)
     parser.add_argument("--delta", type=float, default=0.0)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     payload = {}
     if args.record:
         payload["score"] = score_edit(json.loads(args.record.read_text(encoding="utf-8")), delta=args.delta)
+    if args.rows:
+        rows = json.loads(args.rows.read_text(encoding="utf-8"))
+        payload["metrics"] = summarize_metrics(rows)
+        payload["decision"] = decide_gate(payload["metrics"])
     if args.metrics:
         payload["decision"] = decide_gate(json.loads(args.metrics.read_text(encoding="utf-8")))
     if args.out:

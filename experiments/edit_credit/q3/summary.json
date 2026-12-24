@@ -1,16 +1,24 @@
 {
   "verdict": "部分可用",
   "n_sampled": 30,
-  "n_parameterizable": 26,
-  "parameterizable_rate": 0.8666666666666667,
+  "n_parameterizable": 30,
+  "parameterizable_rate": 1.0,
   "parameterizable_ci95": [
-    0.7031831605558306,
-    0.9469043057578189
+    0.886482908609522,
+    1.0
+  ],
+  "n_usable": 27,
+  "usable_rate": 0.9,
+  "usable_ci95": [
+    0.7437855868473338,
+    0.9654007400402839
   ],
   "n_cpu_base_ok": 30,
-  "n_cpu_scaled_ok": 15,
+  "n_cpu_scaled_ok": 29,
   "n_exact_overlap": 0,
-  "n_near_overlap": 18,
+  "n_holdout_family_overlap": 2,
+  "n_observation_overlap": 0,
+  "n_usable_27_overlap": 0,
   "license": {
     "data_source_values": [
       "ascend_triton"
@@ -26,8 +34,9 @@
     "parquet_sha256": "f1e4cfb3d93087ca608e1cd8dc2322cc8e4af411ed88ca39e5d6f627a7e483fb",
     "n_rows": 8028
   },
-  "created_utc": "2026-12-24T03:19:15Z",
+  "created_utc": "2026-12-24T09:21:10Z",
   "npu_used": false,
   "candidate_code_executed": false,
-  "reference_cpu_executed": true
+  "reference_cpu_executed": true,
+  "sample_unchanged": true
 }

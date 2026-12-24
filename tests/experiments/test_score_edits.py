@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from experiments.edit_credit.score_edits import decide_gate, score_edit
+from experiments.edit_credit.score_edits import decide_gate, score_edit, summarize_metrics
 
 
 def _pair(parent_status, child_status, d=None, **extra):
@@ -84,7 +84,7 @@ def test_gate_go_a():
     assert (
         decide_gate(
             {
-                "decidable_edits": 120,
+                "u1_nonzero_decidable": 60,
                 "ops": 20,
                 "families": 4,
                 "overfit_rate": 0.18,
@@ -96,6 +96,37 @@ def test_gate_go_a():
         )
         == "GO-A"
     )
+
+
+def test_gate_go_a_ignores_u1_zero_edits_for_sample_size():
+    assert (
+        decide_gate(
+            {
+                "u1_nonzero_decidable": 40,
+                "decidable_edits": 40,
+                "ops": 20,
+                "families": 4,
+                "overfit_rate": 0.18,
+                "sign_mismatch_rate": 0.25,
+                "local_correct_rate": 0.04,
+                "first_pass_decidable": 10,
+                "family_overfit": {"gemm": 0.2, "norm": 0.12},
+            }
+        )
+        == "HOLD"
+    )
+
+
+def test_miss_rate_counts_u1_zero_but_ustar_nonzero():
+    metrics = summarize_metrics(
+        [
+            {"decidable": True, "u1": 0.0, "u_star": 0.4, "op_id": "a", "family": "gemm", "has_parent": True},
+            {"decidable": True, "u1": 0.0, "u_star": 0.0, "op_id": "b", "family": "norm", "has_parent": True},
+            {"decidable": True, "u1": 0.3, "u_star": 0.3, "op_id": "c", "family": "loss", "has_parent": True},
+        ]
+    )
+    assert metrics["miss_rate"] == 0.5
+    assert metrics["u1_nonzero_decidable"] == 1
 
 
 def test_gate_go_b():
@@ -138,7 +169,7 @@ def test_gate_stop():
     assert (
         decide_gate(
             {
-                "decidable_edits": 120,
+                "u1_nonzero_decidable": 60,
                 "ops": 20,
                 "families": 4,
                 "overfit_rate": 0.02,

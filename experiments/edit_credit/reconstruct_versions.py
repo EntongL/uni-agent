@@ -30,6 +30,7 @@ from experiments.edit_credit.io_util import (  # noqa: E402
 )
 
 EDIT = Path(__file__).resolve().parent
+CODE_STORE = Path("/mnt/model/lientong/v4_runs/edit_credit_q1_code")
 TOKENIZER_DIR = Path("/mnt/model/models/Qwen3.8-27B")
 PROD_ROOT = Path("/mnt/model/linkst/ascend-rl/uni-agent/var/runs")
 V4_SRC = Path("/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec")
@@ -942,8 +943,8 @@ def trial_check(trial: dict, *, episode_root: Path, versions: list[dict]) -> dic
 
 def run(out_dir: Path, *, full: bool = True) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    code_dir = out_dir / "code"
-    code_dir.mkdir(exist_ok=True)
+    code_dir = CODE_STORE
+    code_dir.mkdir(parents=True, exist_ok=True)
     tokenizer = TokenizerHolder(TOKENIZER_DIR)
     val_ids = load_val_ids()
 

@@ -1,0 +1,2856 @@
+{
+  "created_utc": "2026-12-24T09:22:30Z",
+  "npu_used": false,
+  "weights_loaded": false,
+  "runs": {
+    "formal-h2": {
+      "n_steps": 27,
+      "steps": {
+        "1": {
+          "step": 1,
+          "n_sessions": 256,
+          "readable_rate": 1.0,
+          "mean_reward": 0.5412385959339227,
+          "zero_write_rate": 0.0,
+          "mean_writes": 3.60546875,
+          "mean_turns": 27.5390625,
+          "response_len_p50": 8570.0,
+          "response_len_p90": 23241.0,
+          "turns_p50": 25.0,
+          "unfinished_rate": 0.17578125,
+          "facility_counts": {
+            "timeout": 1
+          },
+          "facility_session_rate": 0.00390625,
+          "split_counts": {
+            "train": 256
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "2": {
+          "step": 2,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.44875601180785346,
+          "zero_write_rate": 0.0078125,
+          "mean_writes": 3.6484375,
+          "mean_turns": 28.96875,
+          "response_len_p50": 8345.0,
+          "response_len_p90": 22510.0,
+          "turns_p50": 27.0,
+          "unfinished_rate": 0.203125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "3": {
+          "step": 3,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.6139754382328619,
+          "zero_write_rate": 0.0,
+          "mean_writes": 2.90625,
+          "mean_turns": 21.78125,
+          "response_len_p50": 4148.0,
+          "response_len_p90": 18298.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.1015625,
+          "facility_counts": {
+            "timeout": 4
+          },
+          "facility_session_rate": 0.03125,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "4": {
+          "step": 4,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.518191418007051,
+          "zero_write_rate": 0.0,
+          "mean_writes": 3.9453125,
+          "mean_turns": 28.6875,
+          "response_len_p50": 8345.0,
+          "response_len_p90": 25783.0,
+          "turns_p50": 27.0,
+          "unfinished_rate": 0.125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "5": {
+          "step": 5,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.6659205184303465,
+          "zero_write_rate": 0.0078125,
+          "mean_writes": 2.8125,
+          "mean_turns": 21.9375,
+          "response_len_p50": 4512.0,
+          "response_len_p90": 17168.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.03125,
+          "facility_counts": {
+            "kernelgym": 1
+          },
+          "facility_session_rate": 0.0078125,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "6": {
+          "step": 6,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.5142551272629737,
+          "zero_write_rate": 0.0,
+          "mean_writes": 3.671875,
+          "mean_turns": 25.984375,
+          "response_len_p50": 7489.0,
+          "response_len_p90": 20830.0,
+          "turns_p50": 21.0,
+          "unfinished_rate": 0.1875,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "7": {
+          "step": 7,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.6946107739271585,
+          "zero_write_rate": 0.015625,
+          "mean_writes": 3.65625,
+          "mean_turns": 24.625,
+          "response_len_p50": 5432.0,
+          "response_len_p90": 19538.0,
+          "turns_p50": 17.0,
+          "unfinished_rate": 0.1171875,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "8": {
+          "step": 8,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.7661627774947508,
+          "zero_write_rate": 0.0,
+          "mean_writes": 2.75,
+          "mean_turns": 21.65625,
+          "response_len_p50": 5254.0,
+          "response_len_p90": 16617.0,
+          "turns_p50": 17.0,
+          "unfinished_rate": 0.046875,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "9": {
+          "step": 9,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.8000049433330929,
+          "zero_write_rate": 0.0,
+          "mean_writes": 2.8671875,
+          "mean_turns": 20.171875,
+          "response_len_p50": 5166.0,
+          "response_len_p90": 14797.0,
+          "turns_p50": 17.0,
+          "unfinished_rate": 0.0078125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "10": {
+          "step": 10,
+          "n_sessions": 1020,
+          "readable_rate": 0.9980392156862745,
+          "mean_reward": 0.7472223987605856,
+          "zero_write_rate": 0.00196078431372549,
+          "mean_writes": 2.6098039215686275,
+          "mean_turns": 19.363457760314343,
+          "response_len_p50": 4523.0,
+          "response_len_p90": 16808.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.045098039215686274,
+          "facility_counts": {
+            "timeout": 2
+          },
+          "facility_session_rate": 0.00196078431372549,
+          "split_counts": {
+            "unknown": 731,
+            "train": 128,
+            "val": 161
+          },
+          "unmatched_sessions": 731,
+          "label": "正常"
+        },
+        "11": {
+          "step": 11,
+          "n_sessions": 563,
+          "readable_rate": 0.8561278863232682,
+          "mean_reward": 0.739156280764852,
+          "zero_write_rate": 0.1438721136767318,
+          "mean_writes": 2.2344582593250446,
+          "mean_turns": 19.236514522821576,
+          "response_len_p50": 4293.0,
+          "response_len_p90": 17799.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.03197158081705151,
+          "facility_counts": {
+            "timeout": 2,
+            "kernelgym": 1
+          },
+          "facility_session_rate": 0.0053285968028419185,
+          "split_counts": {
+            "train": 497,
+            "unknown": 66
+          },
+          "unmatched_sessions": 66,
+          "label": "正常"
+        },
+        "12": {
+          "step": 12,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.5607714385903072,
+          "zero_write_rate": 0.0,
+          "mean_writes": 2.9375,
+          "mean_turns": 25.046875,
+          "response_len_p50": 7125.0,
+          "response_len_p90": 22800.0,
+          "turns_p50": 21.0,
+          "unfinished_rate": 0.0390625,
+          "facility_counts": {
+            "timeout": 1
+          },
+          "facility_session_rate": 0.0078125,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "13": {
+          "step": 13,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.6335632688409333,
+          "zero_write_rate": 0.0,
+          "mean_writes": 2.28125,
+          "mean_turns": 19.75,
+          "response_len_p50": 4843.0,
+          "response_len_p90": 15051.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.015625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "14": {
+          "step": 14,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.6046914217806086,
+          "zero_write_rate": 0.046875,
+          "mean_writes": 1.859375,
+          "mean_turns": 18.5,
+          "response_len_p50": 4950.0,
+          "response_len_p90": 14297.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.015625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "15": {
+          "step": 15,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.5974295699334037,
+          "zero_write_rate": 0.03125,
+          "mean_writes": 1.921875,
+          "mean_turns": 16.359375,
+          "response_len_p50": 4604.0,
+          "response_len_p90": 12430.0,
+          "turns_p50": 13.0,
+          "unfinished_rate": 0.0078125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "16": {
+          "step": 16,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.0981202477231941,
+          "zero_write_rate": 0.671875,
+          "mean_writes": 0.5390625,
+          "mean_turns": 11.171875,
+          "response_len_p50": 1190.0,
+          "response_len_p90": 8080.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.671875,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "17": {
+          "step": 17,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.2738560364759433,
+          "zero_write_rate": 0.671875,
+          "mean_writes": 0.7734375,
+          "mean_turns": 13.171875,
+          "response_len_p50": 1996.0,
+          "response_len_p90": 8438.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.6015625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "18": {
+          "step": 18,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.1913306890076466,
+          "zero_write_rate": 0.734375,
+          "mean_writes": 0.6328125,
+          "mean_turns": 11.96875,
+          "response_len_p50": 3404.0,
+          "response_len_p90": 9443.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.6953125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "19": {
+          "step": 19,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.0955674773076329,
+          "zero_write_rate": 0.8984375,
+          "mean_writes": 0.171875,
+          "mean_turns": 7.609375,
+          "response_len_p50": 4263.0,
+          "response_len_p90": 7022.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.8671875,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "20": {
+          "step": 20,
+          "n_sessions": 1020,
+          "readable_rate": 1.0,
+          "mean_reward": 0.10777066981444956,
+          "zero_write_rate": 0.8931372549019608,
+          "mean_writes": 0.2549019607843137,
+          "mean_turns": 11.117647058823529,
+          "response_len_p50": 8345.0,
+          "response_len_p90": 10575.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.8578431372549019,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128,
+            "unknown": 731,
+            "val": 161
+          },
+          "unmatched_sessions": 731,
+          "label": "策略崩塌"
+        },
+        "21": {
+          "step": 21,
+          "n_sessions": 290,
+          "readable_rate": 0.8896551724137931,
+          "mean_reward": 0.07020698188913357,
+          "zero_write_rate": 0.9310344827586207,
+          "mean_writes": 0.16551724137931034,
+          "mean_turns": 10.34108527131783,
+          "response_len_p50": 8345.0,
+          "response_len_p90": 10494.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.8103448275862069,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 258,
+            "unknown": 32
+          },
+          "unmatched_sessions": 32,
+          "label": "策略崩塌"
+        },
+        "22": {
+          "step": 22,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.22883251257883117,
+          "zero_write_rate": 0.703125,
+          "mean_writes": 0.7578125,
+          "mean_turns": 16.015625,
+          "response_len_p50": 8345.0,
+          "response_len_p90": 15693.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.6875,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "23": {
+          "step": 23,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.08073990740235523,
+          "zero_write_rate": 0.90625,
+          "mean_writes": 0.21875,
+          "mean_turns": 11.75,
+          "response_len_p50": 8345.0,
+          "response_len_p90": 12623.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.90625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "24": {
+          "step": 24,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.11436748264228172,
+          "zero_write_rate": 0.8515625,
+          "mean_writes": 0.375,
+          "mean_turns": 11.890625,
+          "response_len_p50": 8345.0,
+          "response_len_p90": 12454.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.8671875,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "25": {
+          "step": 25,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.3863221698923999,
+          "zero_write_rate": 0.5078125,
+          "mean_writes": 1.4375,
+          "mean_turns": 18.40625,
+          "response_len_p50": 8345.0,
+          "response_len_p90": 13955.0,
+          "turns_p50": 13.0,
+          "unfinished_rate": 0.5,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "26": {
+          "step": 26,
+          "n_sessions": 128,
+          "readable_rate": 0.8125,
+          "mean_reward": 0.5888566968793928,
+          "zero_write_rate": 0.453125,
+          "mean_writes": 1.6484375,
+          "mean_turns": 21.846153846153847,
+          "response_len_p50": 8345.0,
+          "response_len_p90": 16297.0,
+          "turns_p50": 19.0,
+          "unfinished_rate": 0.2265625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 111,
+            "unknown": 17
+          },
+          "unmatched_sessions": 17,
+          "label": "无法判断"
+        },
+        "27": {
+          "step": 27,
+          "n_sessions": 15,
+          "readable_rate": 0.0,
+          "mean_reward": null,
+          "zero_write_rate": 1.0,
+          "mean_writes": 0.0,
+          "mean_turns": null,
+          "response_len_p50": null,
+          "response_len_p90": null,
+          "turns_p50": null,
+          "unfinished_rate": 0.0,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "unknown": 15
+          },
+          "unmatched_sessions": 15,
+          "label": "无法判断"
+        }
+      }
+    },
+    "klfix-h2": {
+      "n_steps": 35,
+      "steps": {
+        "1": {
+          "step": 1,
+          "n_sessions": 36,
+          "readable_rate": 0.1111111111111111,
+          "mean_reward": 0.718364125229001,
+          "zero_write_rate": 0.8888888888888888,
+          "mean_writes": 0.2777777777777778,
+          "mean_turns": 19.5,
+          "response_len_p50": 6296.0,
+          "response_len_p90": 8433.0,
+          "turns_p50": 19.0,
+          "unfinished_rate": 0.0,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "unknown": 29,
+            "train": 7
+          },
+          "unmatched_sessions": 29,
+          "label": "无法判断"
+        },
+        "11": {
+          "step": 11,
+          "n_sessions": 256,
+          "readable_rate": 1.0,
+          "mean_reward": 0.71284198838134,
+          "zero_write_rate": 0.00390625,
+          "mean_writes": 2.74609375,
+          "mean_turns": 20.8671875,
+          "response_len_p50": 4388.0,
+          "response_len_p90": 19357.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.04296875,
+          "facility_counts": {
+            "timeout": 2
+          },
+          "facility_session_rate": 0.0078125,
+          "split_counts": {
+            "train": 256
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "12": {
+          "step": 12,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.6720764786522267,
+          "zero_write_rate": 0.0,
+          "mean_writes": 3.15625,
+          "mean_turns": 24.78125,
+          "response_len_p50": 6792.0,
+          "response_len_p90": 20378.0,
+          "turns_p50": 21.0,
+          "unfinished_rate": 0.0625,
+          "facility_counts": {
+            "timeout": 1
+          },
+          "facility_session_rate": 0.0078125,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "13": {
+          "step": 13,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.6938013899730133,
+          "zero_write_rate": 0.0,
+          "mean_writes": 2.1328125,
+          "mean_turns": 19.75,
+          "response_len_p50": 4293.0,
+          "response_len_p90": 15908.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.015625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "14": {
+          "step": 14,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.7095442862358745,
+          "zero_write_rate": 0.0,
+          "mean_writes": 1.6875,
+          "mean_turns": 18.171875,
+          "response_len_p50": 3989.0,
+          "response_len_p90": 17593.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.0078125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "15": {
+          "step": 15,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.7186428876210698,
+          "zero_write_rate": 0.0,
+          "mean_writes": 1.9453125,
+          "mean_turns": 17.96875,
+          "response_len_p50": 4143.0,
+          "response_len_p90": 16851.0,
+          "turns_p50": 13.0,
+          "unfinished_rate": 0.03125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "16": {
+          "step": 16,
+          "n_sessions": 128,
+          "readable_rate": 0.9921875,
+          "mean_reward": 0.5859657519138625,
+          "zero_write_rate": 0.0234375,
+          "mean_writes": 2.0078125,
+          "mean_turns": 21.20472440944882,
+          "response_len_p50": 6172.0,
+          "response_len_p90": 15654.0,
+          "turns_p50": 19.0,
+          "unfinished_rate": 0.0390625,
+          "facility_counts": {
+            "kernelgym": 1,
+            "timeout": 2
+          },
+          "facility_session_rate": 0.0234375,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "17": {
+          "step": 17,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.6375706113527233,
+          "zero_write_rate": 0.015625,
+          "mean_writes": 2.6640625,
+          "mean_turns": 21.03125,
+          "response_len_p50": 4894.0,
+          "response_len_p90": 21475.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.0625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "18": {
+          "step": 18,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.6676603473393928,
+          "zero_write_rate": 0.0078125,
+          "mean_writes": 2.1484375,
+          "mean_turns": 19.25,
+          "response_len_p50": 4185.0,
+          "response_len_p90": 18283.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.046875,
+          "facility_counts": {
+            "kernelgym": 1
+          },
+          "facility_session_rate": 0.0078125,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "19": {
+          "step": 19,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.6620281286148025,
+          "zero_write_rate": 0.0078125,
+          "mean_writes": 2.109375,
+          "mean_turns": 17.234375,
+          "response_len_p50": 4552.0,
+          "response_len_p90": 12554.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.015625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "20": {
+          "step": 20,
+          "n_sessions": 289,
+          "readable_rate": 1.0,
+          "mean_reward": 0.6720500318065354,
+          "zero_write_rate": 0.03460207612456748,
+          "mean_writes": 2.0484429065743943,
+          "mean_turns": 18.301038062283737,
+          "response_len_p50": 4443.0,
+          "response_len_p90": 16223.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.058823529411764705,
+          "facility_counts": {
+            "gateway": 1,
+            "kernelgym": 1
+          },
+          "facility_session_rate": 0.0034602076124567475,
+          "split_counts": {
+            "train": 128,
+            "val": 161
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "21": {
+          "step": 21,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.5211042001604338,
+          "zero_write_rate": 0.0078125,
+          "mean_writes": 2.1015625,
+          "mean_turns": 19.265625,
+          "response_len_p50": 5601.0,
+          "response_len_p90": 17333.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.03125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "22": {
+          "step": 22,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.5292046894161939,
+          "zero_write_rate": 0.078125,
+          "mean_writes": 1.7265625,
+          "mean_turns": 17.125,
+          "response_len_p50": 5758.0,
+          "response_len_p90": 16455.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.015625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "23": {
+          "step": 23,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.5280164289778032,
+          "zero_write_rate": 0.15625,
+          "mean_writes": 1.1953125,
+          "mean_turns": 13.09375,
+          "response_len_p50": 3961.0,
+          "response_len_p90": 8701.0,
+          "turns_p50": 11.0,
+          "unfinished_rate": 0.0234375,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "24": {
+          "step": 24,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.35038111068051564,
+          "zero_write_rate": 0.3671875,
+          "mean_writes": 0.6796875,
+          "mean_turns": 10.96875,
+          "response_len_p50": 3215.0,
+          "response_len_p90": 5294.0,
+          "turns_p50": 11.0,
+          "unfinished_rate": 0.0390625,
+          "facility_counts": {
+            "timeout": 1
+          },
+          "facility_session_rate": 0.0078125,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "无法判断"
+        },
+        "25": {
+          "step": 25,
+          "n_sessions": 128,
+          "readable_rate": 0.984375,
+          "mean_reward": 0.0907078266193968,
+          "zero_write_rate": 0.921875,
+          "mean_writes": 0.09375,
+          "mean_turns": 9.206349206349206,
+          "response_len_p50": 1763.0,
+          "response_len_p90": 3227.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.6484375,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "26": {
+          "step": 26,
+          "n_sessions": 128,
+          "readable_rate": 0.9375,
+          "mean_reward": 0.33610734806947434,
+          "zero_write_rate": 0.4296875,
+          "mean_writes": 1.203125,
+          "mean_turns": 14.316666666666666,
+          "response_len_p50": 3340.0,
+          "response_len_p90": 11753.0,
+          "turns_p50": 11.0,
+          "unfinished_rate": 0.234375,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "无法判断"
+        },
+        "27": {
+          "step": 27,
+          "n_sessions": 136,
+          "readable_rate": 1.0,
+          "mean_reward": 0.5341696261007078,
+          "zero_write_rate": 0.19852941176470587,
+          "mean_writes": 1.1323529411764706,
+          "mean_turns": 12.823529411764707,
+          "response_len_p50": 2954.0,
+          "response_len_p90": 7344.0,
+          "turns_p50": 11.0,
+          "unfinished_rate": 0.022058823529411766,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 136
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "28": {
+          "step": 28,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.5235094295823606,
+          "zero_write_rate": 0.203125,
+          "mean_writes": 1.2265625,
+          "mean_turns": 13.359375,
+          "response_len_p50": 3117.0,
+          "response_len_p90": 7537.0,
+          "turns_p50": 11.0,
+          "unfinished_rate": 0.015625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "29": {
+          "step": 29,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.18272818363871726,
+          "zero_write_rate": 0.78125,
+          "mean_writes": 0.3203125,
+          "mean_turns": 9.453125,
+          "response_len_p50": 1519.0,
+          "response_len_p90": 4418.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.6484375,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "30": {
+          "step": 30,
+          "n_sessions": 289,
+          "readable_rate": 1.0,
+          "mean_reward": 0.35301939032752455,
+          "zero_write_rate": 0.9688581314878892,
+          "mean_writes": 0.031141868512110725,
+          "mean_turns": 7.387543252595155,
+          "response_len_p50": 2311.0,
+          "response_len_p90": 3153.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.2837370242214533,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128,
+            "val": 161
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "31": {
+          "step": 31,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.1647759549628335,
+          "zero_write_rate": 0.9921875,
+          "mean_writes": 0.0078125,
+          "mean_turns": 6.140625,
+          "response_len_p50": 1602.0,
+          "response_len_p90": 2716.0,
+          "turns_p50": 5.0,
+          "unfinished_rate": 0.6875,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "32": {
+          "step": 32,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.07226139532264958,
+          "zero_write_rate": 1.0,
+          "mean_writes": 0.0,
+          "mean_turns": 5.984375,
+          "response_len_p50": 1531.0,
+          "response_len_p90": 2771.0,
+          "turns_p50": 5.0,
+          "unfinished_rate": 0.7421875,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "33": {
+          "step": 33,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.09050799502946927,
+          "zero_write_rate": 1.0,
+          "mean_writes": 0.0,
+          "mean_turns": 7.078125,
+          "response_len_p50": 1714.0,
+          "response_len_p90": 2888.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.578125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "34": {
+          "step": 34,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.1989713473109124,
+          "zero_write_rate": 1.0,
+          "mean_writes": 0.0,
+          "mean_turns": 7.46875,
+          "response_len_p50": 2012.0,
+          "response_len_p90": 2891.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.359375,
+          "facility_counts": {
+            "kernelgym": 1
+          },
+          "facility_session_rate": 0.0078125,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "35": {
+          "step": 35,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.25019482117952585,
+          "zero_write_rate": 0.984375,
+          "mean_writes": 0.03125,
+          "mean_turns": 7.609375,
+          "response_len_p50": 1963.0,
+          "response_len_p90": 2674.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.3984375,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "36": {
+          "step": 36,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.05317825018986012,
+          "zero_write_rate": 0.984375,
+          "mean_writes": 0.03125,
+          "mean_turns": 6.65625,
+          "response_len_p50": 1728.0,
+          "response_len_p90": 2701.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.8203125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "37": {
+          "step": 37,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.27907723432919923,
+          "zero_write_rate": 0.984375,
+          "mean_writes": 0.03125,
+          "mean_turns": 7.171875,
+          "response_len_p50": 2049.0,
+          "response_len_p90": 2953.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.53125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "38": {
+          "step": 38,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.19835762234121726,
+          "zero_write_rate": 0.984375,
+          "mean_writes": 0.0234375,
+          "mean_turns": 7.09375,
+          "response_len_p50": 1978.0,
+          "response_len_p90": 2882.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.65625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "39": {
+          "step": 39,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.05253365138064425,
+          "zero_write_rate": 0.953125,
+          "mean_writes": 0.1328125,
+          "mean_turns": 7.53125,
+          "response_len_p50": 2006.0,
+          "response_len_p90": 3148.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.8203125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "40": {
+          "step": 40,
+          "n_sessions": 289,
+          "readable_rate": 1.0,
+          "mean_reward": 0.10857601720060009,
+          "zero_write_rate": 0.9342560553633218,
+          "mean_writes": 0.14878892733564014,
+          "mean_turns": 7.5190311418685125,
+          "response_len_p50": 2068.0,
+          "response_len_p90": 2999.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.8512110726643599,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "val": 161,
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "41": {
+          "step": 41,
+          "n_sessions": 128,
+          "readable_rate": 0.9921875,
+          "mean_reward": 0.0700831695732063,
+          "zero_write_rate": 0.9921875,
+          "mean_writes": 0.0078125,
+          "mean_turns": 7.299212598425197,
+          "response_len_p50": 1970.0,
+          "response_len_p90": 3041.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.828125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 127,
+            "unknown": 1
+          },
+          "unmatched_sessions": 1,
+          "label": "策略崩塌"
+        },
+        "42": {
+          "step": 42,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.1422864125564454,
+          "zero_write_rate": 0.9765625,
+          "mean_writes": 0.0234375,
+          "mean_turns": 7.125,
+          "response_len_p50": 1860.0,
+          "response_len_p90": 2361.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.828125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "43": {
+          "step": 43,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.028760950569072435,
+          "zero_write_rate": 1.0,
+          "mean_writes": 0.0,
+          "mean_turns": 8.21875,
+          "response_len_p50": 1686.0,
+          "response_len_p90": 2112.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.9375,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "44": {
+          "step": 44,
+          "n_sessions": 66,
+          "readable_rate": 0.5303030303030303,
+          "mean_reward": 0.0,
+          "zero_write_rate": 1.0,
+          "mean_writes": 0.0,
+          "mean_turns": 7.628571428571429,
+          "response_len_p50": 1457.0,
+          "response_len_p90": 1782.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.5303030303030303,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 37,
+            "unknown": 29
+          },
+          "unmatched_sessions": 29,
+          "label": "无法判断"
+        }
+      }
+    },
+    "knee05": {
+      "n_steps": 68,
+      "steps": {
+        "15": {
+          "step": 15,
+          "n_sessions": 1139,
+          "readable_rate": 0.8305531167690957,
+          "mean_reward": 0.7156650031291709,
+          "zero_write_rate": 0.1694468832309043,
+          "mean_writes": 2.633011413520632,
+          "mean_turns": 21.917547568710358,
+          "response_len_p50": 5253.0,
+          "response_len_p90": 21376.0,
+          "turns_p50": 17.0,
+          "unfinished_rate": 0.08428446005267778,
+          "facility_counts": {
+            "kernelgym": 2,
+            "timeout": 3,
+            "sandbox": 1,
+            "gateway": 4
+          },
+          "facility_session_rate": 0.00877963125548727,
+          "split_counts": {
+            "train": 973,
+            "unknown": 166
+          },
+          "unmatched_sessions": 166,
+          "label": "正常"
+        },
+        "16": {
+          "step": 16,
+          "n_sessions": 136,
+          "readable_rate": 0.36764705882352944,
+          "mean_reward": 0.34643700450543446,
+          "zero_write_rate": 0.6323529411764706,
+          "mean_writes": 2.0441176470588234,
+          "mean_turns": 31.32,
+          "response_len_p50": 17937.0,
+          "response_len_p90": 25767.0,
+          "turns_p50": 41.0,
+          "unfinished_rate": 0.14705882352941177,
+          "facility_counts": {
+            "sandbox": 86
+          },
+          "facility_session_rate": 0.6323529411764706,
+          "split_counts": {
+            "train": 50,
+            "unknown": 86
+          },
+          "unmatched_sessions": 86,
+          "label": "设施故障"
+        },
+        "17": {
+          "step": 17,
+          "n_sessions": 504,
+          "readable_rate": 0.746031746031746,
+          "mean_reward": 0.5830519404658886,
+          "zero_write_rate": 0.25396825396825395,
+          "mean_writes": 3.009920634920635,
+          "mean_turns": 27.04787234042553,
+          "response_len_p50": 8320.0,
+          "response_len_p90": 24894.0,
+          "turns_p50": 21.0,
+          "unfinished_rate": 0.11507936507936507,
+          "facility_counts": {
+            "sandbox": 124,
+            "timeout": 7,
+            "kernelgym": 2
+          },
+          "facility_session_rate": 0.2638888888888889,
+          "split_counts": {
+            "train": 380,
+            "unknown": 124
+          },
+          "unmatched_sessions": 124,
+          "label": "无法判断"
+        },
+        "18": {
+          "step": 18,
+          "n_sessions": 1880,
+          "readable_rate": 0.07234042553191489,
+          "mean_reward": 0.5933729306734553,
+          "zero_write_rate": 0.9281914893617021,
+          "mean_writes": 0.3122340425531915,
+          "mean_turns": 27.279411764705884,
+          "response_len_p50": 7399.0,
+          "response_len_p90": 28785.0,
+          "turns_p50": 21.0,
+          "unfinished_rate": 0.013297872340425532,
+          "facility_counts": {
+            "sandbox": 1744,
+            "timeout": 2
+          },
+          "facility_session_rate": 0.9287234042553192,
+          "split_counts": {
+            "train": 136,
+            "unknown": 1744
+          },
+          "unmatched_sessions": 1744,
+          "label": "设施故障"
+        },
+        "19": {
+          "step": 19,
+          "n_sessions": 1472,
+          "readable_rate": 0.10461956521739131,
+          "mean_reward": 0.6226975556252595,
+          "zero_write_rate": 0.8980978260869565,
+          "mean_writes": 0.39741847826086957,
+          "mean_turns": 25.506493506493506,
+          "response_len_p50": 6526.0,
+          "response_len_p90": 24242.0,
+          "turns_p50": 19.0,
+          "unfinished_rate": 0.019021739130434784,
+          "facility_counts": {
+            "sandbox": 1317,
+            "timeout": 2
+          },
+          "facility_session_rate": 0.8960597826086957,
+          "split_counts": {
+            "unknown": 1317,
+            "train": 155
+          },
+          "unmatched_sessions": 1317,
+          "label": "设施故障"
+        },
+        "20": {
+          "step": 20,
+          "n_sessions": 1826,
+          "readable_rate": 0.171960569550931,
+          "mean_reward": 0.6703005497171318,
+          "zero_write_rate": 0.8285870755750274,
+          "mean_writes": 0.5980284775465499,
+          "mean_turns": 23.089171974522294,
+          "response_len_p50": 5403.0,
+          "response_len_p90": 22561.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.024096385542168676,
+          "facility_counts": {
+            "sandbox": 1512,
+            "timeout": 2
+          },
+          "facility_session_rate": 0.8291347207009858,
+          "split_counts": {
+            "unknown": 1512,
+            "val": 165,
+            "train": 149
+          },
+          "unmatched_sessions": 1512,
+          "label": "设施故障"
+        },
+        "21": {
+          "step": 21,
+          "n_sessions": 1120,
+          "readable_rate": 0.2375,
+          "mean_reward": 0.5994070266163698,
+          "zero_write_rate": 0.7633928571428571,
+          "mean_writes": 0.9883928571428572,
+          "mean_turns": 27.32330827067669,
+          "response_len_p50": 8345.0,
+          "response_len_p90": 24867.0,
+          "turns_p50": 23.0,
+          "unfinished_rate": 0.029464285714285714,
+          "facility_counts": {
+            "sandbox": 845,
+            "timeout": 10
+          },
+          "facility_session_rate": 0.7633928571428571,
+          "split_counts": {
+            "unknown": 845,
+            "train": 275
+          },
+          "unmatched_sessions": 845,
+          "label": "设施故障"
+        },
+        "22": {
+          "step": 22,
+          "n_sessions": 928,
+          "readable_rate": 0.016163793103448277,
+          "mean_reward": 0.7799079823644504,
+          "zero_write_rate": 0.9838362068965517,
+          "mean_writes": 0.04849137931034483,
+          "mean_turns": 19.0,
+          "response_len_p50": 4789.0,
+          "response_len_p90": 19365.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.0010775862068965517,
+          "facility_counts": {
+            "sandbox": 913
+          },
+          "facility_session_rate": 0.9838362068965517,
+          "split_counts": {
+            "unknown": 913,
+            "train": 15
+          },
+          "unmatched_sessions": 913,
+          "label": "设施故障"
+        },
+        "23": {
+          "step": 23,
+          "n_sessions": 1016,
+          "readable_rate": 0.1328740157480315,
+          "mean_reward": 0.6206833197016414,
+          "zero_write_rate": 0.8671259842519685,
+          "mean_writes": 0.4714566929133858,
+          "mean_turns": 24.822222222222223,
+          "response_len_p50": 6933.0,
+          "response_len_p90": 22203.0,
+          "turns_p50": 19.0,
+          "unfinished_rate": 0.012795275590551181,
+          "facility_counts": {
+            "sandbox": 880
+          },
+          "facility_session_rate": 0.8661417322834646,
+          "split_counts": {
+            "train": 136,
+            "unknown": 880
+          },
+          "unmatched_sessions": 880,
+          "label": "设施故障"
+        },
+        "24": {
+          "step": 24,
+          "n_sessions": 1616,
+          "readable_rate": 0.09034653465346534,
+          "mean_reward": 0.5910981060417098,
+          "zero_write_rate": 0.9102722772277227,
+          "mean_writes": 0.390470297029703,
+          "mean_turns": 28.15068493150685,
+          "response_len_p50": 11809.0,
+          "response_len_p90": 23981.0,
+          "turns_p50": 27.0,
+          "unfinished_rate": 0.012376237623762377,
+          "facility_counts": {
+            "sandbox": 1462
+          },
+          "facility_session_rate": 0.9047029702970297,
+          "split_counts": {
+            "unknown": 1467,
+            "train": 149
+          },
+          "unmatched_sessions": 1467,
+          "label": "设施故障"
+        },
+        "25": {
+          "step": 25,
+          "n_sessions": 425,
+          "readable_rate": 0.2823529411764706,
+          "mean_reward": 0.5449838769557439,
+          "zero_write_rate": 0.72,
+          "mean_writes": 1.2,
+          "mean_turns": 27.716666666666665,
+          "response_len_p50": 8728.0,
+          "response_len_p90": 23280.0,
+          "turns_p50": 23.0,
+          "unfinished_rate": 0.058823529411764705,
+          "facility_counts": {
+            "sandbox": 253
+          },
+          "facility_session_rate": 0.5952941176470589,
+          "split_counts": {
+            "unknown": 297,
+            "train": 128
+          },
+          "unmatched_sessions": 297,
+          "label": "设施故障"
+        },
+        "26": {
+          "step": 26,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.6312611445747329,
+          "zero_write_rate": 0.0,
+          "mean_writes": 3.515625,
+          "mean_turns": 25.578125,
+          "response_len_p50": 6809.0,
+          "response_len_p90": 23859.0,
+          "turns_p50": 19.0,
+          "unfinished_rate": 0.1328125,
+          "facility_counts": {
+            "kernelgym": 2
+          },
+          "facility_session_rate": 0.015625,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "27": {
+          "step": 27,
+          "n_sessions": 1250,
+          "readable_rate": 0.8,
+          "mean_reward": 0.5710541403014917,
+          "zero_write_rate": 0.2024,
+          "mean_writes": 3.1824,
+          "mean_turns": 28.53,
+          "response_len_p50": 10580.0,
+          "response_len_p90": 25692.0,
+          "turns_p50": 27.0,
+          "unfinished_rate": 0.1288,
+          "facility_counts": {
+            "kernelgym": 2,
+            "timeout": 5,
+            "gateway": 13
+          },
+          "facility_session_rate": 0.016,
+          "split_counts": {
+            "train": 1027,
+            "unknown": 223
+          },
+          "unmatched_sessions": 223,
+          "label": "正常"
+        },
+        "28": {
+          "step": 28,
+          "n_sessions": 392,
+          "readable_rate": 0.9872448979591837,
+          "mean_reward": 0.5699483416635548,
+          "zero_write_rate": 0.017857142857142856,
+          "mean_writes": 3.4846938775510203,
+          "mean_turns": 27.671834625322997,
+          "response_len_p50": 9930.0,
+          "response_len_p90": 25355.0,
+          "turns_p50": 27.0,
+          "unfinished_rate": 0.21683673469387754,
+          "facility_counts": {
+            "kernelgym": 1,
+            "timeout": 7
+          },
+          "facility_session_rate": 0.02040816326530612,
+          "split_counts": {
+            "train": 392
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "29": {
+          "step": 29,
+          "n_sessions": 376,
+          "readable_rate": 1.0,
+          "mean_reward": 0.6439247199500294,
+          "zero_write_rate": 0.0,
+          "mean_writes": 3.6356382978723403,
+          "mean_turns": 27.78723404255319,
+          "response_len_p50": 10324.0,
+          "response_len_p90": 24820.0,
+          "turns_p50": 25.0,
+          "unfinished_rate": 0.13829787234042554,
+          "facility_counts": {
+            "timeout": 2,
+            "kernelgym": 1
+          },
+          "facility_session_rate": 0.007978723404255319,
+          "split_counts": {
+            "train": 376
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "30": {
+          "step": 30,
+          "n_sessions": 851,
+          "readable_rate": 0.8049353701527615,
+          "mean_reward": 0.6587848243988244,
+          "zero_write_rate": 0.21621621621621623,
+          "mean_writes": 2.4876615746180963,
+          "mean_turns": 25.178102189781022,
+          "response_len_p50": 7603.0,
+          "response_len_p90": 24532.0,
+          "turns_p50": 21.0,
+          "unfinished_rate": 0.13278495887191538,
+          "facility_counts": {
+            "timeout": 6,
+            "gateway": 11,
+            "kernelgym": 1
+          },
+          "facility_session_rate": 0.021151586368977675,
+          "split_counts": {
+            "train": 367,
+            "val": 348,
+            "unknown": 136
+          },
+          "unmatched_sessions": 136,
+          "label": "正常"
+        },
+        "31": {
+          "step": 31,
+          "n_sessions": 512,
+          "readable_rate": 0.998046875,
+          "mean_reward": 0.5671379403779766,
+          "zero_write_rate": 0.01953125,
+          "mean_writes": 3.130859375,
+          "mean_turns": 28.322896281800393,
+          "response_len_p50": 10936.0,
+          "response_len_p90": 26561.0,
+          "turns_p50": 27.0,
+          "unfinished_rate": 0.158203125,
+          "facility_counts": {
+            "timeout": 1
+          },
+          "facility_session_rate": 0.001953125,
+          "split_counts": {
+            "train": 512
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "33": {
+          "step": 33,
+          "n_sessions": 264,
+          "readable_rate": 1.0,
+          "mean_reward": 0.5779893530751491,
+          "zero_write_rate": 0.003787878787878788,
+          "mean_writes": 3.1363636363636362,
+          "mean_turns": 28.545454545454547,
+          "response_len_p50": 14121.0,
+          "response_len_p90": 27717.0,
+          "turns_p50": 31.0,
+          "unfinished_rate": 0.10984848484848485,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 264
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "34": {
+          "step": 34,
+          "n_sessions": 256,
+          "readable_rate": 1.0,
+          "mean_reward": 0.578391514414223,
+          "zero_write_rate": 0.046875,
+          "mean_writes": 2.5625,
+          "mean_turns": 26.1328125,
+          "response_len_p50": 8947.0,
+          "response_len_p90": 24726.0,
+          "turns_p50": 23.0,
+          "unfinished_rate": 0.125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 256
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "35": {
+          "step": 35,
+          "n_sessions": 256,
+          "readable_rate": 1.0,
+          "mean_reward": 0.5679744822516529,
+          "zero_write_rate": 0.07421875,
+          "mean_writes": 2.45703125,
+          "mean_turns": 26.84375,
+          "response_len_p50": 10436.0,
+          "response_len_p90": 25986.0,
+          "turns_p50": 25.0,
+          "unfinished_rate": 0.16796875,
+          "facility_counts": {
+            "kernelgym": 1,
+            "timeout": 1
+          },
+          "facility_session_rate": 0.0078125,
+          "split_counts": {
+            "train": 256
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "36": {
+          "step": 36,
+          "n_sessions": 256,
+          "readable_rate": 0.99609375,
+          "mean_reward": 0.6601782239914163,
+          "zero_write_rate": 0.1328125,
+          "mean_writes": 1.51171875,
+          "mean_turns": 20.6,
+          "response_len_p50": 6182.0,
+          "response_len_p90": 24794.0,
+          "turns_p50": 15.0,
+          "unfinished_rate": 0.140625,
+          "facility_counts": {
+            "timeout": 1
+          },
+          "facility_session_rate": 0.00390625,
+          "split_counts": {
+            "train": 256
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "37": {
+          "step": 37,
+          "n_sessions": 288,
+          "readable_rate": 1.0,
+          "mean_reward": 0.5352234452346821,
+          "zero_write_rate": 0.2048611111111111,
+          "mean_writes": 1.7048611111111112,
+          "mean_turns": 21.666666666666668,
+          "response_len_p50": 8072.0,
+          "response_len_p90": 21624.0,
+          "turns_p50": 19.0,
+          "unfinished_rate": 0.16666666666666666,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 288
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "38": {
+          "step": 38,
+          "n_sessions": 232,
+          "readable_rate": 1.0,
+          "mean_reward": 0.4218067841598755,
+          "zero_write_rate": 0.5043103448275862,
+          "mean_writes": 0.8879310344827587,
+          "mean_turns": 12.71551724137931,
+          "response_len_p50": 3070.0,
+          "response_len_p90": 13270.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.47413793103448276,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 232
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "39": {
+          "step": 39,
+          "n_sessions": 248,
+          "readable_rate": 1.0,
+          "mean_reward": 0.30160885907825596,
+          "zero_write_rate": 0.5887096774193549,
+          "mean_writes": 0.7298387096774194,
+          "mean_turns": 11.475806451612904,
+          "response_len_p50": 2739.0,
+          "response_len_p90": 10192.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.5725806451612904,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 248
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "40": {
+          "step": 40,
+          "n_sessions": 626,
+          "readable_rate": 1.0,
+          "mean_reward": 0.2811800354242266,
+          "zero_write_rate": 0.6437699680511182,
+          "mean_writes": 0.5958466453674122,
+          "mean_turns": 10.300319488817891,
+          "response_len_p50": 1646.0,
+          "response_len_p90": 10062.0,
+          "turns_p50": 5.0,
+          "unfinished_rate": 0.6293929712460063,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 304,
+            "val": 322
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "41": {
+          "step": 41,
+          "n_sessions": 512,
+          "readable_rate": 1.0,
+          "mean_reward": 0.3087426933350456,
+          "zero_write_rate": 0.626953125,
+          "mean_writes": 0.62109375,
+          "mean_turns": 10.9375,
+          "response_len_p50": 2974.0,
+          "response_len_p90": 9972.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.59375,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 512
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "43": {
+          "step": 43,
+          "n_sessions": 280,
+          "readable_rate": 1.0,
+          "mean_reward": 0.493833786452649,
+          "zero_write_rate": 0.3821428571428571,
+          "mean_writes": 1.1392857142857142,
+          "mean_turns": 15.05,
+          "response_len_p50": 3800.0,
+          "response_len_p90": 17019.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.36428571428571427,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 280
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "44": {
+          "step": 44,
+          "n_sessions": 232,
+          "readable_rate": 1.0,
+          "mean_reward": 0.4919375454770091,
+          "zero_write_rate": 0.3793103448275862,
+          "mean_writes": 1.1206896551724137,
+          "mean_turns": 14.327586206896552,
+          "response_len_p50": 3826.0,
+          "response_len_p90": 15330.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.3620689655172414,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 232
+          },
+          "unmatched_sessions": 0,
+          "label": "正常"
+        },
+        "45": {
+          "step": 45,
+          "n_sessions": 240,
+          "readable_rate": 1.0,
+          "mean_reward": 0.3045350651983224,
+          "zero_write_rate": 0.6083333333333333,
+          "mean_writes": 0.7291666666666666,
+          "mean_turns": 11.858333333333333,
+          "response_len_p50": 3563.0,
+          "response_len_p90": 11656.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.5916666666666667,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 240
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "46": {
+          "step": 46,
+          "n_sessions": 248,
+          "readable_rate": 0.9959677419354839,
+          "mean_reward": 0.37773910672347016,
+          "zero_write_rate": 0.5483870967741935,
+          "mean_writes": 0.7016129032258065,
+          "mean_turns": 11.323886639676113,
+          "response_len_p50": 2952.0,
+          "response_len_p90": 8421.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.5241935483870968,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 248
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "47": {
+          "step": 47,
+          "n_sessions": 248,
+          "readable_rate": 1.0,
+          "mean_reward": 0.31447766830182633,
+          "zero_write_rate": 0.5161290322580645,
+          "mean_writes": 1.0524193548387097,
+          "mean_turns": 15.064516129032258,
+          "response_len_p50": 4479.0,
+          "response_len_p90": 15486.0,
+          "turns_p50": 11.0,
+          "unfinished_rate": 0.5,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 248
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "48": {
+          "step": 48,
+          "n_sessions": 240,
+          "readable_rate": 0.9833333333333333,
+          "mean_reward": 0.5077231673274406,
+          "zero_write_rate": 0.3958333333333333,
+          "mean_writes": 1.0625,
+          "mean_turns": 12.805084745762711,
+          "response_len_p50": 3352.0,
+          "response_len_p90": 9288.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.3625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 236,
+            "unknown": 4
+          },
+          "unmatched_sessions": 4,
+          "label": "正常"
+        },
+        "49": {
+          "step": 49,
+          "n_sessions": 198,
+          "readable_rate": 0.696969696969697,
+          "mean_reward": 0.39972000991479306,
+          "zero_write_rate": 0.6313131313131313,
+          "mean_writes": 0.5555555555555556,
+          "mean_turns": 12.55072463768116,
+          "response_len_p50": 3690.0,
+          "response_len_p90": 8385.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.30303030303030304,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "unknown": 60,
+            "train": 138
+          },
+          "unmatched_sessions": 60,
+          "label": "无法判断"
+        },
+        "50": {
+          "step": 50,
+          "n_sessions": 305,
+          "readable_rate": 1.0,
+          "mean_reward": 0.4671659642139976,
+          "zero_write_rate": 0.39344262295081966,
+          "mean_writes": 0.9639344262295082,
+          "mean_turns": 12.501639344262296,
+          "response_len_p50": 3858.0,
+          "response_len_p90": 9319.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.3770491803278688,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 144,
+            "val": 161
+          },
+          "unmatched_sessions": 0,
+          "label": "无法判断"
+        },
+        "51": {
+          "step": 51,
+          "n_sessions": 256,
+          "readable_rate": 1.0,
+          "mean_reward": 0.2184142162782966,
+          "zero_write_rate": 0.6796875,
+          "mean_writes": 0.359375,
+          "mean_turns": 8.9921875,
+          "response_len_p50": 3419.0,
+          "response_len_p90": 5547.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.5625,
+          "facility_counts": {
+            "kernelgym": 1
+          },
+          "facility_session_rate": 0.00390625,
+          "split_counts": {
+            "train": 256
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "53": {
+          "step": 53,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.2215129333586706,
+          "zero_write_rate": 0.6953125,
+          "mean_writes": 0.3984375,
+          "mean_turns": 9.03125,
+          "response_len_p50": 3414.0,
+          "response_len_p90": 5047.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.515625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "54": {
+          "step": 54,
+          "n_sessions": 120,
+          "readable_rate": 1.0,
+          "mean_reward": 0.2934553719359947,
+          "zero_write_rate": 0.6416666666666667,
+          "mean_writes": 0.44166666666666665,
+          "mean_turns": 8.583333333333334,
+          "response_len_p50": 3141.0,
+          "response_len_p90": 4811.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.45,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 120
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "55": {
+          "step": 55,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.2914004118483313,
+          "zero_write_rate": 0.6015625,
+          "mean_writes": 0.4140625,
+          "mean_turns": 9.453125,
+          "response_len_p50": 3221.0,
+          "response_len_p90": 5002.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.3828125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "56": {
+          "step": 56,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.04504402049392467,
+          "zero_write_rate": 0.953125,
+          "mean_writes": 0.046875,
+          "mean_turns": 7.703125,
+          "response_len_p50": 3435.0,
+          "response_len_p90": 4679.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.890625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "57": {
+          "step": 57,
+          "n_sessions": 136,
+          "readable_rate": 1.0,
+          "mean_reward": 0.0,
+          "zero_write_rate": 1.0,
+          "mean_writes": 0.0,
+          "mean_turns": 6.926470588235294,
+          "response_len_p50": 3675.0,
+          "response_len_p90": 4401.0,
+          "turns_p50": 5.0,
+          "unfinished_rate": 1.0,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 136
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "58": {
+          "step": 58,
+          "n_sessions": 112,
+          "readable_rate": 1.0,
+          "mean_reward": 0.0,
+          "zero_write_rate": 1.0,
+          "mean_writes": 0.0,
+          "mean_turns": 7.696428571428571,
+          "response_len_p50": 3193.0,
+          "response_len_p90": 4111.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 1.0,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 112
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "59": {
+          "step": 59,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.00956400227736201,
+          "zero_write_rate": 0.984375,
+          "mean_writes": 0.015625,
+          "mean_turns": 8.046875,
+          "response_len_p50": 3547.0,
+          "response_len_p90": 4901.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.9609375,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "60": {
+          "step": 60,
+          "n_sessions": 289,
+          "readable_rate": 1.0,
+          "mean_reward": 0.015454927681805402,
+          "zero_write_rate": 0.986159169550173,
+          "mean_writes": 0.01384083044982699,
+          "mean_turns": 8.252595155709342,
+          "response_len_p50": 3345.0,
+          "response_len_p90": 4914.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.9515570934256056,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128,
+            "val": 161
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "61": {
+          "step": 61,
+          "n_sessions": 256,
+          "readable_rate": 1.0,
+          "mean_reward": 0.0293389927300909,
+          "zero_write_rate": 0.9765625,
+          "mean_writes": 0.0234375,
+          "mean_turns": 7.25,
+          "response_len_p50": 2221.0,
+          "response_len_p90": 3550.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.70703125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 256
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "63": {
+          "step": 63,
+          "n_sessions": 144,
+          "readable_rate": 1.0,
+          "mean_reward": 0.0325,
+          "zero_write_rate": 0.9444444444444444,
+          "mean_writes": 0.05555555555555555,
+          "mean_turns": 6.986111111111111,
+          "response_len_p50": 2039.0,
+          "response_len_p90": 2917.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.4930555555555556,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 144
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "64": {
+          "step": 64,
+          "n_sessions": 120,
+          "readable_rate": 1.0,
+          "mean_reward": 0.04298679028853056,
+          "zero_write_rate": 0.8916666666666667,
+          "mean_writes": 0.11666666666666667,
+          "mean_turns": 7.666666666666667,
+          "response_len_p50": 1992.0,
+          "response_len_p90": 3509.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.55,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 120
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "65": {
+          "step": 65,
+          "n_sessions": 120,
+          "readable_rate": 1.0,
+          "mean_reward": 0.050627550742916104,
+          "zero_write_rate": 0.925,
+          "mean_writes": 0.075,
+          "mean_turns": 7.433333333333334,
+          "response_len_p50": 2461.0,
+          "response_len_p90": 3677.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.65,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 120
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "66": {
+          "step": 66,
+          "n_sessions": 152,
+          "readable_rate": 1.0,
+          "mean_reward": 0.03850099823321996,
+          "zero_write_rate": 0.9407894736842105,
+          "mean_writes": 0.05921052631578947,
+          "mean_turns": 8.052631578947368,
+          "response_len_p50": 2589.0,
+          "response_len_p90": 3987.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.75,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 152
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "67": {
+          "step": 67,
+          "n_sessions": 104,
+          "readable_rate": 1.0,
+          "mean_reward": 0.011346662981582802,
+          "zero_write_rate": 0.9615384615384616,
+          "mean_writes": 0.038461538461538464,
+          "mean_turns": 7.326923076923077,
+          "response_len_p50": 2219.0,
+          "response_len_p90": 3826.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.8269230769230769,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 104
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "68": {
+          "step": 68,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.019483558752424024,
+          "zero_write_rate": 0.9453125,
+          "mean_writes": 0.0546875,
+          "mean_turns": 7.25,
+          "response_len_p50": 1988.0,
+          "response_len_p90": 3117.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.8828125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "69": {
+          "step": 69,
+          "n_sessions": 144,
+          "readable_rate": 1.0,
+          "mean_reward": 0.007500000000000001,
+          "zero_write_rate": 0.9791666666666666,
+          "mean_writes": 0.020833333333333332,
+          "mean_turns": 6.763888888888889,
+          "response_len_p50": 2138.0,
+          "response_len_p90": 3103.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.9861111111111112,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 144
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "70": {
+          "step": 70,
+          "n_sessions": 273,
+          "readable_rate": 1.0,
+          "mean_reward": 0.011663678840426376,
+          "zero_write_rate": 0.9633699633699634,
+          "mean_writes": 0.03663003663003663,
+          "mean_turns": 6.992673992673993,
+          "response_len_p50": 2092.0,
+          "response_len_p90": 3626.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.9487179487179487,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 112,
+            "val": 161
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "71": {
+          "step": 71,
+          "n_sessions": 256,
+          "readable_rate": 1.0,
+          "mean_reward": 0.020551768256323228,
+          "zero_write_rate": 0.96875,
+          "mean_writes": 0.03125,
+          "mean_turns": 7.1015625,
+          "response_len_p50": 3229.0,
+          "response_len_p90": 5120.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.96875,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 256
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "73": {
+          "step": 73,
+          "n_sessions": 136,
+          "readable_rate": 1.0,
+          "mean_reward": 0.008867968178707178,
+          "zero_write_rate": 0.9705882352941176,
+          "mean_writes": 0.029411764705882353,
+          "mean_turns": 8.25,
+          "response_len_p50": 4727.0,
+          "response_len_p90": 6416.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.9632352941176471,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 136
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "74": {
+          "step": 74,
+          "n_sessions": 112,
+          "readable_rate": 1.0,
+          "mean_reward": 0.009017536028467912,
+          "zero_write_rate": 0.9821428571428571,
+          "mean_writes": 0.017857142857142856,
+          "mean_turns": 8.196428571428571,
+          "response_len_p50": 4896.0,
+          "response_len_p90": 6518.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.9732142857142857,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 112
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "75": {
+          "step": 75,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.01769360849763324,
+          "zero_write_rate": 0.9765625,
+          "mean_writes": 0.0234375,
+          "mean_turns": 10.25,
+          "response_len_p50": 7520.0,
+          "response_len_p90": 9658.0,
+          "turns_p50": 11.0,
+          "unfinished_rate": 0.9765625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "76": {
+          "step": 76,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.0078125,
+          "zero_write_rate": 0.9921875,
+          "mean_writes": 0.0078125,
+          "mean_turns": 10.1875,
+          "response_len_p50": 7520.0,
+          "response_len_p90": 9811.0,
+          "turns_p50": 11.0,
+          "unfinished_rate": 0.9921875,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "77": {
+          "step": 77,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.000625,
+          "zero_write_rate": 0.9921875,
+          "mean_writes": 0.0078125,
+          "mean_turns": 9.8125,
+          "response_len_p50": 6832.0,
+          "response_len_p90": 8685.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.9921875,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "78": {
+          "step": 78,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.00707346535775089,
+          "zero_write_rate": 0.984375,
+          "mean_writes": 0.015625,
+          "mean_turns": 9.421875,
+          "response_len_p50": 6221.0,
+          "response_len_p90": 7552.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.984375,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "79": {
+          "step": 79,
+          "n_sessions": 136,
+          "readable_rate": 1.0,
+          "mean_reward": 0.0,
+          "zero_write_rate": 1.0,
+          "mean_writes": 0.0,
+          "mean_turns": 8.558823529411764,
+          "response_len_p50": 5054.0,
+          "response_len_p90": 6502.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 1.0,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 136
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "80": {
+          "step": 80,
+          "n_sessions": 289,
+          "readable_rate": 1.0,
+          "mean_reward": 0.029193894376821163,
+          "zero_write_rate": 0.9584775086505191,
+          "mean_writes": 0.04152249134948097,
+          "mean_turns": 8.508650519031141,
+          "response_len_p50": 3407.0,
+          "response_len_p90": 5603.0,
+          "turns_p50": 9.0,
+          "unfinished_rate": 0.9446366782006921,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128,
+            "val": 161
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "81": {
+          "step": 81,
+          "n_sessions": 256,
+          "readable_rate": 1.0,
+          "mean_reward": 0.019075443716444637,
+          "zero_write_rate": 0.96875,
+          "mean_writes": 0.03125,
+          "mean_turns": 8.125,
+          "response_len_p50": 4534.0,
+          "response_len_p90": 5410.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.96484375,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 256
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "83": {
+          "step": 83,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.00125,
+          "zero_write_rate": 0.984375,
+          "mean_writes": 0.015625,
+          "mean_turns": 8.234375,
+          "response_len_p50": 4366.0,
+          "response_len_p90": 4898.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.984375,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "84": {
+          "step": 84,
+          "n_sessions": 128,
+          "readable_rate": 1.0,
+          "mean_reward": 0.0058594800544565975,
+          "zero_write_rate": 0.96875,
+          "mean_writes": 0.03125,
+          "mean_turns": 8.34375,
+          "response_len_p50": 4454.0,
+          "response_len_p90": 4947.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.9765625,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 128
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "85": {
+          "step": 85,
+          "n_sessions": 120,
+          "readable_rate": 1.0,
+          "mean_reward": 0.010627192408244609,
+          "zero_write_rate": 0.975,
+          "mean_writes": 0.025,
+          "mean_turns": 8.35,
+          "response_len_p50": 4524.0,
+          "response_len_p90": 5164.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.9666666666666667,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 120
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "86": {
+          "step": 86,
+          "n_sessions": 136,
+          "readable_rate": 1.0,
+          "mean_reward": 0.0,
+          "zero_write_rate": 1.0,
+          "mean_writes": 0.0,
+          "mean_turns": 8.102941176470589,
+          "response_len_p50": 4297.0,
+          "response_len_p90": 4679.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 1.0,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 136
+          },
+          "unmatched_sessions": 0,
+          "label": "策略崩塌"
+        },
+        "87": {
+          "step": 87,
+          "n_sessions": 128,
+          "readable_rate": 0.7890625,
+          "mean_reward": 0.009056780505837397,
+          "zero_write_rate": 0.9921875,
+          "mean_writes": 0.0078125,
+          "mean_turns": 7.9504950495049505,
+          "response_len_p50": 4175.0,
+          "response_len_p90": 4729.0,
+          "turns_p50": 7.0,
+          "unfinished_rate": 0.78125,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "train": 102,
+            "unknown": 26
+          },
+          "unmatched_sessions": 26,
+          "label": "无法判断"
+        },
+        "88": {
+          "step": 88,
+          "n_sessions": 37,
+          "readable_rate": 0.0,
+          "mean_reward": null,
+          "zero_write_rate": 1.0,
+          "mean_writes": 0.0,
+          "mean_turns": null,
+          "response_len_p50": null,
+          "response_len_p90": null,
+          "turns_p50": null,
+          "unfinished_rate": 0.0,
+          "facility_counts": {},
+          "facility_session_rate": 0.0,
+          "split_counts": {
+            "unknown": 37
+          },
+          "unmatched_sessions": 37,
+          "label": "无法判断"
+        }
+      }
+    }
+  },
+  "zero_write_samples": [
+    {
+      "run": "klfix-h2",
+      "step": 43,
+      "session_id": "session-sample-7-rollout-3-b800e7a8640e447198c322829ddf737d",
+      "n_tool_calls": 3,
+      "tools": [
+        "Read",
+        "Read",
+        "Write"
+      ],
+      "reward": 0.0,
+      "finished": false,
+      "facility": {
+        "gateway": false,
+        "sandbox": false,
+        "kernelgym": false,
+        "timeout": false,
+        "context": false
+      },
+      "decoded_excerpt": "<tool_call>\n<function=Read>\n<parameter=file_path>\n/workspace/var/runs/qwen38-27b-cudallm-klfix-h2/episodes/cudallm_level1_Softplus_eq-7956abc01f0145efbcae31f50975a766/INSTRUCTIONS.md\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=Read>\n<parameter=file_path>\n/workspace/var/runs/qwen38-27b-cudallm-klfix-h2/episodes/cudallm_level1_Softplus_eq-7956abc01f0145efbcae31f50975a766/reference.py\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n1\timport torch\n2\timport torch.nn as nn\n3\t\n4\t\n5\tclass Model(nn.Module):\n6\t    def __init__(self, in_features, bias_shap"
+    },
+    {
+      "run": "knee05",
+      "step": 61,
+      "session_id": "session-sample-30-rollout-3-e0db88ac8ba242cea4a7565f529aa99b",
+      "n_tool_calls": 5,
+      "tools": [
+        "Read",
+        "Read",
+        "Write",
+        "Write",
+        "Write"
+      ],
+      "reward": 0.06,
+      "finished": true,
+      "facility": {
+        "gateway": false,
+        "sandbox": false,
+        "kernelgym": false,
+        "timeout": false,
+        "context": false
+      },
+      "decoded_excerpt": "<tool_call>\n<function=Read>\n<parameter=file_path>\n/workspace/var/runs/qwen38-27b-cudallm-formal-h2-knee05-20261209T1020+0800/episodes/cudallm_level1_ceil_clip-8eabb90827bd43cb956f377cfa29585b/INSTRUCTIONS.md\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=Read>\n<parameter=file_path>\n/workspace/var/runs/qwen38-27b-cudallm-formal-h2-knee05-20261209T1020+0800/episodes/cudallm_level1_ceil_clip-8eabb90827bd43cb956f377cfa29585b/reference.py\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<|im_start|>协议/正/**/=\\'\\'\\'_\\'\\'\\''\\'\\'=\\'\\'\\|_\\'\\'/\\'_//_=\\'\\'\\'//\\'=\\'=\\'\\'\\''__\\'\\'/\\'\\'\\'\\''\\'\\"
+    },
+    {
+      "run": "knee05",
+      "step": 81,
+      "session_id": "session-sample-7-rollout-1-cdd0f8581b6c4ed9aa4dca85efcc76a4",
+      "n_tool_calls": 5,
+      "tools": [
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Read"
+      ],
+      "reward": 0.0,
+      "finished": false,
+      "facility": {
+        "gateway": false,
+        "sandbox": false,
+        "kernelgym": false,
+        "timeout": false,
+        "context": false
+      },
+      "decoded_excerpt": "I'll read the instructions and reference files first.\n\n<tool_call>\n<function=Read>\n<parameter=file_path>\n/workspace/var/runs/qwen38-27b-cudallm-formal-h2-knee05-20261209T1020+0800/episodes/cudallm_level3_Linear_softplus_silu-4825ca5c2d65418881e14c2b0593b086/INSTRUCTIONS.md\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=Read>\n<parameter=file_path>\n/workspace/var/runs/qwen38-27b-cudallm-formal-h2-knee05-20261209T1020+0800/episodes/cudallm_level3_Linear_softplus_silu-4825ca5c2d65418881e14c2b05830b086/reference.py\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_"
+    },
+    {
+      "run": "formal-h2",
+      "step": 17,
+      "session_id": "session-sample-3-rollout-0-3ff16a9a4fe343deb18fd64ee44407d7",
+      "n_tool_calls": 3,
+      "tools": [
+        "Read",
+        "Read",
+        "<|im_end|"
+      ],
+      "reward": 0.0,
+      "finished": false,
+      "facility": {
+        "gateway": false,
+        "sandbox": false,
+        "kernelgym": false,
+        "timeout": false,
+        "context": false
+      },
+      "decoded_excerpt": "<tool_call>\n<function=Read>\n<parameter=file_path>\n/workspace/var/runs/qwen38-27b-cudallm-formal-h2/episodes/cudallm_level3_ConvTranspose2d_Sequential-61ce94bc9cb34ac28b03363b41a0cf16/INSTRUCTIONS.md\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=Read>\n<parameter=file_path>\n/workspace/var/runs/qwen38-27b-cudallm-formal<|im_end|>\n<|im_start|>user\n<tool_response>\nFile does not exist. Note: your current working directory is /workspace/var/runs/qwen38-27b-cudallm-formal-h2/agent.\n</tool_response>\n<tool_response>\n1\tRead this file once. Do not preload .claude/skills or long references.\n2"
+    },
+    {
+      "run": "formal-h2",
+      "step": 25,
+      "session_id": "session-sample-1-rollout-0-5b921a6935164e039d3dccffa27138f3",
+      "n_tool_calls": 0,
+      "tools": [],
+      "reward": 0.0,
+      "finished": false,
+      "facility": {
+        "gateway": false,
+        "sandbox": false,
+        "kernelgym": false,
+        "timeout": false,
+        "context": false
+      },
+      "decoded_excerpt": "<system>\n</system>\n<function>\n<parameter=command>\ncd \"$HOME/workspace\"; find /home/novnc/.cache/kernelgymlite -name \"*.md\" -o -name \"*.py\" 2>/dev/null | xargs grep -l \"@kernel\\b\" 2>/dev/null | head -1\n</parameter>\n<parameter=description>\nFind kernel\n</parameter>\n</function>\n</tool_call>\n<parameter=command>\ncd \"$HOME/workspace\"; python - <<PY\nimport torch\ntorch.set_num_threads(8)\nfrom kernel_gym import kernel\n# test scalar tensor input\ndef fwd(A,B):\n    if isinstance(A,float): return torch.sin(B*float(A))\n    return torch.sin(B*A)\nc,k=kernel(\"trig\",[torch.rand(4096,device=\"cuda\"),torch.rand(409"
+    }
+  ],
+  "rules": {
+    "设施故障": "facility_session_rate>=0.30; KernelGYM candidate RUNTIME_ERROR and eval_completed=false from a missing kernel are not facility faults",
+    "策略崩塌": "facility healthy and (zero_write_rate>=0.50 or mean_writes<0.50)",
+    "正常": "facility healthy, mean_writes>=1.0, zero_write_rate<0.40",
+    "无法判断": "otherwise, including readable_rate<0.5"
+  }
+}

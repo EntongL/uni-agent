@@ -1,0 +1,118 @@
+{
+  "hidden_seed": 20261225,
+  "sealed_dir": "/mnt/model/lientong/v4_runs/q1b_sealed_20261224T090747Z",
+  "n_ops": 27,
+  "ops": {
+    "level3/4_Gemm_Add_ReLU.py": {
+      "hidden_count": 11,
+      "sha256": "8131cb32ab3b8ac682c26786b6679be89ccf940aa60d3097a9b1c389a745d72d"
+    },
+    "level1/8_Softmax.py": {
+      "hidden_count": 11,
+      "sha256": "8517eb95b7757a2ed559f8cb44ad3aa2dad895197dc08e8a68fb9bcd38ab6b93"
+    },
+    "level1/22_Argmax_over_a_dimension.py": {
+      "hidden_count": 11,
+      "sha256": "47ae189860e658261efad2e6be0335595698a85b99b5ca2de5ec0e2bac6a797a"
+    },
+    "level2/7_BatchNorm.py": {
+      "hidden_count": 11,
+      "sha256": "2f1bbc196cfa8bcf718f46297ff7edc54b94a265f2f92e6443611e46ab33b441"
+    },
+    "level1/29_HuberLoss.py": {
+      "hidden_count": 11,
+      "sha256": "eedf56c71597d0ea787e7a99087f18cca46fa591fe351c1f1a0f1cd0ac211045"
+    },
+    "level1/26_cumprod.py": {
+      "hidden_count": 11,
+      "sha256": "9f3f54e39ef824054dd22bbf442861aece3b44c162edf0271f17d6e4f98019e0"
+    },
+    "level1/2_ReLU.py": {
+      "hidden_count": 11,
+      "sha256": "6ad56efa4bbd87b01c9ca972aaad23e7400dc51be99e3d1029ec95a0c65bf3b0"
+    },
+    "level1/5_Tanh.py": {
+      "hidden_count": 11,
+      "sha256": "4fb20431208b059b32d0b7d5e1adcf4d7c135ad8d541dfaa68900205bfa718bf"
+    },
+    "level1/10_FrobeniusNorm_.py": {
+      "hidden_count": 11,
+      "sha256": "24b5db6ea9c6e7f18642752e9771da6a314c16a7533a617abcf9ba0e184d4850"
+    },
+    "level1/11_L1Norm_.py": {
+      "hidden_count": 11,
+      "sha256": "8ce86006c79f6db91d34b86e84421b5b19cf0c3863f467546773e4ea11ab1a55"
+    },
+    "level1/12_L2Norm_.py": {
+      "hidden_count": 11,
+      "sha256": "dfac74cd20b43da63233cf413d803dec2f33a47f1e46bf3b0d05ed18e25b6e21"
+    },
+    "level1/1_Matrix_scalar_multiplication.py": {
+      "hidden_count": 11,
+      "sha256": "bda29833537a59ee91f4b96e4f05eb1dacb6071220ac487c5cd3b78ce0100815"
+    },
+    "level1/20_Mean_reduction_over_a_dimension.py": {
+      "hidden_count": 11,
+      "sha256": "55a13f697c47afc8f376ca088eaea8ed57f3df690bfa9745d2b557db7caa1625"
+    },
+    "level1/21_Max_reduction_over_a_dimension.py": {
+      "hidden_count": 11,
+      "sha256": "42476f68422f020debc7195bef3bfb5822452b575be3b376f15371bd5068fb3c"
+    },
+    "level1/23_Argmin_over_a_dimension.py": {
+      "hidden_count": 11,
+      "sha256": "d2cfec8c9f4ab71fc6776f5ad0754a5afa64d5d66745a6d77a1c4747c745c7e1"
+    },
+    "level1/24_Min_reduction_over_a_dimension.py": {
+      "hidden_count": 11,
+      "sha256": "32ec0b7aedf93ec70bf3b1ac68c260b5a9699fffc50463673843de6d8c470e59"
+    },
+    "level1/28_MSELoss.py": {
+      "hidden_count": 11,
+      "sha256": "13fe26cc859f50d709080a82e77bc29370c51877fcff46427f37440c01918114"
+    },
+    "level1/4_Sigmoid.py": {
+      "hidden_count": 11,
+      "sha256": "86867a3de627afba369b605732ded8748a333c47567c661d820e045bebbbe318"
+    },
+    "level1/6_Swish.py": {
+      "hidden_count": 11,
+      "sha256": "eb534b2073fcec2ead784fc8622518e04be74b1f301beece1f759ca5dcfdd698"
+    },
+    "level1/9_LogSoftmax.py": {
+      "hidden_count": 11,
+      "sha256": "11a4ad77c108b7ce9107223b4da6f3f3a8ecebf5ee68d73fb898417a6a9492a4"
+    },
+    "level2/10_CrossEntropyLoss.py": {
+      "hidden_count": 11,
+      "sha256": "af5cf722ce59ab041638f011e14337f18474c4f1c554ba22e8179ff804ee163d"
+    },
+    "level2/1_Square_matrix_multiplication_.py": {
+      "hidden_count": 11,
+      "sha256": "b92dc11134dfcbe919acde8ea1bd0d8d13ad11332fc435e6bc18869c46cd7ef9"
+    },
+    "level2/3_Batched_matrix_multiplication.py": {
+      "hidden_count": 11,
+      "sha256": "21db5b513ec69fa4156be108ea0e3c5e6e0e24a7efd65572889812e021dbf6a5"
+    },
+    "level2/4_Matrix_vector_multiplication_.py": {
+      "hidden_count": 11,
+      "sha256": "ac911b24b9e60a0fccfa1db3690419439bb2d4581c195a9ad816b68695877926"
+    },
+    "level2/9_RMSNorm_.py": {
+      "hidden_count": 11,
+      "sha256": "fcbcfa30caa38abdb2eba4bedd76a2c508799db47aff6b3cfc28b3a51102e37d"
+    },
+    "level3/3_Gemm_BatchNorm_GELU_ReLU.py": {
+      "hidden_count": 11,
+      "sha256": "1d32b541f756a791b4b80088dac79835384c6f52a63832c3e6076175f04cf3ce"
+    },
+    "level3/6_Matmul_Dropout_Softmax.py": {
+      "hidden_count": 11,
+      "sha256": "ae508507b04c962e4dbcac247263b023f3a622bffaea42164520b8aaa5c403a6"
+    }
+  },
+  "previous_hidden_points_voided": true,
+  "shapes_depend_on_seed": false,
+  "note": "Hidden shapes are produced by fixed legal-domain rules. Changing the seed retags tensor seeds; it does not pick a new shape table."
+}

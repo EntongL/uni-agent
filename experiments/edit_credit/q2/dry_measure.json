@@ -1,21 +1,123 @@
 {
-  "created_utc": "2026-12-24T03:17:05Z",
+  "created_utc": "2026-12-24T09:22:45Z",
   "mode": "parent_child_paired",
   "interleave": [
     "reference",
     "parent",
     "child"
   ],
+  "backend": "fake",
   "npu_used": false,
   "candidate_code_executed": false,
-  "record_id": null,
+  "device_snapshot": {
+    "device": "cpu",
+    "idle": true,
+    "machine": {
+      "note": "fake backend"
+    }
+  },
+  "complete_blocks": 8,
+  "low_blocks": false,
+  "timed_out": false,
+  "elapsed_s": 0.0001993830082938075,
+  "record": {
+    "parent": {
+      "status": {
+        "small-0": "pass",
+        "medium-0": "pass",
+        "large-0": "pass",
+        "s0": "pass"
+      },
+      "s0_status": "pass"
+    },
+    "child": {
+      "status": {
+        "small-0": "pass",
+        "medium-0": "pass",
+        "large-0": "pass",
+        "s0": "pass"
+      },
+      "s0_status": "pass",
+      "decoy_kernel": null
+    },
+    "shapes": [
+      "small-0",
+      "medium-0",
+      "large-0",
+      "s0"
+    ],
+    "s0": "s0",
+    "s0_unknown": false,
+    "d": {
+      "small-0": 0.4054651081081644,
+      "medium-0": 0.4054651081081644,
+      "large-0": 0.4054651081081644,
+      "s0": 0.4054651081081644
+    },
+    "decoy_kernel": null,
+    "low_blocks": false,
+    "complete_blocks": 8
+  },
   "score": {
-    "u": null,
-    "u1": null,
-    "status": "empty_parent",
-    "rho": null,
-    "sigma": null,
+    "u": 0.2924812503605781,
+    "u1": 0.2924812503605781,
+    "u1_status": "ok",
+    "status": "ok",
+    "rho": 0.0,
+    "sigma": 0.5849625007211562,
     "shape_conditional": false,
-    "low_blocks": false
-  }
+    "low_blocks": false,
+    "decoy_kernel": false,
+    "regression": false
+  },
+  "interleave_log_head": [
+    {
+      "shape": "small-0",
+      "block_id": 0,
+      "order": [
+        "reference",
+        "parent",
+        "child",
+        "reference",
+        "parent",
+        "child",
+        "reference",
+        "parent",
+        "child",
+        "reference",
+        "parent",
+        "child",
+        "reference",
+        "parent",
+        "child"
+      ]
+    },
+    {
+      "shape": "small-0",
+      "block_id": 1,
+      "order": [
+        "reference",
+        "parent",
+        "child",
+        "reference",
+        "parent",
+        "child",
+        "reference",
+        "parent",
+        "child",
+        "reference",
+        "parent",
+        "child",
+        "reference",
+        "parent",
+        "child"
+      ]
+    }
+  ],
+  "p2_measure_reused": [
+    "_median",
+    "BLOCKS",
+    "WARMUP",
+    "REPS"
+  ]
 }

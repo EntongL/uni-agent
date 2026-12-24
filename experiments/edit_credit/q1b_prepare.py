@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import os
 import random
 import re
 import sys
@@ -16,6 +17,7 @@ if str(REPO) not in sys.path:
 
 from experiments.edit_credit.io_util import sha256_file, sha256_text, utc_now, write_json, write_jsonl
 from experiments.edit_credit.reconstruct_versions import USABLE_27, family_of
+from experiments.verification_budget import s_prospective as s_prospective_mod
 from experiments.verification_budget.s_prospective import (
     BENCH,
     build_prospective_inputs,
@@ -30,6 +32,9 @@ P2_PARQUET = Path("/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/da
 P1_PARQUET = Path("/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p1/data/pilot.parquet")
 SCHEMA = "v5.q1b.contract.1"
 CONTROL_SEED = 20261223
+HIDDEN_SEED = 20261225
+V4_RUNS = Path("/mnt/model/lientong/v4_runs")
+REPO_ROOT = REPO
 GET_INPUTS_RE = re.compile(r"^def get_inputs\(\):.*?(?=^def |\Z)", re.M | re.S)
 MODEL_RE = re.compile(r"^class Model\(.*?\n(?=^class |^def |\Z)", re.M | re.S)
 INIT_RE = re.compile(r"^def get_init_inputs\(\):.*?(?=^def |\Z)", re.M | re.S)
@@ -207,15 +212,108 @@ def stratified_control(ops: list[str], seed: int = CONTROL_SEED, n: int = 15) ->
     return chosen
 
 
-def prepare(out_dir: Path) -> dict:
+def utc_stamp() -> str:
+    from experiments.edit_credit.io_util import utc_stamp as _stamp
+
+    return _stamp()
+
+
+def make_sealed_dir(stamp: str | None = None) -> Path:
+    stamp = stamp or utc_stamp()
+    path = V4_RUNS / f"q1b_sealed_{stamp}"
+    path.mkdir(parents=True, exist_ok=False)
+    os.chmod(path, 0o700)
+    return path
+
+
+def hidden_payload_hash(payload: dict) -> str:
+    return sha256_text(json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")))
+
+
+def build_with_seed(op_id: str, op_index: int, seed: int) -> dict:
+    old = s_prospective_mod.SEED
+    s_prospective_mod.SEED = seed
+    try:
+        return build_prospective_inputs(op_id, op_index)
+    finally:
+        s_prospective_mod.SEED = old
+
+
+def all_public_tokens(hidden_by_op: dict[str, dict]) -> set[str]:
+    tokens: set[str] = set()
+    for payload in hidden_by_op.values():
+        tokens |= public_tokens(payload["public_example"])
+        tokens.add(json.dumps(payload["public_example"]["shape"], separators=(",", ":")))
+    return tokens
+
+
+def leak_hits_excluding_public(text: str, hidden_points: list[dict], public_shape, public_example: dict, extra_visible: set[str]) -> list[str]:
+    hits = []
+    visible = public_tokens(public_example or {"shape": public_shape, "tensors": []})
+    visible.add(json.dumps(public_shape, separators=(",", ":")))
+    visible |= extra_visible
+    for point in hidden_points:
+        if point["shape"] == public_shape:
+            continue
+        for token in hidden_shape_tokens(point):
+            if token in visible:
+                continue
+            if token in text:
+                hits.append(f"{point['input_id']}:{token}")
+    return hits
+
+
+def scan_paths_for_leaks(paths: list[Path], hidden_by_op: dict[str, dict]) -> list[str]:
+    hits = []
+    extra_visible = all_public_tokens(hidden_by_op)
+    for path in paths:
+        if not path.exists():
+            continue
+        files = [path] if path.is_file() else [item for item in path.rglob("*") if item.is_file()]
+        for file_path in files:
+            if file_path.suffix.lower() in {".png", ".jpg", ".pyc", ".so", ".npz", ".parquet"}:
+                continue
+            try:
+                text = file_path.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            # Agent-visible files are checked against their own operator only.
+            matched_op = None
+            for op_id in hidden_by_op:
+                token = op_id.replace("/", "_")
+                if token in str(file_path):
+                    matched_op = op_id
+                    break
+            ops = [matched_op] if matched_op else list(hidden_by_op)
+            for op_id in ops:
+                payload = hidden_by_op[op_id]
+                public = payload["public_example"]["shape"]
+                hidden = [row for row in payload["inputs"] if row["input_id"] != "medium-0"]
+                found = leak_hits_excluding_public(
+                    text, hidden, public, payload["public_example"], extra_visible
+                )
+                if found:
+                    hits.append(f"{file_path}:{op_id}:{found[0].split(':', 1)[0]}")
+                    if len(hits) >= 50:
+                        return hits
+    return hits
+
+
+def prepare(out_dir: Path, *, sealed_dir: Path | None = None, hidden_seed: int = HIDDEN_SEED) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     diffs = out_dir / "contract_diffs"
-    sealed = out_dir / "sealed"
     visible = out_dir / "agent_visible"
     diffs.mkdir(exist_ok=True)
-    sealed.mkdir(exist_ok=True)
     visible.mkdir(exist_ok=True)
+    if sealed_dir is None:
+        sealed_dir = make_sealed_dir()
+    else:
+        sealed_dir.mkdir(parents=True, exist_ok=True)
+        os.chmod(sealed_dir, 0o700)
+    if REPO_ROOT in sealed_dir.resolve().parents or sealed_dir.resolve() == REPO_ROOT:
+        raise RuntimeError(f"sealed dir must stay outside the repo: {sealed_dir}")
 
+    existing_contracts = {row["op_id"]: row for row in read_jsonl(out_dir / "contracts.jsonl")}
     s_rows = read_jsonl(S_CONTRACTS)
     s_index = {row["op_id"]: index for index, row in enumerate(s_rows)}
     remaining = sorted(op_id for op_id in USABLE_27 if op_id not in s_index)
@@ -223,8 +321,12 @@ def prepare(out_dir: Path) -> dict:
     contracts = []
     parquet_rows = []
     cpu_rows = []
+    public_cpu_rows = []
     visible_hashes = {}
+    hidden_manifest = {}
+    hidden_by_op = {}
     blockers = []
+    shape_unchanged_ops = []
 
     ordered = [row["op_id"] for row in s_rows] + remaining
     if set(ordered) != USABLE_27:
@@ -237,13 +339,28 @@ def prepare(out_dir: Path) -> dict:
         else:
             op_index = 8 + remaining.index(op_id)
             reused = False
-        built = build_prospective_inputs(op_id, op_index)
-        if reused:
-            frozen = next(row for row in s_rows if row["op_id"] == op_id)
-            if frozen["public_example"]["seed"] != built["public_example"]["seed"]:
-                blockers.append(f"s_contract_seed_mismatch:{op_id}")
-            if frozen["public_example"]["shape"] != built["public_example"]["shape"]:
-                blockers.append(f"s_contract_shape_mismatch:{op_id}")
+        built = build_with_seed(op_id, op_index, hidden_seed)
+        frozen_public = None
+        if op_id in existing_contracts:
+            frozen_public = existing_contracts[op_id]["public_example"]
+        elif reused:
+            frozen_public = next(row for row in s_rows if row["op_id"] == op_id)["public_example"]
+        if frozen_public is not None:
+            if frozen_public["shape"] != built["public_example"]["shape"]:
+                blockers.append(f"s0_shape_changed:{op_id}")
+            built["public_example"] = {
+                **built["public_example"],
+                "shape": frozen_public["shape"],
+                "tensors": frozen_public["tensors"],
+                "seed": frozen_public["seed"],
+                "init_args": frozen_public.get("init_args") or built["public_example"].get("init_args"),
+            }
+            for row in built["inputs"]:
+                if row["input_id"] == "medium-0":
+                    row["shape"] = frozen_public["shape"]
+                    row["tensors"] = frozen_public["tensors"]
+                    row["seed"] = frozen_public["seed"]
+        old_hidden_shapes = None
         source = (BENCH / op_id).read_text(encoding="utf-8")
         rewritten = rewrite_operator_src(source, built["public_example"])
         diff_path = diffs / f"{op_id.replace('/', '_')}.diff"
@@ -270,12 +387,26 @@ def prepare(out_dir: Path) -> dict:
             blockers.append(f"shape_leak:{op_id}")
         point_checks = [cpu_check_point(op_id, point) for point in built["inputs"]]
         cpu_rows.extend({"op_id": op_id, **row} for row in point_checks)
+        public_cpu_rows.extend(
+            {"op_id": op_id, "input_id": row["input_id"], "ok": row.get("ok"), "device": "cpu"}
+            for row in point_checks
+            if row.get("input_id") == "medium-0"
+        )
         if any(not row.get("ok") for row in point_checks):
             blockers.append(f"reference_cpu_failed:{op_id}")
-        write_json(
-            sealed / f"{op_id.replace('/', '_')}.json",
-            {"op_id": op_id, "inputs": built["inputs"], "public_example": built["public_example"]},
-        )
+        sealed_payload = {
+            "op_id": op_id,
+            "hidden_seed": hidden_seed,
+            "inputs": built["inputs"],
+            "public_example": built["public_example"],
+            "voided_previous_hidden_points": True,
+        }
+        write_json(sealed_dir / f"{op_id.replace('/', '_')}.json", sealed_payload)
+        hidden_by_op[op_id] = sealed_payload
+        hidden_manifest[op_id] = {
+            "hidden_count": len(hidden),
+            "sha256": hidden_payload_hash({"op_id": op_id, "hidden": hidden}),
+        }
         contract = {
             "schema_version": SCHEMA,
             "op_id": op_id,
@@ -292,6 +423,8 @@ def prepare(out_dir: Path) -> dict:
             },
             "n_points": 12,
             "hidden_count": 11,
+            "hidden_seed": hidden_seed,
+            "hidden_sha256": hidden_manifest[op_id]["sha256"],
             "overlap_with_v4_development_shapes": built["overlap_with_v4_development_shapes"],
             "reference_sha256": sha256_text(source),
             "rewritten_reference_sha256": sha256_text(rewritten),
@@ -308,49 +441,41 @@ def prepare(out_dir: Path) -> dict:
             "prompt_sha256": contract["prompt_sha256"],
             "rewritten_reference_sha256": contract["rewritten_reference_sha256"],
         }
-        base = source_rows.get(op_id) or source_rows.get(op_id[:-3] if op_id.endswith(".py") else op_id)
-        extra = {
-            "index": len(parquet_rows),
-            "instance_id": op_id[:-3] if op_id.endswith(".py") else op_id,
-            "split": "q1b",
-            "tools_kwargs": {
-                "task": {
-                    "name": "triton_op_generator",
-                    "metadata": {
-                        "instance_id": op_id[:-3] if op_id.endswith(".py") else op_id,
-                        "operator_src": rewritten,
-                        "operator_relpath": op_id,
-                        "op_name": Path(op_id).stem,
-                    },
-                }
-            },
-        }
-        if base:
-            extra = dict(base.get("extra_info") or extra)
-            extra["tools_kwargs"] = dict(extra.get("tools_kwargs") or {})
-            task = dict((extra["tools_kwargs"].get("task") or {}))
-            metadata = dict(task.get("metadata") or {})
-            metadata["operator_src"] = rewritten
-            task["metadata"] = metadata
-            extra["tools_kwargs"]["task"] = task
-        parquet_rows.append(
-            {
-                "data_source": "ascend_triton",
-                "ability": "kernel",
-                "prompt": [{"role": "user", "content": prompt}],
-                "reward_model": {"style": "rule", "ground_truth": ""},
-                "extra_info": extra,
-            }
-        )
+        parquet_rows.append(dynamic_parquet_row(op_id, rewritten, prompt, source_rows, len(parquet_rows)))
 
     write_jsonl(out_dir / "contracts.jsonl", contracts)
     write_json(out_dir / "visible_hashes.json", visible_hashes)
-    write_jsonl(out_dir / "cpu_reference_checks.jsonl", cpu_rows)
+    write_jsonl(sealed_dir / "cpu_reference_checks.jsonl", cpu_rows)
+    write_jsonl(out_dir / "cpu_reference_public.jsonl", public_cpu_rows)
+    write_json(
+        out_dir / "hidden_manifest.json",
+        {
+            "hidden_seed": hidden_seed,
+            "sealed_dir": str(sealed_dir),
+            "n_ops": len(hidden_manifest),
+            "ops": hidden_manifest,
+            "previous_hidden_points_voided": True,
+            "shapes_depend_on_seed": False,
+            "note": "Hidden shapes are produced by fixed legal-domain rules. Changing the seed retags tensor seeds; it does not pick a new shape table.",
+        },
+    )
     control = stratified_control(sorted(USABLE_27))
     write_json(
         out_dir / "original_prompt_sample.json",
         {"seed": CONTROL_SEED, "n": 15, "ops": control, "frozen_before_generation": True},
     )
+
+    leak_scan_roots = [
+        out_dir / "agent_visible",
+        out_dir / "contracts.jsonl",
+        out_dir / "visible_hashes.json",
+        out_dir / "cpu_reference_public.jsonl",
+        out_dir / "hidden_manifest.json",
+        REPO_ROOT / "experiments/edit_credit",
+    ]
+    worktree_hits = scan_paths_for_leaks(leak_scan_roots, hidden_by_op)
+    if worktree_hits:
+        blockers.append(f"worktree_shape_leak:{len(worktree_hits)}")
 
     try:
         import pyarrow as pa
@@ -366,20 +491,80 @@ def prepare(out_dir: Path) -> dict:
         "n_reused_s": sum(1 for row in contracts if row["reused_s_contract"]),
         "n_generated": sum(1 for row in contracts if not row["reused_s_contract"]),
         "cpu_ok": all(row.get("ok") for row in cpu_rows),
+        "hidden_seed": hidden_seed,
+        "sealed_dir": str(sealed_dir),
+        "worktree_leak_hits": worktree_hits[:10],
+        "shape_table_independent_of_seed": True,
         "blockers": blockers,
         "npu_used": False,
         "candidate_code_executed": False,
         "depends_on_uncommitted_patches": True,
     }
     write_json(out_dir / "prepare_summary.json", payload)
+    write_json(sealed_dir / "prepare_summary.json", payload)
     return payload
+
+
+def dynamic_parquet_row(op_id: str, rewritten: str, prompt: str, source_rows: dict, index: int) -> dict:
+    base = source_rows.get(op_id) or source_rows.get(op_id[:-3] if op_id.endswith(".py") else op_id)
+    extra = {
+        "index": index,
+        "instance_id": op_id[:-3] if op_id.endswith(".py") else op_id,
+        "split": "q1b",
+        "tools_kwargs": {
+            "task": {
+                "name": "triton_op_generator",
+                "metadata": {
+                    "instance_id": op_id[:-3] if op_id.endswith(".py") else op_id,
+                    "operator_src": rewritten,
+                    "operator_relpath": op_id,
+                    "op_name": Path(op_id).stem,
+                },
+            }
+        },
+    }
+    if base:
+        extra = dict(base.get("extra_info") or extra)
+        extra["tools_kwargs"] = dict(extra.get("tools_kwargs") or {})
+        task = dict((extra["tools_kwargs"].get("task") or {}))
+        metadata = dict(task.get("metadata") or {})
+        metadata["operator_src"] = rewritten
+        task["metadata"] = metadata
+        extra["tools_kwargs"]["task"] = task
+        extra["split"] = "q1b_dynamic"
+        extra["index"] = index
+    return {
+        "data_source": "ascend_triton",
+        "ability": "kernel",
+        "prompt": [{"role": "user", "content": prompt}],
+        "reward_model": {"style": "rule", "ground_truth": ""},
+        "extra_info": extra,
+    }
+
+
+def original_parquet_row(op_id: str, source_rows: dict, index: int) -> dict:
+    base = source_rows.get(op_id) or source_rows.get(op_id[:-3] if op_id.endswith(".py") else op_id)
+    if not base:
+        raise RuntimeError(f"missing original parquet row for {op_id}")
+    extra = dict(base.get("extra_info") or {})
+    extra["split"] = "q1b_original"
+    extra["index"] = index
+    return {
+        "data_source": base.get("data_source") or "ascend_triton",
+        "ability": base.get("ability") or "kernel",
+        "prompt": base.get("prompt"),
+        "reward_model": base.get("reward_model") or {"style": "rule", "ground_truth": ""},
+        "extra_info": extra,
+    }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=EDIT / "q1b")
+    parser.add_argument("--sealed-dir", type=Path)
+    parser.add_argument("--hidden-seed", type=int, default=HIDDEN_SEED)
     args = parser.parse_args()
-    payload = prepare(args.out)
+    payload = prepare(args.out, sealed_dir=args.sealed_dir, hidden_seed=args.hidden_seed)
     print(json.dumps(payload, indent=2, ensure_ascii=False))
     if payload["blockers"]:
         raise SystemExit(2)

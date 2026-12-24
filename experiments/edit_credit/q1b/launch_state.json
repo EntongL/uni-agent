@@ -1,0 +1,110 @@
+{
+  "created_utc": "2026-12-24T09:10:59Z",
+  "stage": "A",
+  "round": 3,
+  "batch": "a_segment",
+  "run_dir": "/mnt/model/lientong/v4_runs/q1b_20261224T091058Z",
+  "sealed_dir": "/mnt/model/lientong/v4_runs/q1b_sealed_20261224T090747Z",
+  "parquets": {
+    "batch1_dynamic": {
+      "path": "/mnt/model/lientong/v4_runs/q1b_20261224T091058Z/data/batch1_dynamic.parquet",
+      "rows": 27,
+      "n_resp": 2,
+      "sessions": 54
+    },
+    "batch2_dynamic": {
+      "path": "/mnt/model/lientong/v4_runs/q1b_20261224T091058Z/data/batch2_dynamic.parquet",
+      "rows": 27,
+      "n_resp": 4,
+      "sessions": 108
+    },
+    "batch2_original": {
+      "path": "/mnt/model/lientong/v4_runs/q1b_20261224T091058Z/data/batch2_original.parquet",
+      "rows": 15,
+      "n_resp": 2,
+      "sessions": 30
+    },
+    "dynamic_ops": [
+      "level1/10_FrobeniusNorm_.py",
+      "level1/11_L1Norm_.py",
+      "level1/12_L2Norm_.py",
+      "level1/1_Matrix_scalar_multiplication.py",
+      "level1/20_Mean_reduction_over_a_dimension.py",
+      "level1/21_Max_reduction_over_a_dimension.py",
+      "level1/22_Argmax_over_a_dimension.py",
+      "level1/23_Argmin_over_a_dimension.py",
+      "level1/24_Min_reduction_over_a_dimension.py",
+      "level1/26_cumprod.py",
+      "level1/28_MSELoss.py",
+      "level1/29_HuberLoss.py",
+      "level1/2_ReLU.py",
+      "level1/4_Sigmoid.py",
+      "level1/5_Tanh.py",
+      "level1/6_Swish.py",
+      "level1/8_Softmax.py",
+      "level1/9_LogSoftmax.py",
+      "level2/10_CrossEntropyLoss.py",
+      "level2/1_Square_matrix_multiplication_.py",
+      "level2/3_Batched_matrix_multiplication.py",
+      "level2/4_Matrix_vector_multiplication_.py",
+      "level2/7_BatchNorm.py",
+      "level2/9_RMSNorm_.py",
+      "level3/3_Gemm_BatchNorm_GELU_ReLU.py",
+      "level3/4_Gemm_Add_ReLU.py",
+      "level3/6_Matmul_Dropout_Softmax.py"
+    ],
+    "original_ops": [
+      "level1/2_ReLU.py",
+      "level3/6_Matmul_Dropout_Softmax.py",
+      "level2/10_CrossEntropyLoss.py",
+      "level1/10_FrobeniusNorm_.py",
+      "level1/20_Mean_reduction_over_a_dimension.py",
+      "level1/8_Softmax.py",
+      "level1/4_Sigmoid.py",
+      "level3/4_Gemm_Add_ReLU.py",
+      "level1/28_MSELoss.py",
+      "level2/7_BatchNorm.py",
+      "level1/21_Max_reduction_over_a_dimension.py",
+      "level1/9_LogSoftmax.py",
+      "level2/3_Batched_matrix_multiplication.py",
+      "level3/3_Gemm_BatchNorm_GELU_ReLU.py",
+      "level1/29_HuberLoss.py"
+    ],
+    "n_contracts": 27
+  },
+  "configs": {
+    "max_turns": 12,
+    "artifact_export_dir": "/mnt/model/lientong/v4_runs/q1b_20261224T091058Z/artifacts",
+    "log_dir": "/mnt/model/lientong/v4_runs/q1b_20261224T091058Z/logs",
+    "model_path": "/mnt/model/models/Qwen3.8-27B",
+    "train_script": "examples/ascend_triton/train_megatron_4b_multistep.sh",
+    "stop_before_update": true,
+    "group_size_batch1": 2,
+    "group_size_batch2": 4,
+    "seed": 20261225
+  },
+  "preflight": {
+    "expected_fail_until_owner_acts": {
+      "authorization_table_filled": false,
+      "patches_in_committed_tree": false
+    },
+    "required": {
+      "hidden_dir_outside_repo": true,
+      "export_dir_outside_repo": true,
+      "log_dir_outside_repo": true,
+      "model_path_exists": true
+    },
+    "patches": {
+      "artifact_export_dir": false,
+      "V4_EXPORT_PER_EPISODE": false,
+      "V4_STOP_BEFORE_UPDATE": false,
+      "V4_ADVANTAGE_DUMP": false
+    },
+    "all_required_passed": true,
+    "ready_to_start_b2": false
+  },
+  "npu_used": false,
+  "model_loaded": false,
+  "candidate_code_executed": false,
+  "dry_run": true
+}
