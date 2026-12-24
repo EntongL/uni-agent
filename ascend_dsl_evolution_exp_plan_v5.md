@@ -1,6 +1,6 @@
 # Ascend Triton 训练计划 v5｜按 shape 条件量化每次修改的增益
 
-2026-12-22，12-23 第二次修订 · uni-agent-dsl-demo · 基线 `a1c34df` · 取代 v4 的论文主张，保留 v4 的测量协议、R_cal 与审计脚本
+2026-12-22，12-23 第二次修订，12-24 按 A 段第一轮结果第三次修订 · uni-agent-dsl-demo · 基线 `a1c34df` · 取代 v4 的论文主张，保留 v4 的测量协议、R_cal 与审计脚本
 
 > **执行入口（2026-12-23 第二次修订，与下文冲突时以本框为准）**
 >
@@ -11,7 +11,7 @@
 >
 >    | 段 | 资源 | 内容 |
 >    |---|---|---|
->    | **A** | 不占 NPU，不执行候选代码 | Q0 离线统计；Q1 台账；27 题动态合同；Q1b 的数据、导出与启动脚本（只做 dry-run）；Q2 脚本与合成数据单测 |
+>    | **A** | 不占 NPU，不执行候选代码 | Q0 离线统计；Q1 台账（含 cudaLLM 层）；cudaLLM 题源可行性检查；27 题动态合同；Q1b 的数据、导出与启动脚本（只做 dry-run）；Q2 脚本与合成数据单测 |
 >    | **B1** | 单卡 | Q0 崩溃归因与 Batched matmul 复测；A/A 噪声校准；Q2 冒烟；测 Q1 中有合同的历史修改 |
 >    | **B2** | 16 卡 | Q1b 第一批 54 个会话；停下核对产出率后，再决定第二批 138 个会话 |
 >    | **B3** | 单卡 | Q2 全量，交付 C1 判定 |
@@ -29,6 +29,12 @@
 > 5. **原训练 shape \(s_0\)。** 旧轨迹的 \(s_0\) 来自该题的 `get_inputs()`，不能用 v4 的 medium-0 代替。Q1b 动态合同题的 \(s_0\) 是提示中公开的那个示例。\(s_0\) 的取数顺序见第 6 节，不能因为 v4 的 2 亿元素保护就直接记 unknown。
 > 6. **decoy 门控。** 生产评分有 decoy 门控，v4 密集表没有，CrossEntropy 与 HuberLoss 的差异由此产生。所有比较都要分别给出"含 decoy"和"仅数值"两列，不能把门控差异算作 shape 效应。
 > 7. **题数上限是 27。** 训练侧共 50 题，去重并排除评测池重合后剩 31 个语义组，再去掉 3 道封存观察题和 HingeLoss（修订会改变语义），可用 27 题。所有题数门槛按这 27 题设定。
+> 8. **A 段第一轮结果与负责人决定（2026-12-24，见 `experiments/edit_credit/reports/A_summary.md`）。**
+>    - 生产 27B RL 轨迹已找到，在共享盘 `/mnt/model/linkst/ascend-rl/uni-agent/var/runs/`。训练题全部是 cudaLLM / cudaLLM-sow，与 27 题交集为 0。
+>    - **cudaLLM 轨迹进入 Q1，但单列为一层**（第 5.1 节）。只报告产出率和按训练步的趋势，不进 27 题分母，不决定 Q1b 规模，不进 GO 门槛。
+>    - **A 段加做 cudaLLM 题源可行性检查**（第 7 节 Q3 第 0 项），只读，并允许在 CPU 上执行参考代码。
+>    - **未提交补丁由负责人自行处理**，包括 `artifact_export_dir`、三个 `V4_*` 开关和 `test_s_prospective.py`。执行 AI 不提交这些补丁，只在 Q1b 启动前核对它们已进入提交树。
+>    - A 段其余任务继续执行，做完再停。
 
 **B3 结束、交付 C1 判定后停。** Q0 关掉 v4 的 HOLD，Q1 盘点真实轨迹里有多少可用的父子版本，Q1b 在明确合同下补采，Q2 测"单 shape 记功会不会系统性奖励不能泛化的修改"。C1 不成立就不做后面的方法和训练。
 
@@ -186,10 +192,14 @@ ATRL 是最直接的冲突。下表为全文核对结果，括号内为原文位
 这是 [kernel_edit_reward_exp_plan.md](kernel_edit_reward_exp_plan.md) 第 1 节要求、但一直没交的"真实连续轨迹可恢复性清单"。
 
 **数据来源，按优先级：**
-1. 生产 27B RL run 的 rollout 日志。它由训练节点上的 uni-agent 写出，目录是 `${RAY_DATA_HOME}/input/logs/<PROJECT_NAME>/<EXP_NAME>/`（显式设置 `AGENT_LOG_DIR` 时以它为准），**不在 41 的常驻容器里**，也不是 `agent_workdir`（那只是 Claude Code 的工作目录和 skills 所在处）。其中 `trajectory.json` 只有奖励、轮数、长度等摘要，没有工具调用内容；Write 的 `content` 和 Bash 验证的顺序要用对应模型的 tokenizer 解码同目录 `trajectory.npz` 的 `prompt_ids/response_ids` 才能取到。**A 段第一步先在两台训练节点上确认这批目录是否存在、是否在步间被清理**，它决定 Q1b 的规模。
-2. 41 常驻容器内 Claude Code 自带的会话记录：Claude 以 `agent_workdir` 为工作目录启动，会话文件通常在容器内 `~/.claude/projects/` 下以该路径命名的子目录中（`*.jsonl`，含工具调用原文）。是否保留、能否按 session 对上训练步，A 段核实后再用；它与第 1 项对得上时可交叉校验解码结果。
-3. episode 目录中的 `output/agent-eval/attempt-*.json` 和 `final-eval/kernel-attempt-*.py`。episode 目录在 41 容器的 `/tmp/uni-agent-triton-episodes/` 下，`cleanup_episode: true` 时只有失败的 episode 会保留，成功的已删除。
-4. v4 源运行的轨迹、`p1/artifacts`、`p2/artifacts`、`episodes_retained/`。P1、P2 共 56 个会话进入候选表，每个会话最多 3 个自测候选加 1 次修复，所以修改数上限约 168。这批数据单独很难达到下面的门槛，主要用来估计每个会话能产出多少条修改。
+1. **生产 27B RL（已确认，cudaLLM 层）。** 根目录 `/mnt/model/linkst/ascend-rl/uni-agent/var/runs/<run_id>/`（容器内为 `/workspace/var/runs/`），布局是 `agents/step_<N>/session-*/{trajectory.json,trajectory.npz,framework.log,task.log}`、`episodes/<episode_id>/`、`checkpoints/`。
+   - **轨迹内容。** `trajectory.json` 只有奖励、轮数、长度等摘要，没有工具调用内容。Write 的 `content` 和 Bash 验证的顺序，要用该 run `train.yaml` 中模型路径对应的 tokenizer 解码 `trajectory.npz` 的 `prompt_ids/response_ids`。只加载 tokenizer，不加载权重。tokenizer 文件的哈希写入报告。
+   - **episode 目录。** 这些 run 设了 `cleanup_episode: false`，成功的 episode 也保留在 `episodes/` 下。其中 `output/agent-eval/attempt-*.json` 含 agent 自测的完整结果（含速度），`final-eval/kernel-attempt-*.py` 是修复前的候选。先按 episode 与 session 对齐，对不上的单列。
+   - **哪些 run 进分析。** 主分析只用 `qwen38-27b-cudallm-formal-h2`：第 1–27 步连续。`klfix-h2` 缺第 2–10 步，`knee05` 从第 15 步续跑，二者各自单独报告，不与 formal-h2 拼成一条曲线。sow-onpolicy 只有 1–2 步，只登记。更早的 cudaLLM run 和 `segment-grpo-*` 也只登记。
+   - **区分训练与验证 session。** formal-h2 的 step_10、step_20 各有约 1020 个 session（常见为 128），很可能含验证集 rollout。先按 `train.yaml` 的 `test_freq`、验证集路径和 session 元数据区分。区分不出时，把这两步整体单列，不进训练步趋势。
+   - **配置差异。** 这些 run 的 `max_turns` 是 20，Q1b 沿用 P2 配置的 12。两者的每会话产出率不能互相套用，报告中并列给出。
+2. **41 常驻容器内 Claude Code 自带的会话记录**（`~/.claude/projects/` 下以 `agent_workdir` 路径命名的子目录，`*.jsonl`）。生产 run 的常驻容器是 `ascend-triton-resident`。如果能只读访问，就抽样与第 1 项的解码结果交叉校验；访问不到就跳过，不作为阻塞项。
+3. **v4 冻结 27B 的 P1、P2（27 题子集的唯一历史来源）。** AscendKernelBench 题，在 `/mnt/model/lientong/v4_runs/` 下，包括轨迹、`p1/artifacts`、`p2/artifacts`、`episodes_retained/`。P2 设了 `cleanup_episode: true`，成功的 episode 只在 artifacts 中有导出。P1、P2 共 56 个会话进入候选表，每个会话最多 3 个自测候选加 1 次修复，所以修改数上限约 168。这批数据单独很难达到下面的门槛，主要用来估计每个会话能产出多少条修改。
 
 **已保存的判定有多少信息：**
 - 轨迹中的 `--summary` 只有 `status、compiled、correctness、decoy_kernel、error_code、case_summary`，没有加速比。
@@ -201,7 +211,9 @@ ATRL 是最直接的冲突。下表为全文核对结果，括号内为原文位
 - 每个版本写入 SHA-256，代码只按路径和哈希引用。
 - 与父版本哈希相同的版本不算修改，单独计数。
 - 编译与正确性状态只取轨迹中已保存的验证结果，A 段不重新执行代码；没有保存的记 unknown，不推断。
-- 找不到生产 27B RL 的轨迹目录时，在报告中写明查过的路径，不用 4B smoke 或冻结模型的轨迹冒充；其他来源按 run 分开计数，训练步趋势记为不可评。
+- 4B smoke 的轨迹不进任何分母。冻结 27B 与生产 RL 按 run 分开计数。
+- **cudaLLM 层的边界。** 它只回答两个问题：生产 RL 中每个会话产生多少父子修改、首次通过的比例是多少；这些量是否随训练步变化。它不进 27 题分母，不决定 Q1b 规模，不进第 6 节的 GO 门槛。旧提示没有动态 shape 约定，按第 0 页第 4 条，只能写成"跨 shape 迁移诊断"。
+- **cudaLLM 层在 A 段只用已保存的判定。** 每个版本的编译、正确性、decoy 和 \(s_0\) 速度，都取自 `attempt-*.json` 和 `final-eval/`。本轮不做多 shape 测量，所以也不算 \(u^*\)。多 shape 测量要等 Q3 可行性检查通过、cudaLLM 题有了合同，并另行授权。
 
 **`q1/versions.jsonl` 每行一个版本：** `run_id, step, uid, session_index, op_id, family, version_index, code_hash, code_path, parent_hash, source(write|attempt_file|artifact), verified_in_episode, episode_verdict(json 摘要), recoverable`。
 
@@ -211,12 +223,13 @@ ATRL 是最直接的冲突。下表为全文核对结果，括号内为原文位
 - 父子都能编译的修改数，以及修复型（父错子对）、优化型（父子都对）、其他的数量。
 - 首次在 \(s_0\) 上通过的版本数，分为"首个版本就通过"和"后来修复通过"。这是 C1b 的分母。
 - 每个会话平均产出的修改数和首次通过数，用来核算 Q1b 规模。
-- 以上各项再按"是否属于 27 道可用题"分列。
-- 按族、按训练步（早/中/晚）分列。
+- 以上各项按层分列：冻结 27B（27 题子集 / 其他）与 cudaLLM 层，分开写，不合计。
+- 按族、按训练步（早/中/晚）分列。cudaLLM 层另给 formal-h2 的逐步曲线：每会话修改数、首次通过率、修复型占比、首个版本就通过的占比、decoy 占比、每会话 Write 次数、因无法恢复而标为 `unrecoverable_edit` 的占比。这些都只用已保存的判定。
 
-**对 Q1b 规模的影响（在 27 题子集上判断）：**
+**对 Q1b 规模的影响（只在 27 题子集上判断，cudaLLM 层不计）：**
 - **历史数据够用：** 父子都能编译的修改 ≥150 条，覆盖 ≥18 题、≥3 族。此时 Q1b 只做第一批，用来在明确合同下复核。
 - **历史数据不足：** Q1b 按两批执行。
+- 27 题子集目前只有 v4 冻结 P1、P2 一个来源，共 56 个会话，修改数上限约 168。预计会落在"不足"一侧，以 Q1 的实际计数为准。
 - 当前配置（上下文 24064 token、`max_turns: 12`、自测 3 次、修复 1 次）下，真实的"父子都对的优化修改"可能很少。这是 v5 最大的数据风险，Q1 必须先回答。
 
 ### 5.2 动态合同（A 段，离线）
@@ -247,7 +260,7 @@ ATRL 是最直接的冲突。下表为全文核对结果，括号内为原文位
 - **版本导出：** 每次验证前保存一份 `kernel_code.py`，并保留对应的完整 `attempt-*.json`。可借鉴 `uni_agent/tasks/kernel_bench/track_verify_snapshot.py`，它在每次验证工具调用后绑定快照。只写入 agent 不可读的目录，不改变 agent 行为。
 - 失败、超时和设施错误的会话保留在分母中，不无上限补抽。
 
-**启动前必须先补齐的代码（A 段核对）。** 已提交的 `uni_agent/tasks/triton_op_generator/task.py` 没有 `artifact_export_dir` 字段，而任务配置设了 `extra="forbid"`，直接使用 `launch_p2_frozen.sh` 生成的配置会校验失败。`V4_STOP_BEFORE_UPDATE`、`V4_ADVANTAGE_DUMP`、`V4_EXPORT_PER_EPISODE` 的实现也没有出现在主仓中。它们可能只是训练环境里未提交的补丁。A 段要找到并提交这些补丁（含 verl 子模块侧），或重新实现并补测试；确认"更新前停下"生效之前，不得启动 Q1b。
+**启动前必须先补齐的代码（A 段核对）。** 已提交的 `uni_agent/tasks/triton_op_generator/task.py` 没有 `artifact_export_dir` 字段，而任务配置设了 `extra="forbid"`，直接使用 `launch_p2_frozen.sh` 生成的配置会校验失败。`V4_STOP_BEFORE_UPDATE`、`V4_ADVANTAGE_DUMP`、`V4_EXPORT_PER_EPISODE` 的实现也没有出现在主仓中。A 段第一轮已在 atlas-42 工作树中找到这些未提交补丁：`task.py` 第 86、109、186–192、487–501 行，以及 verl `trainer_base.py` 第 107–117、655–658、1816 行。它们由负责人审阅后提交，主仓与 verl 子模块分开提交。补丁进入提交树、并确认"更新前停下"生效之前，不得启动 Q1b。
 
 ## 6. Q2｜C1 判定：单 shape 记功是否奖励过拟合修改（第 2–3 周）
 
@@ -296,16 +309,26 @@ ATRL 是最直接的冲突。下表为全文核对结果，括号内为原文位
 - 每个率都附按算子重抽样的 95% 区间。门槛是探索性的资源决策，不是显著性结论。
 
 **附加诊断，不设门槛：**
-- 过拟合修改率是否随训练步上升。若上升，可以支撑"逐步信用 + 单 shape = 强化过拟合"的因果叙述；若不上升，只能说是静态现象。
+- 过拟合修改率是否随训练步上升。若上升，可以支撑"逐步信用 + 单 shape = 强化过拟合"的因果叙述；若不上升，只能说是静态现象。只有生产 cudaLLM 层有多步权重更新，所以这一项要等 cudaLLM 题有了合同、并另行授权多 shape 测量后才能算。在此之前，只报告第 5.1 节那些基于已保存判定的逐步代理量，不写因果结论。
 - 生产 KernelGYM 对父子两版的判定，与独立复测的不一致率。
 
 **预算。** v4 从未生成 `costs.jsonl`，改用 `v45_export` 的会话文件，累加 `compile_s + check_s + block_s`。23 题各测 2 个候选 × 12 点 × 8 块 × 2 会话，共 3,829 秒，其中 Gemm_Add_ReLU 占 3,128 秒；每题中位数 16.5 秒，均值 166 秒。父子配对的调用数与此相同，所以 150 条修改约 0.7 卡时（按中位数）到 7 卡时（按均值）。这不含进程启动、模型导入和大尺寸 \(s_0\) 补测。先在 10 条修改上冒烟，须包含至少 1 条 GEMM 和 1 条大尺寸 \(s_0\)，再冻结总预算。
 
-## 7. Q3–Q4｜合同合成与离线信用对比（C1 为 GO 后，1 月中至 2 月初）
+## 7. Q3–Q4｜合同合成与离线信用对比（C1 为 GO 后，1 月中至 2 月初；Q3 第 0 项的题源检查提前到 A 段）
 
 ### Q3 合同合成
 
-0. **先解决题源。** 27 道可用题的合同已在第 5.2 节用人工规则写好，训练侧没有更多合法题。要检验"自动合成"并支撑 Q6 训练，需要另找训练题来源（候选是 cuda-llm 子集，能否转写和许可情况未核实），并先与全部评测池去重。找不到时，C2 不主张自动合成，只写"人工规则合同"。
+0. **先解决题源。** 27 道可用题的合同已在第 5.2 节用人工规则写好，训练侧没有更多合法题。要检验"自动合成"并支撑 Q6 训练，需要另找训练题来源，并先与全部评测池去重。找不到时，C2 不主张自动合成，只写"人工规则合同"。
+
+   **cudaLLM 是首选候选（A 段做可行性检查）。** 生产 27B RL 已在昇腾上用它跑了数十步。训练集 `/mnt/model/linkst/ascend-rl/uni-agent/var/datasets/benchmark-cudaLLM-full-split-20261124/train.parquet` 有 8028 行。检查方法：按 level 和名称中的算子类别分层，用种子 `20261224` 抽 30 题，抽样前先冻结题单，逐题报告以下各项：
+   - **去重。** 与 NPUKernelBench 全部评测池（`unseen_test`、`holdout_family`、`final_confirm`）、27 道可用题和 3 道观察题做名称与语义比对，报告重合与近似重合的情况。
+   - **能否参数化。** `get_inputs()` 的 shape 是否来自可改的常量，各维度之间有无联动，`__init__` 参数是否依赖 shape。
+   - **参考能否执行。** 只在 CPU 上执行参考代码，按 2 个候选 shape 检查输出是否有限、形状关系和 dtype 是否正确。不执行任何候选代码。
+   - **能否评测。** 从生产 run 的 `final-eval/result.json` 读取这些题是否曾被 KernelGYM 正常评测，以及有多少是设施错误。
+   - **模型是否已经见过。** 生产 27B checkpoint 已在 cudaLLM 训练集上训练过。Q6 必须从原始 Qwen3.8-27B 起步。用 cudaLLM 做训练题时，在论文中披露这一点。
+   - **来源与许可。** 只记录 parquet 的来源说明和许可字段，不做判断，交负责人确认。
+
+   交付 `q3/cudallm_feasibility.jsonl` 和 `reports/Q3_source_check.md`，首行写"可用 / 部分可用 / 不可用"，并给出可参数化题数占比及其 95% 区间。
 1. 起点是 `legal_domain.py` 与 `s_prospective.py` 在 27 题上的规则，需覆盖：GEMM 固定 K、N 和偏置；联动共享维度；BMM 共享 batch 与 K；Loss 的标签 dtype；Norm 的轴与参数维度；Dropout/BatchNorm 的模式与状态。
 2. 对新增训练题，由 LLM 从参考源码中提议约束，并在 27 题上与人工规则对照；规则做校验，再在 ≥24 个抽样点上执行可信参考：输出有限、无异常、满足内存上限，并通过语义不变检查。
 3. **语义改变检测：** 例如 HingeLoss 的目标秩被改变的情况，必须拒绝。
@@ -350,7 +373,7 @@ ATRL 是最直接的冲突。下表为全文核对结果，括号内为原文位
 ### Q6 训练
 
 - 沿用 v4 第 7.1–7.2 节的配方复制、等总成本、预算记账和恢复规则。
-- 数据：训练侧 AscendKernelBench 题，剔除全部评测池算子（v4 第 1.2 节的分池）。剔除后只有约 27 题，且都已用于 C1 分析。题源没有扩充时，要在论文中说明训练题少，并披露这一重叠。
+- 数据：训练侧 AscendKernelBench 题，剔除全部评测池算子（v4 第 1.2 节的分池）。剔除后只有约 27 题，且都已用于 C1 分析。cudaLLM 可行性检查通过时，加入经去重和合同校验的 cudaLLM 题。从原始 Qwen3.8-27B 起步，不用已在 cudaLLM 上训练过的生产 checkpoint。题源没有扩充时，要在论文中说明训练题少，并披露这一重叠。
 - 种子：
   - 4B：每臂 3 个种子（101、211、307），先用种子 71 短跑验证有效更新。
   - 27B：A 与 E 各 1 个种子。
@@ -416,7 +439,8 @@ B2 拿不到 16 卡窗口时，C1 判定日期按实际开卡时间顺延，不�
 | R6 验证器漏判干扰信用（P1 GEMM） | 中 | Q0、Q2 | 加入 ATRL 附录 B.3 式隐藏状态对齐；容差至少与 ATRL 同严 |
 | R7 4B 太弱，全败组过多 | 中 | Q5 通过率 | 只在 27B 上做，臂数减少 |
 | R8 评测题量功效不足 | 中 | 开发期一致率 | 以每题隐藏用例通过比例（连续量）作次主指标；确认池不足时报告最小可检出效应 |
-| R9 训练题只有约 27 道，不足以支撑 RL 泛化 | 高 | 已确认 | Q3 先找新题源；找不到时以离线结果为主，训练结论降级 |
+| R9 训练题只有约 27 道，不足以支撑 RL 泛化 | 高 → 待定 | 已确认；cudaLLM 有 8028 行，生产 RL 已在用 | A 段做 cudaLLM 可行性检查；不可用时以离线结果为主，训练结论降级 |
+| R12 生产 RL 与 C1 主实验不是同一批题（cudaLLM 与 27 题交集为 0） | 已发生 | A 段第一轮 | cudaLLM 只作诊断层；训练步趋势只在 cudaLLM 上能做，必须和 27 题的 C1 结论分开写 |
 | R10 16 卡长期被常驻 vLLM 占用 | 高 | S 前瞻小试已因此 HOLD | 负责人排定窗口；A 段和 B1、B3 不依赖 16 卡 |
 | R11 写明合同后模型更注意泛化，现象减弱 | 中 | 原提示对照 | 如实报告；这说明写明合同本身是一条便宜的基线 |
 
@@ -426,12 +450,13 @@ B2 拿不到 16 卡窗口时，C1 判定日期按实际开卡时间顺延，不�
 
 **A 段（现在可以开始，不占 NPU）**
 
-2. **环境核对：** 记录 commit、verl 子模块版本和未提交补丁。补齐第 5.3 节列出的 `artifact_export_dir` 与三个 `V4_*` 开关。`V45_S_prospective.md` 引用的 `tests/experiments/test_s_prospective.py` 也不在仓库中，一并提交。
+2. **环境核对：** 记录 commit、verl 子模块版本和未提交补丁的哈希。`artifact_export_dir`、三个 `V4_*` 开关和 `tests/experiments/test_s_prospective.py` 由负责人处理，执行 AI 不提交，也不修改这些工作树文件。第 5 步的 dry-run 可以在当前工作树上跑，但报告中要注明"依赖未提交补丁"。Q1b 启动前须确认它们已进入提交树。
 3. **Q0：** 新增 `p2_close.py`，执行第 4 节第 1、4 项，写入新补验目录。
-4. **Q1：** 先确认生产 27B RL 轨迹是否存在，再写 `reconstruct_versions.py`，只读源运行，输出 `q1/versions.jsonl`、`q1/edits.jsonl`、`reports/Q1.md`。单元测试至少覆盖：部分写入、sed 修改、多段轨迹、重复 session、缺失验证调用。
+4. **Q1：** 生产轨迹已在第一轮找到（第 5.1 节）。写 `reconstruct_versions.py`，只读源运行，包括解码 `trajectory.npz`。输出 `q1/versions.jsonl`、`q1/edits.jsonl`、`reports/Q1.md`，冻结 27B 层和 cudaLLM 层分开写。先在 formal-h2 的 1 个 step 上试跑，抽 20 个 session，人工核对重建出的版本与 `attempt-*.json`、`kernel-attempt-*.py` 是否一致，再跑全量。单元测试至少覆盖：部分写入、sed 修改、多段轨迹、重复 session、缺失验证调用、验证 session 混入。
 5. **合同与 Q1b 准备：** 按第 5.2 节生成 27 题合同和数据，按第 5.3 节实现版本导出，新增 `launch_q1b.sh`。只做配置解析与 dry-run，不加载模型。单测至少覆盖：提示与 episode 目录不泄漏其余 11 点、参考 `Model` 未改、导出文件与验证次序一致、更新前停下。
 6. **Q2 脚本：** 新增 `measure_edits.py`（父子配对模式）和 `score_edits.py`（第 3.3 节公式）。合成数据单测至少覆盖：回退、局部正确、空父版本、噪声带内、\(s_0\) 为 unknown、decoy、设备崩溃、`low_blocks`，以及 GO-A、GO-B、HOLD、STOP 四种判定。
-7. 交付 `reports/A_summary.md`：Q1 各分母、27 题子集、每会话产出率、Q1b 是否需要两批、卡时估算及依据、已运行的命令与测试、待负责人决定的事项。**写完即停。**
+6a. **cudaLLM 题源检查：** 按第 7 节 Q3 第 0 项执行，交付 `reports/Q3_source_check.md`。
+7. 交付 `experiments/edit_credit/reports/A_summary_r2.md`（第一轮的 `A_summary.md` 保留不改；仓库根目录误放的 `reports/A_summary.md` 与它重复，用 `git rm` 删除）。内容：Q1 各分母（按层）、27 题子集、每会话产出率、cudaLLM 逐步代理量、Q1b 是否需要两批、cudaLLM 可行性结论、卡时估算及依据、已运行的命令与测试、待负责人决定的事项。**写完即停。**
 
 **B 段（第 0 页授权表对应行填写后才能开始）**
 
@@ -442,4 +467,4 @@ B2 拿不到 16 卡窗口时，C1 判定日期按实际开卡时间顺延，不�
 **通用规则**
 
 11. 每阶段写 `state.json` 和报告，遵循 v4 第 0.1 节的不覆盖与续跑规则。不启动 RL，不改正在运行的训练任务，不停掉别人的进程。
-12. 计划与实际环境不符时，记录差异并停在当前步骤，不自行改门槛、题单或口径。
+12. 计划与实际环境不符时，记录差异，停下受影响的那一步，不自行改门槛、题单或口径。同一段内不依赖这一步的任务继续执行，段末一并报告。
