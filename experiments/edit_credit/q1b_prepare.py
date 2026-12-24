@@ -8,6 +8,7 @@ import json
 import os
 import random
 import re
+import secrets
 import sys
 from pathlib import Path
 
@@ -17,7 +18,7 @@ if str(REPO) not in sys.path:
 
 from experiments.edit_credit.io_util import sha256_file, sha256_text, utc_now, write_json, write_jsonl
 from experiments.edit_credit.reconstruct_versions import USABLE_27, family_of
-from experiments.verification_budget import s_prospective as s_prospective_mod
+from experiments.verification_budget.legal_domain import ELEMENT_CAP, numel
 from experiments.verification_budget.s_prospective import (
     BENCH,
     build_prospective_inputs,
@@ -32,7 +33,8 @@ P2_PARQUET = Path("/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/da
 P1_PARQUET = Path("/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p1/data/pilot.parquet")
 SCHEMA = "v5.q1b.contract.1"
 CONTROL_SEED = 20261223
-HIDDEN_SEED = 20261225
+# The generator is public, so the hidden sizes hang on a secret kept off the repo.
+PRIVATE_SEED_NAME = "q1b_private_seed.txt"
 V4_RUNS = Path("/mnt/model/lientong/v4_runs")
 REPO_ROOT = REPO
 GET_INPUTS_RE = re.compile(r"^def get_inputs\(\):.*?(?=^def |\Z)", re.M | re.S)
@@ -230,13 +232,70 @@ def hidden_payload_hash(payload: dict) -> str:
     return sha256_text(json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")))
 
 
-def build_with_seed(op_id: str, op_index: int, seed: int) -> dict:
-    old = s_prospective_mod.SEED
-    s_prospective_mod.SEED = seed
-    try:
-        return build_prospective_inputs(op_id, op_index)
-    finally:
-        s_prospective_mod.SEED = old
+def load_private_seed(directory: Path | None = None) -> str:
+    path = (directory or V4_RUNS) / PRIVATE_SEED_NAME
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(secrets.token_hex(16), encoding="utf-8")
+        os.chmod(path, 0o600)
+    return path.read_text(encoding="utf-8").strip()
+
+
+def redraw_hidden(op_id: str, inputs: list[dict], private_seed: str) -> list[dict]:
+    """Move every hidden point to a privately drawn size; medium-0 stays public.
+
+    Only axes that already vary inside a stratum move, so constructor-fixed axes
+    (GEMM K and N, normalization features) cannot. Axes that share a base size,
+    such as the K of a matmul pair, get the same shift and stay linked. The tail
+    and pre-alignment offsets around the new base are kept.
+    """
+    rng = random.Random(f"{private_seed}:{op_id}")
+    public = {json.dumps(row["shape"]) for row in inputs}
+    redrawn = []
+    for stratum in ("small", "medium", "large"):
+        rows = [row for row in inputs if row["stratum"] == stratum]
+        for _attempt in range(1000):
+            moved = _shift_stratum(rows, rng)
+            if not any(json.dumps(row["shape"]) in public for row in moved if row["input_id"] != "medium-0"):
+                break
+        else:
+            raise RuntimeError(f"{op_id} {stratum}: no private size avoids the public table")
+        redrawn.extend(moved)
+    return redrawn
+
+
+def _shift_stratum(rows: list[dict], rng: random.Random) -> list[dict]:
+    base = next(row for row in rows if row["input_id"].endswith("-0"))
+    base_shapes = [tensor["shape"] for tensor in base["tensors"]]
+    varying = {
+        (t, axis)
+        for row in rows
+        for t, tensor in enumerate(row["tensors"])
+        for axis, size in enumerate(tensor["shape"])
+        if size != base_shapes[t][axis]
+    }
+    # Upward only: a shrunken batch or side could drop below a legal minimum.
+    sizes = sorted({base_shapes[t][axis] for t, axis in varying})
+    shift = {size: rng.randint(1, max(12, size // 3)) for size in sizes}
+    moved = []
+    for row in rows:
+        row = json.loads(json.dumps(row))
+        if row["input_id"] != "medium-0":
+            for t, tensor in enumerate(row["tensors"]):
+                tensor["shape"] = [
+                    size + (shift[base_shapes[t][axis]] if (t, axis) in varying else 0)
+                    for axis, size in enumerate(tensor["shape"])
+                ]
+                if tensor["dtype"] == "int64":
+                    # Class labels must stay below the redrawn class count.
+                    tensor["value_range"] = [0, row["tensors"][0]["shape"][1]]
+            row["shape"] = [list(tensor["shape"]) for tensor in row["tensors"] if tensor["shape"]]
+            row["constraints"] = {"variant": row["constraints"].get("variant")}
+            # Filled from the reference run, which is the authority on output shape.
+            row["expected_output"] = {}
+            row["seed"] = rng.randrange(2**31 - 1)
+        moved.append(row)
+    return moved
 
 
 def all_public_tokens(hidden_by_op: dict[str, dict]) -> set[str]:
@@ -299,7 +358,9 @@ def scan_paths_for_leaks(paths: list[Path], hidden_by_op: dict[str, dict]) -> li
     return hits
 
 
-def prepare(out_dir: Path, *, sealed_dir: Path | None = None, hidden_seed: int = HIDDEN_SEED) -> dict:
+def prepare(out_dir: Path, *, sealed_dir: Path | None = None) -> dict:
+    private_seed = load_private_seed()
+    hidden_seed = "sha256:" + sha256_text(private_seed)
     out_dir.mkdir(parents=True, exist_ok=True)
     diffs = out_dir / "contract_diffs"
     visible = out_dir / "agent_visible"
@@ -326,7 +387,6 @@ def prepare(out_dir: Path, *, sealed_dir: Path | None = None, hidden_seed: int =
     hidden_manifest = {}
     hidden_by_op = {}
     blockers = []
-    shape_unchanged_ops = []
 
     ordered = [row["op_id"] for row in s_rows] + remaining
     if set(ordered) != USABLE_27:
@@ -339,7 +399,7 @@ def prepare(out_dir: Path, *, sealed_dir: Path | None = None, hidden_seed: int =
         else:
             op_index = 8 + remaining.index(op_id)
             reused = False
-        built = build_with_seed(op_id, op_index, hidden_seed)
+        built = build_prospective_inputs(op_id, op_index)
         frozen_public = None
         if op_id in existing_contracts:
             frozen_public = existing_contracts[op_id]["public_example"]
@@ -360,7 +420,13 @@ def prepare(out_dir: Path, *, sealed_dir: Path | None = None, hidden_seed: int =
                     row["shape"] = frozen_public["shape"]
                     row["tensors"] = frozen_public["tensors"]
                     row["seed"] = frozen_public["seed"]
-        old_hidden_shapes = None
+        table = {json.dumps(row["shape"]) for row in built["inputs"]}
+        built["inputs"] = redraw_hidden(op_id, built["inputs"], private_seed)
+        kept = [row["input_id"] for row in built["inputs"] if row["input_id"] != "medium-0" and json.dumps(row["shape"]) in table]
+        if kept:
+            blockers.append(f"hidden_shape_still_public:{op_id}:{len(kept)}")
+        if any(numel(shape) > ELEMENT_CAP for row in built["inputs"] for shape in row["shape"]):
+            blockers.append(f"over_element_cap:{op_id}")
         source = (BENCH / op_id).read_text(encoding="utf-8")
         rewritten = rewrite_operator_src(source, built["public_example"])
         diff_path = diffs / f"{op_id.replace('/', '_')}.diff"
@@ -386,6 +452,10 @@ def prepare(out_dir: Path, *, sealed_dir: Path | None = None, hidden_seed: int =
         if leaks:
             blockers.append(f"shape_leak:{op_id}")
         point_checks = [cpu_check_point(op_id, point) for point in built["inputs"]]
+        for point, checked in zip(built["inputs"], point_checks, strict=True):
+            if not point["expected_output"] and checked.get("output_shape") is not None:
+                dtype = str(checked["output_dtype"]).replace("torch.", "")
+                point["expected_output"] = {"shape": checked["output_shape"], "dtype": dtype}
         cpu_rows.extend({"op_id": op_id, **row} for row in point_checks)
         public_cpu_rows.extend(
             {"op_id": op_id, "input_id": row["input_id"], "ok": row.get("ok"), "device": "cpu"}
@@ -455,8 +525,8 @@ def prepare(out_dir: Path, *, sealed_dir: Path | None = None, hidden_seed: int =
             "n_ops": len(hidden_manifest),
             "ops": hidden_manifest,
             "previous_hidden_points_voided": True,
-            "shapes_depend_on_seed": False,
-            "note": "Hidden shapes are produced by fixed legal-domain rules. Changing the seed retags tensor seeds; it does not pick a new shape table.",
+            "shapes_depend_on_seed": True,
+            "note": "Hidden sizes are shifted by a private seed stored outside the repo. Only its hash is recorded.",
         },
     )
     control = stratified_control(sorted(USABLE_27))
@@ -494,7 +564,7 @@ def prepare(out_dir: Path, *, sealed_dir: Path | None = None, hidden_seed: int =
         "hidden_seed": hidden_seed,
         "sealed_dir": str(sealed_dir),
         "worktree_leak_hits": worktree_hits[:10],
-        "shape_table_independent_of_seed": True,
+        "shape_table_independent_of_seed": False,
         "blockers": blockers,
         "npu_used": False,
         "candidate_code_executed": False,
@@ -562,9 +632,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=EDIT / "q1b")
     parser.add_argument("--sealed-dir", type=Path)
-    parser.add_argument("--hidden-seed", type=int, default=HIDDEN_SEED)
     args = parser.parse_args()
-    payload = prepare(args.out, sealed_dir=args.sealed_dir, hidden_seed=args.hidden_seed)
+    payload = prepare(args.out, sealed_dir=args.sealed_dir)
     print(json.dumps(payload, indent=2, ensure_ascii=False))
     if payload["blockers"]:
         raise SystemExit(2)

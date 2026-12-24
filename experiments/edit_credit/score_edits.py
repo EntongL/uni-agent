@@ -17,6 +17,7 @@ PASS = "pass"
 FAIL = "fail"
 UNKNOWN = "unknown"
 CRASH = "crash"
+STRATA = ("small", "medium", "large")
 
 
 def band_delta(value: float | None, delta: float) -> float:
@@ -35,128 +36,103 @@ def sign(value: float | None, band: float = 1e-12) -> int:
     return int(value > band) - int(value < -band)
 
 
+def _stratum(shape: str) -> str | None:
+    head = str(shape).split("-", 1)[0]
+    return head if head in STRATA else None
+
+
+def _median(values: list[float]) -> float:
+    ordered = sorted(values)
+    mid = len(ordered) // 2
+    return ordered[mid] if len(ordered) % 2 else 0.5 * (ordered[mid - 1] + ordered[mid])
+
+
 def score_edit(record: dict, *, delta: float = 0.0) -> dict:
+    """Section 3.3 credit for one edit.
+
+    ``fail`` and ``crash`` both mean the candidate reproducibly failed while the
+    reference ran. Facility problems must arrive as ``unknown``; they never count
+    as a regression, and they leave ``u`` undecided unless a regression is proven.
+    """
     parent = record.get("parent") or {}
     child = record.get("child") or {}
     shapes = record.get("shapes") or []
-    s0 = record.get("s0")
-    if not parent:
-        return {
-            "u": None,
-            "u1": None,
-            "status": "empty_parent",
-            "rho": None,
-            "sigma": None,
-            "shape_conditional": False,
-            "low_blocks": bool(record.get("low_blocks")),
-        }
-    if record.get("s0_unknown") or s0 in (None, UNKNOWN):
-        s0_status = UNKNOWN
-    else:
-        s0_status = s0
-
-    statuses = []
-    speed_terms = []
-    layer_signs = {"small": [], "medium": [], "large": []}
-    regression = False
-    child_new_pass = 0
-    n_points = 0
+    s0_key = record.get("s0") or "s0"
     decoy = bool(record.get("decoy_kernel") or child.get("decoy_kernel"))
-    crash = False
-    unknown = False
-
-    for shape in shapes:
-        n_points += 1
-        p_status = (parent.get("status") or {}).get(shape, UNKNOWN)
-        c_status = (child.get("status") or {}).get(shape, UNKNOWN)
-        if p_status == CRASH or c_status == CRASH:
-            crash = True
-        if p_status == UNKNOWN or c_status == UNKNOWN:
-            unknown = True
-        if decoy:
-            c_status = FAIL
-        if p_status == PASS and c_status != PASS:
-            regression = True
-        if p_status != PASS and c_status == PASS:
-            child_new_pass += 1
-        statuses.append((shape, p_status, c_status))
-        if p_status == PASS and c_status == PASS:
-            d_k = (record.get("d") or {}).get(shape)
-            speed_terms.append(band_delta(d_k, delta))
-            stratum = str(shape).split("-", 1)[0]
-            if stratum in layer_signs and d_k is not None:
-                layer_signs[stratum].append(sign(band_delta(d_k, delta)))
-
-    if crash:
-        return {
-            "u": None,
-            "u1": None,
-            "status": CRASH,
-            "rho": None,
-            "sigma": None,
-            "shape_conditional": False,
-            "low_blocks": bool(record.get("low_blocks")),
-        }
-
-    rho = (child_new_pass / n_points) if n_points else 0.0
-    if regression:
-        u = -1.0
-        sigma = None
-    else:
-        perf_shapes = [
-            shape
-            for shape in shapes
-            if str(shape).split("-", 1)[0] in {"small", "medium", "large"} and str(shape).endswith("-0")
-        ]
-        both_pass_perf = bool(perf_shapes) and all(
-            (parent.get("status") or {}).get(shape) == PASS and (child.get("status") or {}).get(shape) == PASS
-            for shape in perf_shapes
-        )
-        if both_pass_perf:
-            layer_vals = []
-            for shape in perf_shapes:
-                d_k = (record.get("d") or {}).get(shape)
-                layer_vals.append(clip_unit(band_delta(d_k, delta) / math.log(2)))
-            sigma = sum(layer_vals) / 3.0 if len(layer_vals) == 3 else (sum(layer_vals) / max(len(layer_vals), 1))
-        else:
-            sigma = 0.0
-        u = 0.5 * rho + 0.5 * sigma
-
-    p0 = (parent.get("status") or {}).get("s0", parent.get("s0_status", UNKNOWN))
-    c0 = (child.get("status") or {}).get("s0", child.get("s0_status", UNKNOWN))
-    if decoy:
-        c0 = FAIL
-    if s0_status == UNKNOWN or p0 == UNKNOWN or c0 == UNKNOWN:
-        u1 = None
-        u1_status = UNKNOWN
-    elif p0 == PASS and c0 != PASS:
-        u1 = -1.0
-        u1_status = "ok"
-    else:
-        rho1 = 1.0 if (p0 != PASS and c0 == PASS) else 0.0
-        d0 = (record.get("d") or {}).get("s0")
-        sigma1 = clip_unit(band_delta(d0, delta) / math.log(2)) if (p0 == PASS and c0 == PASS) else 0.0
-        u1 = 0.5 * rho1 + 0.5 * sigma1
-        u1_status = "ok"
-
-    signs = [item for values in layer_signs.values() for item in values if item != 0]
-    shape_conditional = bool(signs) and (1 in signs) and (-1 in signs)
-    status = UNKNOWN if unknown and u is None else ("ok" if not unknown else "partial_unknown")
-    if record.get("low_blocks") and record.get("complete_blocks", 0) < 2:
-        status = "low_blocks"
-        u = None
-    return {
-        "u": u,
-        "u1": u1,
-        "u1_status": u1_status,
-        "status": status,
-        "rho": rho,
-        "sigma": sigma,
-        "shape_conditional": shape_conditional,
+    result = {
+        "u": None,
+        "u1": None,
+        "u1_status": UNKNOWN,
+        "status": "ok",
+        "rho": None,
+        "sigma": None,
+        "shape_conditional": False,
         "low_blocks": bool(record.get("low_blocks")),
         "decoy_kernel": decoy,
-        "regression": regression,
+        "regression": False,
     }
+    if not parent:
+        return {**result, "status": "empty_parent"}
+
+    d_map = record.get("d") or {}
+
+    def pair(shape: str) -> tuple[str, str]:
+        p_status = (parent.get("status") or {}).get(shape, UNKNOWN)
+        c_status = (child.get("status") or {}).get(shape, UNKNOWN)
+        if shape == s0_key:
+            p_status = parent.get("s0_status") or p_status
+            c_status = child.get("s0_status") or c_status
+        p_status = FAIL if p_status == CRASH else p_status
+        c_status = FAIL if decoy or c_status == CRASH else c_status
+        return p_status, c_status
+
+    s0_unknown = bool(record.get("s0_unknown")) or s0_key == UNKNOWN
+    # A separate s0 that could not be measured only removes u1, not u.
+    scored = [shape for shape in shapes if not (s0_unknown and shape == s0_key and _stratum(shape) is None)]
+    pairs = {shape: pair(shape) for shape in scored}
+    regression = any(p == PASS and c == FAIL for p, c in pairs.values())
+    unknown = [shape for shape, statuses in pairs.items() if UNKNOWN in statuses]
+    new_pass = sum(1 for p, c in pairs.values() if p == FAIL and c == PASS)
+    rho = new_pass / len(pairs) if pairs else 0.0
+    result.update(rho=rho, regression=regression)
+
+    perf = [shape for shape in scored if _stratum(shape)]
+    if regression:
+        result["u"] = -1.0
+    elif unknown or not pairs:
+        result["status"] = UNKNOWN
+    elif perf and all(pairs[shape] == (PASS, PASS) for shape in perf):
+        if any(d_map.get(shape) is None for shape in perf):
+            result["status"] = "low_blocks" if record.get("low_blocks") else "speed_unknown"
+        else:
+            by_stratum: dict[str, list[float]] = {}
+            for shape in perf:
+                by_stratum.setdefault(_stratum(shape), []).append(d_map[shape])
+            banded = [band_delta(_median(values), delta) for values in by_stratum.values()]
+            sigma = sum(clip_unit(value / math.log(2)) for value in banded) / len(banded)
+            signs = {sign(value) for value in banded}
+            result.update(sigma=sigma, u=0.5 * rho + 0.5 * sigma, shape_conditional={1, -1} <= signs)
+    else:
+        result.update(sigma=0.0, u=0.5 * rho)
+
+    if not s0_unknown:
+        p0, c0 = pair(s0_key)
+        if UNKNOWN in (p0, c0):
+            pass
+        elif p0 == PASS and c0 == FAIL:
+            result.update(u1=-1.0, u1_status="ok")
+        elif c0 == PASS and p0 == FAIL:
+            result.update(u1=0.5, u1_status="ok")
+        elif p0 == FAIL:
+            result.update(u1=0.0, u1_status="ok")
+        elif d_map.get(s0_key) is None:
+            result["u1_status"] = "speed_unknown"
+        else:
+            result.update(u1=0.5 * clip_unit(band_delta(d_map[s0_key], delta) / math.log(2)), u1_status="ok")
+
+    if record.get("low_blocks") and record.get("complete_blocks", 0) < 2 and not regression:
+        result.update(u=None, status="low_blocks")
+    return result
 
 
 def _nonzero(value: float | None) -> bool:
@@ -165,7 +141,7 @@ def _nonzero(value: float | None) -> bool:
 
 def summarize_metrics(rows: list[dict]) -> dict:
     """Aggregate C1 metrics with the 2026-12-24 GO-A counting rule."""
-    decidable = [row for row in rows if row.get("decidable")]
+    decidable = [row for row in rows if row.get("decidable") and row.get("u_star") is not None]
     u1_nonzero = [row for row in decidable if _nonzero(row.get("u1"))]
     u1_zero = [row for row in decidable if row.get("u1") is not None and not _nonzero(row.get("u1"))]
     overfit_den = [row for row in decidable if (row.get("u1") or 0) > 0 and row.get("has_parent", True)]
@@ -198,6 +174,8 @@ def summarize_metrics(rows: list[dict]) -> dict:
         "miss_rate": (len(miss_num) / len(u1_zero)) if u1_zero else None,
         "local_correct_rate": (len(local_num) / len(first_pass)) if first_pass else None,
         "first_pass_decidable": len(first_pass),
+        "first_pass_ops": len({row.get("op_id") for row in first_pass if row.get("op_id")}),
+        "first_pass_families": len({row.get("family") for row in first_pass if row.get("family")}),
         "family_overfit": family_overfit,
         "family_local": family_local,
         "n_u1_zero_decidable": len(u1_zero),
@@ -222,10 +200,9 @@ def decide_gate(metrics: dict) -> str:
     if go_a_sample and go_a_rate and families_overfit_ok >= 2:
         return "GO-A"
 
-    go_b_sample = first_pass >= 60 and n_ops >= 18 and n_families >= 3
-    # GO-B uses first-pass ops/families; fall back to provided ops/families.
-    go_b_ops = int(metrics.get("first_pass_ops") or n_ops)
-    go_b_fams = int(metrics.get("first_pass_families") or n_families)
+    # GO-B counts the ops and families that produced first-pass versions.
+    go_b_ops = int(metrics.get("first_pass_ops", n_ops))
+    go_b_fams = int(metrics.get("first_pass_families", n_families))
     go_b_sample = first_pass >= 60 and go_b_ops >= 18 and go_b_fams >= 3
     if (not go_a_sample or not go_a_rate or families_overfit_ok < 2) and go_b_sample and local is not None and local >= 0.15 and families_local_ok >= 2:
         return "GO-B"

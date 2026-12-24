@@ -1,4 +1,4 @@
-"""Build Q1b parquet files and parse launch configs. A-segment stops before model load."""
+"""Build the Q1b parquet files and configs, and run the pre-start checks."""
 
 from __future__ import annotations
 
@@ -10,10 +10,10 @@ from pathlib import Path
 
 import yaml
 
+from experiments.edit_credit import authorization
 from experiments.edit_credit.io_util import utc_now, utc_stamp, write_json
 from experiments.edit_credit.q1b_prepare import (
     EDIT,
-    HIDDEN_SEED,
     P2_TASK,
     REPO,
     USABLE_27,
@@ -25,7 +25,14 @@ from experiments.edit_credit.reconstruct_versions import USABLE_27 as USABLE
 
 V4_RUNS = Path("/mnt/model/lientong/v4_runs")
 MODEL_PATH = Path("/mnt/model/models/Qwen3.8-27B")
-PLAN = REPO / "ascend_dsl_evolution_exp_plan_v5.md"
+RUNTIME_BASE = REPO / "examples/quickstart/training/runtime_env_npu_smoke.yaml"
+# The smoke group is part of batch 1, so the rest of batch 1 leaves that op out.
+BATCHES = {
+    "smoke": {"segment": "B2 第一批", "n_resp": 2},
+    "batch1": {"segment": "B2 第一批", "n_resp": 2},
+    "batch2_dynamic": {"segment": "B2 第二批", "n_resp": 4},
+    "batch2_original": {"segment": "B2 第二批", "n_resp": 2},
+}
 TASK_PY = REPO / "uni_agent/tasks/triton_op_generator/task.py"
 TRAINER_PY = REPO / "verl/verl/trainer/ppo/v1/trainer_base.py"
 
@@ -38,17 +45,6 @@ def committed_text(relpath: str, *, cwd: Path | None = None) -> str:
         capture_output=True,
     )
     return proc.stdout if proc.returncode == 0 else ""
-
-
-def authorization_filled() -> bool:
-    text = PLAN.read_text(encoding="utf-8")
-    # The B-segment table rows stay empty until the owner fills device ids.
-    for line in text.splitlines():
-        if line.startswith(">    | B1 |") or line.startswith(">    | B2"):
-            cells = [cell.strip() for cell in line.strip("> ").split("|")]
-            if len(cells) >= 3 and cells[1] and cells[2]:
-                return True
-    return False
 
 
 def patches_in_committed_tree() -> dict:
@@ -76,7 +72,7 @@ def write_parquet(path: Path, rows: list[dict]) -> None:
     pq.write_table(pa.Table.from_pylist(rows), path)
 
 
-def build_parquets(run_dir: Path) -> dict:
+def build_parquets(run_dir: Path, batch: str) -> dict:
     source_rows = load_source_rows()
     visible = EDIT / "q1b/agent_visible"
     contracts = {}
@@ -96,18 +92,21 @@ def build_parquets(run_dir: Path) -> dict:
     original_rows = [
         original_parquet_row(op_id, source_rows, index) for index, op_id in enumerate(sample["ops"])
     ]
-    batch1 = run_dir / "data/batch1_dynamic.parquet"
-    batch2 = run_dir / "data/batch2_dynamic.parquet"
-    control = run_dir / "data/batch2_original.parquet"
-    write_parquet(batch1, dynamic_rows)
-    write_parquet(batch2, dynamic_rows)
-    write_parquet(control, original_rows)
+    rows = {
+        "smoke": dynamic_rows[:1],
+        "batch1": dynamic_rows[1:],
+        "batch2_dynamic": dynamic_rows,
+        "batch2_original": original_rows,
+    }[batch]
+    path = run_dir / f"data/{batch}.parquet"
+    write_parquet(path, rows)
+    n_resp = BATCHES[batch]["n_resp"]
     return {
-        "batch1_dynamic": {"path": str(batch1), "rows": len(dynamic_rows), "n_resp": 2, "sessions": len(dynamic_rows) * 2},
-        "batch2_dynamic": {"path": str(batch2), "rows": len(dynamic_rows), "n_resp": 4, "sessions": len(dynamic_rows) * 4},
-        "batch2_original": {"path": str(control), "rows": len(original_rows), "n_resp": 2, "sessions": len(original_rows) * 2},
-        "dynamic_ops": sorted(USABLE),
-        "original_ops": sample["ops"],
+        "path": str(path),
+        "rows": len(rows),
+        "n_resp": n_resp,
+        "sessions": len(rows) * n_resp,
+        "ops": [row["extra_info"]["instance_id"] for row in rows],
         "n_contracts": len(contracts),
     }
 
@@ -126,14 +125,16 @@ def parse_configs(run_dir: Path) -> dict:
     launch_dir = run_dir / "launch"
     launch_dir.mkdir(parents=True, exist_ok=True)
     (launch_dir / "task_config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
-    runtime = {
-        "env_vars": {
+    # Keep the base env: without its Huawei and Ray settings the job asks for GPUs.
+    runtime = yaml.safe_load(RUNTIME_BASE.read_text(encoding="utf-8"))
+    runtime["env_vars"].update(
+        {
             "V4_STOP_BEFORE_UPDATE": "1",
             "V4_ADVANTAGE_DUMP": str(run_dir / "trainer_advantages.json"),
             "V4_EXPORT_PER_EPISODE": "1",
             "RAY_AUTH_MODE": "disabled",
         }
-    }
+    )
     (launch_dir / "runtime_env.yaml").write_text(yaml.safe_dump(runtime, sort_keys=False), encoding="utf-8")
     return {
         "max_turns": 12,
@@ -142,15 +143,14 @@ def parse_configs(run_dir: Path) -> dict:
         "model_path": str(MODEL_PATH),
         "train_script": "examples/ascend_triton/train_megatron_4b_multistep.sh",
         "stop_before_update": True,
-        "group_size_batch1": 2,
-        "group_size_batch2": 4,
-        "seed": HIDDEN_SEED,
+        "task_config": str(launch_dir / "task_config.yaml"),
+        "runtime_env": str(launch_dir / "runtime_env.yaml"),
     }
 
 
-def preflight(run_dir: Path, sealed_dir: Path) -> dict:
+def preflight(run_dir: Path, sealed_dir: Path, segment: str) -> dict:
     patches = patches_in_committed_tree()
-    auth = authorization_filled()
+    auth = authorization.is_authorized(segment)
     hidden_ok = hidden_dir_outside_repo(sealed_dir)
     export_ok = hidden_dir_outside_repo(run_dir / "artifacts")
     log_ok = hidden_dir_outside_repo(run_dir / "logs")
@@ -163,17 +163,21 @@ def preflight(run_dir: Path, sealed_dir: Path) -> dict:
         "export_dir_outside_repo": export_ok,
         "log_dir_outside_repo": log_ok,
         "model_path_exists": MODEL_PATH.exists(),
+        "hidden_shapes_private": json.loads(
+            (EDIT / "q1b/hidden_manifest.json").read_text(encoding="utf-8")
+        ).get("shapes_depend_on_seed") is True,
     }
     return {
         "expected_fail_until_owner_acts": expected_fail,
         "required": required_pass,
         "patches": patches,
         "all_required_passed": all(required_pass.values()),
+        "segment": segment,
         "ready_to_start_b2": all(required_pass.values()) and auth and all(patches.values()),
     }
 
 
-def run(batch: str = "a_segment") -> dict:
+def run(batch: str) -> dict:
     stamp = utc_stamp()
     run_dir = V4_RUNS / f"q1b_{stamp}"
     run_dir.mkdir(parents=True, exist_ok=False)
@@ -181,23 +185,17 @@ def run(batch: str = "a_segment") -> dict:
     (run_dir / "logs").mkdir()
     manifest = json.loads((EDIT / "q1b/hidden_manifest.json").read_text(encoding="utf-8"))
     sealed_dir = Path(manifest["sealed_dir"])
-    parquets = build_parquets(run_dir)
+    parquet = build_parquets(run_dir, batch)
     configs = parse_configs(run_dir)
-    checks = preflight(run_dir, sealed_dir)
+    checks = preflight(run_dir, sealed_dir, BATCHES[batch]["segment"])
     payload = {
         "created_utc": utc_now(),
-        "stage": "A",
-        "round": 3,
         "batch": batch,
         "run_dir": str(run_dir),
         "sealed_dir": str(sealed_dir),
-        "parquets": parquets,
+        "parquet": parquet,
         "configs": configs,
         "preflight": checks,
-        "npu_used": False,
-        "model_loaded": False,
-        "candidate_code_executed": False,
-        "dry_run": True,
     }
     write_json(run_dir / "state.json", payload)
     write_json(EDIT / "q1b/launch_state.json", payload)
@@ -206,7 +204,7 @@ def run(batch: str = "a_segment") -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--batch", default="a_segment")
+    parser.add_argument("--batch", default="smoke", choices=sorted(BATCHES))
     parser.add_argument("--prepare-hidden", action="store_true")
     args = parser.parse_args()
     if args.prepare_hidden:

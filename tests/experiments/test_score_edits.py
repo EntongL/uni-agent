@@ -64,11 +64,45 @@ def test_decoy_child_cannot_pass():
     assert scored["u1"] == 0.0 or scored["u1"] is None or scored["rho"] == 0.0
 
 
-def test_device_crash_is_unknown_score():
-    record = _pair("pass", "crash")
+def test_reproducible_child_crash_is_a_regression():
+    record = _pair("pass", "pass")
+    record["child"]["status"]["large-0"] = "crash"
+    assert score_edit(record)["u"] == -1.0
+
+
+def test_unknown_child_is_not_a_regression():
+    record = _pair("pass", "pass")
+    record["child"]["status"]["large-0"] = "unknown"
     scored = score_edit(record)
-    assert scored["status"] == "crash"
+    assert scored["regression"] is False
     assert scored["u"] is None
+
+
+def test_speed_uses_every_point_in_a_stratum():
+    shapes = [f"{stratum}-{index}" for stratum in ("small", "medium", "large") for index in range(4)]
+    d = {shape: 0.0 if shape.endswith("-0") else -0.6 for shape in shapes}
+    scored = score_edit(_pair("pass", "pass", d=d, shapes=shapes, s0="medium-0"))
+    assert scored["u"] < 0
+    assert scored["u1"] == 0.0
+
+
+def test_missing_s0_speed_leaves_u1_unknown():
+    scored = score_edit(_pair("pass", "pass", d={"small-0": 0.1, "medium-0": 0.1, "large-0": 0.1}))
+    assert scored["u1"] is None
+    assert scored["u"] > 0
+
+
+def test_go_b_counts_first_pass_ops():
+    families = ["gemm", "norm", "loss"]
+    rows = [
+        {"first_pass_decidable": True, "local_correct": i % 4 == 0, "op_id": f"op{i % 24}", "family": families[i % 3]}
+        for i in range(96)
+    ]
+    rows += [
+        {"decidable": True, "u1": 0.5, "u_star": 0.5, "op_id": f"op{i % 12}", "family": families[i % 3]}
+        for i in range(20)
+    ]
+    assert decide_gate(summarize_metrics(rows)) == "GO-B"
 
 
 def test_low_blocks_without_two_complete_blocks():

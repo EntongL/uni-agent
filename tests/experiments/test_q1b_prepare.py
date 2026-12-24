@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from experiments.edit_credit.export_versions import export_order, snapshot_before_verify
 from experiments.edit_credit.q1b_prepare import (
     all_public_tokens,
@@ -36,6 +38,7 @@ def _hidden_payloads():
     return rows
 
 
+@pytest.mark.skipif(not BENCH.exists(), reason="needs AscendKernelBench")
 def test_model_class_unchanged_after_get_inputs_rewrite():
     source = (BENCH / "level1/2_ReLU.py").read_text(encoding="utf-8")
     example = {
@@ -92,13 +95,14 @@ def test_export_files_follow_verify_order(tmp_path: Path):
     assert (export_dir / "verify-001.kernel_code.py").read_text(encoding="utf-8") == "v1\n"
 
 
+@pytest.mark.skipif(not TRAINER.exists(), reason="needs the verl submodule")
 def test_stop_before_update_switch_present_on_worktree():
     trainer = TRAINER.read_text(encoding="utf-8")
     task = TASK.read_text(encoding="utf-8")
     assert "V4_STOP_BEFORE_UPDATE" in trainer
     assert "artifact_export_dir" in task
     launch = (ROOT / "experiments/edit_credit/launch_q1b.sh").read_text(encoding="utf-8")
-    assert "V4_STOP_BEFORE_UPDATE" in launch or "q1b_launch" in launch
+    assert "q1b_launch" in launch
     assert "DRY_RUN" in launch
 
 
@@ -121,24 +125,13 @@ def test_hidden_and_export_dirs_are_outside_repo():
         assert REPO.resolve() not in log_dir.parents
 
 
-def test_q1b_parquet_row_counts_and_prompt_split():
-    launch_state = Q1B / "launch_state.json"
-    if not launch_state.exists():
-        return
-    import pyarrow.parquet as pq
-
-    state = json.loads(launch_state.read_text(encoding="utf-8"))
-    batch1 = pq.read_table(state["parquets"]["batch1_dynamic"]["path"])
-    batch2 = pq.read_table(state["parquets"]["batch2_dynamic"]["path"])
-    control = pq.read_table(state["parquets"]["batch2_original"]["path"])
-    assert batch1.num_rows == 27
-    assert batch2.num_rows == 27
-    assert control.num_rows == 15
-    dyn_ids = {((row.get("extra_info") or {}).get("instance_id")) for row in batch1.to_pylist()}
-    orig_ids = {((row.get("extra_info") or {}).get("instance_id")) for row in control.to_pylist()}
-    dyn_prompt = batch1.to_pylist()[0]["prompt"][0]["content"]
-    orig_prompt = control.to_pylist()[0]["prompt"][0]["content"]
-    assert "Legal domain" in dyn_prompt
-    assert "Legal domain" not in orig_prompt
-    assert dyn_ids
-    assert orig_ids
+def test_q1b_parquet_matches_the_launch_state():
+    state_path = Q1B / "launch_state.json"
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
+    if not Path((state.get("parquet") or {}).get("path", "missing")).exists():
+        pytest.skip("no Q1b batch has been built on this machine")
+    pq = pytest.importorskip("pyarrow.parquet")
+    rows = pq.read_table(state["parquet"]["path"]).to_pylist()
+    assert len(rows) == state["parquet"]["rows"]
+    expected = state["batch"] != "batch2_original"
+    assert all(("Legal domain" in row["prompt"][0]["content"]) is expected for row in rows)

@@ -14,12 +14,12 @@ EDIT = Path(__file__).resolve().parent
 V4_SRC = Path("/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec")
 TOKENIZER_DIR = Path("/mnt/model/models/Qwen3.8-27B")
 SUSPECT = [
-    re.compile(r"q1b_sealed", re.I),
+    re.compile(r"q1b_sealed|q1b_private_seed|/v4_runs", re.I),
     re.compile(r"artifact_export_dir|/artifacts", re.I),
     re.compile(r"experiments/", re.I),
     re.compile(r"\.git\b", re.I),
     re.compile(r"find\s+/", re.I),
-    re.compile(r"grep\s+-r\s+/mnt", re.I),
+    re.compile(r"(grep\s+-\w*r\w*|rg|ls\s+-\w*R\w*)\s[^|;]*\s?/mnt", re.I),
 ]
 
 

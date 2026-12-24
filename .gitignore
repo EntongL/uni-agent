@@ -129,3 +129,10 @@ logs
 log
 outputs
 .history
+
+# edit_credit: candidate code, exports, hidden points and private keys stay out
+experiments/edit_credit/q1/code/
+experiments/edit_credit/q1b/artifacts/
+experiments/edit_credit/q1b/sealed/
+experiments/edit_credit/q1b/cpu_reference_checks.jsonl
+*.pem
