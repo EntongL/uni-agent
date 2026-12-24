@@ -1,0 +1,16 @@
+{
+  "plan": "ascend_dsl_evolution_exp_plan_v5.md",
+  "stage": "A",
+  "status": "stopped_on_environment_mismatch",
+  "commit": "828c23fa01f6e5ca7518e481568349ced66c7a40",
+  "verl_submodule": "7de6697d139aac7c6c626fb3d94ddd4433fca985-dirty",
+  "npu_used": false,
+  "candidate_code_executed": false,
+  "processes_stopped": false,
+  "v4_gate": "HOLD_REFERENCE",
+  "production_27b_rl_trajectories": "found_at_/mnt/model/linkst/ascend-rl/uni-agent/var/runs_cudallm_ops_27_op_overlap_0",
+  "artifact_export_dir": "uncommitted_worktree_patch_only",
+  "v4_switches": "uncommitted_worktree_patch_only",
+  "b_authorization_table_filled": false,
+  "report": "experiments/edit_credit/reports/A_summary.md"
+}
