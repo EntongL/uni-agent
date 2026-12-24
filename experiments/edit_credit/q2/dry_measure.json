@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-12-24T03:17:05Z",
+  "mode": "parent_child_paired",
+  "interleave": [
+    "reference",
+    "parent",
+    "child"
+  ],
+  "npu_used": false,
+  "candidate_code_executed": false,
+  "record_id": null,
+  "score": {
+    "u": null,
+    "u1": null,
+    "status": "empty_parent",
+    "rho": null,
+    "sigma": null,
+    "shape_conditional": false,
+    "low_blocks": false
+  }
+}

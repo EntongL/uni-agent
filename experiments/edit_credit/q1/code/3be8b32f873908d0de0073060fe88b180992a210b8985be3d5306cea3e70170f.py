@@ -1,0 +1,42 @@
+import torch
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _probe_bmm_sum(X, Y, OUT, B, M, K, N,
+                   BM: tl.constexpr, BK: tl.constexpr, BN: tl.constexpr):
+    # grid = (B,)
+    # Full bmm tile for batch b, then total = sum_{m,n} xy[b,m,n].
+    # Order == reference torch.sum(bmm(x,y)).
+    b = tl.program_id(0)
+    offs_m = tl.arange(0, BM)
+    offs_k = tl.arange(0, BK)
+    offs_n = tl.arange(0, BN)
+    x_ptr = X + (b * M + offs_m)[:, None] * K + offs_k[None, :]
+    y_ptr = Y + (b * K + offs_k)[:, None] * N + offs_n[None, :]
+    acc = tl.zeros((BM, BN), dtype=X.dtype.element_ty)
+    for _ in range(0, tl.cdiv(K, BK)):
+        a = tl.load(x_ptr)             # (BM, BK) [m, k]
+        bm = tl.load(y_ptr)            # (BK, BN) [k, n]
+        acc += tl.dot(a, bm)
+        x_ptr += BK
+        y_ptr += BK * N
+    tot = tl.sum(tl.sum(acc, axis=1), axis=0)
+    tl.store(OUT, tot)
+
+
+class ModelNew(torch.nn.Module):
+    def __init__(self):
+        super().__init__()
+
+    def forward(self, x, y):
+        B, M, K = x.shape
+        _, K2, N = y.shape
+        dtype = x.dtype
+        out = torch.empty((), device=x.device, dtype=dtype)
+        BM = 16
+        BK = 16
+        BN = 16
+        _probe_bmm_sum[(B,)](x, y, out, B, M, K, N, BM=BM, BK=BK, BN=BN)
+        return out

@@ -1,0 +1,60 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _conv1d_expm1_kernel(
+    x_ptr, w_ptr, cb_ptr, bias_ptr, out_ptr,
+    batch, in_ch, out_ch, length, ksize,
+):
+    b = tl.program_id(0)
+    oc = tl.program_id(1)
+    l = tl.program_id(2)
+
+    # reference uses default Conv1d: stride=1, padding=0, dilation=1, groups=1
+    # output length = length - ksize + 1
+    out_len = length - ksize + 1
+    if l < out_len:
+        acc = tl.zeros((), dtype=tl.float32)
+        for ic in range(in_ch):
+            for k in range(ksize):
+                inp_pos = l + k
+                xv = tl.load(x_ptr + b * in_ch * length + ic * length + inp_pos)
+                wv = tl.load(w_ptr + oc * in_ch * ksize + ic * ksize + k)
+                acc += xv * wv
+        cb = tl.load(cb_ptr + oc)
+        bias = tl.load(bias_ptr + oc)
+        v = acc + cb + bias
+        # expm1(v): use Taylor series for small |v| to avoid catastrophic
+        # cancellation in exp(v)-1; use exp(v)-1 otherwise. All float32.
+        small = tl.abs(v) < 0.5
+        series = v * (1.0 + v * (0.5 + v * (1.0 / 6.0 + v * (1.0 / 24.0
+                    + v * (1.0 / 120.0 + v * (1.0 / 720.0 + v * (1.0 / 5040.0)))))))
+        big = tl.exp(v) - 1.0
+        result = tl.where(small, series, big)
+        tl.store(out_ptr + b * out_ch * out_len + oc * out_len + l, result)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, in_channels, out_channels, kernel_size, bias_shape):
+        super().__init__()
+        self.in_channels = in_channels
+        self.out_channels = out_channels
+        self.kernel_size = kernel_size
+        self.conv1d = nn.Conv1d(in_channels, out_channels, kernel_size)
+        self.bias = nn.Parameter(torch.randn(bias_shape))
+
+    def forward(self, x):
+        x = x.contiguous()
+        batch, in_ch, length = x.shape
+        out_len = length - self.kernel_size + 1
+        out = torch.empty((batch, self.out_channels, out_len),
+                          device=x.device, dtype=torch.float32)
+        grid = (batch, self.out_channels, out_len)
+        _conv1d_expm1_kernel[grid](
+            x, self.conv1d.weight, self.conv1d.bias, self.bias, out,
+            batch, in_ch, self.out_channels, length, self.kernel_size,
+        )
+        return out

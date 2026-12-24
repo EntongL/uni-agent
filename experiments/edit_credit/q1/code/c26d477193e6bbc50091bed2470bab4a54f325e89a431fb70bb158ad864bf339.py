@@ -1,0 +1,34 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _prelu_erf_kernel(X, W, OUT,
+                      C, HW,
+                      BLOCK_SIZE: tl.constexpr):
+    pid = tl.program_id(0)
+    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
+    mask = offs < HW
+    x = tl.load(X + offs, mask=mask)
+    w = tl.load(W + offs, mask=mask)
+    y = tl.where(x > 0, x, w * x)
+    y = tl.math.erf(y)
+    tl.store(OUT + offs, y, mask=mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, num_channels):
+        super().__init__()
+        self.num_channels = num_channels
+        self.weight = nn.Parameter(torch.ones(num_channels))
+
+    def forward(self, x):
+        B, C, H, W = x.shape
+        HW = H * W
+        out = torch.empty_like(x)
+        BLOCK_SIZE = 1024
+        grid = (triton.cdiv(HW, BLOCK_SIZE),)
+        _prelu_erf_kernel[grid](x, self.weight, out, C, HW, BLOCK_SIZE=BLOCK_SIZE)
+        return out

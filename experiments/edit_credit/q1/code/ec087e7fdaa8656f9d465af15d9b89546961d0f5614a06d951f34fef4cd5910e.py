@@ -1,0 +1,47 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _acos_tanh_kernel(x_ptr, out_ptr, n_elements, BLOCK: tl.constexpr):
+    # y = tanh(acos(x))
+    pid = tl.program_id(0)
+    num = tl.num_programs(0)
+    for offset in range(pid * BLOCK, n_elements, num * BLOCK):
+        idx = offset + tl.arange(0, BLOCK)
+        mask = idx < n_elements
+        x = tl.load(x_ptr + idx, mask=mask)
+        # clamp into the domain of acos
+        x = tl.where(x > 1.0, 1.0, x)
+        x = tl.where(x < -1.0, -1.0, x)
+        # acos(x) = atan2(r, x), r = sqrt(1 - x^2); angle in [0, pi].
+        # Compute the reference angle theta = atan(r/x) in [0, pi/2] where
+        # the ratio r/x is bounded, then reflect to the second quadrant.
+        r = tl.sqrt(tl.maximum(1.0 - x * x, 0.0))
+        denom = tl.where(x > 0.0, x, 1.0)
+        t = tl.where(x > 0.0, r / denom, 0.0)
+        # theta = atan(t) = acos(t) = pi/2 - asin(t); use built-in cos/sin
+        c = tl.cos(t)
+        s = tl.sin(t)
+        theta = 1.5707963267948966 - tl.atan2(s, c)
+        ang = tl.where(x > 0.0, theta, 1.5707963267948966 - theta)
+        # tanh(ang), ang in [0, pi]; stable via exp(-2a)
+        e = tl.exp(-2.0 * ang)
+        out = (1.0 - e) / (1.0 + e)
+        tl.store(out_ptr + idx, out, mask=mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self):
+        super().__init__()
+
+    def forward(self, x):
+        x = x.contiguous()
+        out = torch.empty_like(x)
+        n_elements = x.numel()
+        BLOCK = 1024
+        grid = (256,)
+        _acos_tanh_kernel[grid](x, out, n_elements, BLOCK=BLOCK)
+        return out

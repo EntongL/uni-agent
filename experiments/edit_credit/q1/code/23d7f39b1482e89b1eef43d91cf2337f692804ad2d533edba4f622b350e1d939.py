@@ -1,0 +1,53 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _embedding_pow_kernel(
+    weight_ptr,
+    indices_ptr,
+    out_ptr,
+    embedding_dim,
+    exponent,
+    num_rows,
+    BLOCK_DIM: tl.constexpr,
+):
+    row = tl.program_id(0)
+    if row >= num_rows:
+        return
+    idx = tl.load(indices_ptr + row)
+    dim = tl.arange(0, BLOCK_DIM)
+    mask = dim < embedding_dim
+    vals = tl.load(weight_ptr + idx * embedding_dim + dim, mask=mask, other=0.0)
+    result = tl.math.pow(vals, exponent)
+    tl.store(out_ptr + row * embedding_dim + dim, result, mask=mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, num_embeddings: int, embedding_dim: int, exponent: float):
+        super().__init__()
+        self.embedding = nn.Embedding(num_embeddings, embedding_dim)
+        self.exponent = exponent
+        self.embedding_dim = embedding_dim
+
+    def forward(self, x: torch.Tensor, indices: torch.Tensor) -> torch.Tensor:
+        weight = self.embedding.weight
+        out = torch.empty(
+            (indices.shape[0], self.embedding_dim),
+            device=weight.device,
+            dtype=weight.dtype,
+        )
+        num_rows = indices.shape[0]
+        BLOCK_DIM = triton.next_power_of_2(self.embedding_dim)
+        _embedding_pow_kernel[(num_rows,)](
+            weight,
+            indices,
+            out,
+            self.embedding_dim,
+            self.exponent,
+            num_rows,
+            BLOCK_DIM=BLOCK_DIM,
+        )
+        return out

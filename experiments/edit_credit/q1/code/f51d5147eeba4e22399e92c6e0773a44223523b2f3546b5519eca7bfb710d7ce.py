@@ -1,0 +1,32 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _mul_eq_masked_fill_kernel(x_ptr, out_ptr, mul_factor, masked_fill_value, n_elements, BLOCK_SIZE: tl.constexpr):
+    block_start = tl.program_id(0)
+    block_offset = block_start * BLOCK_SIZE
+    block_index = block_offset + tl.arange(0, BLOCK_SIZE)
+    block_mask = block_index < n_elements
+    x = tl.load(x_ptr + block_index, mask=block_mask)
+    x_mul = x * mul_factor
+    mask_eq = x_mul == masked_fill_value
+    result = tl.where(mask_eq, 0, x_mul)
+    tl.store(out_ptr + block_index, result, mask=block_mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, mul_factor, masked_fill_value):
+        super().__init__()
+        self.mul_factor = mul_factor
+        self.masked_fill_value = masked_fill_value
+
+    def forward(self, x):
+        out = torch.empty_like(x)
+        n_elements = x.numel()
+        BLOCK_SIZE = 1024
+        grid = (triton.cdiv(n_elements, BLOCK_SIZE),)
+        _mul_eq_masked_fill_kernel[grid](x, out, self.mul_factor, self.masked_fill_value, n_elements, BLOCK_SIZE=BLOCK_SIZE)
+        return out

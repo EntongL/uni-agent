@@ -1,16 +1,24 @@
 {
   "plan": "ascend_dsl_evolution_exp_plan_v5.md",
   "stage": "A",
-  "status": "stopped_on_environment_mismatch",
-  "commit": "828c23fa01f6e5ca7518e481568349ced66c7a40",
+  "round": 2,
+  "status": "a_segment_complete_stopped",
+  "commit": "09a1a77b210ff91545da320ffed2afa3493d7e2e",
   "verl_submodule": "7de6697d139aac7c6c626fb3d94ddd4433fca985-dirty",
   "npu_used": false,
   "candidate_code_executed": false,
+  "weights_loaded": false,
   "processes_stopped": false,
   "v4_gate": "HOLD_REFERENCE",
-  "production_27b_rl_trajectories": "found_at_/mnt/model/linkst/ascend-rl/uni-agent/var/runs_cudallm_ops_27_op_overlap_0",
+  "q0_close_dir": "/mnt/model/lientong/v4_runs/v4_p2close_20261224T030920Z_09a1a77",
+  "q1b_two_batches": true,
+  "q1b_27_both_compiled_edits": 86,
+  "q1b_27_ops_covered_by_compiled_edits": 19,
+  "q1b_27_families": 6,
+  "cudallm_source": "部分可用",
   "artifact_export_dir": "uncommitted_worktree_patch_only",
   "v4_switches": "uncommitted_worktree_patch_only",
   "b_authorization_table_filled": false,
-  "report": "experiments/edit_credit/reports/A_summary.md"
+  "first_round_report_unchanged": "experiments/edit_credit/reports/A_summary.md",
+  "report": "experiments/edit_credit/reports/A_summary_r2.md"
 }

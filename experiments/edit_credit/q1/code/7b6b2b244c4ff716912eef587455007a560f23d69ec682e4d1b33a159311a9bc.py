@@ -1,0 +1,95 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _conv1d_kernel(
+    x_ptr, wt_ptr, b_ptr, y_ptr,
+    B, IC, OC, K, W, L,
+    stride, padding, dilation, has_bias,
+    BLOCK_W: tl.constexpr,
+):
+    # Pure fp32 Conv1d.  Native contiguous layouts (no device-side
+    # permute/contiguous, no fp16<->fp32 bit-cast -- both unsupported/lossy on
+    # this NPU; a prior uint32 bit-cast failed to compile):
+    #   x : [B, IC, W]   wt : [OC, IC, K]   b : [OC]   y : [B, OC, L]
+    # y[b,o,l] = bias[o] + sum_k sum_c x[b,c,l*stride + k*dilation - padding] * wt[o,c,k]
+    #
+    # Inputs are upcast to fp32 on the host (exact); the whole reduction is fp32,
+    # which reproduces nn.Conv1d (the NPU runs conv1d in fp32) to ~1e-8.  Only a
+    # single 1-D tensor y is emitted (never a Python list).
+    pid_w = tl.program_id(0)
+    w0 = pid_w * BLOCK_W
+    j = tl.arange(0, BLOCK_W)
+    wvalid = (w0 + j) < L
+
+    for n in range(B):
+        for o in range(OC):
+            acc = tl.zeros((BLOCK_W,), dtype=tl.float32)
+            for k in range(K):
+                win = w0 * stride + k * dilation - padding + j * stride
+                mask = wvalid & (win >= 0) & (win < W)
+                for c in range(IC):
+                    xv = tl.load(x_ptr + (n * IC + c) * W + win, mask=mask, other=0.0).to(tl.float32)
+                    cv = tl.load(wt_ptr + (o * IC + c) * K + k).to(tl.float32)
+                    acc += xv * cv
+            if has_bias:
+                bv = tl.load(b_ptr + o).to(tl.float32)
+                acc += bv
+            tl.store(y_ptr + (n * OC + o) * L + (w0 + j), acc, mask=wvalid)
+
+
+class ModelNew(nn.Module):
+    """Conv1d implemented in Triton (forward).  The conv math runs entirely in a
+    fp32 Triton kernel; inputs are upcast to fp32 and the fp32 result is returned
+    so no lossy fp32->fp16 conversion touches the values (the NPU's fp16<->fp32
+    conversion is lossy, so fp32 end-to-end reproduces nn.Conv1d to ~1e-8)."""
+
+    def __init__(
+        self,
+        in_channels: int,
+        out_channels: int,
+        kernel_size: int,
+        stride: int = 1,
+        padding: int = 0,
+        dilation: int = 1,
+        bias: bool = True,
+    ):
+        super().__init__()
+        self.conv1d = nn.Conv1d(
+            in_channels, out_channels, kernel_size,
+            stride=stride, padding=padding, dilation=dilation, bias=bias,
+        )
+        self.in_channels = in_channels
+        self.out_channels = out_channels
+        self.kernel_size = kernel_size
+        self.stride = stride
+        self.padding = padding
+        self.dilation = dilation
+        self.has_bias = bias
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        B, IC, W = x.shape
+        OC = self.out_channels
+        K = self.kernel_size
+        L = (W + 2 * self.padding - self.dilation * (K - 1) - 1) // self.stride + 1
+
+        wt = self.conv1d.weight.detach()
+        b = self.conv1d.bias.detach() if self.has_bias else x
+
+        xf = x.to(torch.float32)
+        wtf = wt.to(torch.float32)
+        bf = b.to(torch.float32)
+        y = torch.empty((B, OC, L), device=x.device, dtype=torch.float32)
+
+        BLOCK_W = 32
+        grid = (triton.cdiv(L, BLOCK_W),)
+        _conv1d_kernel[grid](
+            xf, wtf, bf, y,
+            B, IC, OC, K, W, L,
+            self.stride, self.padding, self.dilation, self.has_bias,
+            BLOCK_W=BLOCK_W,
+        )
+        return y

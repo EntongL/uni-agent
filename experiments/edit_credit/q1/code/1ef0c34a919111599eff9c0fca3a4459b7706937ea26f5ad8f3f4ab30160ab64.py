@@ -1,0 +1,88 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _fused_zeropad_ln_kernel(
+    x_ptr,          # [B, C, H, W] contiguous
+    out_ptr,        # [B, C+ph+pw, H+2ph, W+2pw] contiguous
+    w, b,           # LN weight/bias [C+ph+pw]
+    B, C, H, W,
+    PH, PW,         # pad_h, pad_w
+    N, M,           # C+ph+pw, H+2ph
+    eps,
+    BLOCK_H: tl.constexpr,
+    BLOCK_W: tl.constexpr,
+):
+    pid = tl.program_id(0)
+    m_per = N * BLOCK_H
+
+    c_off = tl.arange(0, N)
+    c2d = tl.broadcast_to(c_off[None, :], (BLOCK_H, N))
+    h_off = tl.arange(0, BLOCK_H)
+    w_off = tl.arange(0, BLOCK_W)
+
+    for start in tl.range(0, M, BLOCK_H):
+        h_base = start + h_off[:, None]
+        in_h = h_base - PH
+        in_w = w_off[None, :] - PW
+        c = c2d - PH - PW
+
+        valid = (h_base >= 0) & (h_base < H) & (in_w >= 0) & (in_w < W) & (c >= 0) & (c < C)
+
+        xb = x_ptr + pid * C * H * W + c * H * W + in_h * W + in_w
+        x = tl.load(xb, mask=valid, other=0.0).to(tl.float32)
+
+        # LN statistics over the channel axis (N values, padded channels contribute 0)
+        mean = tl.sum(x, axis=1) / N
+        xc = x - mean[:, None]
+        var = tl.sum(xc * xc, axis=1) / N
+        rstd = 1.0 / tl.sqrt(var + eps)
+        wv = tl.load(w + c_off)
+        bv = tl.load(b + c_off)
+
+        y = xc * rstd[:, None] * wv[None, :] + bv[None, :]
+
+        ob = out_ptr + pid * N * M * BLOCK_W + c2d * M * BLOCK_W + h_base * BLOCK_W + w_off[None, :]
+        tl.store(ob, y.to(out_ptr.dtype.element_ty))
+
+
+class ModelNew(nn.Module):
+    def __init__(self, num_channels, padding):
+        super().__init__()
+        self.num_channels = num_channels
+        self.pad_left = padding[0]
+        self.pad_right = padding[1]
+        self.pad_top = padding[2]
+        self.pad_bottom = padding[3]
+        self.n = num_channels + self.pad_left + self.pad_right
+        self.register_buffer("weight", torch.ones(self.n))
+        self.register_buffer("bias", torch.zeros(self.n))
+        self.eps = 1e-5
+
+    def forward(self, x):
+        x = x.contiguous()
+        B, C, H, W = x.shape
+        n = self.n
+        m = H + self.pad_top + self.pad_bottom
+        w_out = W + self.pad_left + self.pad_right
+
+        out = torch.empty((B, n, m, w_out), device=x.device, dtype=x.dtype)
+        if B * m == 0:
+            return out
+
+        BLOCK_H = 16
+        BLOCK_W = max(triton.next_power_of_2(w_out), 16)
+        grid = (B * m // BLOCK_H,)
+        _fused_zeropad_ln_kernel[grid](
+            x, out, self.weight, self.bias,
+            B, C, H, W,
+            self.pad_top, self.pad_left,
+            n, m,
+            self.eps,
+            BLOCK_H=BLOCK_H,
+            BLOCK_W=BLOCK_W,
+        )
+        return out

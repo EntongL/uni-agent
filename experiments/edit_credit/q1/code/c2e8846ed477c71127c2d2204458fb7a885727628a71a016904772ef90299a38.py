@@ -1,0 +1,36 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _clamp_log_softmax_kernel(x_ptr, out_ptr, N, BLOCK_SIZE: tl.constexpr):
+    row = tl.program_id(0)
+    offs = tl.arange(0, BLOCK_SIZE)
+    mask = offs < N
+    base = x_ptr + row * N
+    x = tl.load(base + offs, mask=mask, other=float("-inf"))
+    x = tl.maximum(x, 0.0)
+    x = tl.minimum(x, 1.0)
+    mx = tl.max(x, 0)
+    e = tl.exp(x - mx)
+    s = tl.sum(e, 0)
+    out = tl.log(e / s)
+    tl.store(out_ptr + row * N + offs, out, mask=mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, in_features, out_features):
+        super().__init__()
+        self.in_features = in_features
+        self.out_features = out_features
+        self.linear = nn.Linear(in_features, out_features)
+
+    def forward(self, x):
+        x = x.view(x.size(0), -1)
+        N = x.size(1)
+        out = torch.empty_like(x)
+        BLOCK_SIZE = triton.next_power_of_2(N)
+        _clamp_log_softmax_kernel[(x.size(0),)](x, out, N, BLOCK_SIZE=BLOCK_SIZE)
+        return out

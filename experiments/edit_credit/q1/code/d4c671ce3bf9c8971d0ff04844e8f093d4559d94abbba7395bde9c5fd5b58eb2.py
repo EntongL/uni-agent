@@ -1,0 +1,42 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _min_tan_kernel(x_ptr, out_ptr, B, C, H, W, BLOCK_HW: tl.constexpr):
+    # x shape: [B, C, H, W]; reduce min over dim=1 (C), keepdim -> [B, 1, H, W]
+    total_hw = H * W
+    num_progs = tl.num_programs(0)
+    pid0 = tl.program_id(0)
+    for idx in range(pid0, B * total_hw, num_progs * BLOCK_HW):
+        b = idx // total_hw
+        hw0 = idx % total_hw
+        hw = hw0 + tl.arange(0, BLOCK_HW)
+        hw_mask = hw < total_hw
+        h = hw // W
+        w = hw % W
+        hw_off = h * W + w
+        c = tl.arange(0, C)
+        ptrs = x_ptr + (b * C + c)[:, None] * total_hw + hw_off[None, :]
+        mask = hw_mask[None, :]
+        vals = tl.load(ptrs, mask=mask, other=float('inf'))
+        m = tl.min(vals, axis=0)
+        s = tl.math.sin(m)
+        c2 = tl.math.cos(m)
+        result = s / c2
+        tl.store(out_ptr + b * total_hw + hw_off, result, mask=hw_mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self):
+        super().__init__()
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = x.contiguous()
+        B, C, H, W = x.shape
+        out = torch.empty((B, 1, H, W), dtype=x.dtype, device=x.device)
+        grid = (256,)
+        _min_tan_kernel[grid](x, out, B, C, H, W, BLOCK_HW=128)
+        return out

@@ -1,0 +1,73 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _conv1d_kernel(
+    x_ptr, w_ptr, b_ptr, out_ptr,
+    batch, out_ch, width,
+    kernel_size, padding,
+    BLOCK_W: tl.constexpr,
+    BLOCK_C: tl.constexpr,
+):
+    pid = tl.program_id(0)
+    # each program handles one (batch, out_channel)
+    o = pid % out_ch
+    n = pid // out_ch
+
+    c_off = tl.arange(0, BLOCK_C)
+    for w0 in range(0, width, BLOCK_W):
+        w_off = w0 + tl.arange(0, BLOCK_W)
+        w_mask = w_off < width
+        acc = tl.zeros((BLOCK_W,), dtype=tl.float32)
+        for k in range(kernel_size):
+            # input position: w - padding + k
+            in_pos = w_off - padding + k
+            in_mask = (in_pos >= 0) & (in_pos < width) & w_mask
+            # load x[n, :, in_pos] over in_ch
+            x_vals = tl.load(
+                x_ptr + n * BLOCK_C * width + c_off[None, :] * width + in_pos[:, None],
+                mask=in_mask[:, None],
+                other=0.0,
+            )
+            # weight w[o, :, k]
+            w_vals = tl.load(w_ptr + o * BLOCK_C + c_off)
+            acc += tl.sum(x_vals * w_vals[None, :], axis=1)
+        # add bias
+        bias = tl.load(b_ptr + o)
+        acc += bias
+        tl.store(
+            out_ptr + n * out_ch * width + o * width + w_off,
+            acc,
+            mask=w_mask,
+        )
+
+
+class ModelNew(nn.Module):
+    def __init__(self, in_channels, out_channels, kernel_size, padding):
+        super().__init__()
+        self.in_channels = in_channels
+        self.out_channels = out_channels
+        self.kernel_size = kernel_size
+        self.padding = padding
+        self.conv1d = nn.Conv1d(in_channels, out_channels, kernel_size, padding=padding)
+
+    def forward(self, x):
+        out = torch.empty(
+            (x.shape[0], self.out_channels, x.shape[2]),
+            device=x.device, dtype=x.dtype,
+        )
+        batch = x.shape[0]
+        out_ch = self.out_channels
+        width = x.shape[2]
+        grid = (batch * out_ch,)
+        _conv1d_kernel[grid](
+            x, self.conv1d.weight, self.conv1d.bias, out,
+            batch, out_ch, width,
+            self.kernel_size, self.padding,
+            BLOCK_W=64,
+            BLOCK_C=self.in_channels,
+        )
+        return out

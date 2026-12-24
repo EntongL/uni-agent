@@ -1,0 +1,47 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _softmax_kernel(X, Y, M, N, BLOCK_N: tl.constexpr):
+    # 2D view of shape (M, N); softmax along the N axis.
+    row = tl.program_id(0)
+    base = X + row * N
+    out = Y + row * N
+
+    offs = tl.arange(0, BLOCK_N)
+    mask = offs < N
+    x = tl.load(base + offs, mask=mask, other=float("-inf"))
+
+    xmax = tl.max(x, axis=0)
+    e = tl.exp(x - xmax)
+    s = tl.sum(e, axis=0)
+    y = e / s
+
+    tl.store(out + offs, y, mask=mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, input_shape):
+        super(ModelNew, self).__init__()
+        self.input_shape = input_shape
+
+    def forward(self, x):
+        x = x.contiguous()
+        dim = self.input_shape
+
+        ndim = x.dim()
+        if dim < 0:
+            dim = ndim + dim
+        lead = x.shape[:dim]
+        red = x.shape[dim]
+        trail = x.shape[dim + 1:]
+
+        x2d = x.reshape(-1, red)
+        out = torch.empty_like(x2d)
+        M2 = x2d.shape[0]
+        BLOCK_N = triton.next_power_of_2(red)
+        _softmax_kernel[(M2,)](x2d, out, M2, red, BLOCK_N=BLOCK_N)
+        return out.reshape(lead + (red,) + trail)

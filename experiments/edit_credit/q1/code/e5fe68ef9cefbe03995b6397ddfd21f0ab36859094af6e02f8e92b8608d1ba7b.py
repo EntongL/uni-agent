@@ -1,0 +1,76 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _relu_groupnorm_kernel(
+    x_ptr, w_ptr, b_ptr, out_ptr,
+    hw, n_groups, g_size, eps,
+    BLOCK: tl.constexpr,
+):
+    # one program per (batch, channel)
+    pid = tl.program_id(0)
+    nch = n_groups  # == num_channels in this episode
+    b = pid // nch
+    c = pid % nch
+    g = c // (nch // n_groups)
+    g_off = g * g_size
+    hw_total = hw.to(tl.float32)
+
+    # ---- pass 1: mean of relu(x) over the group ----
+    s = tl.zeros([BLOCK], dtype=tl.float32)
+    for off in range(0, g_size, BLOCK):
+        idx = g_off + b * hw + off + tl.arange(0, BLOCK)
+        v = tl.load(x_ptr + idx).to(tl.float32)
+        v = tl.maximum(v, 0.0)
+        s += v
+    mean = tl.sum(s) / hw_total
+
+    # ---- pass 2: variance ----
+    ss = tl.zeros([BLOCK], dtype=tl.float32)
+    for off in range(0, g_size, BLOCK):
+        idx = g_off + b * hw + off + tl.arange(0, BLOCK)
+        v = tl.load(x_ptr + idx).to(tl.float32)
+        v = tl.maximum(v, 0.0)
+        d = v - mean
+        ss += d * d
+    var = tl.sum(ss) / hw_total
+    inv_std = 1.0 / tl.sqrt(var + eps)
+
+    w = tl.load(w_ptr + c).to(tl.float32)
+    bb = tl.load(b_ptr + c).to(tl.float32)
+
+    # ---- pass 3: normalize + affine, store ----
+    for off in range(0, hw, BLOCK):
+        idx = g_off + b * hw + off + tl.arange(0, BLOCK)
+        v = tl.load(x_ptr + idx).to(tl.float32)
+        v = tl.maximum(v, 0.0)
+        y = (v - mean) * inv_std * w + bb
+        tl.store(out_ptr + idx, y.to(out_ptr.dtype.element_ty))
+
+
+class ModelNew(nn.Module):
+    def __init__(self, in_channels, num_groups, num_channels, eps, affine):
+        super().__init__()
+        self.num_groups = num_groups
+        self.num_channels = num_channels
+        self.eps = eps
+        self.affine = affine
+        self.weight = nn.Parameter(torch.ones(num_channels))
+        self.bias = nn.Parameter(torch.zeros(num_channels))
+
+    def forward(self, x):
+        x = x.contiguous()
+        B, C, H, W = x.shape
+        hw = H * W
+        g_size = (C // self.num_groups) * hw
+        out = torch.empty_like(x)
+        grid = (B * C,)
+        _relu_groupnorm_kernel[grid](
+            x, self.weight, self.bias, out,
+            hw, self.num_groups, g_size, self.eps,
+            BLOCK=1024,
+        )
+        return out

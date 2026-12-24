@@ -1,0 +1,42 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _transpose_normalize_kernel(x_ptr, out_ptr,
+                                M, N, C, p,
+                                eps):
+    # x shape (M, N, C) contiguous.  y = transpose(x,0,1) -> (N, M, C)
+    # out[n, m, c] = x[m, n, c] / ( sum_{m'} |x[m', n, c]|^p )^(1/p)
+    n = tl.program_id(0)
+    c = tl.program_id(1)
+
+    # accumulate |x[m, n, c]|^p over m
+    acc = 0.0
+    for m in range(0, M):
+        v = tl.load(x_ptr + (m * N + n) * C + c)
+        acc += tl.abs(v) ** p
+    norm = acc ** (1.0 / p)
+    norm = tl.where(norm > eps, norm, 1.0)
+
+    for m in range(0, M):
+        v = tl.load(x_ptr + (m * N + n) * C + c)
+        tl.store(out_ptr + (n * M + m) * C + c, v / norm)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, input_dim, p):
+        super().__init__()
+        self.input_dim = input_dim
+        self.p = float(p)
+
+    def forward(self, x):
+        p = float(self.p)
+        x = x.contiguous()
+        M, N, C = x.shape
+        out = torch.empty((N, M, C), dtype=x.dtype, device=x.device)
+        grid = (N, C)
+        _transpose_normalize_kernel[grid](x, out, M, N, C, p, 1e-12)
+        return out

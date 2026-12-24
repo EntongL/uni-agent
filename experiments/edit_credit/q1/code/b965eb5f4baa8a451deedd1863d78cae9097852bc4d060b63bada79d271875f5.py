@@ -1,0 +1,66 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _softmax_sum_kernel(
+    x_ptr,
+    out_ptr,
+    seq_len,
+    block_rows: tl.constexpr,
+    block_size: tl.constexpr,
+):
+    # Each program handles a 2D tile of (block_rows, block_size) elements.
+    # block_size covers the full seq_len, so each row's softmax is computed
+    # independently along its own axis. No for-loop; grid stays <= 65535.
+    pid = tl.program_id(0)
+
+    row_offs = pid * block_rows + tl.arange(0, block_rows)
+    col_offs = tl.arange(0, block_size)
+    mask = col_offs < seq_len
+
+    ptrs = x_ptr + row_offs[:, None] * seq_len + col_offs[None, :]
+    x = tl.load(ptrs, mask=mask[None, :], other=float("-inf"))
+
+    # Stable softmax per row: subtract max along the row axis.
+    x_max = tl.max(x, axis=1)
+    exp = tl.exp(x - x_max[:, None])
+    denom = tl.sum(exp, axis=1)
+    softmax = exp / denom[:, None]
+
+    # Sum of each softmax row (numerically == 1.0, computed faithfully).
+    # Mask out-of-range columns so masked lanes contribute 0 to the sum.
+    total = tl.sum(tl.where(mask[None, :], softmax, 0.0), axis=1)
+
+    tl.store(out_ptr + row_offs, total)
+
+
+class ModelNew(nn.Module):
+    def __init__(self):
+        super().__init__()
+
+    def forward(self, x):
+        x = x.contiguous()
+        shape = x.shape
+        batch = shape[0]
+        seq_len = shape[1]
+        rest = 1
+        for s in shape[2:]:
+            rest *= s
+        total_rows = batch * rest
+        out = torch.empty(batch, rest, dtype=x.dtype, device=x.device)
+
+        block_size = triton.next_power_of_2(seq_len)
+        block_rows = max(1, 65535 // total_rows)
+        grid = ((total_rows + block_rows - 1) // block_rows,)
+        _softmax_sum_kernel[grid](
+            x,
+            out,
+            seq_len,
+            block_rows=block_rows,
+            block_size=block_size,
+            num_warps=4,
+        )
+        return out.reshape(shape[0], -1)

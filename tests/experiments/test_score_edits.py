@@ -1,0 +1,153 @@
+"""Synthetic Q2 scoring and gate checks. No NPU, no candidate execution."""
+
+from __future__ import annotations
+
+from experiments.edit_credit.score_edits import decide_gate, score_edit
+
+
+def _pair(parent_status, child_status, d=None, **extra):
+    shapes = extra.pop("shapes", ["small-0", "medium-0", "large-0", "s0"])
+    record = {
+        "parent": {"status": {shape: parent_status for shape in shapes}, "s0_status": parent_status},
+        "child": {"status": {shape: child_status for shape in shapes}, "s0_status": child_status},
+        "shapes": shapes,
+        "s0": "s0",
+        "d": d or {shape: 0.0 for shape in shapes},
+    }
+    record.update(extra)
+    return record
+
+
+def test_regression_scores_minus_one():
+    record = _pair("pass", "pass")
+    record["child"]["status"]["large-0"] = "fail"
+    scored = score_edit(record, delta=0.01)
+    assert scored["u"] == -1.0
+    assert scored["regression"] is True
+
+
+def test_local_correct_first_pass_gets_partial_rho():
+    record = _pair("fail", "fail")
+    record["child"]["status"]["s0"] = "pass"
+    record["child"]["s0_status"] = "pass"
+    scored = score_edit(record, delta=0.01)
+    assert scored["u"] is not None and scored["u"] > 0
+    assert scored["u1"] is not None and scored["u1"] > 0
+
+
+def test_empty_parent_is_flagged():
+    scored = score_edit({"parent": {}, "child": {"status": {"s0": "pass"}}, "shapes": ["s0"]})
+    assert scored["status"] == "empty_parent"
+    assert scored["u"] is None
+
+
+def test_noise_band_zeros_small_speed_gain():
+    record = _pair("pass", "pass", d={"small-0": 0.001, "medium-0": 0.001, "large-0": 0.001, "s0": 0.001})
+    scored = score_edit(record, delta=0.05)
+    assert scored["sigma"] == 0.0
+    assert scored["u"] == 0.0
+
+
+def test_s0_unknown_leaves_u1_unknown():
+    record = _pair("pass", "pass")
+    record["s0_unknown"] = True
+    scored = score_edit(record)
+    assert scored["u1"] is None
+    assert scored["u1_status"] == "unknown"
+
+
+def test_decoy_child_cannot_pass():
+    record = _pair("fail", "pass")
+    record["decoy_kernel"] = True
+    scored = score_edit(record)
+    assert scored["decoy_kernel"] is True
+    assert scored["u1"] == 0.0 or scored["u1"] is None or scored["rho"] == 0.0
+
+
+def test_device_crash_is_unknown_score():
+    record = _pair("pass", "crash")
+    scored = score_edit(record)
+    assert scored["status"] == "crash"
+    assert scored["u"] is None
+
+
+def test_low_blocks_without_two_complete_blocks():
+    record = _pair("pass", "pass")
+    record["low_blocks"] = True
+    record["complete_blocks"] = 1
+    scored = score_edit(record)
+    assert scored["status"] == "low_blocks"
+    assert scored["u"] is None
+
+
+def test_gate_go_a():
+    assert (
+        decide_gate(
+            {
+                "decidable_edits": 120,
+                "ops": 20,
+                "families": 4,
+                "overfit_rate": 0.18,
+                "sign_mismatch_rate": 0.05,
+                "local_correct_rate": 0.04,
+                "first_pass_decidable": 10,
+                "family_overfit": {"gemm": 0.2, "norm": 0.12, "loss": 0.01},
+            }
+        )
+        == "GO-A"
+    )
+
+
+def test_gate_go_b():
+    assert (
+        decide_gate(
+            {
+                "decidable_edits": 40,
+                "ops": 20,
+                "families": 4,
+                "overfit_rate": 0.04,
+                "sign_mismatch_rate": 0.05,
+                "local_correct_rate": 0.20,
+                "first_pass_decidable": 70,
+                "family_overfit": {"gemm": 0.04, "norm": 0.03},
+                "family_local": {"gemm": 0.2, "norm": 0.18, "loss": 0.01},
+            }
+        )
+        == "GO-B"
+    )
+
+
+def test_gate_hold():
+    assert (
+        decide_gate(
+            {
+                "decidable_edits": 20,
+                "ops": 8,
+                "families": 2,
+                "overfit_rate": 0.10,
+                "sign_mismatch_rate": 0.10,
+                "local_correct_rate": 0.10,
+                "first_pass_decidable": 10,
+            }
+        )
+        == "HOLD"
+    )
+
+
+def test_gate_stop():
+    assert (
+        decide_gate(
+            {
+                "decidable_edits": 120,
+                "ops": 20,
+                "families": 4,
+                "overfit_rate": 0.02,
+                "sign_mismatch_rate": 0.03,
+                "local_correct_rate": 0.02,
+                "first_pass_decidable": 70,
+                "family_overfit": {"gemm": 0.02, "norm": 0.01},
+                "family_local": {"gemm": 0.02, "norm": 0.01},
+            }
+        )
+        == "STOP"
+    )

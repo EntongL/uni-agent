@@ -1,0 +1,22 @@
+{
+  "seed": 20261223,
+  "n": 15,
+  "ops": [
+    "level1/2_ReLU.py",
+    "level3/6_Matmul_Dropout_Softmax.py",
+    "level2/10_CrossEntropyLoss.py",
+    "level1/10_FrobeniusNorm_.py",
+    "level1/20_Mean_reduction_over_a_dimension.py",
+    "level1/8_Softmax.py",
+    "level1/4_Sigmoid.py",
+    "level3/4_Gemm_Add_ReLU.py",
+    "level1/28_MSELoss.py",
+    "level2/7_BatchNorm.py",
+    "level1/21_Max_reduction_over_a_dimension.py",
+    "level1/9_LogSoftmax.py",
+    "level2/3_Batched_matrix_multiplication.py",
+    "level3/3_Gemm_BatchNorm_GELU_ReLU.py",
+    "level1/29_HuberLoss.py"
+  ],
+  "frozen_before_generation": true
+}

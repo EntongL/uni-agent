@@ -1,0 +1,41 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _relu6_glu_kernel(X, Out, HALF, OUT_NUMEL, BLOCK: tl.constexpr):
+    # X shape (C,H,W,2*HALF), Out shape (C,H,W,HALF).
+    # Output flat index i -> row = i // HALF, j = i - row*HALF  (no modulo).
+    #   x1 = X[i],  x2 = X[i + HALF*row]
+    # out = x1 * relu6(x2)
+    start = tl.program_id(0)
+    step = tl.num_programs(0)
+    base = start * BLOCK
+    offs = tl.arange(0, BLOCK)
+    for it in range(0, (OUT_NUMEL - base) // BLOCK):
+        i = base + offs
+        row = i // HALF
+        j = i - row * HALF
+        x1 = tl.load(X + i)
+        x2 = tl.load(X + i + HALF * row)
+        r2 = tl.minimum(tl.maximum(x2, 0.0), 6.0)
+        tl.store(Out + i, x1 * r2)
+        base += step * BLOCK
+
+
+class ModelNew(nn.Module):
+    def __init__(self):
+        super().__init__()
+
+    def forward(self, x):
+        x = x.contiguous()
+        C, H, W, D = x.shape
+        HALF = D // 2
+        out = torch.empty((C, H, W, HALF), dtype=x.dtype, device=x.device)
+        OUT_NUMEL = C * H * W * HALF
+        BLOCK = 64
+        grid = (256,)
+        _relu6_glu_kernel[grid](x, out, HALF, OUT_NUMEL, BLOCK=BLOCK)
+        return out

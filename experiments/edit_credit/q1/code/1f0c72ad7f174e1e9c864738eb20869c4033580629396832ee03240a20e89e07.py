@@ -1,0 +1,38 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _logsoftmax_tanh_kernel(X, Out, N, BLOCK_N: tl.constexpr):
+    row = tl.program_id(0)
+    cols = tl.arange(0, BLOCK_N)
+    mask = cols < N
+    x = tl.load(X + row * N + cols, mask=mask, other=float('-inf'))
+    x_max = tl.max(x, axis=0)
+    x_shift = x - x_max
+    exp = tl.exp(x_shift)
+    sum_exp = tl.sum(exp, axis=0)
+    log_softmax = x_shift - tl.log(sum_exp)
+    # tanh(y) = (e^{2y} - 1) / (e^{2y} + 1)
+    e2y = tl.exp(2.0 * log_softmax)
+    out = (e2y - 1.0) / (e2y + 1.0)
+    tl.store(Out + row * N + cols, out, mask=mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, input_size, hidden_size):
+        super().__init__()
+        self.input_size = input_size
+        self.hidden_size = hidden_size
+
+    def forward(self, x):
+        out = torch.empty_like(x)
+        N = x.shape[-1]
+        M = x.numel() // N
+        BLOCK_N = triton.next_power_of_2(N)
+        _logsoftmax_tanh_kernel[(M,)](
+            x, out, N, BLOCK_N=BLOCK_N, num_warps=4
+        )
+        return out

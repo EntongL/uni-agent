@@ -1,0 +1,67 @@
+import torch
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _sum_softmax_tril_kernel(x_ptr, out_ptr, M, N, C,
+                              BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr,
+                              BLOCK_C: tl.constexpr):
+    pid_m = tl.program_id(0)
+
+    m0 = pid_m * BLOCK_M
+    m_idx = m0 + tl.arange(0, BLOCK_M)
+    n_idx = tl.arange(0, BLOCK_N)
+    c_idx = tl.arange(0, BLOCK_C)
+    m_mask = m_idx < M
+    n_mask = n_idx < N
+    c_mask = c_idx < C
+
+    # load (BLOCK_M, BLOCK_N, BLOCK_C) and sum over C
+    offs = (m_idx[:, None, None] * N + n_idx[None, :, None]) * C + c_idx[None, None, :]
+    mask = m_mask[:, None, None] & n_mask[None, :, None] & c_mask[None, None, :]
+    v = tl.load(x_ptr + offs, mask=mask, other=0.0)
+    s = tl.sum(v.to(tl.float32), axis=2)  # (BLOCK_M, BLOCK_N)
+
+    # softmax over dim N (full row since BLOCK_N == N)
+    row_max = tl.max(s, axis=1)
+    exp = tl.exp(s - row_max[:, None])
+    denom = tl.sum(exp, axis=1)
+    softmax = exp / denom[:, None]
+
+    # tril: keep where n <= m
+    tril_mask = n_idx[None, :] <= m_idx[:, None]
+    result = tl.where(tril_mask, softmax, 0.0)
+
+    out_offs = m_idx[:, None] * N + n_idx[None, :]
+    out_mask = m_mask[:, None] & n_mask[None, :]
+    tl.store(out_ptr + out_offs, result, mask=out_mask)
+
+
+class ModelNew(torch.nn.Module):
+    def __init__(self, num_dims):
+        super().__init__()
+        self.num_dims = num_dims
+
+    def forward(self, x):
+        x = x.contiguous()
+        shape = x.shape
+        ndim = x.dim()
+        if self.num_dims == ndim - 1:
+            M = shape[0]
+            N = shape[1]
+            C = shape[2]
+            result = torch.empty((M, N), dtype=x.dtype, device=x.device)
+            BLOCK_M = 4
+            BLOCK_N = 32
+            BLOCK_C = 64
+            grid = (triton.cdiv(M, BLOCK_M),)
+            _sum_softmax_tril_kernel[grid](
+                x, result, M, N, C,
+                BLOCK_M=BLOCK_M, BLOCK_N=BLOCK_N, BLOCK_C=BLOCK_C,
+            )
+            return result
+        y = torch.sum(x, dim=self.num_dims)
+        y = torch.softmax(y, dim=-1)
+        y = torch.tril(y)
+        return y

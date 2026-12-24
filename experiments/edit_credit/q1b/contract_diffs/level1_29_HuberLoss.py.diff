@@ -1,0 +1,5 @@
+--- original
++++ public_example_get_inputs
+model_unchanged: True
+original_sha256: 51a7c78a527206ba8da2b24cbbfd3c8a043146a9d690d4304c5e95a199425747
+rewritten_sha256: 7de3131be7a69d546b2faea103e0a3a2589997aacb2e104161743542944ff409

@@ -1,0 +1,46 @@
+import torch
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _eq_sum_kernel(x_ptr, y_ptr, out_ptr, M, N, input_size, BLOCK: tl.constexpr):
+    if input_size == 1:
+        m = tl.program_id(0)
+        acc = tl.zeros((BLOCK,), dtype=tl.float32)
+        for start in range(0, N, BLOCK):
+            cols = start + tl.arange(0, BLOCK)
+            mask = cols < N
+            xv = tl.load(x_ptr + m * N + cols, mask=mask, other=0.0)
+            yv = tl.load(y_ptr + m * N + cols, mask=mask, other=0.0)
+            acc += tl.where(xv == yv, 1.0, 0.0)
+        tl.store(out_ptr + m, tl.sum(acc, axis=0))
+    else:
+        n = tl.program_id(0)
+        acc = tl.zeros((BLOCK,), dtype=tl.float32)
+        for start in range(0, M, BLOCK):
+            rows = start + tl.arange(0, BLOCK)
+            mask = rows < M
+            xv = tl.load(x_ptr + rows * N + n, mask=mask, other=0.0)
+            yv = tl.load(y_ptr + rows * N + n, mask=mask, other=0.0)
+            acc += tl.where(xv == yv, 1.0, 0.0)
+        tl.store(out_ptr + n, tl.sum(acc, axis=0))
+
+
+class ModelNew(torch.nn.Module):
+    def __init__(self, input_size):
+        super().__init__()
+        self.input_size = input_size
+
+    def forward(self, x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
+        x = x.contiguous()
+        y = y.contiguous()
+        M, N = x.shape
+        if self.input_size == 1:
+            out = torch.empty(M, dtype=torch.float32, device=x.device)
+            grid = (M,)
+        else:
+            out = torch.empty(N, dtype=torch.float32, device=x.device)
+            grid = (N,)
+        _eq_sum_kernel[grid](x, y, out, M, N, self.input_size, BLOCK=128)
+        return out

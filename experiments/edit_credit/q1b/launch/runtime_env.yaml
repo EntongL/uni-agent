@@ -1,0 +1,5 @@
+env_vars:
+  V4_STOP_BEFORE_UPDATE: '1'
+  V4_ADVANTAGE_DUMP: /mnt/model/lientong/uni-agent-dsl-demo/experiments/edit_credit/q1b/trainer_advantages.json
+  V4_EXPORT_PER_EPISODE: '1'
+  RAY_AUTH_MODE: disabled

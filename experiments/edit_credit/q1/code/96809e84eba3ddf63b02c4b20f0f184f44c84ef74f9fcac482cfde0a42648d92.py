@@ -1,0 +1,32 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _flatten_mean_add_kernel(x_ptr, out_ptr, mean_ptr, R, BLOCK_R: tl.constexpr):
+    row = tl.program_id(0)
+    offs = tl.arange(0, BLOCK_R)
+    mask = offs < R
+    val = tl.load(x_ptr + row * R + offs, mask=mask, other=0.0)
+    res = tl.sum(val) / R
+    res = res + tl.load(mean_ptr)
+    tl.store(out_ptr + row, res)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, mean_dim):
+        super().__init__()
+        self.mean = nn.Parameter(torch.tensor(0.0))
+        self.mean_dim = mean_dim
+
+    def forward(self, x):
+        B = x.shape[0]
+        R = 1
+        for d in range(1, x.dim()):
+            R *= x.shape[d]
+        out = torch.empty((B,), dtype=x.dtype, device=x.device)
+        BLOCK_R = 1024
+        _flatten_mean_add_kernel[(B,)](x, out, self.mean, R, BLOCK_R=BLOCK_R)
+        return out

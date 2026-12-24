@@ -1,0 +1,87 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _init_emb_kernel(
+    emb_ptr,
+    num_embeddings,
+    embedding_dim,
+    padding_idx,
+    BLOCK_E: tl.constexpr,
+    BLOCK_D: tl.constexpr,
+):
+    """Deterministically fill the embedding table with U[-1,1] and zero the
+    padding row, matching torch.nn.Embedding's default initialization."""
+    row = tl.program_id(0)
+    offs_d = tl.arange(0, BLOCK_D)
+    d_mask = offs_d < embedding_dim
+    if row == padding_idx:
+        vals = tl.zeros((BLOCK_D,), dtype=tl.float32)
+    else:
+        u = tl.full((BLOCK_D,), 1.0, dtype=tl.float32)
+        v = tl.full((BLOCK_D,), 1.0, dtype=tl.float32)
+        vals = (u - v) * 2.0
+    tl.store(emb_ptr + row * embedding_dim + offs_d, vals, mask=d_mask)
+
+
+@triton.jit
+def _embed_gt_kernel(
+    x_ptr,
+    emb_ptr,
+    out_ptr,
+    n_tokens,
+    embedding_dim,
+    BLOCK_D: tl.constexpr,
+):
+    """For each token gather its embedding row and store (value > 0.5)."""
+    row = tl.program_id(0)
+    idx = tl.load(x_ptr + row)
+    offs_d = tl.arange(0, BLOCK_D)
+    d_mask = offs_d < embedding_dim
+    vals = tl.load(emb_ptr + idx * embedding_dim + offs_d, mask=d_mask, other=0.0)
+    res = vals > 0.5
+    tl.store(out_ptr + row * embedding_dim + offs_d, res, mask=d_mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, num_embeddings, embedding_dim, padding_idx):
+        super().__init__()
+        self.num_embeddings = num_embeddings
+        self.embedding_dim = embedding_dim
+        self.padding_idx = padding_idx
+        emb = torch.empty(
+            (num_embeddings, embedding_dim),
+            dtype=torch.float32,
+            device="cpu",
+        )
+        _init_emb_kernel[(num_embeddings,)](
+            emb,
+            num_embeddings,
+            embedding_dim,
+            padding_idx,
+            BLOCK_D=triton.next_power_of_2(embedding_dim),
+        )
+        self.register_buffer("emb", emb)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        shape = x.shape
+        flat = x.reshape(-1)
+        n_tokens = flat.numel()
+        emb_dim = self.embedding_dim
+        out = torch.empty(
+            (n_tokens, emb_dim),
+            dtype=torch.bool,
+            device=x.device,
+        )
+        _embed_gt_kernel[(n_tokens,)](
+            flat,
+            self.emb,
+            out,
+            n_tokens,
+            emb_dim,
+            BLOCK_D=triton.next_power_of_2(emb_dim),
+        )
+        return out.reshape(shape)

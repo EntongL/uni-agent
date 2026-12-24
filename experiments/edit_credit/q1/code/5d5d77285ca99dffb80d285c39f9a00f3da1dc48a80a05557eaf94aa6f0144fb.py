@@ -1,0 +1,34 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _prod_xor_kernel(x_ptr, other_ptr, out_ptr):
+    # x shape: (128, 3, 64, 64), other shape: (1, 64, 64)
+    # output shape: (128, 64, 64)
+    # Each program handles one batch element
+    batch = tl.program_id(0)
+    plane = 4096  # 64*64
+    offs = tl.arange(0, 4096)
+    # Load and multiply 3 planes
+    v0 = tl.load(x_ptr + batch * 3 * plane + offs)
+    v1 = tl.load(x_ptr + (batch * 3 + 1) * plane + offs)
+    v2 = tl.load(x_ptr + (batch * 3 + 2) * plane + offs)
+    prod = v0 * v1 * v2
+    # Load other and XOR in int64 space
+    other_vals = tl.load(other_ptr + offs).to(tl.int64)
+    result = (prod.to(tl.int64) ^ other_vals).to(tl.float32)
+    tl.store(out_ptr + batch * plane + offs, result)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, input_shape, other_shape):
+        super().__init__()
+        self.other = nn.Parameter(torch.randn(other_shape))
+
+    def forward(self, x):
+        out = torch.empty((x.shape[0], 64, 64), dtype=torch.float32, device=x.device)
+        _prod_xor_kernel[(x.shape[0],)](x, self.other, out)
+        return out

@@ -1,0 +1,51 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _smooth_l1_chunk_kernel(X, OUT, B, C, N, BLOCK_SIZE: tl.constexpr):
+    # X shape (B, 2*C). Chunk c occupies columns [c*C, (c+1)*C).
+    # grid: (B, C). Each program handles one row of one chunk (C elements).
+    row = tl.program_id(0)
+    col = tl.program_id(1)
+    pid = col // C  # chunk index (0 or 1)
+
+    base = (row * (2 * C) + pid * C + col).to(tl.int64)
+    offs = base + tl.arange(0, BLOCK_SIZE)
+    m = tl.arange(0, BLOCK_SIZE) < C
+
+    x = tl.load(X + offs, mask=m, other=0.0)
+
+    # In-kernel pseudo-random uniform in [0,1), derived from a per-element index.
+    seed = (offs + 1).to(tl.int32) * 2654435761
+    seed = (seed ^ (seed >> 16)).to(tl.int32)
+    r = (seed.to(tl.uint32).to(tl.float32) / 4294967296.0)
+
+    d = tl.abs(x - r)
+    loss = tl.where(d < 1.0, 0.5 * d * d, d - 0.5)
+    loss = tl.where(m, loss, 0.0)
+
+    tl.atomic_add(OUT + pid, tl.sum(loss) / N.to(tl.float32))
+
+
+class ModelNew(nn.Module):
+    def __init__(self, split_size):
+        super().__init__()
+        self.split_size = split_size
+
+    def forward(self, x):
+        B, total = x.shape
+        C = self.split_size
+        n_chunks = total // C
+        N = B * C
+        x = x.contiguous()
+
+        OUT = torch.zeros(n_chunks, device=x.device, dtype=torch.float32)
+
+        BLOCK_SIZE = max(16, triton.next_power_of_2(C))
+        grid = (B, C)
+        _smooth_l1_chunk_kernel[grid](x, OUT, B, C, N, BLOCK_SIZE=BLOCK_SIZE)
+
+        return OUT

@@ -1,0 +1,67 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _silu_linear_expm1_kernel(
+    X, W, B, OUT,
+    M, K, N,
+    BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr,
+):
+    pid_m = tl.program_id(0)
+    pid_n = tl.program_id(1)
+
+    offs_m = pid_m * BLOCK_M + tl.arange(0, BLOCK_M)
+    offs_n = pid_n * BLOCK_N + tl.arange(0, BLOCK_N)
+    offs_k = tl.arange(0, BLOCK_K)
+
+    mask_m = offs_m < M
+
+    acc = tl.zeros((BLOCK_M, BLOCK_N), dtype=tl.float32)
+    for _ in range(0, K, BLOCK_K):
+        a_ptrs = X + offs_m[:, None] * K + offs_k[None, :]
+        w_ptrs = W + offs_n[None, :] * K + offs_k[:, None]
+        a = tl.load(a_ptrs, mask=mask_m[:, None], other=0.0)
+        w = tl.load(w_ptrs)
+        acc += tl.dot(a, w)
+
+    b_ptrs = B + offs_n
+    b = tl.load(b_ptrs)
+    acc = acc + b[None, :]
+
+    # SiLU: x * sigmoid(x) = x / (1 + exp(-x))
+    e = tl.exp(-acc)
+    y = acc / (1.0 + e)
+    # expm1(y) = exp(y) - 1
+    res = tl.exp(y) - 1.0
+
+    out_ptrs = OUT + offs_m[:, None] * N + offs_n[None, :]
+    tl.store(out_ptrs, res, mask=mask_m[:, None])
+
+
+class ModelNew(nn.Module):
+    def __init__(self, in_features):
+        super().__init__()
+        self.in_features = in_features
+
+    def forward(self, x):
+        x = x.contiguous()
+        lin = nn.Linear(self.in_features, self.in_features)
+        W = lin.weight
+        B = lin.bias
+        M = x.shape[0]
+        K = self.in_features
+        N = self.in_features
+        out = x.new_empty((M, N))
+        BLOCK_M = 16
+        BLOCK_N = 16
+        BLOCK_K = 16
+        grid = (triton.cdiv(M, BLOCK_M), triton.cdiv(N, BLOCK_N))
+        _silu_linear_expm1_kernel[grid](
+            x, W, B, out,
+            M, K, N,
+            BLOCK_M=BLOCK_M, BLOCK_N=BLOCK_N, BLOCK_K=BLOCK_K,
+        )
+        return out

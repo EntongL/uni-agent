@@ -1,0 +1,746 @@
+{
+  "op_id": "level2/4_Matrix_vector_multiplication_.py",
+  "inputs": [
+    {
+      "input_id": "small-0",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          24,
+          96
+        ],
+        [
+          96,
+          1
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "A",
+          "shape": [
+            24,
+            96
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        },
+        {
+          "name": "B",
+          "shape": [
+            96,
+            1
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923288129,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          24,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "shared_k": 96,
+        "variant": "base"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "small-1",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          25,
+          96
+        ],
+        [
+          96,
+          1
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "A",
+          "shape": [
+            25,
+            96
+          ],
+          "dtype": "float32",
+          "variant": "tail_m"
+        },
+        {
+          "name": "B",
+          "shape": [
+            96,
+            1
+          ],
+          "dtype": "float32",
+          "variant": "tail_m"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923288130,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          25,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "shared_k": 96,
+        "variant": "tail_m"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "small-2",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          23,
+          96
+        ],
+        [
+          96,
+          1
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "A",
+          "shape": [
+            23,
+            96
+          ],
+          "dtype": "float32",
+          "variant": "before_m"
+        },
+        {
+          "name": "B",
+          "shape": [
+            96,
+            1
+          ],
+          "dtype": "float32",
+          "variant": "before_m"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923288131,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          23,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "shared_k": 96,
+        "variant": "before_m"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "small-3",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          24,
+          97
+        ],
+        [
+          97,
+          1
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "A",
+          "shape": [
+            24,
+            97
+          ],
+          "dtype": "float32",
+          "variant": "tail_k"
+        },
+        {
+          "name": "B",
+          "shape": [
+            97,
+            1
+          ],
+          "dtype": "float32",
+          "variant": "tail_k"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923288132,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          24,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "shared_k": 97,
+        "variant": "tail_k"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-0",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": true,
+      "shape": [
+        [
+          96,
+          384
+        ],
+        [
+          384,
+          1
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "A",
+          "shape": [
+            96,
+            384
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        },
+        {
+          "name": "B",
+          "shape": [
+            384,
+            1
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923288226,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          96,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "shared_k": 384,
+        "variant": "base"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-1",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          97,
+          384
+        ],
+        [
+          384,
+          1
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "A",
+          "shape": [
+            97,
+            384
+          ],
+          "dtype": "float32",
+          "variant": "tail_m"
+        },
+        {
+          "name": "B",
+          "shape": [
+            384,
+            1
+          ],
+          "dtype": "float32",
+          "variant": "tail_m"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923288227,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          97,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "shared_k": 384,
+        "variant": "tail_m"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-2",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          95,
+          384
+        ],
+        [
+          384,
+          1
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "A",
+          "shape": [
+            95,
+            384
+          ],
+          "dtype": "float32",
+          "variant": "before_m"
+        },
+        {
+          "name": "B",
+          "shape": [
+            384,
+            1
+          ],
+          "dtype": "float32",
+          "variant": "before_m"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923288228,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          95,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "shared_k": 384,
+        "variant": "before_m"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-3",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          96,
+          385
+        ],
+        [
+          385,
+          1
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "A",
+          "shape": [
+            96,
+            385
+          ],
+          "dtype": "float32",
+          "variant": "tail_k"
+        },
+        {
+          "name": "B",
+          "shape": [
+            385,
+            1
+          ],
+          "dtype": "float32",
+          "variant": "tail_k"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923288229,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          96,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "shared_k": 385,
+        "variant": "tail_k"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-0",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          192,
+          768
+        ],
+        [
+          768,
+          1
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "A",
+          "shape": [
+            192,
+            768
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        },
+        {
+          "name": "B",
+          "shape": [
+            768,
+            1
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923288323,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          192,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "shared_k": 768,
+        "variant": "base"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-1",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          193,
+          768
+        ],
+        [
+          768,
+          1
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "A",
+          "shape": [
+            193,
+            768
+          ],
+          "dtype": "float32",
+          "variant": "tail_m"
+        },
+        {
+          "name": "B",
+          "shape": [
+            768,
+            1
+          ],
+          "dtype": "float32",
+          "variant": "tail_m"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923288324,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          193,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "shared_k": 768,
+        "variant": "tail_m"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-2",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          191,
+          768
+        ],
+        [
+          768,
+          1
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "A",
+          "shape": [
+            191,
+            768
+          ],
+          "dtype": "float32",
+          "variant": "before_m"
+        },
+        {
+          "name": "B",
+          "shape": [
+            768,
+            1
+          ],
+          "dtype": "float32",
+          "variant": "before_m"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923288325,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          191,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "shared_k": 768,
+        "variant": "before_m"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-3",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          192,
+          769
+        ],
+        [
+          769,
+          1
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "A",
+          "shape": [
+            192,
+            769
+          ],
+          "dtype": "float32",
+          "variant": "tail_k"
+        },
+        {
+          "name": "B",
+          "shape": [
+            769,
+            1
+          ],
+          "dtype": "float32",
+          "variant": "tail_k"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923288326,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          192,
+          1
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "shared_k": 769,
+        "variant": "tail_k"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    }
+  ],
+  "public_example": {
+    "input_id": "medium-0",
+    "stratum": "medium",
+    "role": "performance",
+    "anchor": true,
+    "shape": [
+      [
+        96,
+        384
+      ],
+      [
+        384,
+        1
+      ]
+    ],
+    "tensors": [
+      {
+        "name": "A",
+        "shape": [
+          96,
+          384
+        ],
+        "dtype": "float32",
+        "variant": "base"
+      },
+      {
+        "name": "B",
+        "shape": [
+          384,
+          1
+        ],
+        "dtype": "float32",
+        "variant": "base"
+      }
+    ],
+    "dtype": "float32",
+    "layout": "contiguous",
+    "scalar_args": {},
+    "init_args": [],
+    "seed": 1923288226,
+    "stratum_weight": 0.3333333333333333,
+    "within_weight": 0.25,
+    "weight": 0.08333333333333333,
+    "expected_output": {
+      "shape": [
+        96,
+        1
+      ],
+      "dtype": "float32"
+    },
+    "constraints": {
+      "shared_k": 384,
+      "variant": "base"
+    },
+    "module_mode": "train",
+    "nondeterministic": false
+  }
+}

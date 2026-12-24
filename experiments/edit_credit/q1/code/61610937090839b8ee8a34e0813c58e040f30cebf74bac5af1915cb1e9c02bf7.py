@@ -1,0 +1,104 @@
+import torch
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _stack_pow_kernel(x_ptr, y_ptr, out_ptr,
+                      N,
+                      dim,
+                      # output shape per axis (ndim+1), padded to 8 with 1
+                      D0, D1, D2, D3, D4, D5, D6, D7,
+                      # source strides per source axis (ndim), padded to 8 with 0
+                      SS0, SS1, SS2, SS3, SS4, SS5, SS6, SS7,
+                      BLOCK_SIZE: tl.constexpr):
+    pid = tl.program_id(0)
+    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
+    mask = offs < N
+
+    # Decompose the flat output index into coordinates along each of the
+    # (ndim+1) output axes using the output shape (row-major).
+    r = offs
+    c0 = r % D0
+    r = r // D0
+    c1 = r % D1
+    r = r // D1
+    c2 = r % D2
+    r = r // D2
+    c3 = r % D3
+    r = r // D3
+    c4 = r % D4
+    r = r // D4
+    c5 = r % D5
+    r = r // D5
+    c6 = r % D6
+    r = r // D6
+    c7 = r % D7
+
+    # Source index: for each output axis, if it is the stacked axis it
+    # contributes nothing; otherwise it maps to the corresponding source
+    # axis (skipping the stacked axis).  The source stride for the stacked
+    # axis is 0, so multiplying by it is a no-op.
+    sx = tl.zeros_like(offs)
+    sx = sx + c0 * SS0
+    sx = sx + c1 * SS1
+    sx = sx + c2 * SS2
+    sx = sx + c3 * SS3
+    sx = sx + c4 * SS4
+    sx = sx + c5 * SS5
+    sx = sx + c6 * SS6
+    sx = sx + c7 * SS7
+
+    # Stacked coordinate: the coordinate of the axis equal to `dim`.
+    sc = tl.where(dim == 0, c0,
+          tl.where(dim == 1, c1,
+          tl.where(dim == 2, c2,
+          tl.where(dim == 3, c3,
+          tl.where(dim == 4, c4,
+          tl.where(dim == 5, c5,
+          tl.where(dim == 6, c6, c7)))))))
+
+    x_val = tl.load(x_ptr + sx, mask=mask)
+    y_val = tl.load(y_ptr + sx, mask=mask)
+    val = tl.where(sc == 1, y_val, x_val)
+    val = val * val
+
+    tl.store(out_ptr + offs, val, mask=mask)
+
+
+class ModelNew(torch.nn.Module):
+    def __init__(self, dim):
+        super().__init__()
+        self.dim = dim
+
+    def forward(self, x, y):
+        dim = self.dim
+        x = x.contiguous()
+        y = y.contiguous()
+        ndim = x.dim()
+        shape = list(x.shape)
+        shape.insert(dim, 2)
+        out = torch.empty(shape, dtype=x.dtype, device=x.device)
+
+        # Output shape per axis (ndim+1), padded to 8 with 1.
+        D = list(shape)
+        while len(D) < 8:
+            D.append(1)
+
+        # Source strides per source axis (ndim), with 0 at the stacked axis
+        # position so that axis contributes nothing to the source offset.
+        # Padded to 8 with 0.
+        SS = [0 if d == dim else s for d, s in enumerate(x.stride())]
+        while len(SS) < 8:
+            SS.append(0)
+
+        N = out.numel()
+        BLOCK_SIZE = 1024
+        grid = (triton.cdiv(N, BLOCK_SIZE),)
+        _stack_pow_kernel[grid](x, y, out, N, dim,
+                                D[0], D[1], D[2], D[3],
+                                D[4], D[5], D[6], D[7],
+                                SS[0], SS[1], SS[2], SS[3],
+                                SS[4], SS[5], SS[6], SS[7],
+                                BLOCK_SIZE=BLOCK_SIZE)
+        return out

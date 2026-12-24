@@ -1,0 +1,51 @@
+import torch
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _bmm_abs_kernel(
+    x1_ptr, x2_ptr, out_ptr,
+    num_matrices, matrix_size,
+):
+    pid_b = tl.program_id(0)
+    pid_m = tl.program_id(1)
+
+    # x1: [batch, num_matrices, matrix_size]
+    # x2: [batch, matrix_size, num_matrices]
+    # out[batch, m, n] = sum_k x1[batch, m, k] * x2[batch, k, n]
+    # matrix_size is small; load each k scalar (no masked lanes).
+
+    base_x1 = x1_ptr + pid_b * (num_matrices * matrix_size)
+    base_x2 = x2_ptr + pid_b * (matrix_size * num_matrices)
+    base_out = out_ptr + pid_b * (num_matrices * num_matrices)
+
+    m = pid_m
+    n_off = tl.arange(0, num_matrices)
+    acc = tl.zeros((num_matrices,), dtype=x1_ptr.dtype.element_ty)
+
+    for k in range(0, matrix_size):
+        a = tl.load(base_x1 + m * matrix_size + k)
+        b = tl.load(base_x2 + k * num_matrices + n_off)
+        acc += a * b
+
+    tl.store(base_out + m * num_matrices + n_off, tl.abs(acc))
+
+
+class ModelNew(torch.nn.Module):
+    def __init__(self, batch_size, num_matrices, matrix_size):
+        super(ModelNew, self).__init__()
+        self.batch_size = batch_size
+        self.num_matrices = num_matrices
+        self.matrix_size = matrix_size
+
+    def forward(self, x1: torch.Tensor, x2: torch.Tensor) -> torch.Tensor:
+        batch = x1.shape[0]
+        out = torch.empty((batch, self.num_matrices, self.num_matrices),
+                          dtype=x1.dtype, device=x1.device)
+        grid = (batch, self.num_matrices)
+        _bmm_abs_kernel[grid](
+            x1, x2, out,
+            self.num_matrices, self.matrix_size,
+        )
+        return out

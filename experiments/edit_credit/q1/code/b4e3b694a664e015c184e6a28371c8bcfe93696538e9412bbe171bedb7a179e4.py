@@ -1,0 +1,123 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+# ---------------------------------------------------------------------------
+# Triton kernels
+# ---------------------------------------------------------------------------
+
+@triton.jit
+def _bn_stats_kernel(
+    x_ptr, mean_ptr, var_ptr,
+    N, H, W,
+    BLOCK: tl.constexpr,
+):
+    """Compute per-channel mean and unbiased variance over (N, H, W)."""
+    pid = tl.program_id(0)
+    HW = H * W
+    base = x_ptr + pid * HW
+    offs = tl.arange(0, BLOCK)
+
+    total = tl.zeros([BLOCK], dtype=tl.float32)
+    sq = tl.zeros([BLOCK], dtype=tl.float32)
+    for start in range(0, N, BLOCK):
+        idx = start + offs
+        mask = idx < N
+        x = tl.load(base + idx * HW, mask=mask, other=0.0).to(tl.float32)
+        total += x
+        sq += x * x
+
+    total = tl.sum(total)
+    sq = tl.sum(sq)
+    n = N.to(tl.float32)
+    mean = total / n
+    var = sq / n - mean * mean
+    tl.store(mean_ptr + pid, mean)
+    tl.store(var_ptr + pid, var)
+
+
+@triton.jit
+def _bn_normalize_kernel(
+    x_ptr, gamma_ptr, beta_ptr, mean_ptr, var_ptr, out_ptr,
+    N, C, H, W, eps,
+    BLOCK: tl.constexpr,
+):
+    """Normalize each (N, C, H, W) tensor: (x - mean) * rsqrt(var + eps) * gamma + beta."""
+    pid = tl.program_id(0)
+    HW = H * W
+    n = pid // (C * HW)
+    c = (pid // HW) % C
+    hw = pid % HW
+
+    mean = tl.load(mean_ptr + c)
+    var = tl.load(var_ptr + c)
+    gamma = tl.load(gamma_ptr + c)
+    beta = tl.load(beta_ptr + c)
+    rstd = 1.0 / tl.sqrt(var + eps)
+
+    offs = tl.arange(0, BLOCK)
+    mask = offs < HW
+    base = x_ptr + (n * C + c) * HW + hw
+    x = tl.load(base + offs, mask=mask, other=0.0).to(tl.float32)
+    y = (x - mean) * rstd * gamma + beta
+    tl.store(out_ptr + (n * C + c) * HW + hw + offs, y, mask=mask)
+
+
+@triton.jit
+def _xor_kernel(
+    y_ptr, other_ptr, out_ptr,
+    numel,
+    BLOCK: tl.constexpr,
+):
+    """out = float(bitwise_xor(int32(y), int32(other)))."""
+    pid = tl.program_id(0)
+    offs = pid * BLOCK + tl.arange(0, BLOCK)
+    mask = offs < numel
+    y = tl.load(y_ptr + offs, mask=mask, other=0.0)
+    o = tl.load(other_ptr + offs, mask=mask, other=0)
+    yi = y.to(tl.int32)
+    oi = o.to(tl.int32)
+    xor = tl.inline_asm_elementwise(
+        "xor.b32 $0, $1, $2;",
+        "=r,r,r",
+        [yi, oi],
+        dtype=tl.int32,
+        is_pure=True,
+        pack=1,
+    )
+    tl.store(out_ptr + offs, xor.to(tl.float32), mask=mask)
+
+
+# ---------------------------------------------------------------------------
+# Candidate model
+# ---------------------------------------------------------------------------
+
+class ModelNew(nn.Module):
+    def __init__(self, num_features, other_shape):
+        super().__init__()
+        self.num_features = num_features
+        self.gamma = nn.Parameter(torch.ones(num_features))
+        self.beta = nn.Parameter(torch.zeros(num_features))
+        self.other = nn.Parameter(torch.randn(other_shape))
+        self.eps = 1e-5
+
+    def forward(self, x):
+        x = x.contiguous()
+        N, C, H, W = x.shape
+        HW = H * W
+        numel = N * C * HW
+
+        mean = torch.empty(C, dtype=torch.float32, device=x.device)
+        var = torch.empty(C, dtype=torch.float32, device=x.device)
+        y = torch.empty_like(x, dtype=torch.float32)
+        out = torch.empty_like(x, dtype=torch.float32)
+
+        _bn_stats_kernel[(C,)](x, mean, var, N, H, W, BLOCK=64)
+        _bn_normalize_kernel[(N * C * HW,)](
+            x, self.gamma, self.beta, mean, var, y,
+            N, C, H, W, self.eps, BLOCK=triton.next_power_of_2(HW),
+        )
+        _xor_kernel[(triton.cdiv(numel, 1024),)](y, self.other, out, numel, BLOCK=1024)
+        return out

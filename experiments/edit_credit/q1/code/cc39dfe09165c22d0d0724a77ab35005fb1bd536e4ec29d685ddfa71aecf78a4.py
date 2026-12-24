@@ -1,0 +1,57 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _mean_bucketize_kernel(
+    x_ptr,
+    boundaries_ptr,
+    out_ptr,
+    c,
+    hw,
+    n_boundaries,
+):
+    pid = tl.program_id(0)
+    row = pid * hw + tl.arange(0, hw)
+    mask = row < hw
+
+    acc = tl.zeros((hw,), dtype=tl.float32)
+    for i in tl.static_range(c):
+        acc += tl.load(x_ptr + i * hw + row, mask=mask, other=0.0)
+    acc = acc / c
+
+    # bucketize: number of boundaries <= acc (right=True default)
+    idx = tl.arange(0, 8)
+    bm = idx < n_boundaries
+    bounds = tl.load(boundaries_ptr + idx, mask=bm, other=1e30)
+    count = tl.sum((acc[:, None] >= bounds[None, :]).to(tl.int32), axis=1)
+    tl.store(out_ptr + row, count, mask=mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, input_shape, boundaries):
+        super().__init__()
+        self.boundaries = nn.Parameter(
+            torch.tensor(boundaries, dtype=torch.float32), requires_grad=False
+        )
+
+    def forward(self, x):
+        x = x.contiguous()
+        shape = x.shape
+        c = shape[1]
+        hw = 1
+        for s in shape[2:]:
+            hw *= s
+        out = torch.empty((shape[0], hw), dtype=torch.int64, device=x.device)
+        _mean_bucketize_kernel[(hw,)](
+            x,
+            self.boundaries,
+            out,
+            c,
+            hw,
+            self.boundaries.shape[0],
+            num_warps=8,
+        )
+        return out

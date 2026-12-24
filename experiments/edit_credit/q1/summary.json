@@ -1,0 +1,2508 @@
+{
+  "created_utc": "2026-12-24T03:18:46Z",
+  "tokenizer_dir": "/mnt/model/models/Qwen3.8-27B",
+  "tokenizer_hashes": {
+    "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+    "tokenizer_config.json": "b11349aafa7cdc6a320767cf7ceb29ed82f7eda5d65e8e0819e76f0ce947bf27",
+    "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+    "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+  },
+  "trial": {
+    "n_sampled": 20,
+    "episode_aligned": 20,
+    "final_hash_compared": 20,
+    "final_hash_match": 20,
+    "kernel_attempt_compared": 13,
+    "kernel_attempt_match": 11,
+    "samples": [
+      {
+        "session_id": "session-sample-0-rollout-5-3f936e8b6fa946658da793b3af55c2e5",
+        "episode_id": "cudallm_level1_log_softplus-abba076b91ee47139c02d33888c5da0c",
+        "op_id": "cudallm/level1/log_softplus",
+        "n_versions": 2,
+        "n_verify": 2,
+        "final_hash_match": true,
+        "saved_final_hash": "ea6bb2db08b3b3f2dda94fbf49dcf3f4e0cf93e1979873498f7bd8f6e7b84333",
+        "reconstructed_final_hash": "ea6bb2db08b3b3f2dda94fbf49dcf3f4e0cf93e1979873498f7bd8f6e7b84333",
+        "kernel_attempts": [],
+        "first_pass": true,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-1-rollout-7-c2d0afef5098475c86b66e691253984c",
+        "episode_id": "cudallm_level2_GroupNorm_402-e3be784d908c4ce48d14a67b5d8b99f5",
+        "op_id": "cudallm/level2/GroupNorm_402",
+        "n_versions": 7,
+        "n_verify": 7,
+        "final_hash_match": true,
+        "saved_final_hash": "4c94ae174da0f03629e5d4e9750617c170e63f31f8056181696baea096669913",
+        "reconstructed_final_hash": "4c94ae174da0f03629e5d4e9750617c170e63f31f8056181696baea096669913",
+        "kernel_attempts": [
+          {
+            "name": "kernel-attempt-0.py",
+            "sha256": "6453e8be7ab42a0b2a753f65630dd83d7c6f2dada5f4cc2a6789f30d766eeb58",
+            "in_reconstructed_versions": true
+          }
+        ],
+        "first_pass": true,
+        "unrecoverable": 2
+      },
+      {
+        "session_id": "session-sample-1-rollout-7-d1e0fa6b93144c1097b48de5acfca6b0",
+        "episode_id": "cudallm_level1_isin_tan-8e0456b17a794777ae3bf89bbe773aff",
+        "op_id": "cudallm/level1/isin_tan",
+        "n_versions": 6,
+        "n_verify": 6,
+        "final_hash_match": true,
+        "saved_final_hash": "2d22bbbf264d2849e3bd97be4bf47d11bafbfe0da1d738cfac3dd6486be2d872",
+        "reconstructed_final_hash": "2d22bbbf264d2849e3bd97be4bf47d11bafbfe0da1d738cfac3dd6486be2d872",
+        "kernel_attempts": [
+          {
+            "name": "kernel-attempt-0.py",
+            "sha256": "70565dd599d295ea50708c11f13fa0a2081c084ee4641026c29b88ca40b9b6ea",
+            "in_reconstructed_versions": true
+          }
+        ],
+        "first_pass": false,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-10-rollout-4-8cf7eccb85fd4a379153475a364fc04a",
+        "episode_id": "cudallm_level1_ConstantPad1d_Sigmoid-6b4fc14bd80e467c9e039a70ed932a1a",
+        "op_id": "cudallm/level1/ConstantPad1d_Sigmoid",
+        "n_versions": 5,
+        "n_verify": 5,
+        "final_hash_match": true,
+        "saved_final_hash": "2921ba617f2a41dd03c783cdf71e84c7eee647e92c9dbe798cfb0b639b52ac3e",
+        "reconstructed_final_hash": "2921ba617f2a41dd03c783cdf71e84c7eee647e92c9dbe798cfb0b639b52ac3e",
+        "kernel_attempts": [],
+        "first_pass": true,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-10-rollout-6-64676c7856eb4de2a2d1cdeb656f8684",
+        "episode_id": "cudallm_level1_kl_div_ReLU-bfe602c5ee044e90aebec8e173aba39d",
+        "op_id": "cudallm/level1/kl_div_ReLU",
+        "n_versions": 5,
+        "n_verify": 5,
+        "final_hash_match": true,
+        "saved_final_hash": "0ec92fb9043bafeee102f393b88ef067b8a74e0055a8a8987b8f8b0766ffc337",
+        "reconstructed_final_hash": "0ec92fb9043bafeee102f393b88ef067b8a74e0055a8a8987b8f8b0766ffc337",
+        "kernel_attempts": [
+          {
+            "name": "kernel-attempt-0.py",
+            "sha256": "e0bb0f86803a607ba38f45f6b7b9c23e0fa28a7ce05dc4abe798e60138710690",
+            "in_reconstructed_versions": true
+          }
+        ],
+        "first_pass": false,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-11-rollout-4-75542e83aea24b6db0c70353a6b3125a",
+        "episode_id": "cudallm_level2_sin_AvgPool1d-1be9115dff344a88acacf8cd2fab6d5d",
+        "op_id": "cudallm/level2/sin_AvgPool1d",
+        "n_versions": 5,
+        "n_verify": 5,
+        "final_hash_match": true,
+        "saved_final_hash": "b00b51414f2001ca3ae60d01dbb6aff16bbbc77b0604aec050a21362e735bcfe",
+        "reconstructed_final_hash": "b00b51414f2001ca3ae60d01dbb6aff16bbbc77b0604aec050a21362e735bcfe",
+        "kernel_attempts": [
+          {
+            "name": "kernel-attempt-0.py",
+            "sha256": "6124636c17d4fa57d05e75e81c90b78847ac4602660696617d118bd954f6307a",
+            "in_reconstructed_versions": true
+          }
+        ],
+        "first_pass": false,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-11-rollout-7-6e760a5a67144ec5a40dbc6984933e61",
+        "episode_id": "cudallm_level1_sub_clamp_min-d30efabf125e48a0af0bd8b8d36edc53",
+        "op_id": "cudallm/level1/sub_clamp_min",
+        "n_versions": 1,
+        "n_verify": 1,
+        "final_hash_match": true,
+        "saved_final_hash": "5d3686dff525faec9385ee8ad4a2cce6ed5e257458c65acd4ce778494d94a180",
+        "reconstructed_final_hash": "5d3686dff525faec9385ee8ad4a2cce6ed5e257458c65acd4ce778494d94a180",
+        "kernel_attempts": [],
+        "first_pass": true,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-14-rollout-3-51f45bc3611f45da8cfdc098b43b5077",
+        "episode_id": "cudallm_level1_isin_mse_loss-d355e677c59c4689b511e8cc21b38c29",
+        "op_id": "cudallm/level1/isin_mse_loss",
+        "n_versions": 5,
+        "n_verify": 5,
+        "final_hash_match": true,
+        "saved_final_hash": "88ec5a45bc19268c91499bc13c9a83bbb018c454ff928187fb10125777406285",
+        "reconstructed_final_hash": "88ec5a45bc19268c91499bc13c9a83bbb018c454ff928187fb10125777406285",
+        "kernel_attempts": [
+          {
+            "name": "kernel-attempt-0.py",
+            "sha256": "0f2a86641ed65ef70ffff1956656726f96ede626977f5996af398d0cb2ce3c8d",
+            "in_reconstructed_versions": true
+          }
+        ],
+        "first_pass": false,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-14-rollout-7-0ae57cc6db7b418fbb199a1b8fa46e0c",
+        "episode_id": "cudallm_level1_isin_mse_loss-7fa54af46d0d417bbe270abc0884be5e",
+        "op_id": "cudallm/level1/isin_mse_loss",
+        "n_versions": 9,
+        "n_verify": 9,
+        "final_hash_match": true,
+        "saved_final_hash": "64de6df352f8be5e34a06dd56623b0494935a0aed6351e5d871e80efba461316",
+        "reconstructed_final_hash": "64de6df352f8be5e34a06dd56623b0494935a0aed6351e5d871e80efba461316",
+        "kernel_attempts": [
+          {
+            "name": "kernel-attempt-0.py",
+            "sha256": "c52c0ddddb67b04483f791eaec8238d7896ef05400d6b4fcacb128d7f351db7b",
+            "in_reconstructed_versions": true
+          }
+        ],
+        "first_pass": false,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-15-rollout-1-3e35af0f1bb940748d55a81829025b06",
+        "episode_id": "cudallm_level1_ReLU_pad-019d735bfc5d4dbd8df6f3f02cf11861",
+        "op_id": "cudallm/level1/ReLU_pad",
+        "n_versions": 2,
+        "n_verify": 2,
+        "final_hash_match": true,
+        "saved_final_hash": "8685cced4edfb051fa78fc8de71c0186250fd231b66e4aa242192c07fd938f19",
+        "reconstructed_final_hash": "8685cced4edfb051fa78fc8de71c0186250fd231b66e4aa242192c07fd938f19",
+        "kernel_attempts": [],
+        "first_pass": true,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-3-rollout-3-36bdaa705a504446a89c2030eb3c8706",
+        "episode_id": "cudallm_level2_relu_GroupNorm-3b769ca59ac548f8af2e0e4adfb2778b",
+        "op_id": "cudallm/level2/relu_GroupNorm",
+        "n_versions": 5,
+        "n_verify": 5,
+        "final_hash_match": true,
+        "saved_final_hash": "6c13f402ff3b298b3c753541230973af040b580ebd1d57ef7304250ab347fc27",
+        "reconstructed_final_hash": "6c13f402ff3b298b3c753541230973af040b580ebd1d57ef7304250ab347fc27",
+        "kernel_attempts": [
+          {
+            "name": "kernel-attempt-0.py",
+            "sha256": "c3e0c9a18266f2f20a5c2485beba8003ab50bcc5e634509816ab7ed84b7f8096",
+            "in_reconstructed_versions": true
+          }
+        ],
+        "first_pass": true,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-4-rollout-1-bea33ebe7ad74f90bf8dc6ed183c7e63",
+        "episode_id": "cudallm_level2_index_select_neg-7e5ca870a5834272a7aa449bd0f1b790",
+        "op_id": "cudallm/level2/index_select_neg",
+        "n_versions": 3,
+        "n_verify": 3,
+        "final_hash_match": true,
+        "saved_final_hash": "968d733fde4f109fe627f8449d5373b49985de5701315c228a441aee8753a8cb",
+        "reconstructed_final_hash": "968d733fde4f109fe627f8449d5373b49985de5701315c228a441aee8753a8cb",
+        "kernel_attempts": [],
+        "first_pass": true,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-4-rollout-2-c98823591a0a453fb57f61549a67e9e5",
+        "episode_id": "cudallm_level1_triu_pow_1726-73135a6965644ebfab1a8013a4e5768b",
+        "op_id": "cudallm/level1/triu_pow_1726",
+        "n_versions": 7,
+        "n_verify": 7,
+        "final_hash_match": true,
+        "saved_final_hash": "b2947f3d5077b575453eacccde63af4050bcf876c2ff0c70b4783988a4cc4653",
+        "reconstructed_final_hash": "b2947f3d5077b575453eacccde63af4050bcf876c2ff0c70b4783988a4cc4653",
+        "kernel_attempts": [
+          {
+            "name": "kernel-attempt-0.py",
+            "sha256": "4a2f32226cac46bab9932af55a89a84dae51d574946390cba71951a44f5ba328",
+            "in_reconstructed_versions": false
+          }
+        ],
+        "first_pass": true,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-4-rollout-4-af1e695946874fa7bd7584cb315cfb61",
+        "episode_id": "cudallm_level1_triu_pow_1726-99661e46275b4cd58cbb8423e550db08",
+        "op_id": "cudallm/level1/triu_pow_1726",
+        "n_versions": 5,
+        "n_verify": 5,
+        "final_hash_match": true,
+        "saved_final_hash": "720c6f35680590db756505996e0699aaa30e1545f970f482dbbaac6ebb338ddd",
+        "reconstructed_final_hash": "720c6f35680590db756505996e0699aaa30e1545f970f482dbbaac6ebb338ddd",
+        "kernel_attempts": [
+          {
+            "name": "kernel-attempt-0.py",
+            "sha256": "b3a59f48fdacd03ff15118fce47843afba2fcc991d6af1ed7fd40ce10e13f335",
+            "in_reconstructed_versions": true
+          }
+        ],
+        "first_pass": true,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-4-rollout-5-20373a997573424bb92af45c76fcc7fc",
+        "episode_id": "cudallm_level1_triu_pow_1726-69e4793c46fb4f25be4f83838b590282",
+        "op_id": "cudallm/level1/triu_pow_1726",
+        "n_versions": 9,
+        "n_verify": 9,
+        "final_hash_match": true,
+        "saved_final_hash": "aea18c299a97f9c10e28b61e9a6ea6993936de27da75d89ea0755d22e2404487",
+        "reconstructed_final_hash": "aea18c299a97f9c10e28b61e9a6ea6993936de27da75d89ea0755d22e2404487",
+        "kernel_attempts": [
+          {
+            "name": "kernel-attempt-0.py",
+            "sha256": "3c2c33c09a78bbd2b5a6dcec1ce0c5264bce4444a088ae94ea757bd649666c5d",
+            "in_reconstructed_versions": true
+          }
+        ],
+        "first_pass": false,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-5-rollout-7-0a0c5eee620c422d80577c9c9c675a4b",
+        "episode_id": "cudallm_level3_Embedding_Linear_1642-cf93be90e24d4d45a6c4108767479924",
+        "op_id": "cudallm/level3/Embedding_Linear_1642",
+        "n_versions": 10,
+        "n_verify": 10,
+        "final_hash_match": true,
+        "saved_final_hash": "8cb05f96c55088e0ceac1c889a47bcc5ded1356b1804389994ecb66662349c8d",
+        "reconstructed_final_hash": "8cb05f96c55088e0ceac1c889a47bcc5ded1356b1804389994ecb66662349c8d",
+        "kernel_attempts": [
+          {
+            "name": "kernel-attempt-0.py",
+            "sha256": "63f783051ab60746835f1daf9c8d03fcf1487be9d0f7e0d26968ade23c0cf70f",
+            "in_reconstructed_versions": false
+          }
+        ],
+        "first_pass": false,
+        "unrecoverable": 3
+      },
+      {
+        "session_id": "session-sample-7-rollout-2-e175a26939bc4b9d8c25f92c2e2b89ae",
+        "episode_id": "cudallm_level3_Linear_SELU_Threshold-afb01ec3beb342ecbf5a64356ae8af16",
+        "op_id": "cudallm/level3/Linear_SELU_Threshold",
+        "n_versions": 6,
+        "n_verify": 6,
+        "final_hash_match": true,
+        "saved_final_hash": "5a4b7ae90ce51db2a3d2162aaf450f6c136ee80f0df2d059d50dad79191a516e",
+        "reconstructed_final_hash": "5a4b7ae90ce51db2a3d2162aaf450f6c136ee80f0df2d059d50dad79191a516e",
+        "kernel_attempts": [
+          {
+            "name": "kernel-attempt-0.py",
+            "sha256": "a1bf665dc09944f7a7fab8025a0bd320b1180609f5d16b6b42deeea81779e9bb",
+            "in_reconstructed_versions": true
+          }
+        ],
+        "first_pass": false,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-8-rollout-7-2719b55f3ba24c4d8da460a0ab05cad3",
+        "episode_id": "cudallm_level1_sigmoid-75133aa7d1aa42faaff717e3888d80a2",
+        "op_id": "cudallm/level1/sigmoid",
+        "n_versions": 1,
+        "n_verify": 1,
+        "final_hash_match": true,
+        "saved_final_hash": "cd74713a3f4cd5651c943c94a94495c9a0a6793849fd4e0fa81b429dd8b019f7",
+        "reconstructed_final_hash": "cd74713a3f4cd5651c943c94a94495c9a0a6793849fd4e0fa81b429dd8b019f7",
+        "kernel_attempts": [],
+        "first_pass": true,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-9-rollout-3-075d4451742c4d6e98718361d949efce",
+        "episode_id": "cudallm_level1_linspace_baddbmm-9ea7c8d9623b42e99abb66608cacbd8a",
+        "op_id": "cudallm/level1/linspace_baddbmm",
+        "n_versions": 2,
+        "n_verify": 2,
+        "final_hash_match": true,
+        "saved_final_hash": "c4122481c32c5699dc0bb47a8a408e4b7c8e4b9a880f1411d21df864da010944",
+        "reconstructed_final_hash": "c4122481c32c5699dc0bb47a8a408e4b7c8e4b9a880f1411d21df864da010944",
+        "kernel_attempts": [],
+        "first_pass": true,
+        "unrecoverable": 0
+      },
+      {
+        "session_id": "session-sample-9-rollout-7-938513ea8d5d42bd876176fe83748860",
+        "episode_id": "cudallm_level1_linspace_baddbmm-a1ec1dadcf06433092be3ccee8bff084",
+        "op_id": "cudallm/level1/linspace_baddbmm",
+        "n_versions": 10,
+        "n_verify": 10,
+        "final_hash_match": true,
+        "saved_final_hash": "4b0a26294137953154b3ab21fc06dc0b3bd722f59508e79a5f331a22cf6b7ee6",
+        "reconstructed_final_hash": "4b0a26294137953154b3ab21fc06dc0b3bd722f59508e79a5f331a22cf6b7ee6",
+        "kernel_attempts": [
+          {
+            "name": "kernel-attempt-0.py",
+            "sha256": "4583faa0a14dca71cb89e7108542497857b4616082b26a2be7cacaf6bf2a8c0e",
+            "in_reconstructed_versions": true
+          }
+        ],
+        "first_pass": true,
+        "unrecoverable": 0
+      }
+    ],
+    "note": "试跑后核对重建终稿哈希与 episode output/kernel_code.py，以及 kernel-attempt 文件哈希是否出现在重建版本中。"
+  },
+  "layers": {
+    "frozen_27b / 27题子集": {
+      "summary": {
+        "n_sessions": 54,
+        "n_readable": 54,
+        "n_decode_ok": 54,
+        "n_episode_aligned": 54,
+        "n_versions": 166,
+        "version_hist": {
+          "2": 9,
+          "1": 20,
+          ">=4": 19,
+          "3": 6
+        },
+        "n_edits": 104,
+        "n_same_hash": 8,
+        "n_both_compiled_edits": 86,
+        "edit_kinds_both_compiled": {
+          "repair": 12,
+          "optimize": 5,
+          "other": 69
+        },
+        "n_first_pass": 32,
+        "first_pass_kinds": {
+          "later_repair": 11,
+          "first_version": 21
+        },
+        "mean_edits_per_session": 1.9259259259259258,
+        "mean_first_pass_per_session": 0.5925925925925926,
+        "n_unrecoverable_sessions": 7,
+        "unrecoverable_rate": 0.12962962962962962,
+        "final_hash_match": 49,
+        "n_ops": 26,
+        "n_families": 6,
+        "in_27_sessions": 54
+      },
+      "subset_27": {
+        "n_sessions": 54,
+        "n_readable": 54,
+        "n_decode_ok": 54,
+        "n_episode_aligned": 54,
+        "n_versions": 166,
+        "version_hist": {
+          "2": 9,
+          "1": 20,
+          ">=4": 19,
+          "3": 6
+        },
+        "n_edits": 104,
+        "n_same_hash": 8,
+        "n_both_compiled_edits": 86,
+        "edit_kinds_both_compiled": {
+          "repair": 12,
+          "optimize": 5,
+          "other": 69
+        },
+        "n_first_pass": 32,
+        "first_pass_kinds": {
+          "later_repair": 11,
+          "first_version": 21
+        },
+        "mean_edits_per_session": 1.9259259259259258,
+        "mean_first_pass_per_session": 0.5925925925925926,
+        "n_unrecoverable_sessions": 7,
+        "unrecoverable_rate": 0.12962962962962962,
+        "final_hash_match": 49,
+        "n_ops": 26,
+        "n_families": 6,
+        "in_27_sessions": 54
+      }
+    },
+    "frozen_27b / 其他": {
+      "summary": {
+        "n_sessions": 4,
+        "n_readable": 2,
+        "n_decode_ok": 4,
+        "n_episode_aligned": 2,
+        "n_versions": 10,
+        "version_hist": {
+          "0": 2,
+          ">=4": 2
+        },
+        "n_edits": 7,
+        "n_same_hash": 1,
+        "n_both_compiled_edits": 0,
+        "edit_kinds_both_compiled": {},
+        "n_first_pass": 0,
+        "first_pass_kinds": {},
+        "mean_edits_per_session": 1.75,
+        "mean_first_pass_per_session": 0.0,
+        "n_unrecoverable_sessions": 0,
+        "unrecoverable_rate": 0.0,
+        "final_hash_match": 2,
+        "n_ops": 1,
+        "n_families": 2,
+        "in_27_sessions": 0
+      }
+    },
+    "cudaLLM / formal-h2 训练": {
+      "summary": {
+        "n_sessions": 5530,
+        "n_readable": 5376,
+        "n_decode_ok": 5376,
+        "n_episode_aligned": 4395,
+        "n_versions": 11581,
+        "version_hist": {
+          "2": 816,
+          "1": 1320,
+          ">=4": 1106,
+          "3": 380,
+          "0": 1908
+        },
+        "n_edits": 7235,
+        "n_same_hash": 724,
+        "n_both_compiled_edits": 6759,
+        "edit_kinds_both_compiled": {
+          "repair": 1724,
+          "other": 4373,
+          "optimize": 662
+        },
+        "n_first_pass": 2880,
+        "first_pass_kinds": {
+          "later_repair": 1584,
+          "first_version": 1296
+        },
+        "mean_edits_per_session": 1.3083182640144666,
+        "mean_first_pass_per_session": 0.5207956600361664,
+        "n_unrecoverable_sessions": 493,
+        "unrecoverable_rate": 0.0891500904159132,
+        "final_hash_match": 3320,
+        "n_ops": 1162,
+        "n_families": 6,
+        "in_27_sessions": 0
+      },
+      "curve": [
+        {
+          "step": 1,
+          "n_sessions": 256,
+          "mean_edits": 2.8203125,
+          "first_pass_rate": 0.703125,
+          "repair_share": 0.19760479041916168,
+          "first_version_pass_share": 0.4,
+          "decoy_share": 0.2919921875,
+          "mean_writes": 4.09765625,
+          "unrecoverable_share": 0.05859375,
+          "splits": {
+            "train": 256
+          }
+        },
+        {
+          "step": 2,
+          "n_sessions": 128,
+          "mean_edits": 2.9609375,
+          "first_pass_rate": 0.5703125,
+          "repair_share": 0.11174785100286533,
+          "first_version_pass_share": 0.6164383561643836,
+          "decoy_share": 0.2518796992481203,
+          "mean_writes": 4.2578125,
+          "unrecoverable_share": 0.1015625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 3,
+          "n_sessions": 128,
+          "mean_edits": 1.9609375,
+          "first_pass_rate": 0.796875,
+          "repair_share": 0.18222222222222223,
+          "first_version_pass_share": 0.6176470588235294,
+          "decoy_share": 0.15538847117794485,
+          "mean_writes": 3.3828125,
+          "unrecoverable_share": 0.0234375,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 4,
+          "n_sessions": 128,
+          "mean_edits": 3.0,
+          "first_pass_rate": 0.671875,
+          "repair_share": 0.19220055710306408,
+          "first_version_pass_share": 0.3488372093023256,
+          "decoy_share": 0.45207956600361665,
+          "mean_writes": 4.6015625,
+          "unrecoverable_share": 0.0234375,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 5,
+          "n_sessions": 128,
+          "mean_edits": 1.859375,
+          "first_pass_rate": 0.8359375,
+          "repair_share": 0.22844827586206898,
+          "first_version_pass_share": 0.5327102803738317,
+          "decoy_share": 0.2275132275132275,
+          "mean_writes": 3.109375,
+          "unrecoverable_share": 0.0234375,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 6,
+          "n_sessions": 128,
+          "mean_edits": 2.71875,
+          "first_pass_rate": 0.6171875,
+          "repair_share": 0.13664596273291926,
+          "first_version_pass_share": 0.4810126582278481,
+          "decoy_share": 0.25851703406813625,
+          "mean_writes": 4.375,
+          "unrecoverable_share": 0.0078125,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 7,
+          "n_sessions": 128,
+          "mean_edits": 2.78125,
+          "first_pass_rate": 0.7578125,
+          "repair_share": 0.1951219512195122,
+          "first_version_pass_share": 0.422680412371134,
+          "decoy_share": 0.22153209109730848,
+          "mean_writes": 4.1171875,
+          "unrecoverable_share": 0.03125,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 8,
+          "n_sessions": 128,
+          "mean_edits": 1.8984375,
+          "first_pass_rate": 0.90625,
+          "repair_share": 0.3218884120171674,
+          "first_version_pass_share": 0.31896551724137934,
+          "decoy_share": 0.24202127659574468,
+          "mean_writes": 3.09375,
+          "unrecoverable_share": 0.0703125,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 9,
+          "n_sessions": 128,
+          "mean_edits": 1.96875,
+          "first_pass_rate": 0.8671875,
+          "repair_share": 0.3252032520325203,
+          "first_version_pass_share": 0.3153153153153153,
+          "decoy_share": 0.3291139240506329,
+          "mean_writes": 3.0390625,
+          "unrecoverable_share": 0.0625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 10,
+          "n_sessions": 859,
+          "mean_edits": 1.869615832363213,
+          "first_pass_rate": 0.889406286379511,
+          "repair_share": 0.3145846958796599,
+          "first_version_pass_share": 0.42670157068062825,
+          "decoy_share": 0.2,
+          "mean_writes": 3.0360884749708963,
+          "unrecoverable_share": 0.1478463329452852,
+          "splits": {
+            "train": 859
+          }
+        },
+        {
+          "step": 11,
+          "n_sessions": 563,
+          "mean_edits": 1.5843694493783305,
+          "first_pass_rate": 0.7371225577264654,
+          "repair_share": 0.2901618929016189,
+          "first_version_pass_share": 0.4795180722891566,
+          "decoy_share": 0.21131805157593123,
+          "mean_writes": 2.7353463587921847,
+          "unrecoverable_share": 0.14209591474245115,
+          "splits": {
+            "train": 497,
+            "unknown": 66
+          }
+        },
+        {
+          "step": 12,
+          "n_sessions": 128,
+          "mean_edits": 2.328125,
+          "first_pass_rate": 0.671875,
+          "repair_share": 0.2007168458781362,
+          "first_version_pass_share": 0.3953488372093023,
+          "decoy_share": 0.24528301886792453,
+          "mean_writes": 4.6953125,
+          "unrecoverable_share": 0.21875,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 13,
+          "n_sessions": 128,
+          "mean_edits": 1.46875,
+          "first_pass_rate": 0.75,
+          "repair_share": 0.34831460674157305,
+          "first_version_pass_share": 0.40625,
+          "decoy_share": 0.19937694704049844,
+          "mean_writes": 3.5234375,
+          "unrecoverable_share": 0.109375,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 14,
+          "n_sessions": 128,
+          "mean_edits": 1.0703125,
+          "first_pass_rate": 0.65625,
+          "repair_share": 0.36923076923076925,
+          "first_version_pass_share": 0.4880952380952381,
+          "decoy_share": 0.40458015267175573,
+          "mean_writes": 3.0859375,
+          "unrecoverable_share": 0.140625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 15,
+          "n_sessions": 128,
+          "mean_edits": 1.078125,
+          "first_pass_rate": 0.7265625,
+          "repair_share": 0.34814814814814815,
+          "first_version_pass_share": 0.5698924731182796,
+          "decoy_share": 0.26666666666666666,
+          "mean_writes": 2.3828125,
+          "unrecoverable_share": 0.09375,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 16,
+          "n_sessions": 128,
+          "mean_edits": 0.265625,
+          "first_pass_rate": 0.109375,
+          "repair_share": 0.36363636363636365,
+          "first_version_pass_share": 0.14285714285714285,
+          "decoy_share": 0.05263157894736842,
+          "mean_writes": 0.8046875,
+          "unrecoverable_share": 0.0390625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 17,
+          "n_sessions": 128,
+          "mean_edits": 0.5703125,
+          "first_pass_rate": 0.328125,
+          "repair_share": 0.22857142857142856,
+          "first_version_pass_share": 0.5952380952380952,
+          "decoy_share": 0.35507246376811596,
+          "mean_writes": 1.359375,
+          "unrecoverable_share": 0.0859375,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 18,
+          "n_sessions": 128,
+          "mean_edits": 0.4609375,
+          "first_pass_rate": 0.21875,
+          "repair_share": 0.23529411764705882,
+          "first_version_pass_share": 0.6785714285714286,
+          "decoy_share": 0.3893805309734513,
+          "mean_writes": 1.0859375,
+          "unrecoverable_share": 0.046875,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 19,
+          "n_sessions": 128,
+          "mean_edits": 0.078125,
+          "first_pass_rate": 0.1015625,
+          "repair_share": 0.3,
+          "first_version_pass_share": 0.6923076923076923,
+          "decoy_share": 0.041666666666666664,
+          "mean_writes": 0.2421875,
+          "unrecoverable_share": 0.0078125,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 20,
+          "n_sessions": 859,
+          "mean_edits": 0.1839348079161816,
+          "first_pass_rate": 0.10244470314318975,
+          "repair_share": 0.31125827814569534,
+          "first_version_pass_share": 0.4772727272727273,
+          "decoy_share": 0.12406015037593984,
+          "mean_writes": 0.39348079161816063,
+          "unrecoverable_share": 0.009313154831199068,
+          "splits": {
+            "train": 859
+          }
+        },
+        {
+          "step": 21,
+          "n_sessions": 290,
+          "mean_edits": 0.1206896551724138,
+          "first_pass_rate": 0.06896551724137931,
+          "repair_share": 0.3235294117647059,
+          "first_version_pass_share": 0.35,
+          "decoy_share": 0.15873015873015872,
+          "mean_writes": 0.25862068965517243,
+          "unrecoverable_share": 0.02413793103448276,
+          "splits": {
+            "train": 258,
+            "unknown": 32
+          }
+        },
+        {
+          "step": 22,
+          "n_sessions": 128,
+          "mean_edits": 0.5859375,
+          "first_pass_rate": 0.2421875,
+          "repair_share": 0.15714285714285714,
+          "first_version_pass_share": 0.6129032258064516,
+          "decoy_share": 0.04065040650406504,
+          "mean_writes": 1.640625,
+          "unrecoverable_share": 0.1875,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 23,
+          "n_sessions": 128,
+          "mean_edits": 0.2109375,
+          "first_pass_rate": 0.0703125,
+          "repair_share": 0.13636363636363635,
+          "first_version_pass_share": 0.5555555555555556,
+          "decoy_share": 0.08888888888888889,
+          "mean_writes": 0.4609375,
+          "unrecoverable_share": 0.0546875,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 24,
+          "n_sessions": 128,
+          "mean_edits": 0.2421875,
+          "first_pass_rate": 0.140625,
+          "repair_share": 0.3103448275862069,
+          "first_version_pass_share": 0.6111111111111112,
+          "decoy_share": 0.3382352941176471,
+          "mean_writes": 0.6875,
+          "unrecoverable_share": 0.0859375,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 25,
+          "n_sessions": 128,
+          "mean_edits": 1.09375,
+          "first_pass_rate": 0.453125,
+          "repair_share": 0.2558139534883721,
+          "first_version_pass_share": 0.39655172413793105,
+          "decoy_share": 0.1078838174273859,
+          "mean_writes": 2.609375,
+          "unrecoverable_share": 0.265625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 26,
+          "n_sessions": 128,
+          "mean_edits": 1.2578125,
+          "first_pass_rate": 0.546875,
+          "repair_share": 0.2986111111111111,
+          "first_version_pass_share": 0.34285714285714286,
+          "decoy_share": 0.11705685618729098,
+          "mean_writes": 3.15625,
+          "unrecoverable_share": 0.3203125,
+          "splits": {
+            "train": 111,
+            "unknown": 17
+          }
+        },
+        {
+          "step": 27,
+          "n_sessions": 15,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": null,
+          "mean_writes": 0.0,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "unknown": 15
+          }
+        }
+      ],
+      "subset_27": {
+        "n_sessions": 0,
+        "n_readable": 0,
+        "n_decode_ok": 0,
+        "n_episode_aligned": 0,
+        "n_versions": 0,
+        "version_hist": {},
+        "n_edits": 0,
+        "n_same_hash": 0,
+        "n_both_compiled_edits": 0,
+        "edit_kinds_both_compiled": {},
+        "n_first_pass": 0,
+        "first_pass_kinds": {},
+        "mean_edits_per_session": 0.0,
+        "mean_first_pass_per_session": 0.0,
+        "n_unrecoverable_sessions": 0,
+        "unrecoverable_rate": 0.0,
+        "final_hash_match": 0,
+        "n_ops": 0,
+        "n_families": 0,
+        "in_27_sessions": 0
+      }
+    },
+    "cudaLLM / formal-h2 验证": {
+      "summary": {
+        "n_sessions": 322,
+        "n_readable": 322,
+        "n_decode_ok": 322,
+        "n_episode_aligned": 241,
+        "n_versions": 535,
+        "version_hist": {
+          ">=4": 51,
+          "1": 71,
+          "3": 22,
+          "2": 41,
+          "0": 137
+        },
+        "n_edits": 332,
+        "n_same_hash": 18,
+        "n_both_compiled_edits": 321,
+        "edit_kinds_both_compiled": {
+          "other": 190,
+          "repair": 95,
+          "optimize": 36
+        },
+        "n_first_pass": 165,
+        "first_pass_kinds": {
+          "later_repair": 96,
+          "first_version": 69
+        },
+        "mean_edits_per_session": 1.031055900621118,
+        "mean_first_pass_per_session": 0.5124223602484472,
+        "n_unrecoverable_sessions": 25,
+        "unrecoverable_rate": 0.07763975155279502,
+        "final_hash_match": 158,
+        "n_ops": 161,
+        "n_families": 6,
+        "in_27_sessions": 0
+      }
+    },
+    "cudaLLM / klfix-h2": {
+      "summary": {
+        "n_sessions": 4945,
+        "n_readable": 4870,
+        "n_decode_ok": 4870,
+        "n_episode_aligned": 4850,
+        "n_versions": 5890,
+        "version_hist": {
+          "0": 2574,
+          "2": 572,
+          ">=4": 430,
+          "3": 264,
+          "1": 1105
+        },
+        "n_edits": 3171,
+        "n_same_hash": 348,
+        "n_both_compiled_edits": 2934,
+        "edit_kinds_both_compiled": {
+          "repair": 901,
+          "other": 1799,
+          "optimize": 234
+        },
+        "n_first_pass": 1724,
+        "first_pass_kinds": {
+          "later_repair": 851,
+          "first_version": 873
+        },
+        "mean_edits_per_session": 0.6412537917087968,
+        "mean_first_pass_per_session": 0.3486349848331648,
+        "n_unrecoverable_sessions": 444,
+        "unrecoverable_rate": 0.0897876643073812,
+        "final_hash_match": 2927,
+        "n_ops": 716,
+        "n_families": 6,
+        "in_27_sessions": 0
+      },
+      "curve": [
+        {
+          "step": 1,
+          "n_sessions": 36,
+          "mean_edits": 0.16666666666666666,
+          "first_pass_rate": 0.1111111111111111,
+          "repair_share": 0.3333333333333333,
+          "first_version_pass_share": 0.0,
+          "decoy_share": 0.2,
+          "mean_writes": 0.3055555555555556,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "unknown": 29,
+            "train": 7
+          }
+        },
+        {
+          "step": 11,
+          "n_sessions": 256,
+          "mean_edits": 2.046875,
+          "first_pass_rate": 0.83203125,
+          "repair_share": 0.2625,
+          "first_version_pass_share": 0.4835680751173709,
+          "decoy_share": 0.1927409261576971,
+          "mean_writes": 3.30078125,
+          "unrecoverable_share": 0.18359375,
+          "splits": {
+            "train": 256
+          }
+        },
+        {
+          "step": 12,
+          "n_sessions": 128,
+          "mean_edits": 2.671875,
+          "first_pass_rate": 0.78125,
+          "repair_share": 0.2012012012012012,
+          "first_version_pass_share": 0.32,
+          "decoy_share": 0.18503118503118504,
+          "mean_writes": 4.1953125,
+          "unrecoverable_share": 0.2890625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 13,
+          "n_sessions": 128,
+          "mean_edits": 1.5703125,
+          "first_pass_rate": 0.7890625,
+          "repair_share": 0.3471502590673575,
+          "first_version_pass_share": 0.4158415841584158,
+          "decoy_share": 0.23564954682779457,
+          "mean_writes": 2.9140625,
+          "unrecoverable_share": 0.2890625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 14,
+          "n_sessions": 128,
+          "mean_edits": 1.21875,
+          "first_pass_rate": 0.8125,
+          "repair_share": 0.417910447761194,
+          "first_version_pass_share": 0.49038461538461536,
+          "decoy_share": 0.30141843971631205,
+          "mean_writes": 2.578125,
+          "unrecoverable_share": 0.3359375,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 15,
+          "n_sessions": 128,
+          "mean_edits": 1.4296875,
+          "first_pass_rate": 0.8203125,
+          "repair_share": 0.3352272727272727,
+          "first_version_pass_share": 0.5428571428571428,
+          "decoy_share": 0.2996845425867508,
+          "mean_writes": 2.703125,
+          "unrecoverable_share": 0.2734375,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 16,
+          "n_sessions": 128,
+          "mean_edits": 1.6328125,
+          "first_pass_rate": 0.71875,
+          "repair_share": 0.31527093596059114,
+          "first_version_pass_share": 0.33695652173913043,
+          "decoy_share": 0.14942528735632185,
+          "mean_writes": 3.1015625,
+          "unrecoverable_share": 0.3359375,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 17,
+          "n_sessions": 128,
+          "mean_edits": 1.9921875,
+          "first_pass_rate": 0.734375,
+          "repair_share": 0.2311111111111111,
+          "first_version_pass_share": 0.46808510638297873,
+          "decoy_share": 0.2641025641025641,
+          "mean_writes": 4.078125,
+          "unrecoverable_share": 0.25,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 18,
+          "n_sessions": 128,
+          "mean_edits": 1.5703125,
+          "first_pass_rate": 0.7734375,
+          "repair_share": 0.3064516129032258,
+          "first_version_pass_share": 0.48484848484848486,
+          "decoy_share": 0.30409356725146197,
+          "mean_writes": 3.375,
+          "unrecoverable_share": 0.265625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 19,
+          "n_sessions": 128,
+          "mean_edits": 1.2890625,
+          "first_pass_rate": 0.7890625,
+          "repair_share": 0.3790849673202614,
+          "first_version_pass_share": 0.40594059405940597,
+          "decoy_share": 0.09246575342465753,
+          "mean_writes": 2.8125,
+          "unrecoverable_share": 0.125,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 20,
+          "n_sessions": 289,
+          "mean_edits": 1.2006920415224913,
+          "first_pass_rate": 0.7647058823529411,
+          "repair_share": 0.32934131736526945,
+          "first_version_pass_share": 0.5294117647058824,
+          "decoy_share": 0.14701803051317613,
+          "mean_writes": 3.356401384083045,
+          "unrecoverable_share": 0.08304498269896193,
+          "splits": {
+            "train": 128,
+            "val": 161
+          }
+        },
+        {
+          "step": 21,
+          "n_sessions": 128,
+          "mean_edits": 1.25,
+          "first_pass_rate": 0.578125,
+          "repair_share": 0.22818791946308725,
+          "first_version_pass_share": 0.5540540540540541,
+          "decoy_share": 0.109375,
+          "mean_writes": 2.984375,
+          "unrecoverable_share": 0.15625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 22,
+          "n_sessions": 128,
+          "mean_edits": 0.8515625,
+          "first_pass_rate": 0.5546875,
+          "repair_share": 0.36893203883495146,
+          "first_version_pass_share": 0.4647887323943662,
+          "decoy_share": 0.09623430962343096,
+          "mean_writes": 2.53125,
+          "unrecoverable_share": 0.09375,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 23,
+          "n_sessions": 128,
+          "mean_edits": 0.3515625,
+          "first_pass_rate": 0.5625,
+          "repair_share": 0.48484848484848486,
+          "first_version_pass_share": 0.7777777777777778,
+          "decoy_share": 0.0446927374301676,
+          "mean_writes": 1.640625,
+          "unrecoverable_share": 0.046875,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 24,
+          "n_sessions": 128,
+          "mean_edits": 0.0546875,
+          "first_pass_rate": 0.3125,
+          "repair_share": 0.42857142857142855,
+          "first_version_pass_share": 0.95,
+          "decoy_share": 0.08235294117647059,
+          "mean_writes": 1.109375,
+          "unrecoverable_share": 0.046875,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 25,
+          "n_sessions": 128,
+          "mean_edits": 0.015625,
+          "first_pass_rate": 0.0546875,
+          "repair_share": 1.0,
+          "first_version_pass_share": 0.7142857142857143,
+          "decoy_share": 0.0,
+          "mean_writes": 0.421875,
+          "unrecoverable_share": 0.0546875,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 26,
+          "n_sessions": 128,
+          "mean_edits": 0.6953125,
+          "first_pass_rate": 0.296875,
+          "repair_share": 0.46808510638297873,
+          "first_version_pass_share": 0.39473684210526316,
+          "decoy_share": 0.06060606060606061,
+          "mean_writes": 1.6640625,
+          "unrecoverable_share": 0.0625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 27,
+          "n_sessions": 136,
+          "mean_edits": 0.3602941176470588,
+          "first_pass_rate": 0.5220588235294118,
+          "repair_share": 0.30612244897959184,
+          "first_version_pass_share": 0.7887323943661971,
+          "decoy_share": 0.0658682634730539,
+          "mean_writes": 1.7058823529411764,
+          "unrecoverable_share": 0.029411764705882353,
+          "splits": {
+            "train": 136
+          }
+        },
+        {
+          "step": 28,
+          "n_sessions": 128,
+          "mean_edits": 0.4375,
+          "first_pass_rate": 0.546875,
+          "repair_share": 0.5357142857142857,
+          "first_version_pass_share": 0.5428571428571428,
+          "decoy_share": 0.0975609756097561,
+          "mean_writes": 1.7890625,
+          "unrecoverable_share": 0.0234375,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 29,
+          "n_sessions": 128,
+          "mean_edits": 0.1796875,
+          "first_pass_rate": 0.1171875,
+          "repair_share": 0.21739130434782608,
+          "first_version_pass_share": 0.6666666666666666,
+          "decoy_share": 0.2692307692307692,
+          "mean_writes": 0.609375,
+          "unrecoverable_share": 0.0390625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 30,
+          "n_sessions": 289,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.01730103806228374,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.125,
+          "mean_writes": 0.7197231833910035,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128,
+            "val": 161
+          }
+        },
+        {
+          "step": 31,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": 0.0,
+          "mean_writes": 0.3203125,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 32,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": null,
+          "mean_writes": 0.2578125,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 33,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": null,
+          "mean_writes": 0.421875,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 34,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": null,
+          "mean_writes": 0.640625,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 35,
+          "n_sessions": 128,
+          "mean_edits": 0.015625,
+          "first_pass_rate": 0.015625,
+          "repair_share": 0.5,
+          "first_version_pass_share": 0.5,
+          "decoy_share": 0.0,
+          "mean_writes": 0.6484375,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 36,
+          "n_sessions": 128,
+          "mean_edits": 0.015625,
+          "first_pass_rate": 0.015625,
+          "repair_share": 0.5,
+          "first_version_pass_share": 0.5,
+          "decoy_share": 0.0,
+          "mean_writes": 0.2109375,
+          "unrecoverable_share": 0.015625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 37,
+          "n_sessions": 128,
+          "mean_edits": 0.015625,
+          "first_pass_rate": 0.0078125,
+          "repair_share": 0.5,
+          "first_version_pass_share": 0.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.4921875,
+          "unrecoverable_share": 0.0078125,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 38,
+          "n_sessions": 128,
+          "mean_edits": 0.0078125,
+          "first_pass_rate": 0.0078125,
+          "repair_share": 0.0,
+          "first_version_pass_share": 0.0,
+          "decoy_share": 0.3333333333333333,
+          "mean_writes": 0.3984375,
+          "unrecoverable_share": 0.0390625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 39,
+          "n_sessions": 128,
+          "mean_edits": 0.0859375,
+          "first_pass_rate": 0.0234375,
+          "repair_share": 0.18181818181818182,
+          "first_version_pass_share": 0.0,
+          "decoy_share": 0.05263157894736842,
+          "mean_writes": 0.34375,
+          "unrecoverable_share": 0.03125,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 40,
+          "n_sessions": 289,
+          "mean_edits": 0.08304498269896193,
+          "first_pass_rate": 0.058823529411764705,
+          "repair_share": 0.5416666666666666,
+          "first_version_pass_share": 0.4117647058823529,
+          "decoy_share": 0.10638297872340426,
+          "mean_writes": 0.2906574394463668,
+          "unrecoverable_share": 0.02768166089965398,
+          "splits": {
+            "val": 161,
+            "train": 128
+          }
+        },
+        {
+          "step": 41,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0078125,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.1875,
+          "unrecoverable_share": 0.0078125,
+          "splits": {
+            "train": 127,
+            "unknown": 1
+          }
+        },
+        {
+          "step": 42,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": null,
+          "mean_writes": 0.1796875,
+          "unrecoverable_share": 0.0078125,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 43,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": null,
+          "mean_writes": 0.078125,
+          "unrecoverable_share": 0.015625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 44,
+          "n_sessions": 66,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": null,
+          "mean_writes": 0.015151515151515152,
+          "unrecoverable_share": 0.015151515151515152,
+          "splits": {
+            "train": 37,
+            "unknown": 29
+          }
+        }
+      ]
+    },
+    "cudaLLM / knee05": {
+      "summary": {
+        "n_sessions": 25740,
+        "n_readable": 15784,
+        "n_decode_ok": 15784,
+        "n_episode_aligned": 15276,
+        "n_versions": 30060,
+        "version_hist": {
+          "2": 1739,
+          "0": 16677,
+          "1": 3493,
+          ">=4": 2871,
+          "3": 960
+        },
+        "n_edits": 19239,
+        "n_same_hash": 1758,
+        "n_both_compiled_edits": 17435,
+        "edit_kinds_both_compiled": {
+          "repair": 3171,
+          "other": 12042,
+          "optimize": 2222
+        },
+        "n_first_pass": 6545,
+        "first_pass_kinds": {
+          "later_repair": 3221,
+          "first_version": 3324
+        },
+        "mean_edits_per_session": 0.7474358974358974,
+        "mean_first_pass_per_session": 0.25427350427350426,
+        "n_unrecoverable_sessions": 635,
+        "unrecoverable_rate": 0.024669774669774668,
+        "final_hash_match": 9068,
+        "n_ops": 1360,
+        "n_families": 6,
+        "in_27_sessions": 0
+      },
+      "curve": [
+        {
+          "step": 15,
+          "n_sessions": 1139,
+          "mean_edits": 1.8656716417910448,
+          "first_pass_rate": 0.6663740122914837,
+          "repair_share": 0.2308884297520661,
+          "first_version_pass_share": 0.45586297760210803,
+          "decoy_share": 0.31404702970297027,
+          "mean_writes": 3.057067603160667,
+          "unrecoverable_share": 0.027216856892010536,
+          "splits": {
+            "train": 973,
+            "unknown": 166
+          }
+        },
+        {
+          "step": 16,
+          "n_sessions": 136,
+          "mean_edits": 1.7647058823529411,
+          "first_pass_rate": 0.125,
+          "repair_share": 0.04245283018867924,
+          "first_version_pass_share": 0.5882352941176471,
+          "decoy_share": 0.2993421052631579,
+          "mean_writes": 2.6029411764705883,
+          "unrecoverable_share": 0.051470588235294115,
+          "splits": {
+            "train": 50,
+            "unknown": 86
+          }
+        },
+        {
+          "step": 17,
+          "n_sessions": 504,
+          "mean_edits": 2.382936507936508,
+          "first_pass_rate": 0.49007936507936506,
+          "repair_share": 0.11648745519713262,
+          "first_version_pass_share": 0.4817813765182186,
+          "decoy_share": 0.343937575030012,
+          "mean_writes": 3.7738095238095237,
+          "unrecoverable_share": 0.03968253968253968,
+          "splits": {
+            "train": 380,
+            "unknown": 124
+          }
+        },
+        {
+          "step": 18,
+          "n_sessions": 1880,
+          "mean_edits": 0.24414893617021277,
+          "first_pass_rate": 0.04893617021276596,
+          "repair_share": 0.18269230769230768,
+          "first_version_pass_share": 0.3695652173913043,
+          "decoy_share": 0.250814332247557,
+          "mean_writes": 0.3925531914893617,
+          "unrecoverable_share": 0.003723404255319149,
+          "splits": {
+            "train": 136,
+            "unknown": 1744
+          }
+        },
+        {
+          "step": 19,
+          "n_sessions": 1472,
+          "mean_edits": 0.32133152173913043,
+          "first_pass_rate": 0.07336956521739131,
+          "repair_share": 0.13839285714285715,
+          "first_version_pass_share": 0.5555555555555556,
+          "decoy_share": 0.332312404287902,
+          "mean_writes": 0.515625,
+          "unrecoverable_share": 0.008831521739130434,
+          "splits": {
+            "unknown": 1317,
+            "train": 155
+          }
+        },
+        {
+          "step": 20,
+          "n_sessions": 1826,
+          "mean_edits": 0.4539978094194962,
+          "first_pass_rate": 0.1303395399780942,
+          "repair_share": 0.17539267015706805,
+          "first_version_pass_share": 0.5168067226890757,
+          "decoy_share": 0.26616915422885573,
+          "mean_writes": 0.7568455640744798,
+          "unrecoverable_share": 0.004928806133625411,
+          "splits": {
+            "unknown": 1512,
+            "val": 165,
+            "train": 149
+          }
+        },
+        {
+          "step": 21,
+          "n_sessions": 1120,
+          "mean_edits": 0.7758928571428572,
+          "first_pass_rate": 0.15982142857142856,
+          "repair_share": 0.1417624521072797,
+          "first_version_pass_share": 0.43575418994413406,
+          "decoy_share": 0.2759211653813196,
+          "mean_writes": 1.3428571428571427,
+          "unrecoverable_share": 0.015178571428571428,
+          "splits": {
+            "unknown": 845,
+            "train": 275
+          }
+        },
+        {
+          "step": 22,
+          "n_sessions": 928,
+          "mean_edits": 0.0334051724137931,
+          "first_pass_rate": 0.015086206896551725,
+          "repair_share": 0.2413793103448276,
+          "first_version_pass_share": 0.42857142857142855,
+          "decoy_share": 0.17391304347826086,
+          "mean_writes": 0.05387931034482758,
+          "unrecoverable_share": 0.0010775862068965517,
+          "splits": {
+            "unknown": 913,
+            "train": 15
+          }
+        },
+        {
+          "step": 23,
+          "n_sessions": 1016,
+          "mean_edits": 0.3572834645669291,
+          "first_pass_rate": 0.09547244094488189,
+          "repair_share": 0.16964285714285715,
+          "first_version_pass_share": 0.5360824742268041,
+          "decoy_share": 0.312625250501002,
+          "mean_writes": 0.6653543307086615,
+          "unrecoverable_share": 0.004921259842519685,
+          "splits": {
+            "train": 136,
+            "unknown": 880
+          }
+        },
+        {
+          "step": 24,
+          "n_sessions": 1616,
+          "mean_edits": 0.3087871287128713,
+          "first_pass_rate": 0.06002475247524752,
+          "repair_share": 0.16027088036117382,
+          "first_version_pass_share": 0.44329896907216493,
+          "decoy_share": 0.35469448584202684,
+          "mean_writes": 0.573019801980198,
+          "unrecoverable_share": 0.005569306930693069,
+          "splits": {
+            "unknown": 1467,
+            "train": 149
+          }
+        },
+        {
+          "step": 25,
+          "n_sessions": 425,
+          "mean_edits": 0.9552941176470588,
+          "first_pass_rate": 0.17411764705882352,
+          "repair_share": 0.10187667560321716,
+          "first_version_pass_share": 0.5540540540540541,
+          "decoy_share": 0.22598870056497175,
+          "mean_writes": 1.9670588235294117,
+          "unrecoverable_share": 0.01647058823529412,
+          "splits": {
+            "unknown": 297,
+            "train": 128
+          }
+        },
+        {
+          "step": 26,
+          "n_sessions": 128,
+          "mean_edits": 2.578125,
+          "first_pass_rate": 0.7109375,
+          "repair_share": 0.1461794019933555,
+          "first_version_pass_share": 0.5604395604395604,
+          "decoy_share": 0.2208067940552017,
+          "mean_writes": 5.9296875,
+          "unrecoverable_share": 0.0390625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 27,
+          "n_sessions": 1250,
+          "mean_edits": 2.5096,
+          "first_pass_rate": 0.5416,
+          "repair_share": 0.16575392479006937,
+          "first_version_pass_share": 0.42097488921713444,
+          "decoy_share": 0.3080057526366251,
+          "mean_writes": 5.328,
+          "unrecoverable_share": 0.06,
+          "splits": {
+            "train": 1027,
+            "unknown": 223
+          }
+        },
+        {
+          "step": 28,
+          "n_sessions": 392,
+          "mean_edits": 2.681122448979592,
+          "first_pass_rate": 0.6045918367346939,
+          "repair_share": 0.13141025641025642,
+          "first_version_pass_share": 0.5864978902953587,
+          "decoy_share": 0.3608458390177353,
+          "mean_writes": 6.948979591836735,
+          "unrecoverable_share": 0.11224489795918367,
+          "splits": {
+            "train": 392
+          }
+        },
+        {
+          "step": 29,
+          "n_sessions": 376,
+          "mean_edits": 2.7872340425531914,
+          "first_pass_rate": 0.7101063829787234,
+          "repair_share": 0.1717171717171717,
+          "first_version_pass_share": 0.4307116104868914,
+          "decoy_share": 0.3457484188334505,
+          "mean_writes": 6.6462765957446805,
+          "unrecoverable_share": 0.06648936170212766,
+          "splits": {
+            "train": 376
+          }
+        },
+        {
+          "step": 30,
+          "n_sessions": 851,
+          "mean_edits": 1.8331374853113984,
+          "first_pass_rate": 0.6075205640423031,
+          "repair_share": 0.18661971830985916,
+          "first_version_pass_share": 0.4912959381044487,
+          "decoy_share": 0.34144329896907216,
+          "mean_writes": 4.471210340775558,
+          "unrecoverable_share": 0.05170387779083431,
+          "splits": {
+            "train": 367,
+            "val": 348,
+            "unknown": 136
+          }
+        },
+        {
+          "step": 31,
+          "n_sessions": 512,
+          "mean_edits": 2.408203125,
+          "first_pass_rate": 0.611328125,
+          "repair_share": 0.1802536231884058,
+          "first_version_pass_share": 0.48562300319488816,
+          "decoy_share": 0.4458997722095672,
+          "mean_writes": 6.71875,
+          "unrecoverable_share": 0.125,
+          "splits": {
+            "train": 512
+          }
+        },
+        {
+          "step": 33,
+          "n_sessions": 264,
+          "mean_edits": 2.371212121212121,
+          "first_pass_rate": 0.6060606060606061,
+          "repair_share": 0.14457831325301204,
+          "first_version_pass_share": 0.55,
+          "decoy_share": 0.37971952535059333,
+          "mean_writes": 6.893939393939394,
+          "unrecoverable_share": 0.14015151515151514,
+          "splits": {
+            "train": 264
+          }
+        },
+        {
+          "step": 34,
+          "n_sessions": 256,
+          "mean_edits": 1.85546875,
+          "first_pass_rate": 0.65234375,
+          "repair_share": 0.22018348623853212,
+          "first_version_pass_share": 0.41916167664670656,
+          "decoy_share": 0.3875338753387534,
+          "mean_writes": 5.515625,
+          "unrecoverable_share": 0.1171875,
+          "splits": {
+            "train": 256
+          }
+        },
+        {
+          "step": 35,
+          "n_sessions": 256,
+          "mean_edits": 1.72265625,
+          "first_pass_rate": 0.6015625,
+          "repair_share": 0.23076923076923078,
+          "first_version_pass_share": 0.42207792207792205,
+          "decoy_share": 0.41424418604651164,
+          "mean_writes": 5.27734375,
+          "unrecoverable_share": 0.13671875,
+          "splits": {
+            "train": 256
+          }
+        },
+        {
+          "step": 36,
+          "n_sessions": 256,
+          "mean_edits": 0.73046875,
+          "first_pass_rate": 0.68359375,
+          "repair_share": 0.2033898305084746,
+          "first_version_pass_share": 0.6571428571428571,
+          "decoy_share": 0.3405275779376499,
+          "mean_writes": 2.6640625,
+          "unrecoverable_share": 0.1015625,
+          "splits": {
+            "train": 256
+          }
+        },
+        {
+          "step": 37,
+          "n_sessions": 288,
+          "mean_edits": 0.9479166666666666,
+          "first_pass_rate": 0.59375,
+          "repair_share": 0.23308270676691728,
+          "first_version_pass_share": 0.39766081871345027,
+          "decoy_share": 0.31568998109640833,
+          "mean_writes": 2.611111111111111,
+          "unrecoverable_share": 0.04513888888888889,
+          "splits": {
+            "train": 288
+          }
+        },
+        {
+          "step": 38,
+          "n_sessions": 232,
+          "mean_edits": 0.43103448275862066,
+          "first_pass_rate": 0.4698275862068966,
+          "repair_share": 0.4375,
+          "first_version_pass_share": 0.4954128440366973,
+          "decoy_share": 0.17889908256880735,
+          "mean_writes": 1.25,
+          "unrecoverable_share": 0.021551724137931036,
+          "splits": {
+            "train": 232
+          }
+        },
+        {
+          "step": 39,
+          "n_sessions": 248,
+          "mean_edits": 0.3346774193548387,
+          "first_pass_rate": 0.3548387096774194,
+          "repair_share": 0.425,
+          "first_version_pass_share": 0.5681818181818182,
+          "decoy_share": 0.3489583333333333,
+          "mean_writes": 1.064516129032258,
+          "unrecoverable_share": 0.016129032258064516,
+          "splits": {
+            "train": 248
+          }
+        },
+        {
+          "step": 40,
+          "n_sessions": 626,
+          "mean_edits": 0.2747603833865815,
+          "first_pass_rate": 0.31309904153354634,
+          "repair_share": 0.3,
+          "first_version_pass_share": 0.5867346938775511,
+          "decoy_share": 0.27543424317617865,
+          "mean_writes": 0.9744408945686901,
+          "unrecoverable_share": 0.025559105431309903,
+          "splits": {
+            "train": 304,
+            "val": 322
+          }
+        },
+        {
+          "step": 41,
+          "n_sessions": 512,
+          "mean_edits": 0.259765625,
+          "first_pass_rate": 0.349609375,
+          "repair_share": 0.296,
+          "first_version_pass_share": 0.5810055865921788,
+          "decoy_share": 0.2537764350453172,
+          "mean_writes": 0.876953125,
+          "unrecoverable_share": 0.00390625,
+          "splits": {
+            "train": 512
+          }
+        },
+        {
+          "step": 43,
+          "n_sessions": 280,
+          "mean_edits": 0.5714285714285714,
+          "first_pass_rate": 0.5714285714285714,
+          "repair_share": 0.2645161290322581,
+          "first_version_pass_share": 0.525,
+          "decoy_share": 0.32238805970149254,
+          "mean_writes": 1.7642857142857142,
+          "unrecoverable_share": 0.02857142857142857,
+          "splits": {
+            "train": 280
+          }
+        },
+        {
+          "step": 44,
+          "n_sessions": 232,
+          "mean_edits": 0.5172413793103449,
+          "first_pass_rate": 0.5862068965517241,
+          "repair_share": 0.2796610169491525,
+          "first_version_pass_share": 0.5441176470588235,
+          "decoy_share": 0.25,
+          "mean_writes": 1.7586206896551724,
+          "unrecoverable_share": 0.017241379310344827,
+          "splits": {
+            "train": 232
+          }
+        },
+        {
+          "step": 45,
+          "n_sessions": 240,
+          "mean_edits": 0.3541666666666667,
+          "first_pass_rate": 0.3625,
+          "repair_share": 0.21686746987951808,
+          "first_version_pass_share": 0.5402298850574713,
+          "decoy_share": 0.35714285714285715,
+          "mean_writes": 1.1375,
+          "unrecoverable_share": 0.008333333333333333,
+          "splits": {
+            "train": 240
+          }
+        },
+        {
+          "step": 46,
+          "n_sessions": 248,
+          "mean_edits": 0.2620967741935484,
+          "first_pass_rate": 0.4274193548387097,
+          "repair_share": 0.4375,
+          "first_version_pass_share": 0.6415094339622641,
+          "decoy_share": 0.16477272727272727,
+          "mean_writes": 0.9516129032258065,
+          "unrecoverable_share": 0.016129032258064516,
+          "splits": {
+            "train": 248
+          }
+        },
+        {
+          "step": 47,
+          "n_sessions": 248,
+          "mean_edits": 0.6491935483870968,
+          "first_pass_rate": 0.3588709677419355,
+          "repair_share": 0.2532467532467532,
+          "first_version_pass_share": 0.24719101123595505,
+          "decoy_share": 0.41304347826086957,
+          "mean_writes": 1.7661290322580645,
+          "unrecoverable_share": 0.05241935483870968,
+          "splits": {
+            "train": 248
+          }
+        },
+        {
+          "step": 48,
+          "n_sessions": 240,
+          "mean_edits": 0.4666666666666667,
+          "first_pass_rate": 0.525,
+          "repair_share": 0.14563106796116504,
+          "first_version_pass_share": 0.5873015873015873,
+          "decoy_share": 0.29844961240310075,
+          "mean_writes": 1.5458333333333334,
+          "unrecoverable_share": 0.016666666666666666,
+          "splits": {
+            "train": 236,
+            "unknown": 4
+          }
+        },
+        {
+          "step": 49,
+          "n_sessions": 198,
+          "mean_edits": 0.18686868686868688,
+          "first_pass_rate": 0.29797979797979796,
+          "repair_share": 0.43243243243243246,
+          "first_version_pass_share": 0.6779661016949152,
+          "decoy_share": 0.15315315315315314,
+          "mean_writes": 0.7373737373737373,
+          "unrecoverable_share": 0.005050505050505051,
+          "splits": {
+            "unknown": 60,
+            "train": 138
+          }
+        },
+        {
+          "step": 50,
+          "n_sessions": 305,
+          "mean_edits": 0.3639344262295082,
+          "first_pass_rate": 0.5147540983606558,
+          "repair_share": 0.4074074074074074,
+          "first_version_pass_share": 0.643312101910828,
+          "decoy_share": 0.09152542372881356,
+          "mean_writes": 1.1245901639344262,
+          "unrecoverable_share": 0.013114754098360656,
+          "splits": {
+            "train": 144,
+            "val": 161
+          }
+        },
+        {
+          "step": 51,
+          "n_sessions": 256,
+          "mean_edits": 0.046875,
+          "first_pass_rate": 0.21875,
+          "repair_share": 0.5454545454545454,
+          "first_version_pass_share": 0.8928571428571429,
+          "decoy_share": 0.039603960396039604,
+          "mean_writes": 0.546875,
+          "unrecoverable_share": 0.015625,
+          "splits": {
+            "train": 256
+          }
+        },
+        {
+          "step": 53,
+          "n_sessions": 128,
+          "mean_edits": 0.09375,
+          "first_pass_rate": 0.234375,
+          "repair_share": 0.7272727272727273,
+          "first_version_pass_share": 0.7333333333333333,
+          "decoy_share": 0.09803921568627451,
+          "mean_writes": 0.765625,
+          "unrecoverable_share": 0.0078125,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 54,
+          "n_sessions": 120,
+          "mean_edits": 0.08333333333333333,
+          "first_pass_rate": 0.2916666666666667,
+          "repair_share": 0.8,
+          "first_version_pass_share": 0.7714285714285715,
+          "decoy_share": 0.05357142857142857,
+          "mean_writes": 0.725,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 120
+          }
+        },
+        {
+          "step": 55,
+          "n_sessions": 128,
+          "mean_edits": 0.0703125,
+          "first_pass_rate": 0.296875,
+          "repair_share": 0.2222222222222222,
+          "first_version_pass_share": 0.9473684210526315,
+          "decoy_share": 0.08333333333333333,
+          "mean_writes": 0.6484375,
+          "unrecoverable_share": 0.0078125,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 56,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0234375,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.15625,
+          "unrecoverable_share": 0.015625,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 57,
+          "n_sessions": 136,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": null,
+          "mean_writes": 0.0,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 136
+          }
+        },
+        {
+          "step": 58,
+          "n_sessions": 112,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": null,
+          "mean_writes": 0.0,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 112
+          }
+        },
+        {
+          "step": 59,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0078125,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.0390625,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 60,
+          "n_sessions": 289,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": 0.0,
+          "mean_writes": 0.06920415224913495,
+          "unrecoverable_share": 0.006920415224913495,
+          "splits": {
+            "train": 128,
+            "val": 161
+          }
+        },
+        {
+          "step": 61,
+          "n_sessions": 256,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.00390625,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.6666666666666666,
+          "mean_writes": 0.390625,
+          "unrecoverable_share": 0.09765625,
+          "splits": {
+            "train": 256
+          }
+        },
+        {
+          "step": 63,
+          "n_sessions": 144,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": 0.0,
+          "mean_writes": 0.5208333333333334,
+          "unrecoverable_share": 0.013888888888888888,
+          "splits": {
+            "train": 144
+          }
+        },
+        {
+          "step": 64,
+          "n_sessions": 120,
+          "mean_edits": 0.008333333333333333,
+          "first_pass_rate": 0.016666666666666666,
+          "repair_share": 1.0,
+          "first_version_pass_share": 0.5,
+          "decoy_share": 0.08333333333333333,
+          "mean_writes": 0.49166666666666664,
+          "unrecoverable_share": 0.008333333333333333,
+          "splits": {
+            "train": 120
+          }
+        },
+        {
+          "step": 65,
+          "n_sessions": 120,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.025,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.38333333333333336,
+          "unrecoverable_share": 0.016666666666666666,
+          "splits": {
+            "train": 120
+          }
+        },
+        {
+          "step": 66,
+          "n_sessions": 152,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.006578947368421052,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.2631578947368421,
+          "unrecoverable_share": 0.006578947368421052,
+          "splits": {
+            "train": 152
+          }
+        },
+        {
+          "step": 67,
+          "n_sessions": 104,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": 0.0,
+          "mean_writes": 0.17307692307692307,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 104
+          }
+        },
+        {
+          "step": 68,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.015625,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.15625,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 69,
+          "n_sessions": 144,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.006944444444444444,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.020833333333333332,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 144
+          }
+        },
+        {
+          "step": 70,
+          "n_sessions": 273,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.007326007326007326,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.08424908424908426,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 112,
+            "val": 161
+          }
+        },
+        {
+          "step": 71,
+          "n_sessions": 256,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.02734375,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.04296875,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 256
+          }
+        },
+        {
+          "step": 73,
+          "n_sessions": 136,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.007352941176470588,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.0661764705882353,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 136
+          }
+        },
+        {
+          "step": 74,
+          "n_sessions": 112,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": 0.0,
+          "mean_writes": 0.044642857142857144,
+          "unrecoverable_share": 0.008928571428571428,
+          "splits": {
+            "train": 112
+          }
+        },
+        {
+          "step": 75,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.015625,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.0234375,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 76,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0078125,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.0078125,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 77,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": 0.0,
+          "mean_writes": 0.0078125,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 78,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0078125,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.015625,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 79,
+          "n_sessions": 136,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": null,
+          "mean_writes": 0.0,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 136
+          }
+        },
+        {
+          "step": 80,
+          "n_sessions": 289,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.02768166089965398,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.06920415224913495,
+          "unrecoverable_share": 0.0034602076124567475,
+          "splits": {
+            "train": 128,
+            "val": 161
+          }
+        },
+        {
+          "step": 81,
+          "n_sessions": 256,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.01953125,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.0390625,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 256
+          }
+        },
+        {
+          "step": 83,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": 0.0,
+          "mean_writes": 0.03125,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 84,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": 0.0,
+          "mean_writes": 0.03125,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 128
+          }
+        },
+        {
+          "step": 85,
+          "n_sessions": 120,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.008333333333333333,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.041666666666666664,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 120
+          }
+        },
+        {
+          "step": 86,
+          "n_sessions": 136,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": null,
+          "mean_writes": 0.0,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "train": 136
+          }
+        },
+        {
+          "step": 87,
+          "n_sessions": 128,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0078125,
+          "repair_share": null,
+          "first_version_pass_share": 1.0,
+          "decoy_share": 0.0,
+          "mean_writes": 0.015625,
+          "unrecoverable_share": 0.0078125,
+          "splits": {
+            "train": 102,
+            "unknown": 26
+          }
+        },
+        {
+          "step": 88,
+          "n_sessions": 37,
+          "mean_edits": 0.0,
+          "first_pass_rate": 0.0,
+          "repair_share": null,
+          "first_version_pass_share": null,
+          "decoy_share": null,
+          "mean_writes": 0.0,
+          "unrecoverable_share": 0.0,
+          "splits": {
+            "unknown": 37
+          }
+        }
+      ]
+    }
+  },
+  "q1b_scale": {
+    "both_compiled_edits": 86,
+    "ops": 26,
+    "families": 6,
+    "enough": false
+  },
+  "registered_only": [
+    "qwen38-27b-cudallm-sow-onpolicy-20261215_232158: sow-onpolicy 只登记，不进主分析",
+    "qwen38-27b-cudallm-sow-onpolicy-20261216_022220: sow-onpolicy 只登记，不进主分析",
+    "qwen38-27b-cudallm-sow-onpolicy-20261216_023017: sow-onpolicy 只登记，不进主分析",
+    "qwen38-27b-cudallm-sow-onpolicy-20261216_084352: sow-onpolicy 只登记，不进主分析",
+    "qwen38-27b-cudallm-sow-onpolicy-20261216_093214: sow-onpolicy 只登记，不进主分析",
+    "qwen38-27b-cudallm-sow-onpolicy-20261216_100316: sow-onpolicy 只登记，不进主分析",
+    "qwen38-27b-cudallm-sow-onpolicy-20261216_110733: sow-onpolicy 只登记，不进主分析",
+    "qwen38-27b-cudallm-sow-onpolicy-20261216_130028: sow-onpolicy 只登记，不进主分析",
+    "qwen38-27b-cudallm-sow-onpolicy-20261216_140927: sow-onpolicy 只登记，不进主分析",
+    "更早的 cudaLLM run 与 segment-grpo-* 只登记",
+    "4B smoke 不进任何分母"
+  ],
+  "npu_used": false,
+  "candidate_code_executed": false,
+  "weights_loaded": false
+}

@@ -1,0 +1,122 @@
+import torch
+import triton
+import triton.language as tl
+
+
+def _split_equation(equation):
+    """Return (lhs_letters, rhs_letters) as lists of single chars."""
+    if isinstance(equation, (list, tuple)):
+        lhs = equation[0]
+        rhs = equation[1] if len(equation) > 1 else ""
+    else:
+        lhs, rhs = equation.split("->")
+    return list(lhs), list(rhs)
+
+
+def _einsum_out_size(equation, x_shape):
+    """Number of elements produced by ``torch.einsum(equation, x)``."""
+    lhs, rhs = _split_equation(equation)
+    out = 1
+    for c in set(rhs):
+        out *= int(x_shape[lhs.index(c)])
+    return out
+
+
+def _pad4(vals):
+    """Right-pad a list of ints to exactly 4 entries with 1s."""
+    v = list(vals)
+    while len(v) < 4:
+        v.append(1)
+    return v[:4]
+
+
+@triton.jit
+def _einsum_mul_kernel(
+    X, OUT, in0, in1, in2, in3, o0, o1, o2, o3, n_out, mult,
+    BLOCK: tl.constexpr,
+):
+    pid = tl.program_id(0)
+    if pid >= n_out:
+        return
+
+    # index of the 4 (possibly dummy) input axes for this output element
+    if o0 == -1:
+        i0 = 0
+    elif o0 == 0:
+        i0 = pid
+    elif o0 == 1:
+        i0 = pid // in1
+    elif o0 == 2:
+        i0 = pid // (in1 * in2)
+    else:
+        i0 = pid // (in1 * in2 * in3)
+
+    if o1 == -1:
+        i1 = 0
+    elif o1 == 0:
+        i1 = pid
+    elif o1 == 1:
+        i1 = pid // in1
+    elif o1 == 2:
+        i1 = pid // (in1 * in2)
+    else:
+        i1 = pid // (in1 * in2 * in3)
+
+    if o2 == -1:
+        i2 = 0
+    elif o2 == 0:
+        i2 = pid
+    elif o2 == 1:
+        i2 = pid // in1
+    elif o2 == 2:
+        i2 = pid // (in1 * in2)
+    else:
+        i2 = pid // (in1 * in2 * in3)
+
+    if o3 == -1:
+        i3 = 0
+    elif o3 == 0:
+        i3 = pid
+    elif o3 == 1:
+        i3 = pid // in1
+    elif o3 == 2:
+        i3 = pid // (in1 * in2)
+    else:
+        i3 = pid // (in1 * in2 * in3)
+
+    base = i0 * in1 * in2 * in3 + i1 * in2 * in3 + i2 * in3 + i3
+
+    # sum over the trailing (reduced) axis, then scale
+    acc = tl.zeros((BLOCK,), dtype=X.dtype.element_ty)
+    for r in range(0, in3, BLOCK):
+        off = r + tl.arange(0, BLOCK)
+        val = tl.load(X + base + off, mask=off < in3, other=0.0)
+        acc += val
+    tl.store(OUT + pid, tl.sum(acc, axis=0) * mult)
+
+
+class ModelNew(torch.nn.Module):
+    def __init__(self, dim_string, multipler_value):
+        super().__init__()
+        self.dim_string = dim_string
+        self.multipler_value = multipler_value
+
+    def forward(self, x):
+        lhs, rhs = _split_equation(self.dim_string)
+        n_out = _einsum_out_size(self.dim_string, x.shape)
+
+        in0, in1, in2, in3 = _pad4(x.shape)
+        pos = [lhs.index(c) for c in rhs]
+        o0, o1, o2, o3 = _pad4(pos)
+        o0, o1, o2, o3 = [(-1 if d >= len(list(x.shape)) else d) for d in (o0, o1, o2, o3)]
+
+        out = torch.empty((n_out,), dtype=x.dtype, device=x.device)
+        _einsum_mul_kernel[(n_out,)](
+            x, out,
+            in0, in1, in2, in3,
+            o0, o1, o2, o3,
+            n_out,
+            float(self.multipler_value),
+            BLOCK=256,
+        )
+        return out

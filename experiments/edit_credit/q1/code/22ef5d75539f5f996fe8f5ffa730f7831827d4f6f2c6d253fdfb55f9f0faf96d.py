@@ -1,0 +1,104 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _conv2d_leaky_pad_kernel(
+    X, W, B, PadBias, Out,
+    N, C, H, Wd,
+    OH, OW,
+    R, S,
+    pad_h, pad_w,
+    neg_slope,
+    num_out_ch,
+    total,
+    BM: tl.constexpr,
+):
+    start = tl.program_id(0)
+    step = tl.num_programs(0)
+
+    for pid in range(start, total, step):
+        # pid encodes (n, oh, ow)
+        ow = pid % OW
+        tmp = pid // OW
+        oh = tmp % OH
+        n = tmp // OH
+
+        xbase = X + n * (C * H * Wd)
+
+        for oc in range(num_out_ch):
+            acc = tl.zeros((BM,), dtype=tl.float32)
+            for c in range(C):
+                for r in range(R):
+                    for s in range(S):
+                        in_h = oh - pad_h + r
+                        in_w = ow - pad_w + s
+                        cols = in_w + tl.arange(0, BM)
+                        valid = (in_h >= 0) & (in_h < H) & (cols >= 0) & (cols < Wd)
+                        xptr = xbase + c * (H * Wd) + in_h * Wd + cols
+                        xval = tl.load(xptr, mask=valid, other=0.0)
+                        wptr = W + oc * (C * R * S) + c * (R * S) + r * S + s
+                        wval = tl.load(wptr)
+                        acc += xval * wval
+            # conv bias
+            bval = tl.load(B + oc)
+            acc += bval
+            # leaky relu
+            act = tl.where(acc > 0, acc, neg_slope * acc)
+            pbval = tl.load(PadBias + oc)
+            # ConstantPad1d pads the height dim (dim 1): OHp = OH + 1
+            # ohp = 0 -> 0 ; ohp > 0 -> act[ohp - 1]
+            ohp = tl.arange(0, BM + 1)
+            src = ohp - 1
+            is_pad = ohp == 0
+            valid_src = (src >= 0) & (src < OH)
+            av = tl.load(act + src, mask=valid_src, other=0.0)
+            val = tl.where(is_pad, 0.0, av) + pbval
+            outmask = ohp < OH + 1
+            optr = Out + n * (num_out_ch * (OH + 1) * OW) + oc * ((OH + 1) * OW) + ohp * OW + ow
+            tl.store(optr, val.to(Out.dtype.element_ty), mask=outmask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, in_channels, out_channels, kernel_size, padding, bias_shape, negative_slope):
+        super().__init__()
+        self.in_channels = in_channels
+        self.out_channels = out_channels
+        self.kernel_size = kernel_size
+        self.padding = padding
+        self.negative_slope = negative_slope
+        self.weight = nn.Parameter(
+            torch.randn(out_channels, in_channels, kernel_size[0], kernel_size[1]) * 0.05
+        )
+        self.bias = nn.Parameter(torch.zeros(out_channels))
+        self.pad_bias = nn.Parameter(torch.randn(bias_shape))
+
+    def forward(self, x):
+        N, C, H, Wd = x.shape
+        R, S = self.kernel_size
+        pad_h, pad_w = self.padding
+        num_out_ch = self.out_channels
+
+        OH = H + 2 * pad_h - R + 1
+        OW = Wd + 2 * pad_w - S + 1
+        OHp = OH + 1
+
+        out = torch.empty((N, num_out_ch, OHp, OW), device=x.device, dtype=x.dtype)
+
+        total = N * OH * OW
+        grid = (256,)
+        _conv2d_leaky_pad_kernel[grid](
+            x, self.weight, self.bias, self.pad_bias, out,
+            N, C, H, Wd,
+            OH, OW,
+            R, S,
+            pad_h, pad_w,
+            self.negative_slope,
+            num_out_ch,
+            total,
+            BM=OW,
+            num_warps=4,
+        )
+        return out

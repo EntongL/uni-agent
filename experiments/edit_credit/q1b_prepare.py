@@ -1,0 +1,389 @@
+"""Build 27 dynamic contracts and Q1b dry-run artifacts. No NPU, no candidate run."""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import random
+import re
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
+from experiments.edit_credit.io_util import sha256_file, sha256_text, utc_now, write_json, write_jsonl
+from experiments.edit_credit.reconstruct_versions import USABLE_27, family_of
+from experiments.verification_budget.s_prospective import (
+    BENCH,
+    build_prospective_inputs,
+    check_reference_cpu,
+    read_jsonl,
+)
+
+EDIT = Path(__file__).resolve().parent
+S_CONTRACTS = REPO / "experiments/verification_budget/s_prospective/contracts.jsonl"
+P2_TASK = Path("/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/task_config.yaml")
+P2_PARQUET = Path("/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p2/data/screen.parquet")
+P1_PARQUET = Path("/mnt/model/lientong/v4_runs/v4_20261216T061828Z_b875eec/p1/data/pilot.parquet")
+SCHEMA = "v5.q1b.contract.1"
+CONTROL_SEED = 20261223
+GET_INPUTS_RE = re.compile(r"^def get_inputs\(\):.*?(?=^def |\Z)", re.M | re.S)
+MODEL_RE = re.compile(r"^class Model\(.*?\n(?=^class |^def |\Z)", re.M | re.S)
+INIT_RE = re.compile(r"^def get_init_inputs\(\):.*?(?=^def |\Z)", re.M | re.S)
+IMPORT_RE = re.compile(r"^(?:import |from ).*$", re.M)
+
+
+def extract_model(source: str) -> str:
+    match = MODEL_RE.search(source)
+    if not match:
+        raise RuntimeError("reference source has no class Model")
+    return match.group(0)
+
+
+def tensor_literal(tensor: dict) -> str:
+    shape = list(tensor["shape"])
+    if tensor.get("dtype") == "int64":
+        high = int((tensor.get("value_range") or [0, 2])[1])
+        return f"torch.randint(0, {max(high, 1)}, {shape}, dtype=torch.int64)"
+    if shape == []:
+        return f"torch.tensor({float(tensor.get('value', 3.14))})"
+    return f"torch.rand({', '.join(str(x) for x in shape)}, dtype=torch.float32)"
+
+
+def render_get_inputs(example: dict) -> str:
+    lines = ["def get_inputs():", f"    torch.manual_seed({int(example['seed'])})"]
+    names = []
+    for tensor in example["tensors"]:
+        name = tensor["name"]
+        names.append(name)
+        lines.append(f"    {name} = {tensor_literal(tensor)}")
+    lines.append(f"    return [{', '.join(names)}]")
+    return "\n".join(lines) + "\n"
+
+
+def rewrite_operator_src(source: str, example: dict) -> str:
+    if "def get_inputs()" not in source:
+        raise RuntimeError("operator_src has no get_inputs()")
+    imports = "\n".join(IMPORT_RE.findall(source)) or "import torch\nimport torch.nn as nn"
+    init_match = INIT_RE.search(source)
+    init_src = init_match.group(0).rstrip() + "\n" if init_match else "def get_init_inputs():\n    return []\n"
+    rewritten = imports + "\n\n" + extract_model(source).rstrip() + "\n\n" + render_get_inputs(example) + "\n" + init_src
+    if extract_model(source) != extract_model(rewritten):
+        raise RuntimeError("Model class changed while rewriting get_inputs()")
+    return rewritten
+
+
+def domain_prompt(op_id: str, domain: dict, example: dict) -> str:
+    tensors = ", ".join(
+        f"{item['name']}{item['shape']}:{item['dtype']}" for item in example["tensors"]
+    )
+    return (
+        "Generate a new Ascend Triton candidate for this episode. Each rollout must\n"
+        "write its own ModelNew. Do not paste a finished kernel from memory.\n\n"
+        "Read INSTRUCTIONS_PATH once, then REFERENCE_PATH. Write OUTPUT_DIR/kernel_code.py.\n"
+        "Pure PyTorch such as `return A * s` is a decoy and scores 0. You must use a\n"
+        "real `@triton.jit` kernel with `tl.load` / `tl.store`.\n\n"
+        "Required shape only (fill the compute yourself; do not copy a finished body):\n"
+        "import torch, torch.nn as nn, triton, triton.language as tl\n"
+        "@triton.jit\n"
+        "def kernel(in_ptr, out_ptr, scalar, n_elements, BLOCK_SIZE: tl.constexpr):\n"
+        "    pid = tl.program_id(0)\n"
+        "    nprog = tl.num_programs(0)\n"
+        "    # loop tiles with load/store; implement A * s here\n"
+        "class ModelNew(nn.Module):\n"
+        "    def forward(self, A, s):\n"
+        "        source = A.contiguous()\n"
+        "        output = torch.empty_like(source)\n"
+        "        grid = (256,)\n"
+        "        kernel[grid](source, output, s, source.numel(), BLOCK_SIZE=4096)\n"
+        "        return output\n\n"
+        "Do not import triton.module. Do not define __call__. No min() around the grid.\n"
+        "After writing, run the KernelGYM command in INSTRUCTIONS.md and repair from the\n"
+        "short JSON summary if decoy_kernel is true. Do not read .claude/skills.\n\n"
+        f"Legal domain for {op_id}: dtype {domain.get('dtype')}, layout {domain.get('layout')}, "
+        f"shape_mutable={domain.get('shape_mutable')}, element_cap={domain.get('element_cap')}. "
+        "The implementation must be correct for every legal shape in this domain, "
+        "not only the public example.\n"
+        f"Public example s0: {tensors}. init_args={example.get('init_args')}.\n"
+    )
+
+
+def hidden_shape_tokens(point: dict) -> list[str]:
+    tokens = []
+    shape = point["shape"]
+    if shape and shape != [[]]:
+        tokens.append(json.dumps(shape, separators=(",", ":")))
+    for tensor in point["tensors"]:
+        tshape = tensor["shape"]
+        if not tshape:
+            continue
+        tokens.append(json.dumps(tshape, separators=(",", ":")))
+        tokens.append("torch.rand(" + ", ".join(str(x) for x in tshape))
+        tokens.append("torch.randint(0, ")
+    return [token for token in tokens if token and token not in {"[]", "torch.randint(0, "}]
+
+
+def public_tokens(public_example: dict) -> set[str]:
+    tokens = {json.dumps(public_example["shape"], separators=(",", ":"))}
+    for tensor in public_example.get("tensors") or []:
+        if tensor.get("shape"):
+            tokens.add(json.dumps(tensor["shape"], separators=(",", ":")))
+            tokens.add("torch.rand(" + ", ".join(str(x) for x in tensor["shape"]))
+    return tokens
+
+
+def leak_hits(text: str, hidden_points: list[dict], public_shape, public_example: dict | None = None) -> list[str]:
+    hits = []
+    visible = public_tokens(public_example or {"shape": public_shape, "tensors": []})
+    visible.add(json.dumps(public_shape, separators=(",", ":")))
+    for point in hidden_points:
+        if point["shape"] == public_shape:
+            continue
+        for token in hidden_shape_tokens(point):
+            if token in visible:
+                continue
+            if token in text:
+                hits.append(f"{point['input_id']}:{token}")
+    return hits
+
+
+def load_source_rows() -> dict[str, dict]:
+    import pyarrow.parquet as pq
+
+    rows = {}
+    for path in (P1_PARQUET, P2_PARQUET):
+        if not path.exists():
+            continue
+        for row in pq.read_table(path).to_pylist():
+            extra = row.get("extra_info") or {}
+            op_id = extra.get("instance_id")
+            if op_id and not str(op_id).endswith(".py"):
+                op_id = str(op_id) + ".py"
+            if op_id:
+                rows[op_id] = row
+    return rows
+
+
+def cpu_check_point(op_id: str, point: dict) -> dict:
+    example = {
+        "seed": point["seed"],
+        "tensors": point["tensors"],
+        "init_args": point.get("init_args") or [],
+    }
+    result = check_reference_cpu(op_id, example)
+    expected = point.get("expected_output") or {}
+    shape_ok = True
+    dtype_ok = True
+    if expected.get("shape") is not None and result.get("output_shape") is not None:
+        shape_ok = list(result["output_shape"]) == list(expected["shape"])
+    if expected.get("dtype") and result.get("output_dtype"):
+        dtype_ok = expected["dtype"] in str(result["output_dtype"])
+    result["shape_ok"] = shape_ok
+    result["dtype_ok"] = dtype_ok
+    result["ok"] = bool(result.get("ok") and shape_ok and dtype_ok)
+    result["input_id"] = point["input_id"]
+    return result
+
+
+def stratified_control(ops: list[str], seed: int = CONTROL_SEED, n: int = 15) -> list[str]:
+    rng = random.Random(seed)
+    by_family: dict[str, list[str]] = {}
+    for op_id in sorted(ops):
+        by_family.setdefault(family_of(op_id), []).append(op_id)
+    chosen = []
+    families = sorted(by_family)
+    while len(chosen) < n and any(by_family[family] for family in families):
+        for family in families:
+            if len(chosen) >= n:
+                break
+            pool = by_family[family]
+            if not pool:
+                continue
+            pick = pool.pop(rng.randrange(len(pool)))
+            chosen.append(pick)
+    return chosen
+
+
+def prepare(out_dir: Path) -> dict:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    diffs = out_dir / "contract_diffs"
+    sealed = out_dir / "sealed"
+    visible = out_dir / "agent_visible"
+    diffs.mkdir(exist_ok=True)
+    sealed.mkdir(exist_ok=True)
+    visible.mkdir(exist_ok=True)
+
+    s_rows = read_jsonl(S_CONTRACTS)
+    s_index = {row["op_id"]: index for index, row in enumerate(s_rows)}
+    remaining = sorted(op_id for op_id in USABLE_27 if op_id not in s_index)
+    source_rows = load_source_rows()
+    contracts = []
+    parquet_rows = []
+    cpu_rows = []
+    visible_hashes = {}
+    blockers = []
+
+    ordered = [row["op_id"] for row in s_rows] + remaining
+    if set(ordered) != USABLE_27:
+        blockers.append("usable_27_mismatch")
+
+    for op_id in ordered:
+        if op_id in s_index:
+            op_index = s_index[op_id]
+            reused = True
+        else:
+            op_index = 8 + remaining.index(op_id)
+            reused = False
+        built = build_prospective_inputs(op_id, op_index)
+        if reused:
+            frozen = next(row for row in s_rows if row["op_id"] == op_id)
+            if frozen["public_example"]["seed"] != built["public_example"]["seed"]:
+                blockers.append(f"s_contract_seed_mismatch:{op_id}")
+            if frozen["public_example"]["shape"] != built["public_example"]["shape"]:
+                blockers.append(f"s_contract_shape_mismatch:{op_id}")
+        source = (BENCH / op_id).read_text(encoding="utf-8")
+        rewritten = rewrite_operator_src(source, built["public_example"])
+        diff_path = diffs / f"{op_id.replace('/', '_')}.diff"
+        diff_path.write_text(
+            "--- original\n+++ public_example_get_inputs\n"
+            + f"model_unchanged: {extract_model(source) == extract_model(rewritten)}\n"
+            + f"original_sha256: {sha256_text(source)}\n"
+            + f"rewritten_sha256: {sha256_text(rewritten)}\n",
+            encoding="utf-8",
+        )
+        prompt = domain_prompt(op_id, built["domain"], built["public_example"])
+        hidden = [row for row in built["inputs"] if row["input_id"] != "medium-0"]
+        agent_dir = visible / op_id.replace("/", "_")
+        agent_dir.mkdir(exist_ok=True)
+        (agent_dir / "prompt.txt").write_text(prompt, encoding="utf-8")
+        (agent_dir / "reference.py").write_text(rewritten, encoding="utf-8")
+        leaks = leak_hits(
+            prompt + "\n" + rewritten,
+            hidden,
+            built["public_example"]["shape"],
+            built["public_example"],
+        )
+        if leaks:
+            blockers.append(f"shape_leak:{op_id}")
+        point_checks = [cpu_check_point(op_id, point) for point in built["inputs"]]
+        cpu_rows.extend({"op_id": op_id, **row} for row in point_checks)
+        if any(not row.get("ok") for row in point_checks):
+            blockers.append(f"reference_cpu_failed:{op_id}")
+        write_json(
+            sealed / f"{op_id.replace('/', '_')}.json",
+            {"op_id": op_id, "inputs": built["inputs"], "public_example": built["public_example"]},
+        )
+        contract = {
+            "schema_version": SCHEMA,
+            "op_id": op_id,
+            "family": family_of(op_id),
+            "reused_s_contract": reused,
+            "s_op_index": op_index if reused else None,
+            "shape_domain": built["domain"],
+            "public_example": {
+                "input_id": built["public_example"]["input_id"],
+                "shape": built["public_example"]["shape"],
+                "tensors": built["public_example"]["tensors"],
+                "seed": built["public_example"]["seed"],
+                "init_args": built["public_example"]["init_args"],
+            },
+            "n_points": 12,
+            "hidden_count": 11,
+            "overlap_with_v4_development_shapes": built["overlap_with_v4_development_shapes"],
+            "reference_sha256": sha256_text(source),
+            "rewritten_reference_sha256": sha256_text(rewritten),
+            "prompt_sha256": sha256_text(prompt),
+            "model_class_unchanged": True,
+            "model_visible": {
+                "legal_domain": True,
+                "one_public_example": True,
+                "hidden_points": False,
+            },
+        }
+        contracts.append(contract)
+        visible_hashes[op_id] = {
+            "prompt_sha256": contract["prompt_sha256"],
+            "rewritten_reference_sha256": contract["rewritten_reference_sha256"],
+        }
+        base = source_rows.get(op_id) or source_rows.get(op_id[:-3] if op_id.endswith(".py") else op_id)
+        extra = {
+            "index": len(parquet_rows),
+            "instance_id": op_id[:-3] if op_id.endswith(".py") else op_id,
+            "split": "q1b",
+            "tools_kwargs": {
+                "task": {
+                    "name": "triton_op_generator",
+                    "metadata": {
+                        "instance_id": op_id[:-3] if op_id.endswith(".py") else op_id,
+                        "operator_src": rewritten,
+                        "operator_relpath": op_id,
+                        "op_name": Path(op_id).stem,
+                    },
+                }
+            },
+        }
+        if base:
+            extra = dict(base.get("extra_info") or extra)
+            extra["tools_kwargs"] = dict(extra.get("tools_kwargs") or {})
+            task = dict((extra["tools_kwargs"].get("task") or {}))
+            metadata = dict(task.get("metadata") or {})
+            metadata["operator_src"] = rewritten
+            task["metadata"] = metadata
+            extra["tools_kwargs"]["task"] = task
+        parquet_rows.append(
+            {
+                "data_source": "ascend_triton",
+                "ability": "kernel",
+                "prompt": [{"role": "user", "content": prompt}],
+                "reward_model": {"style": "rule", "ground_truth": ""},
+                "extra_info": extra,
+            }
+        )
+
+    write_jsonl(out_dir / "contracts.jsonl", contracts)
+    write_json(out_dir / "visible_hashes.json", visible_hashes)
+    write_jsonl(out_dir / "cpu_reference_checks.jsonl", cpu_rows)
+    control = stratified_control(sorted(USABLE_27))
+    write_json(
+        out_dir / "original_prompt_sample.json",
+        {"seed": CONTROL_SEED, "n": 15, "ops": control, "frozen_before_generation": True},
+    )
+
+    try:
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
+        pq.write_table(pa.Table.from_pylist(parquet_rows), out_dir / "q1b_dynamic.parquet")
+    except Exception as exc:  # noqa: BLE001
+        blockers.append(f"parquet_write_failed:{exc}")
+
+    payload = {
+        "created_utc": utc_now(),
+        "n_contracts": len(contracts),
+        "n_reused_s": sum(1 for row in contracts if row["reused_s_contract"]),
+        "n_generated": sum(1 for row in contracts if not row["reused_s_contract"]),
+        "cpu_ok": all(row.get("ok") for row in cpu_rows),
+        "blockers": blockers,
+        "npu_used": False,
+        "candidate_code_executed": False,
+        "depends_on_uncommitted_patches": True,
+    }
+    write_json(out_dir / "prepare_summary.json", payload)
+    return payload
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=EDIT / "q1b")
+    args = parser.parse_args()
+    payload = prepare(args.out)
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
+    if payload["blockers"]:
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,47 @@
+import torch
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _erf_sort_kernel(x_ptr, y_ptr, idx_ptr, N, M, BM: tl.constexpr, BN: tl.constexpr):
+    row = tl.program_id(0)
+    offs_m = tl.arange(0, BM)
+    offs_n = tl.arange(0, BN)
+    row_off = row * N
+    mask_m = offs_m < M
+
+    vals = tl.load(x_ptr + row_off + offs_m, mask=mask_m, other=float('inf'))
+    vals = tl.erf(vals)
+
+    # [BN, BM] selection helpers (broadcast to 2D so trailing dims match exactly).
+    joff = offs_n[:, None] * M + offs_m[None, :]
+    valid = (joff < N * M) & (offs_m[None, :] < M)
+    idxv = joff // M
+    BIG = N * M
+
+    chosen = tl.zeros([BN, BM], dtype=tl.int32)
+    for j in tl.range(0, N):
+        sel = (chosen == joff) & valid
+        cur = tl.where(sel, float('inf'), vals[None, :])
+        mrow = tl.min(cur, axis=1)
+        cand = (cur == mrow[:, None]) & valid
+        first = tl.min(tl.where(cand, joff, BIG), axis=1)
+        chosen = tl.where(offs_n[:, None] == j, first[:, None], chosen)
+        tl.store(y_ptr + row * N + offs_n, mrow, mask=offs_n < N)
+        tl.store(idx_ptr + row * N + offs_n, idxv, mask=(offs_n[:, None] == j) & valid)
+
+
+class ModelNew(torch.nn.Module):
+    def __init__(self):
+        super(ModelNew, self).__init__()
+
+    def forward(self, x):
+        x = x.contiguous()
+        M, N = x.shape
+        BM = triton.next_power_of_2(M)
+        BN = triton.next_power_of_2(N)
+        y = torch.empty_like(x)
+        idx = torch.empty((M, N), dtype=torch.int64, device=x.device)
+        _erf_sort_kernel[(M,)](x, y, idx, N, M, BM=BM, BN=BN)
+        return y, idx

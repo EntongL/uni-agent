@@ -1,0 +1,42 @@
+import torch
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _equal_kernel(X1, X2, N, BLOCK: tl.constexpr):
+    # torch.equal: scalar reduction over all elements -> 0/1.
+    # diff is nonzero only where the inputs differ, so the reduction detects
+    # any single differing element.
+    offs = tl.arange(0, BLOCK)
+    m = offs < N
+    a = tl.load(X1 + offs, mask=m, other=0.0)
+    b = tl.load(X2 + offs, mask=m, other=0.0)
+    diff = tl.where(m, (a - b) * (a - b), 0.0)
+    return tl.max(diff, 0)
+
+
+@triton.jit
+def _cat_kernel(X1, X2, Out, N, BLOCK: tl.constexpr):
+    # torch.cat along dim 0 for 1-D inputs: out[:N] = x1, out[N:2N] = x2.
+    offs = tl.arange(0, 2 * BLOCK)
+    m1 = offs < N
+    v1 = tl.load(X1 + offs, mask=m1, other=0.0)
+    s2 = offs - N
+    m2 = (s2 >= 0) & (s2 < N)
+    v2 = tl.load(X2 + s2, mask=m2, other=0.0)
+    tl.store(Out + offs, tl.where(m1, v1, v2), mask=(offs < 2 * N))
+
+
+class ModelNew(torch.nn.Module):
+    def __init__(self, in_channels, out_channels, dim, cat_dim):
+        super().__init__()
+        self.dim = dim
+        self.cat_dim = cat_dim
+
+    def forward(self, x1, x2):
+        n = x1.numel()
+        eq = torch.tensor(bool(_equal_kernel[(1,)](x1, x2, n, BLOCK=n)))
+        cat = torch.empty(2 * n, dtype=x1.dtype, device=x1.device)
+        _cat_kernel[(1,)](x1, x2, cat, n, BLOCK=n)
+        return eq, cat

@@ -1,0 +1,187 @@
+{
+  "seed": 20261224,
+  "n": 30,
+  "rows": [
+    {
+      "instance_id": "cudallm/level1/add_sub",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level1/diag_embed_baddbmm_add",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level1/mul_KLDivLoss",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level1/normalize_sinc",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level1/meshgrid_arange_maximum",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level1/log_softmax_cross_entropy",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level2/relu_GLU",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level2/Bilinear_SELU",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level2/mean_KLDivLoss",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level2/BatchNorm2d_hardtanh_sum",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level2/repeat_interleave_argmin",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level2/index_select_log_softmax",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level3/mm_fmod",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level3/log_exp_Conv1d",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level3/mm_mse_loss",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level3/einsum_normalize",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level3/scaled_dot_product_attention_median",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level3/softmax_multinomial_mm",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level1/repeat_interleave_GELU",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level1/linear_clip",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level1/MSELoss_std",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level1/neg_norm",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level1/ReLU_MaxPool2d",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level1/KLDivLoss_log_softmax_softmax",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level2/Embedding_eq_3305",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level2/add_Linear_kl_div_ones_like",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level2/Embedding_MSELoss",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level2/GroupNorm_diag",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level2/transpose_max",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    },
+    {
+      "instance_id": "cudallm/level2/mean_softmax_2098",
+      "level": null,
+      "op_name": null,
+      "data_source": "ascend_triton"
+    }
+  ],
+  "frozen_before_check": true
+}

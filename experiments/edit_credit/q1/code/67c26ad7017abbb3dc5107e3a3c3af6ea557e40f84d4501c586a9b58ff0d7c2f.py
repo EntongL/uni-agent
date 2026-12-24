@@ -1,0 +1,103 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _zero_pad_kernel(
+    x_ptr, out_ptr,
+    C, H, W, H_out, W_out,
+    ph_top, ph_left,
+    SPATIAL,
+    BLOCK_SIZE: tl.constexpr,
+):
+    b = tl.program_id(0)
+    c = tl.program_id(1)
+
+    offs = tl.arange(0, BLOCK_SIZE)
+    mask = offs < SPATIAL
+    k = offs
+    r = k // W_out
+    col = k % W_out
+
+    src_base = ((b * C + c) * H + (r - ph_top)) * W + (col - ph_left)
+    in_h = (r >= ph_top) & (r < ph_top + H)
+    in_w = (col >= ph_left) & (col < ph_left + W)
+    inb = in_h & in_w & mask
+
+    val = tl.load(x_ptr + src_base, mask=inb, other=0.0)
+
+    out_base = ((b * C + c) * H_out + r) * W_out + col
+    tl.store(out_ptr + out_base, val, mask=mask)
+
+
+@triton.jit
+def _layer_norm_kernel(
+    x_ptr, out_ptr, w_ptr, b_ptr,
+    C,
+    C2,
+    eps,
+    BLOCK_SIZE: tl.constexpr,
+):
+    b = tl.program_id(0)
+    c = tl.program_id(1)
+
+    offs = tl.arange(0, BLOCK_SIZE)
+    mask = offs < C2
+
+    base = (b * C + c) * C2
+    x = tl.load(x_ptr + base + offs, mask=mask, other=0.0)
+
+    inv_n = 1.0 / tl.cast(C2, tl.float32)
+
+    mean = tl.sum(x) * inv_n
+    xc = tl.where(mask, x - mean, 0.0)
+    var = tl.sum(xc * xc) * inv_n
+    rstd = tl.rsqrt(var + eps)
+
+    y = tl.where(mask, xc * rstd, 0.0)
+
+    gamma = tl.load(w_ptr + c)
+    beta = tl.load(b_ptr + c)
+    y = y * gamma + beta
+    tl.store(out_ptr + base + offs, y)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, num_channels, padding):
+        super().__init__()
+        self.num_channels = num_channels
+        self.padding = padding
+        self.eps = 1e-5
+        self.register_buffer("weight", torch.ones(num_channels))
+        self.register_buffer("bias", torch.zeros(num_channels))
+
+    def forward(self, x):
+        x = x.contiguous()
+        B, C, H, W = x.shape
+        ph_top, ph_left, ph_right, ph_bottom = self.padding
+        H_out = H + ph_top + ph_bottom
+        W_out = W + ph_left + ph_right
+        SPATIAL = H_out * W_out
+
+        padded = torch.empty((B, C, H_out, W_out), device=x.device, dtype=x.dtype)
+        grid1 = (B, C)
+        _zero_pad_kernel[grid1](
+            x, padded,
+            C, H, W, H_out, W_out,
+            ph_top, ph_left,
+            SPATIAL,
+            BLOCK_SIZE=triton.next_power_of_2(SPATIAL),
+        )
+
+        out = torch.empty_like(padded)
+        grid2 = (B, C)
+        _layer_norm_kernel[grid2](
+            padded, out, self.weight, self.bias,
+            C,
+            SPATIAL, self.eps,
+            BLOCK_SIZE=triton.next_power_of_2(SPATIAL),
+        )
+
+        return out

@@ -1,0 +1,66 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _zeropad_layernorm_kernel(
+    x_ptr, weight_ptr, bias_ptr, out_ptr,
+    C, H, W,
+    PL, PT,
+    eps,
+):
+    b = tl.program_id(0)
+    c = tl.program_id(1)
+    hw = tl.program_id(2)
+
+    h = hw // W
+    w = hw % W
+
+    offs = tl.arange(0, C)
+
+    xbase = x_ptr + (b * C + c) * H * W + h * W + w
+    row = tl.load(xbase + offs)
+
+    mean = tl.sum(row) / C
+    centered = row - mean
+    var = tl.sum(centered * centered) / C
+    rstd = tl.math.rsqrt(var + eps)
+
+    wv = tl.load(weight_ptr + offs)
+    bv = tl.load(bias_ptr + offs)
+    y = centered * rstd * wv + bv
+
+    oh = h + PT
+    ow = w + PL
+    outbase = out_ptr + (((b * C + c) * H + oh) * W + ow) * C
+    tl.store(outbase + offs, y)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, num_channels, padding):
+        super().__init__()
+        self.num_channels = num_channels
+        self.pl, self.pt, self.pr, self.pb = int(padding[0]), int(padding[1]), int(padding[2]), int(padding[3])
+        self.layer_norm = nn.LayerNorm(num_channels)
+        self.padding = nn.ZeroPad2d(padding)
+        self.eps = self.layer_norm.eps
+
+    def forward(self, x):
+        b, c, h, w = x.shape
+        pl, pt, pr, pb = self.pl, self.pt, self.pr, self.pb
+        oh, ow = h + pt + pb, w + pl + pr
+        eps = self.eps
+        weight = self.layer_norm.weight
+        bias = self.layer_norm.bias
+
+        xc = x.contiguous()
+        oc = torch.empty((b, c, oh, ow), dtype=xc.dtype, device=xc.device)
+
+        if b > 0 and c > 0 and h > 0 and w > 0:
+            _zeropad_layernorm_kernel[(b, c, h * w)](
+                xc, weight, bias, oc,
+                c, h, w, pl, pt, eps,
+            )
+        return oc

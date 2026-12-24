@@ -1,0 +1,85 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _prod_xor_kernel(Xp, Op, Cp,
+                     R, S, M, N,
+                     BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr):
+    pid = tl.program_id(0)
+    offs_m = tl.arange(0, BLOCK_M)
+    offs_n = tl.arange(0, BLOCK_N)
+    mask = (offs_m[:, None] < M) & (offs_n[None, :] < N)
+
+    # x is (R, S, M, N) contiguous. Reduce the per-dim1 product (size S,
+    # here S=3) in float32, matching torch's float32 reduction.
+    s1 = M * N
+    base = pid * s1
+    prod = tl.zeros((BLOCK_M, BLOCK_N), dtype=tl.float32)
+    for s in range(S):
+        off = base + s * s1 + offs_m[:, None] * N + offs_n[None, :]
+        val = tl.load(Xp + off, mask=mask, other=1.0)
+        prod = prod * val
+
+    # other is (1, M, N) contiguous, float32.
+    ooff = offs_m[:, None] * N + offs_n[None, :]
+    other_f32 = tl.load(Op + ooff, mask=mask, other=0.0)
+
+    # Reference: torch.bitwise_xor(x.type(int64), other.type(int64)) where both
+    # operands come from float32 tensors. The .type(int64) conversion of a
+    # float32 value is EXACTLY its raw 32-bit IEEE pattern sign-extended to
+    # int64 (exact for every finite float32; bit63..32 = sign, bit31 = sign).
+    # XORing two such values is therefore the bitwise XOR of the two 32-bit
+    # float32 patterns (the upper sign bits are identical on both sides and
+    # cancel). So: read each float32 value as its raw int32 pattern, XOR the
+    # two int32 patterns, and bitcast the int32 result back to float32.
+    # tl.bitwise_xor(int32, int32) returns the sign-extended int32 of the raw
+    # xor pattern, so a direct bitcast to float32 recovers the exact pattern.
+    xf = prod.to(tl.int32, bitcast=True)
+    of = other_f32.to(tl.int32, bitcast=True)
+    xr = tl.bitwise_xor(xf, of)
+    out = xr.to(tl.float32, bitcast=True)
+
+    coff = base + offs_m[:, None] * N + offs_n[None, :]
+    tl.store(Cp + coff, out, mask=mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, input_shape, other_shape):
+        super().__init__()
+        self.other = nn.Parameter(torch.randn(other_shape))
+
+    def forward(self, x):
+        x = x.contiguous()
+        R, S, M, N = x.shape
+        C = torch.empty((R, 1, M, N), device=x.device, dtype=torch.float32)
+        out = C.view(R, M, N)
+        BM = min(triton.next_power_of_2(M), 64)
+        BN = min(triton.next_power_of_2(N), 64)
+        grid = (R * ((M + BM - 1) // BM) * ((N + BN - 1) // BN),)
+        _prod_xor_kernel[grid](x, self.other, out, R, S, M, N,
+                               BLOCK_M=BM, BLOCK_N=BN)
+        return C
+
+
+if __name__ == "__main__":
+    torch.manual_seed(0)
+    batch_size = 128
+    input_shape = (batch_size, 3, 64, 64)
+    other_shape = (1, 64, 64)
+
+    from reference import Model
+    ref = Model(input_shape, other_shape)
+    cand = ModelNew(input_shape, other_shape)
+    cand.other.data.copy_(ref.other.data)
+
+    x = torch.randn(input_shape)
+    with torch.no_grad():
+        r = ref(x)
+        c = cand(x)
+    print("shapes", tuple(r.shape), tuple(c.shape))
+    print("bitwise exact equal:", torch.equal(r, c))
+    print("mismatch count:", (r != c).sum().item())
+    print("max abs diff:", (r - c).abs().max().item())

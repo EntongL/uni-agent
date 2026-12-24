@@ -1,0 +1,30 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _sign_gelu_kernel(X, Y, N, BLOCK_SIZE: tl.constexpr):
+    pid = tl.program_id(0)
+    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
+    mask = offs < N
+    x = tl.load(X + offs, mask=mask)
+    # sign(x) -> -1, 0, 1
+    s = tl.where(x > 0, 1.0, tl.where(x < 0, -1.0, 0.0))
+    # exact GELU: 0.5 * s * (1 + erf(s / sqrt(2)))
+    c = 0.5 * s * (1.0 + tl.math.erf(s * 0.7071067811865476))
+    tl.store(Y + offs, c, mask=mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self):
+        super().__init__()
+
+    def forward(self, x):
+        y = torch.empty_like(x)
+        N = x.numel()
+        BLOCK_SIZE = 256
+        grid = (triton.cdiv(N, BLOCK_SIZE),)
+        _sign_gelu_kernel[grid](x, y, N, BLOCK_SIZE=BLOCK_SIZE)
+        return y

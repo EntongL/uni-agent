@@ -1,0 +1,63 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _roll_kernel(x_ptr, out_ptr,
+                 N, M, K,
+                 s0, s1,
+                 BM: tl.constexpr, BK: tl.constexpr,
+                 num_warps: tl.constexpr):
+    # tensor shape (N, M, K) contiguous. roll along dims (0,1) by (s0, s1).
+    # out[i, j, k] = x[(i - s0) % N, (j - s1) % M, k]
+    pid_j = tl.program_id(0)   # over M (dim1)
+    pid_k = tl.program_id(1)   # over K (dim2, unchanged)
+
+    offs_j = pid_j * BM + tl.arange(0, BM)
+    offs_k = pid_k * BK + tl.arange(0, BK)
+
+    # source index for dim1 (j): (j - s1) % M
+    sj = ((offs_j - s1) % M)[:, None]
+    # source index for dim2 (k): unchanged
+    sk = offs_k[None, :]
+
+    mmask = offs_j[:, None] < M
+    kmask = offs_k[None, :] < K
+    mask = mmask & kmask
+
+    # loop over dim0 (N, batch)
+    for i in range(0, N):
+        # source dim0: (i - s0) % N
+        si = (i - s0) % N
+        # source offset: si * (M*K) + sj * K + sk
+        src = x_ptr + si * (M * K) + sj * K + sk
+        val = tl.load(src, mask=mask)
+        dst = out_ptr + i * (M * K) + offs_j[:, None] * K + offs_k[None, :]
+        tl.store(dst, val, mask=mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, shift):
+        super().__init__()
+        self.identity = nn.Identity()
+        self.shift = shift
+
+    def forward(self, x):
+        x = self.identity(x)
+        N, M, K = x.shape
+        s0, s1 = self.shift
+        out = torch.empty_like(x)
+
+        BM = 64
+        BK = 32
+        grid = (triton.cdiv(M, BM), triton.cdiv(K, BK))
+        _roll_kernel[grid](
+            x, out,
+            N, M, K,
+            s0, s1,
+            BM, BK,
+            num_warps=4,
+        )
+        return out

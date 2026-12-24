@@ -1,0 +1,40 @@
+import torch
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _roll_sin_kernel(X, Y,
+                     M, N, P, Q,
+                     BLOCK: tl.constexpr):
+    pid = tl.program_id(0)
+    offs = pid * BLOCK + tl.arange(0, BLOCK)
+    mask = offs < M * N * P * Q
+
+    q = offs % Q
+    t = offs // Q
+    p = t % P
+    t2 = t // P
+    n = t2 % N
+    m = t2 // N
+
+    # torch.roll(x, shifts=(1, -1), dims=(1, 2)):
+    #   out[m, n, p, q] = sin(x[m, (n-1)%N, (p+1)%P, q])
+    src_n = (n - 1) % N
+    src_p = (p + 1) % P
+    src_off = ((m * N + src_n) * P + src_p) * Q + q
+
+    val = tl.load(X + src_off, mask=mask)
+    res = tl.sin(val)
+    tl.store(Y + offs, res, mask=mask)
+
+
+class ModelNew(torch.nn.Module):
+    def __init__(self, shift_amount):
+        super().__init__()
+        self.shift_amount = shift_amount
+
+    def forward(self, x):
+        x = torch.roll(x, shifts=self.shift_amount, dims=(1, 2))
+        x = torch.sin(x)
+        return x

@@ -1,0 +1,94 @@
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _conv1d_relu_kernel(
+    x_ptr,          # (B, Cin, L) contiguous
+    w_ptr,          # (Cout, Cin, K) contiguous
+    b_ptr,          # (Cout,)
+    out_ptr,        # (B, Cout, Lout) contiguous
+    L,
+    Lout,
+    Cin,
+    Cout,
+    K,
+    BM: tl.constexpr,
+    BN: tl.constexpr,
+    BK: tl.constexpr,
+    KK: tl.constexpr,
+):
+    pid_m = tl.program_id(0)   # output-position (Lout) block
+    pid_n = tl.program_id(1)   # out-channel block
+    pid_b = tl.program_id(2)   # batch
+
+    m0 = pid_m * BM
+    n0 = pid_n * BN
+
+    o_idx = n0 + tl.arange(0, BN)          # (BN,) out channels
+    t_idx = m0 + tl.arange(0, BM)          # (BM,) output positions
+    k_idx = tl.arange(0, KK)               # (KK,) kernel taps (padded)
+    c_idx = tl.arange(0, BK)               # (BK,) in channels (padded)
+
+    o_mask = o_idx < Cout
+    t_mask = t_idx < Lout
+    k_mask = k_idx < K
+    c_mask = c_idx < Cin
+
+    # W block (KK, BN): W[k, o] = w[o, c0, k]  (c0 = 0)
+    w_ptrs = w_ptr + o_idx[None, :] * Cin * K + k_idx[:, None]
+    W = tl.load(w_ptrs, mask=k_mask[:, None] & o_mask[None, :], other=0.0)  # (KK, BN)
+
+    acc = tl.zeros((BM, BN), dtype=tl.float32)
+    for k in tl.range(0, K):
+        for c0 in tl.range(0, Cin, BK):
+            c = c0 + c_idx                 # (BK,)
+            # X block (BK, BM): X[c, t] = x[b, c, t + k]
+            x_ptrs = x_ptr + pid_b * Cin * L + c[:, None] * L + (t_idx[None, :] + k)
+            X = tl.load(x_ptrs, mask=c_mask[:, None] & t_mask[None, :], other=0.0)  # (BK, BM)
+            acc = tl.dot(X, tl.trans(W[k, :]), acc)
+
+    bias = tl.load(b_ptr + o_idx, mask=o_mask, other=0.0)
+    acc = acc + bias[None, :]
+    acc = tl.maximum(acc, 0.0)
+
+    out_ptrs = out_ptr + pid_b * Cout * Lout + o_idx[None, :] * Lout + t_idx[:, None]
+    tl.store(out_ptrs, acc.to(out_ptr.dtype.element_ty),
+             mask=t_mask[:, None] & o_mask[None, :])
+
+
+class ModelNew(nn.Module):
+    def __init__(self, in_channels, out_channels, kernel_size, bias_shape):
+        super().__init__()
+        self.conv1d = F.conv1d
+        self.ge = torch.ge
+        self.in_channels = in_channels
+        self.out_channels = out_channels
+        self.kernel_size = kernel_size
+        self.bias_shape = bias_shape
+        self.conv1d_weights = nn.Parameter(torch.randn(out_channels, in_channels, kernel_size))
+        self.conv1d_bias = nn.Parameter(torch.randn(bias_shape))
+
+    def forward(self, x):
+        B, Cin, L = x.shape
+        Cout = self.out_channels
+        K = self.kernel_size
+        Lout = L - K + 1
+
+        out = torch.empty((B, Cout, Lout), device=x.device, dtype=x.dtype)
+
+        BM = 128
+        BN = 32
+        BK = 32
+        KK = 16
+
+        grid = (triton.cdiv(Lout, BM), triton.cdiv(Cout, BN), B)
+        _conv1d_relu_kernel[grid](
+            x, self.conv1d_weights, self.conv1d_bias, out,
+            L, Lout, Cin, Cout, K,
+            BM=BM, BN=BN, BK=BK, KK=KK,
+        )
+        return out

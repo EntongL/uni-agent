@@ -1,0 +1,30 @@
+import torch
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _isneginf_diag_kernel(x_ptr, out_ptr, K, BLOCK_SIZE: tl.constexpr):
+    pid = tl.program_id(0)
+    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
+    x_ptr += offs
+    mask = offs < K
+    val = tl.load(x_ptr, mask=mask)
+    isneg = (val == float("-inf"))
+    tl.store(out_ptr + offs, isneg, mask=mask)
+
+
+class ModelNew(torch.nn.Module):
+    def __init__(self, tensor_shape):
+        super().__init__()
+        self.tensor = torch.nn.Parameter(torch.tensor(torch.full(tensor_shape, float("-inf"))))
+
+    def forward(self, x):
+        x = x.contiguous()
+        M, N = x.shape
+        K = M if M < N else N
+        out = torch.empty((K,), dtype=torch.bool, device=x.device)
+        BLOCK_SIZE = triton.next_power_of_2(K)
+        grid = (K // BLOCK_SIZE + 1,)
+        _isneginf_diag_kernel[grid](x, out, K, BLOCK_SIZE=BLOCK_SIZE)
+        return out

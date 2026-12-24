@@ -1,0 +1,681 @@
+{
+  "op_id": "level3/3_Gemm_BatchNorm_GELU_ReLU.py",
+  "inputs": [
+    {
+      "input_id": "small-0",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          6,
+          4096
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            6,
+            4096
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [
+        4096,
+        4096
+      ],
+      "seed": 1923308143,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          6,
+          4096
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "fixed_k": 4096,
+        "fixed_n": 4096,
+        "fixed_bias": null,
+        "varied_axis": 0,
+        "variant": "base",
+        "batch_norm": true,
+        "dropout_p": null
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "small-1",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          7,
+          4096
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            7,
+            4096
+          ],
+          "dtype": "float32",
+          "variant": "tail"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [
+        4096,
+        4096
+      ],
+      "seed": 1923308144,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          7,
+          4096
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "fixed_k": 4096,
+        "fixed_n": 4096,
+        "fixed_bias": null,
+        "varied_axis": 0,
+        "variant": "tail",
+        "batch_norm": true,
+        "dropout_p": null
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "small-2",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          5,
+          4096
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            5,
+            4096
+          ],
+          "dtype": "float32",
+          "variant": "before"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [
+        4096,
+        4096
+      ],
+      "seed": 1923308145,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          5,
+          4096
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "fixed_k": 4096,
+        "fixed_n": 4096,
+        "fixed_bias": null,
+        "varied_axis": 0,
+        "variant": "before",
+        "batch_norm": true,
+        "dropout_p": null
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "small-3",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          16,
+          4096
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            16,
+            4096
+          ],
+          "dtype": "float32",
+          "variant": "offgrid"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [
+        4096,
+        4096
+      ],
+      "seed": 1923308146,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          16,
+          4096
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "fixed_k": 4096,
+        "fixed_n": 4096,
+        "fixed_bias": null,
+        "varied_axis": 0,
+        "variant": "offgrid",
+        "batch_norm": true,
+        "dropout_p": null
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-0",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": true,
+      "shape": [
+        [
+          20,
+          4096
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            20,
+            4096
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [
+        4096,
+        4096
+      ],
+      "seed": 1923308240,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          20,
+          4096
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "fixed_k": 4096,
+        "fixed_n": 4096,
+        "fixed_bias": null,
+        "varied_axis": 0,
+        "variant": "base",
+        "batch_norm": true,
+        "dropout_p": null
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-1",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          21,
+          4096
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            21,
+            4096
+          ],
+          "dtype": "float32",
+          "variant": "tail"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [
+        4096,
+        4096
+      ],
+      "seed": 1923308241,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          21,
+          4096
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "fixed_k": 4096,
+        "fixed_n": 4096,
+        "fixed_bias": null,
+        "varied_axis": 0,
+        "variant": "tail",
+        "batch_norm": true,
+        "dropout_p": null
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-2",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          19,
+          4096
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            19,
+            4096
+          ],
+          "dtype": "float32",
+          "variant": "before"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [
+        4096,
+        4096
+      ],
+      "seed": 1923308242,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          19,
+          4096
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "fixed_k": 4096,
+        "fixed_n": 4096,
+        "fixed_bias": null,
+        "varied_axis": 0,
+        "variant": "before",
+        "batch_norm": true,
+        "dropout_p": null
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-3",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          32,
+          4096
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            32,
+            4096
+          ],
+          "dtype": "float32",
+          "variant": "offgrid"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [
+        4096,
+        4096
+      ],
+      "seed": 1923308243,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          32,
+          4096
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "fixed_k": 4096,
+        "fixed_n": 4096,
+        "fixed_bias": null,
+        "varied_axis": 0,
+        "variant": "offgrid",
+        "batch_norm": true,
+        "dropout_p": null
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-0",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          80,
+          4096
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            80,
+            4096
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [
+        4096,
+        4096
+      ],
+      "seed": 1923308337,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          80,
+          4096
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "fixed_k": 4096,
+        "fixed_n": 4096,
+        "fixed_bias": null,
+        "varied_axis": 0,
+        "variant": "base",
+        "batch_norm": true,
+        "dropout_p": null
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-1",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          81,
+          4096
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            81,
+            4096
+          ],
+          "dtype": "float32",
+          "variant": "tail"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [
+        4096,
+        4096
+      ],
+      "seed": 1923308338,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          81,
+          4096
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "fixed_k": 4096,
+        "fixed_n": 4096,
+        "fixed_bias": null,
+        "varied_axis": 0,
+        "variant": "tail",
+        "batch_norm": true,
+        "dropout_p": null
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-2",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          79,
+          4096
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            79,
+            4096
+          ],
+          "dtype": "float32",
+          "variant": "before"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [
+        4096,
+        4096
+      ],
+      "seed": 1923308339,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          79,
+          4096
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "fixed_k": 4096,
+        "fixed_n": 4096,
+        "fixed_bias": null,
+        "varied_axis": 0,
+        "variant": "before",
+        "batch_norm": true,
+        "dropout_p": null
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-3",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          97,
+          4096
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            97,
+            4096
+          ],
+          "dtype": "float32",
+          "variant": "offgrid"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [
+        4096,
+        4096
+      ],
+      "seed": 1923308340,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          97,
+          4096
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "fixed_k": 4096,
+        "fixed_n": 4096,
+        "fixed_bias": null,
+        "varied_axis": 0,
+        "variant": "offgrid",
+        "batch_norm": true,
+        "dropout_p": null
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    }
+  ],
+  "public_example": {
+    "input_id": "medium-0",
+    "stratum": "medium",
+    "role": "performance",
+    "anchor": true,
+    "shape": [
+      [
+        20,
+        4096
+      ]
+    ],
+    "tensors": [
+      {
+        "name": "x",
+        "shape": [
+          20,
+          4096
+        ],
+        "dtype": "float32",
+        "variant": "base"
+      }
+    ],
+    "dtype": "float32",
+    "layout": "contiguous",
+    "scalar_args": {},
+    "init_args": [
+      4096,
+      4096
+    ],
+    "seed": 1923308240,
+    "stratum_weight": 0.3333333333333333,
+    "within_weight": 0.25,
+    "weight": 0.08333333333333333,
+    "expected_output": {
+      "shape": [
+        20,
+        4096
+      ],
+      "dtype": "float32"
+    },
+    "constraints": {
+      "fixed_k": 4096,
+      "fixed_n": 4096,
+      "fixed_bias": null,
+      "varied_axis": 0,
+      "variant": "base",
+      "batch_norm": true,
+      "dropout_p": null
+    },
+    "module_mode": "train",
+    "nondeterministic": false
+  }
+}

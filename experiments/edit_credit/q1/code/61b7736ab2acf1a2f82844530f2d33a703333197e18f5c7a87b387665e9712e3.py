@@ -1,0 +1,110 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _fc1_relu_kernel(x_ptr, w1_ptr, b1_ptr, out_ptr,
+                      M, N, K,
+                      BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr):
+    pid_m = tl.program_id(0)
+    pid_n = tl.program_id(1)
+
+    offs_m = pid_m * BLOCK_M + tl.arange(0, BLOCK_M)
+    offs_n = pid_n * BLOCK_N + tl.arange(0, BLOCK_N)
+    offs_k = tl.arange(0, BLOCK_K)
+
+    m_mask = offs_m < M
+    n_mask = offs_n < N
+
+    acc = tl.zeros((BLOCK_M, BLOCK_N), dtype=tl.float32)
+    for k in range(0, K, BLOCK_K):
+        a_ptrs = x_ptr + (offs_m[:, None] * K) + (k + offs_k[None, :])
+        b_ptrs = w1_ptr + (offs_n[None, :] * K) + (k + offs_k[:, None])
+        a = tl.load(a_ptrs, mask=m_mask[:, None], other=0.0)
+        b = tl.load(b_ptrs, mask=n_mask[None, :], other=0.0)
+        acc += tl.dot(a, b)
+
+    bias = tl.load(b1_ptr + offs_n, mask=n_mask, other=0.0)
+    acc = acc + bias[None, :]
+    acc = tl.maximum(acc, 0.0)
+
+    out_ptrs = out_ptr + offs_m[:, None] * N + offs_n[None, :]
+    tl.store(out_ptrs, acc, mask=m_mask[:, None] & n_mask[None, :])
+
+
+@triton.jit
+def _softmax_kernel(x_ptr, out_ptr, N, BLOCK_N: tl.constexpr):
+    row = tl.program_id(0)
+    offs = tl.arange(0, BLOCK_N)
+    mask = offs < N
+    x = tl.load(x_ptr + row * N + offs, mask=mask, other=float('-inf'))
+    x = x.to(tl.float32)
+    m = tl.max(x, axis=0)
+    e = tl.exp(x - m)
+    s = tl.sum(e, axis=0)
+    y = e / s
+    # hardtanh: clamp to [-1, 1]
+    y = tl.minimum(tl.maximum(y, -1.0), 1.0)
+    tl.store(out_ptr + row * N + offs, y, mask=mask)
+
+
+@triton.jit
+def _fc2_kernel(x_ptr, w2_ptr, b2_ptr, out_ptr,
+                M, N, K,
+                BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr):
+    pid_m = tl.program_id(0)
+    pid_n = tl.program_id(1)
+
+    offs_m = pid_m * BLOCK_M + tl.arange(0, BLOCK_M)
+    offs_n = pid_n * BLOCK_N + tl.arange(0, BLOCK_N)
+    offs_k = tl.arange(0, BLOCK_K)
+
+    m_mask = offs_m < M
+    n_mask = offs_n < N
+
+    acc = tl.zeros((BLOCK_M, BLOCK_N), dtype=tl.float32)
+    for k in range(0, K, BLOCK_K):
+        a_ptrs = x_ptr + (offs_m[:, None] * K) + (k + offs_k[None, :])
+        b_ptrs = w2_ptr + (offs_n[None, :] * K) + (k + offs_k[:, None])
+        a = tl.load(a_ptrs, mask=m_mask[:, None], other=0.0)
+        b = tl.load(b_ptrs, mask=n_mask[None, :], other=0.0)
+        acc += tl.dot(a, b)
+
+    bias = tl.load(b2_ptr + offs_n, mask=n_mask, other=0.0)
+    acc = acc + bias[None, :]
+
+    out_ptrs = out_ptr + offs_m[:, None] * N + offs_n[None, :]
+    tl.store(out_ptrs, acc, mask=m_mask[:, None] & n_mask[None, :])
+
+
+class ModelNew(nn.Module):
+    def __init__(self, input_size, hidden_size, num_classes):
+        super().__init__()
+        self.fc1 = nn.Linear(input_size, hidden_size)
+        self.fc2 = nn.Linear(hidden_size, num_classes)
+
+    def forward(self, x):
+        M, K = x.shape
+        N1 = self.fc1.out_features
+        N2 = self.fc2.out_features
+
+        w1 = self.fc1.weight
+        b1 = self.fc1.bias
+        w2 = self.fc2.weight
+        b2 = self.fc2.bias
+
+        x1 = torch.empty((M, N1), device=x.device, dtype=x.dtype)
+        grid1 = (triton.cdiv(M, 16), triton.cdiv(N1, 16))
+        _fc1_relu_kernel[grid1](x, w1, b1, x1, M, N1, K,
+                                BLOCK_M=16, BLOCK_N=16, BLOCK_K=32)
+
+        h = torch.empty((M, N1), device=x.device, dtype=x.dtype)
+        _softmax_kernel[(M,)](x1, h, N1, BLOCK_N=triton.next_power_of_2(N1))
+
+        out = torch.empty((M, N2), device=x.device, dtype=x.dtype)
+        grid2 = (triton.cdiv(M, 16), triton.cdiv(N2, 16))
+        _fc2_kernel[grid2](h, w2, b2, out, M, N2, N1,
+                           BLOCK_M=16, BLOCK_N=16, BLOCK_K=32)
+        return out

@@ -1,0 +1,668 @@
+{
+  "op_id": "level1/10_FrobeniusNorm_.py",
+  "inputs": [
+    {
+      "input_id": "small-0",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          8,
+          12,
+          12,
+          12
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            8,
+            12,
+            12,
+            12
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923138024,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          8,
+          12,
+          12,
+          12
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "varied_axis": 3,
+        "note": "Frobenius; last axis carries the tail",
+        "variant": "base"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "small-1",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          8,
+          12,
+          12,
+          13
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            8,
+            12,
+            12,
+            13
+          ],
+          "dtype": "float32",
+          "variant": "tail"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923138025,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          8,
+          12,
+          12,
+          13
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "varied_axis": 3,
+        "note": "Frobenius; last axis carries the tail",
+        "variant": "tail"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "small-2",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          8,
+          12,
+          12,
+          11
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            8,
+            12,
+            12,
+            11
+          ],
+          "dtype": "float32",
+          "variant": "before"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923138026,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          8,
+          12,
+          12,
+          11
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "varied_axis": 3,
+        "note": "Frobenius; last axis carries the tail",
+        "variant": "before"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "small-3",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          8,
+          12,
+          12,
+          16
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            8,
+            12,
+            12,
+            16
+          ],
+          "dtype": "float32",
+          "variant": "offgrid"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923138027,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          8,
+          12,
+          12,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "varied_axis": 3,
+        "note": "Frobenius; last axis carries the tail",
+        "variant": "offgrid"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-0",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": true,
+      "shape": [
+        [
+          8,
+          24,
+          24,
+          24
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            8,
+            24,
+            24,
+            24
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923138121,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          8,
+          24,
+          24,
+          24
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "varied_axis": 3,
+        "note": "Frobenius; last axis carries the tail",
+        "variant": "base"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-1",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          8,
+          24,
+          24,
+          25
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            8,
+            24,
+            24,
+            25
+          ],
+          "dtype": "float32",
+          "variant": "tail"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923138122,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          8,
+          24,
+          24,
+          25
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "varied_axis": 3,
+        "note": "Frobenius; last axis carries the tail",
+        "variant": "tail"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-2",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          8,
+          24,
+          24,
+          23
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            8,
+            24,
+            24,
+            23
+          ],
+          "dtype": "float32",
+          "variant": "before"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923138123,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          8,
+          24,
+          24,
+          23
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "varied_axis": 3,
+        "note": "Frobenius; last axis carries the tail",
+        "variant": "before"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-3",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          8,
+          24,
+          24,
+          32
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            8,
+            24,
+            24,
+            32
+          ],
+          "dtype": "float32",
+          "variant": "offgrid"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923138124,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          8,
+          24,
+          24,
+          32
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "varied_axis": 3,
+        "note": "Frobenius; last axis carries the tail",
+        "variant": "offgrid"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-0",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          8,
+          48,
+          48,
+          48
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            8,
+            48,
+            48,
+            48
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923138218,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          8,
+          48,
+          48,
+          48
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "varied_axis": 3,
+        "note": "Frobenius; last axis carries the tail",
+        "variant": "base"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-1",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          8,
+          48,
+          48,
+          49
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            8,
+            48,
+            48,
+            49
+          ],
+          "dtype": "float32",
+          "variant": "tail"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923138219,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          8,
+          48,
+          48,
+          49
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "varied_axis": 3,
+        "note": "Frobenius; last axis carries the tail",
+        "variant": "tail"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-2",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          8,
+          48,
+          48,
+          47
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            8,
+            48,
+            48,
+            47
+          ],
+          "dtype": "float32",
+          "variant": "before"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923138220,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          8,
+          48,
+          48,
+          47
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "varied_axis": 3,
+        "note": "Frobenius; last axis carries the tail",
+        "variant": "before"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-3",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          8,
+          48,
+          48,
+          65
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "x",
+          "shape": [
+            8,
+            48,
+            48,
+            65
+          ],
+          "dtype": "float32",
+          "variant": "offgrid"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923138221,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [
+          8,
+          48,
+          48,
+          65
+        ],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "varied_axis": 3,
+        "note": "Frobenius; last axis carries the tail",
+        "variant": "offgrid"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    }
+  ],
+  "public_example": {
+    "input_id": "medium-0",
+    "stratum": "medium",
+    "role": "performance",
+    "anchor": true,
+    "shape": [
+      [
+        8,
+        24,
+        24,
+        24
+      ]
+    ],
+    "tensors": [
+      {
+        "name": "x",
+        "shape": [
+          8,
+          24,
+          24,
+          24
+        ],
+        "dtype": "float32",
+        "variant": "base"
+      }
+    ],
+    "dtype": "float32",
+    "layout": "contiguous",
+    "scalar_args": {},
+    "init_args": [],
+    "seed": 1923138121,
+    "stratum_weight": 0.3333333333333333,
+    "within_weight": 0.25,
+    "weight": 0.08333333333333333,
+    "expected_output": {
+      "shape": [
+        8,
+        24,
+        24,
+        24
+      ],
+      "dtype": "float32"
+    },
+    "constraints": {
+      "varied_axis": 3,
+      "note": "Frobenius; last axis carries the tail",
+      "variant": "base"
+    },
+    "module_mode": "train",
+    "nondeterministic": false
+  }
+}

@@ -1,0 +1,80 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _relu_groupnorm_kernel(
+    X, W, B, Y,
+    HW,
+    stride_bn, stride_bc, stride_bh, stride_bw, stride_bb,
+    eps,
+    BLOCK: tl.constexpr,
+):
+    pid = tl.program_id(0)
+    c0 = (pid * 64) // HW
+    g0 = c0 % 64
+
+    base = pid.to(tl.int64) * stride_bn + g0.to(tl.int64) * stride_bc
+    c = g0 + tl.arange(0, 64)
+    cmask = c < 64
+
+    # ---- pass 1: mean of relu(x) over the group (scalar per channel) ----
+    sum_acc = tl.zeros([64], dtype=tl.float32)
+    for h in range(0, HW):
+        ptrs = base + c * stride_bc + h * stride_bh
+        v = tl.load(X + ptrs, mask=cmask, other=0.0).to(tl.float32)
+        v = tl.maximum(v, 0.0)
+        sum_acc += v
+    mean = sum_acc / (64.0 * HW)
+
+    # ---- pass 2: variance of relu(x) over the group ----
+    var_acc = tl.zeros([64], dtype=tl.float32)
+    for h in range(0, HW):
+        ptrs = base + c * stride_bc + h * stride_bh
+        v = tl.load(X + ptrs, mask=cmask, other=0.0).to(tl.float32)
+        v = tl.maximum(v, 0.0)
+        d = v - mean
+        var_acc += d * d
+    var = var_acc / (64.0 * HW)
+    rstd = 1.0 / tl.sqrt(var + eps)
+
+    w = tl.load(W + c, mask=cmask, other=0.0).to(tl.float32)
+    b = tl.load(B + c, mask=cmask, other=0.0).to(tl.float32)
+
+    # ---- pass 3: normalize, apply affine, store ----
+    for h in range(0, HW):
+        ptrs = base + c * stride_bc + h * stride_bh
+        v = tl.load(X + ptrs, mask=cmask, other=0.0).to(tl.float32)
+        v = tl.maximum(v, 0.0)
+        y = (v - mean) * rstd * w + b
+        tl.store(Y + ptrs, y.to(Y.dtype.element_ty), mask=cmask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, in_channels, num_groups, num_channels, eps, affine):
+        super().__init__()
+        self.group_norm = nn.GroupNorm(
+            num_groups=num_groups, num_channels=num_channels, eps=eps, affine=affine
+        )
+
+    def forward(self, x):
+        B, C, H, W = x.shape
+        HW = H * W
+        y = torch.empty_like(x)
+
+        grid = (B * C,)
+        _relu_groupnorm_kernel[grid](
+            x,
+            self.group_norm.weight,
+            self.group_norm.bias,
+            y,
+            HW,
+            x.stride(0), x.stride(1), x.stride(2),
+            self.group_norm.weight.stride(0),
+            self.group_norm.bias.stride(0),
+            self.group_norm.eps,
+            BLOCK=64,
+        )
+        return y

@@ -1,0 +1,746 @@
+{
+  "op_id": "level2/10_CrossEntropyLoss.py",
+  "inputs": [
+    {
+      "input_id": "small-0",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          24,
+          12
+        ],
+        [
+          24
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "predictions",
+          "shape": [
+            24,
+            12
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        },
+        {
+          "name": "targets",
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            12
+          ],
+          "variant": "base"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923258108,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "classes": 12,
+        "label_dtype": "int64",
+        "variant": "base"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "small-1",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          25,
+          12
+        ],
+        [
+          25
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "predictions",
+          "shape": [
+            25,
+            12
+          ],
+          "dtype": "float32",
+          "variant": "tail_n"
+        },
+        {
+          "name": "targets",
+          "shape": [
+            25
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            12
+          ],
+          "variant": "tail_n"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923258109,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "classes": 12,
+        "label_dtype": "int64",
+        "variant": "tail_n"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "small-2",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          23,
+          12
+        ],
+        [
+          23
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "predictions",
+          "shape": [
+            23,
+            12
+          ],
+          "dtype": "float32",
+          "variant": "before_n"
+        },
+        {
+          "name": "targets",
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            12
+          ],
+          "variant": "before_n"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923258110,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "classes": 12,
+        "label_dtype": "int64",
+        "variant": "before_n"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "small-3",
+      "stratum": "small",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          24,
+          13
+        ],
+        [
+          24
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "predictions",
+          "shape": [
+            24,
+            13
+          ],
+          "dtype": "float32",
+          "variant": "tail_c"
+        },
+        {
+          "name": "targets",
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            13
+          ],
+          "variant": "tail_c"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923258111,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "classes": 13,
+        "label_dtype": "int64",
+        "variant": "tail_c"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-0",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": true,
+      "shape": [
+        [
+          96,
+          48
+        ],
+        [
+          96
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "predictions",
+          "shape": [
+            96,
+            48
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        },
+        {
+          "name": "targets",
+          "shape": [
+            96
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            48
+          ],
+          "variant": "base"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923258205,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "classes": 48,
+        "label_dtype": "int64",
+        "variant": "base"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-1",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          97,
+          48
+        ],
+        [
+          97
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "predictions",
+          "shape": [
+            97,
+            48
+          ],
+          "dtype": "float32",
+          "variant": "tail_n"
+        },
+        {
+          "name": "targets",
+          "shape": [
+            97
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            48
+          ],
+          "variant": "tail_n"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923258206,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "classes": 48,
+        "label_dtype": "int64",
+        "variant": "tail_n"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-2",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          95,
+          48
+        ],
+        [
+          95
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "predictions",
+          "shape": [
+            95,
+            48
+          ],
+          "dtype": "float32",
+          "variant": "before_n"
+        },
+        {
+          "name": "targets",
+          "shape": [
+            95
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            48
+          ],
+          "variant": "before_n"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923258207,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "classes": 48,
+        "label_dtype": "int64",
+        "variant": "before_n"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "medium-3",
+      "stratum": "medium",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          96,
+          49
+        ],
+        [
+          96
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "predictions",
+          "shape": [
+            96,
+            49
+          ],
+          "dtype": "float32",
+          "variant": "tail_c"
+        },
+        {
+          "name": "targets",
+          "shape": [
+            96
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            49
+          ],
+          "variant": "tail_c"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923258208,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "classes": 49,
+        "label_dtype": "int64",
+        "variant": "tail_c"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-0",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          192,
+          192
+        ],
+        [
+          192
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "predictions",
+          "shape": [
+            192,
+            192
+          ],
+          "dtype": "float32",
+          "variant": "base"
+        },
+        {
+          "name": "targets",
+          "shape": [
+            192
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            192
+          ],
+          "variant": "base"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923258302,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "classes": 192,
+        "label_dtype": "int64",
+        "variant": "base"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-1",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          193,
+          192
+        ],
+        [
+          193
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "predictions",
+          "shape": [
+            193,
+            192
+          ],
+          "dtype": "float32",
+          "variant": "tail_n"
+        },
+        {
+          "name": "targets",
+          "shape": [
+            193
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            192
+          ],
+          "variant": "tail_n"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923258303,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "classes": 192,
+        "label_dtype": "int64",
+        "variant": "tail_n"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-2",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          191,
+          192
+        ],
+        [
+          191
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "predictions",
+          "shape": [
+            191,
+            192
+          ],
+          "dtype": "float32",
+          "variant": "before_n"
+        },
+        {
+          "name": "targets",
+          "shape": [
+            191
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            192
+          ],
+          "variant": "before_n"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923258304,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "classes": 192,
+        "label_dtype": "int64",
+        "variant": "before_n"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    },
+    {
+      "input_id": "large-3",
+      "stratum": "large",
+      "role": "performance",
+      "anchor": false,
+      "shape": [
+        [
+          192,
+          193
+        ],
+        [
+          192
+        ]
+      ],
+      "tensors": [
+        {
+          "name": "predictions",
+          "shape": [
+            192,
+            193
+          ],
+          "dtype": "float32",
+          "variant": "tail_c"
+        },
+        {
+          "name": "targets",
+          "shape": [
+            192
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            193
+          ],
+          "variant": "tail_c"
+        }
+      ],
+      "dtype": "float32",
+      "layout": "contiguous",
+      "scalar_args": {},
+      "init_args": [],
+      "seed": 1923258305,
+      "stratum_weight": 0.3333333333333333,
+      "within_weight": 0.25,
+      "weight": 0.08333333333333333,
+      "expected_output": {
+        "shape": [],
+        "dtype": "float32"
+      },
+      "constraints": {
+        "classes": 193,
+        "label_dtype": "int64",
+        "variant": "tail_c"
+      },
+      "module_mode": "train",
+      "nondeterministic": false
+    }
+  ],
+  "public_example": {
+    "input_id": "medium-0",
+    "stratum": "medium",
+    "role": "performance",
+    "anchor": true,
+    "shape": [
+      [
+        96,
+        48
+      ],
+      [
+        96
+      ]
+    ],
+    "tensors": [
+      {
+        "name": "predictions",
+        "shape": [
+          96,
+          48
+        ],
+        "dtype": "float32",
+        "variant": "base"
+      },
+      {
+        "name": "targets",
+        "shape": [
+          96
+        ],
+        "dtype": "int64",
+        "value_range": [
+          0,
+          48
+        ],
+        "variant": "base"
+      }
+    ],
+    "dtype": "float32",
+    "layout": "contiguous",
+    "scalar_args": {},
+    "init_args": [],
+    "seed": 1923258205,
+    "stratum_weight": 0.3333333333333333,
+    "within_weight": 0.25,
+    "weight": 0.08333333333333333,
+    "expected_output": {
+      "shape": [],
+      "dtype": "float32"
+    },
+    "constraints": {
+      "classes": 48,
+      "label_dtype": "int64",
+      "variant": "base"
+    },
+    "module_mode": "train",
+    "nondeterministic": false
+  }
+}

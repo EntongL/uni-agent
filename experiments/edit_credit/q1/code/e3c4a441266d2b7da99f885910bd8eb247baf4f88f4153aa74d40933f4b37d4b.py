@@ -1,0 +1,34 @@
+import torch
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _ceil_mul_kernel(x_ptr, p_ptr, out_ptr, multiplier, numel, BLOCK: tl.constexpr):
+    pid = tl.program_id(0)
+    nprog = tl.num_programs(0)
+    for offset in range(pid * BLOCK, numel, nprog * BLOCK):
+        idx = offset + tl.arange(0, BLOCK)
+        mask = idx < numel
+        x = tl.load(x_ptr + idx, mask=mask, other=0.0)
+        p = tl.load(p_ptr + idx, mask=mask, other=0.0)
+        out = tl.ceil(x) * p * multiplier
+        tl.store(out_ptr + idx, out, mask=mask)
+
+
+class ModelNew(torch.nn.Module):
+    def __init__(self, input_size, multiplier):
+        super(ModelNew, self).__init__()
+        self.multiplier = multiplier
+        self.input_tensor = torch.nn.Parameter(torch.randn(input_size))
+
+    def forward(self, x):
+        x = x.contiguous()
+        numel = x.numel()
+        out = torch.empty_like(x)
+        BLOCK = 256
+        grid = (256,)
+        _ceil_mul_kernel[grid](
+            x, self.input_tensor, out, self.multiplier, numel, BLOCK=BLOCK
+        )
+        return out

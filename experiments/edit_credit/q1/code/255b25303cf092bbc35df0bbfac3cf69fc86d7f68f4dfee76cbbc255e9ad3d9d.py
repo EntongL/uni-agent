@@ -1,0 +1,70 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _matmul_bias_kernel(
+    A_ptr, W_ptr, B_ptr, C_ptr,
+    M, N, K,
+    stride_am, stride_ak,
+    stride_wm, stride_wk,
+    stride_cm, stride_cn,
+    BM: tl.constexpr, BN: tl.constexpr, BK: tl.constexpr,
+):
+    pid_m = tl.program_id(0)
+    pid_n = tl.program_id(1)
+
+    offs_m = pid_m * BM + tl.arange(0, BM)
+    offs_n = pid_n * BN + tl.arange(0, BN)
+    offs_k = tl.arange(0, BK)
+
+    a_ptrs = A_ptr + (offs_m[:, None] * stride_am + offs_k[None, :] * stride_ak)
+    w_ptrs = W_ptr + (offs_n[None, :] * stride_wm + offs_k[:, None] * stride_wk)
+
+    # fp32 accumulator, full-precision dot for tighter agreement with the reference.
+    acc = tl.zeros((BM, BN), dtype=tl.float32)
+    for _ in range(0, K, BK):
+        a = tl.load(a_ptrs)
+        w = tl.load(w_ptrs)
+        acc = tl.dot(a, w, acc, max_num_imprecise_acc=0)
+        a_ptrs += BK * stride_ak
+        w_ptrs += BK * stride_wk
+
+    bias = tl.load(B_ptr + offs_n).to(tl.float32)
+    acc = acc + bias[None, :]
+
+    c_ptrs = C_ptr + offs_m[:, None] * stride_cm + offs_n[None, :] * stride_cn
+    c_mask = (offs_m[:, None] < M) & (offs_n[None, :] < N)
+    tl.store(c_ptrs, acc.to(C_ptr.dtype.element_ty), mask=c_mask)
+
+
+def _run(x, W, b, BM, BN, BK):
+    M, K = x.shape
+    N = W.shape[0]
+    out = torch.empty((M, N), device=x.device, dtype=x.dtype)
+    grid = (triton.cdiv(M, BM), triton.cdiv(N, BN))
+    _matmul_bias_kernel[grid](
+        x, W, b, out,
+        M, N, K,
+        x.stride(0), x.stride(1),
+        W.stride(0), W.stride(1),
+        out.stride(0), out.stride(1),
+        BM=BM, BN=BN, BK=BK,
+    )
+    return out
+
+
+class ModelNew(nn.Module):
+    def __init__(self, input_features, hidden_features, output_features):
+        super().__init__()
+        self.weight1 = nn.Parameter(torch.randn(hidden_features, input_features))
+        self.bias1 = nn.Parameter(torch.randn(hidden_features))
+        self.weight2 = nn.Parameter(torch.randn(output_features, hidden_features))
+        self.bias2 = nn.Parameter(torch.randn(output_features))
+
+    def forward(self, x):
+        h = _run(x, self.weight1, self.bias1, 64, 64, 32)
+        out = _run(h, self.weight2, self.bias2, 64, 64, 32)
+        return out

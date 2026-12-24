@@ -1,0 +1,11 @@
+{
+  "created_utc": "2026-12-24T03:17:04Z",
+  "n_contracts": 27,
+  "n_reused_s": 8,
+  "n_generated": 19,
+  "cpu_ok": true,
+  "blockers": [],
+  "npu_used": false,
+  "candidate_code_executed": false,
+  "depends_on_uncommitted_patches": true
+}

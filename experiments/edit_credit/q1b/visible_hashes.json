@@ -1,0 +1,110 @@
+{
+  "level3/4_Gemm_Add_ReLU.py": {
+    "prompt_sha256": "774f396863727845ee4a62750bc24a8c2ed32c487b0a90af252cbce6abe5e60a",
+    "rewritten_reference_sha256": "76f5be62c7379e5725f93d52028bc6cf0450e9014b56c53ed04f9cfc5740f951"
+  },
+  "level1/8_Softmax.py": {
+    "prompt_sha256": "a432404ea62244e34cdfd64c78e3647041eff7a8cb56b29e81dde6aeaf700d06",
+    "rewritten_reference_sha256": "2a55d9c5d12af51653b3ac3362e8e7dbdfb963e03fd1bf21ac92de203c5ca208"
+  },
+  "level1/22_Argmax_over_a_dimension.py": {
+    "prompt_sha256": "d5c44b6b9f5014fd58cbc33b0e61899f1942fcaa0e621ae354114c9720f82514",
+    "rewritten_reference_sha256": "795b7f23071cf101a2623f9e56a7d0f824004f53cde8d524c7051da8619dd6a0"
+  },
+  "level2/7_BatchNorm.py": {
+    "prompt_sha256": "9c6bb0dfd761e64c9cc1526139311ad2da32ba27b1a5c1a3b8b80980da601663",
+    "rewritten_reference_sha256": "9f64a255d739452d788e7c64d1671685959271e301c093abf7e415ab202442fd"
+  },
+  "level1/29_HuberLoss.py": {
+    "prompt_sha256": "bfcd1cca536b07517644f71d8523672451264c278ad7a09536f1b643f4f4dad7",
+    "rewritten_reference_sha256": "7de3131be7a69d546b2faea103e0a3a2589997aacb2e104161743542944ff409"
+  },
+  "level1/26_cumprod.py": {
+    "prompt_sha256": "8dc47872443bad7bb68a6c2cb3d561059115847f62f5c1113a4c2119ff19320e",
+    "rewritten_reference_sha256": "08af63e6382c97fbb34aad14550df40195934dff9d77d064d05bc704707d299b"
+  },
+  "level1/2_ReLU.py": {
+    "prompt_sha256": "202e59246d48fdc2eba07e3d0d1e8604e0913bad33f3b58a45522e4197e334d5",
+    "rewritten_reference_sha256": "f8d1dc0764b1ae4aacce6060c0b01e2c5641c23e0d63f5ee3aff3f1e263db909"
+  },
+  "level1/5_Tanh.py": {
+    "prompt_sha256": "75b18f1ac2c9ceaa1e1a1b0750e1343892cda0bebe56a660692e3c08e1b796a5",
+    "rewritten_reference_sha256": "197ae50ec0e4ea7a4108701b45d7fdabec026db7854a2e24e70e56cf4a886852"
+  },
+  "level1/10_FrobeniusNorm_.py": {
+    "prompt_sha256": "1e90774e7dc286c546c13af16c8d4f6c9ed3460f84c6d2c78f7dffd0a90f8429",
+    "rewritten_reference_sha256": "4d9c3c070891ec240ae912c6cf1832e05e66a3e0cf002a35f744740aca5df841"
+  },
+  "level1/11_L1Norm_.py": {
+    "prompt_sha256": "20f41584d5db4d09adcb2f273e4c02e57303bc508d7b6e2eb014d6febac2a99a",
+    "rewritten_reference_sha256": "cb4d1271a362e97f4d95fe05059ea69109ffe7c1b04c5d5237f0fdcbdde169cb"
+  },
+  "level1/12_L2Norm_.py": {
+    "prompt_sha256": "587460f090d6d6164e4929af4db41c347ee28f60dfa4957770813893b7140b99",
+    "rewritten_reference_sha256": "2f9b74035fd3e2fc560bbaa3e105c5cc9ec1edd5a23b85e36967a9f1c8837c63"
+  },
+  "level1/1_Matrix_scalar_multiplication.py": {
+    "prompt_sha256": "c7c6adcf5ce414f089b2034656622fe283d03b47dd0f8baff636f2238b61ddd0",
+    "rewritten_reference_sha256": "f9c43e527c3be580c95ad313e5bebf43639603b266b4e06b915470608f9686f9"
+  },
+  "level1/20_Mean_reduction_over_a_dimension.py": {
+    "prompt_sha256": "3e40660c209cfe460172217db04b948c50effa549451a592eec3df2308a45d1f",
+    "rewritten_reference_sha256": "08c7ce44cfa89975ed92d1babe8f6d7219001ed8567d73c9d490be446227b345"
+  },
+  "level1/21_Max_reduction_over_a_dimension.py": {
+    "prompt_sha256": "bfe6e6c945bc9265a9eb602297ba300409f600c1e59708003838a3fa7c9ae157",
+    "rewritten_reference_sha256": "723dddec9f7ee71960b2a0b78ed8d594e6ce2c90f15c0cbc2832933596333692"
+  },
+  "level1/23_Argmin_over_a_dimension.py": {
+    "prompt_sha256": "fbb6660e7e53df110400e1c7750cf35ec19928d70d74ea8d40c43a0c07fbb5f9",
+    "rewritten_reference_sha256": "0a425810c3ed2139de06d5b420179938d32edfb77a45c87b547fa4463334e1bf"
+  },
+  "level1/24_Min_reduction_over_a_dimension.py": {
+    "prompt_sha256": "46ddfacb2027d35d40631d44077bb2723494a08cc945f7a01c7e7c672fb56b8d",
+    "rewritten_reference_sha256": "70a106d495c00b98dd135380efeb6014437ee25a5c9ba34c589e0b72efe38dc2"
+  },
+  "level1/28_MSELoss.py": {
+    "prompt_sha256": "cb6748c84783daec0e1c6d82c1459cfe4132b3aa853247aa8ba87ca4e62bdd65",
+    "rewritten_reference_sha256": "f52737bb746a7fbd92fcaabaad6d2db149b2b5c917e5b5bb348ec70b43b08bb8"
+  },
+  "level1/4_Sigmoid.py": {
+    "prompt_sha256": "627c2576cbae179bcfbd57af1e374fc98a104ee0fc4ecd8301316ba1b8f5355a",
+    "rewritten_reference_sha256": "8d645f8d6bf291b549646cbd9cbb695bf724b3f62d905fc696acac0c00a56034"
+  },
+  "level1/6_Swish.py": {
+    "prompt_sha256": "414b93e46e6acf44e75e4a0eb575fbaa9c8daeb442be26b0a50b7eb5448e3dfe",
+    "rewritten_reference_sha256": "8f47e98535b1b0bd56a7eb5953ae3fcbc48698940e05b1ce378001711fc464f6"
+  },
+  "level1/9_LogSoftmax.py": {
+    "prompt_sha256": "d3783a6057669e0f813cddd4240d061f9646e05859842f7ce59dd1d8f4d02904",
+    "rewritten_reference_sha256": "1a28884b48f8b52e75f723f71e1ff9f6d09d29fd29d19ad39dce7245aa2430b5"
+  },
+  "level2/10_CrossEntropyLoss.py": {
+    "prompt_sha256": "fcf27ba494550d7b24df7be5ed315f487f63b9dc8bee0d557dd03b85a52c19ac",
+    "rewritten_reference_sha256": "9695acbf1cc1b45b804d7b200863d949cfafa8288f86350877ff27fcf680e8b2"
+  },
+  "level2/1_Square_matrix_multiplication_.py": {
+    "prompt_sha256": "de7345ae5e6812f0e09b2071701ba3b3b9ab5affe3dfbab13f2d9acc4aec382e",
+    "rewritten_reference_sha256": "53ee18acd3eec5c82606410e3dc29b6311194a5c3c4ee3dd485aa22eba928e25"
+  },
+  "level2/3_Batched_matrix_multiplication.py": {
+    "prompt_sha256": "5697fec40c085fb77b977f507b45698c5eba4589f5905597d55a633c47e35099",
+    "rewritten_reference_sha256": "8cdbba5953d1443230021ab583917e95c8b12a4cf61c6d3a99aaa1dc87205d7e"
+  },
+  "level2/4_Matrix_vector_multiplication_.py": {
+    "prompt_sha256": "eee97eccf2a14d9bbad397c686863ddfd5f0d3017ef477e3540f6a2146d18e2f",
+    "rewritten_reference_sha256": "61341f9866df2ed5112d98a4bce80d41e247b622419c38deace55752f6690fee"
+  },
+  "level2/9_RMSNorm_.py": {
+    "prompt_sha256": "5e96499e52788d338f45c2ffbbfa3867753e80053347bfc818e5bc167a8c816a",
+    "rewritten_reference_sha256": "5dd86e38a5ce5b896b15293c83a80b0c03845810e5440bbda20a5aa92aafea6a"
+  },
+  "level3/3_Gemm_BatchNorm_GELU_ReLU.py": {
+    "prompt_sha256": "8864f655cd7c6e756af510529bc1bb67a7c4cb12c07707eab20df7bea88a2a23",
+    "rewritten_reference_sha256": "74c893f45015f88097f7832d1497ea7b4d86cf510c870eccbf2d0596dd031acb"
+  },
+  "level3/6_Matmul_Dropout_Softmax.py": {
+    "prompt_sha256": "63054f7263cbb874022d2896f501a231a2822ebecb68506bc834581a8d520fe2",
+    "rewritten_reference_sha256": "c7ea39a7854deaf0b121737c4cfe33f0a30938cc6c5a80dd743921f2cb974a04"
+  }
+}

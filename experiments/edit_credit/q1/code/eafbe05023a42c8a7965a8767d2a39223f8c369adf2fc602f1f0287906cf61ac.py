@@ -1,0 +1,85 @@
+import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _erf_conv_bias_kernel(X, W, B, Y,
+                          in_channels, out_channels, width, out_width,
+                          k, stride, pad,
+                          BLOCK_OC: tl.constexpr, BLOCK_OW: tl.constexpr, BLOCK_IC: tl.constexpr):
+    pid_oc = tl.program_id(0)
+    pid_ow = tl.program_id(1)
+    b = tl.program_id(2)
+
+    offs_oc = pid_oc * BLOCK_OC + tl.arange(0, BLOCK_OC)
+    offs_ow = pid_ow * BLOCK_OW + tl.arange(0, BLOCK_OW)
+
+    base_w = (b * stride - pad)
+    x_base = b * in_channels * width + base_w
+    w_base = offs_oc[:, None] * in_channels * k
+
+    acc = tl.zeros((BLOCK_OC, BLOCK_OW), dtype=X.dtype.element_ty)
+    for ic in tl.range(0, in_channels, BLOCK_IC):
+        offs_ic = ic + tl.arange(0, BLOCK_IC)
+        # (BLOCK_IC, BLOCK_OW) tile of erf(x)
+        xidx = x_base + offs_ic[:, None] * width + offs_ow[None, :]
+        xv = tl.load(X + xidx)
+        xv = tl.math.erf(xv)  # (IC, OW)
+        # w[oc, ic, kk] index = oc*inC*k + ic*k + kk
+        widx = w_base + offs_ic[None, :] * k
+        for kk in tl.range(0, k):
+            wv = tl.load(W + widx + kk)  # (OC, IC)
+            # accumulate sum_ic xv[ic,ow] * wv[oc,ic] via dot
+            # (IC, OC) @ (IC, OW)^T ... use (OW, IC) @ (IC, OC) -> (OW, OC)
+            acc += tl.dot(xv, tl.trans(wv))  # (OW, IC) @ (IC, OC) -> (OW, OC)
+
+    # acc is (OW, OC); store transposed to (OC, OW)
+    acc_t = tl.trans(acc)
+    yidx = (b * out_channels + offs_oc[:, None]) * out_width + offs_ow[None, :]
+    bv = tl.load(B + offs_oc)  # (OC,)
+    tl.store(Y + yidx, acc_t + bv[:, None])
+
+
+class ModelNew(nn.Module):
+    def __init__(self, in_channels, out_channels, kernel_size, stride, padding, bias_shape):
+        super().__init__()
+        self.in_channels = in_channels
+        self.out_channels = out_channels
+        self.kernel_size = kernel_size
+        self.stride = stride
+        self.padding = padding
+        # weight: reproduce nn.Conv1d default Kaiming-uniform init
+        k = kernel_size
+        fan_in = in_channels * k
+        bound = 1.0 / math.sqrt(fan_in)
+        self.weight = nn.Parameter(torch.empty((out_channels, in_channels, k), dtype=torch.float32).uniform_(-bound, bound))
+        self.bias = nn.Parameter(torch.empty(bias_shape, dtype=torch.float32).normal_())
+
+    def forward(self, x):
+        x = x.contiguous()
+        b, in_c, width = x.shape
+        out_c = self.out_channels
+        k = self.kernel_size
+        stride = self.stride
+        pad = self.padding
+        out_w = (width + 2 * pad - k) // stride + 1
+
+        weight = self.weight.contiguous()
+        bias = self.bias.contiguous()
+
+        y = torch.empty((b, out_c, out_w), device=x.device, dtype=x.dtype)
+
+        BLOCK_OC = 16
+        BLOCK_OW = 32
+        BLOCK_IC = max(1, in_c)
+
+        grid = (triton.cdiv(out_c, BLOCK_OC), triton.cdiv(out_w, BLOCK_OW), b)
+        _erf_conv_bias_kernel[grid](x, weight, bias, y,
+                                    in_c, out_c, width, out_w,
+                                    k, stride, pad,
+                                    BLOCK_OC=BLOCK_OC, BLOCK_OW=BLOCK_OW, BLOCK_IC=BLOCK_IC)
+        return y

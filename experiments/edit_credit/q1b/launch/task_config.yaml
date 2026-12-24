@@ -1,0 +1,72 @@
+name: triton_op_generator
+sandbox:
+  provider: local
+  runtime_timeout: 7200
+agent_workdir: /mnt/model/lientong/AscendKernelBench/agent
+episode_root: /tmp/uni-agent-triton-episodes
+kernelgym_url: http://10.1.30.41:19001
+kernelgym_toolkit: sandbox_v3
+kernelgym_backend: triton
+entry_point: Model
+correctness_trials: 3
+performance_trials: 10
+reward_mode: kernel_bench
+reward_weights:
+  target_speedup: 1.2
+evaluation_timeout: 900
+evaluation_poll_interval: 2
+cleanup_episode: true
+artifact_export_dir: /mnt/model/lientong/uni-agent-dsl-demo/experiments/edit_credit/q1b/artifacts
+retain_failed_episode: true
+missing_kernel_retries: 0
+context_recovery_retries: 0
+evaluation_retries: 1
+agent_verification_attempts: 3
+seed_reference_kernel: false
+agent:
+  name: claude_code
+  disable_slash_commands: true
+  enable_subagents: false
+  permission_mode: dontAsk
+  allowed_tools:
+  - Bash
+  - Read
+  - Write
+  verbose: true
+  extra_args:
+  - --debug-file
+  - /tmp/uni-agent-claude-debug.log
+  - --tools
+  - Read,Write,Bash
+  - --system-prompt
+  - Read the episode instructions and reference, write a new ModelNew to kernel_code.py,
+    evaluate with KernelGYM, then stop. Do not load .claude/skills.
+  max_turns: 12
+  run_timeout: 3600
+  extra_env:
+    KERNELGYM_SERVER_URL: http://10.1.30.41:19001
+    KERNELGYM_TOOLKIT: sandbox_v3
+    MAX_SMOKE: '2'
+    MAX_TURNS: '32'
+    CLAUDE_CODE_MAX_CONTEXT_TOKENS: '26112'
+    CLAUDE_CODE_MAX_OUTPUT_TOKENS: '2048'
+    CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS: '1024'
+    CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT: '1'
+prompt_template:
+- role: user
+  content: "Generate a new Ascend Triton candidate for this episode. Each rollout\
+    \ must\nwrite its own ModelNew. Do not paste a finished kernel from memory.\n\n\
+    Read INSTRUCTIONS_PATH once, then REFERENCE_PATH. Write OUTPUT_DIR/kernel_code.py.\n\
+    Pure PyTorch such as `return A * s` is a decoy and scores 0. You must use a\n\
+    real `@triton.jit` kernel with `tl.load` / `tl.store`.\n\nRequired shape only\
+    \ (fill the compute yourself; do not copy a finished body):\nimport torch, torch.nn\
+    \ as nn, triton, triton.language as tl\n@triton.jit\ndef kernel(in_ptr, out_ptr,\
+    \ scalar, n_elements, BLOCK_SIZE: tl.constexpr):\n    pid = tl.program_id(0)\n\
+    \    nprog = tl.num_programs(0)\n    # loop tiles with load/store; implement A\
+    \ * s here\nclass ModelNew(nn.Module):\n    def forward(self, A, s):\n       \
+    \ source = A.contiguous()\n        output = torch.empty_like(source)\n       \
+    \ grid = (256,)\n        kernel[grid](source, output, s, source.numel(), BLOCK_SIZE=4096)\n\
+    \        return output\n\nDo not import triton.module. Do not define __call__.\
+    \ No min() around the grid.\nAfter writing, run the KernelGYM command in INSTRUCTIONS.md\
+    \ and repair from the\nshort JSON summary if decoy_kernel is true. Do not read\
+    \ .claude/skills."

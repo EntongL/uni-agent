@@ -1,0 +1,55 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _pad_sign_kernel(X, Out, B, C, H, W, H2, W2,
+                     pt, pb, pl, pr,
+                     BLOCK_SIZE: tl.constexpr):
+    pid = tl.program_id(0)
+    total = B * C * H2 * W2
+    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
+    mask = offs < total
+
+    # unpack out linear index: ((((b*C + c)*H2 + h)*W2 + w)
+    w = offs % W2
+    hw = offs // W2
+    h = hw % H2
+    chw = hw // H2
+    c = chw % C
+    b = chw // C
+
+    # in coords
+    ci = c * H * W
+    wi = (h - pt) * W + (w - pl)
+    in_off = b * (C * H * W) + ci + wi
+
+    valid = mask & (h >= pt) & (h < pt + H) & (w >= pl) & (w < pl + W)
+
+    val = tl.load(X + in_off, mask=valid, other=0.0)
+    s = tl.where(val > 0, 1.0, tl.where(val < 0, -1.0, 0.0))
+    tl.store(Out + offs, s, mask=mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, value):
+        super().__init__()
+        self.value = value
+
+    def forward(self, x):
+        x = x.contiguous()
+        pt, pb, pl, pr = self.value
+        B, C, H, W = x.shape
+        H2 = H + pt + pb
+        W2 = W + pl + pr
+        out = torch.empty((B, C, H2, W2), device=x.device, dtype=x.dtype)
+        total = B * C * H2 * W2
+        BLOCK_SIZE = 128
+        grid = (triton.cdiv(total, BLOCK_SIZE),)
+        _pad_sign_kernel[grid](
+            x, out, B, C, H, W, H2, W2, pt, pb, pl, pr,
+            BLOCK_SIZE=BLOCK_SIZE,
+        )
+        return out

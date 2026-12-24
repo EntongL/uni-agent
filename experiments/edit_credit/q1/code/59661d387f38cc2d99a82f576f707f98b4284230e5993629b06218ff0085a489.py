@@ -1,0 +1,61 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _cos_unfold_kernel(
+    X, Y,
+    H, W, KH, KW,
+    OUT_C, OUT_H, OUT_W,
+    BLOCK: tl.constexpr,
+):
+    pid = tl.program_id(0)
+    total = OUT_C * OUT_H * OUT_W
+    offs = pid * BLOCK + tl.arange(0, BLOCK)
+    mask = offs < total
+
+    # Decompose flat output index into (out_c, out_h, out_w)
+    rem = offs
+    out_w = rem % OUT_W
+    rem2 = rem // OUT_W
+    out_h = rem2 % OUT_H
+    out_c = rem2 // OUT_H
+
+    # out_c = i*H + j  where i in [0,KH), j in [0,KW)
+    i = out_c // H
+    j = out_c % H
+
+    # Spatial window offsets
+    si = out_h * W + out_w
+    sj = (out_h + i) * W + (out_w + j)
+
+    x = tl.load(X + si + sj, mask=mask, other=0.0)
+    y = tl.cos(x)
+    tl.store(Y + offs, y, mask=mask)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, feature_dim):
+        super().__init__()
+        self.feature_dim = feature_dim
+
+    def forward(self, x):
+        x = x.contiguous()
+        N, C, H, W = x.shape
+        KH, KW = self.feature_dim
+        OUT_C = KH * KW
+        OUT_H = H - KH + 1
+        OUT_W = W - KW + 1
+        out = torch.empty((N, C, OUT_C, OUT_H, OUT_W), device=x.device, dtype=x.dtype)
+        total = N * C * OUT_C * OUT_H * OUT_W
+        BLOCK = 256
+        grid = (triton.cdiv(total, BLOCK),)
+        _cos_unfold_kernel[grid](
+            x, out,
+            H, W, KH, KW,
+            OUT_C, OUT_H, OUT_W,
+            BLOCK=BLOCK,
+        )
+        return out.view(N, C * OUT_C, OUT_H * OUT_W)

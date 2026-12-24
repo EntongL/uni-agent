@@ -1,0 +1,39 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _clip_histc_kernel(x_ptr, out_ptr, clip_min, clip_max, numel, bins: tl.constexpr, BLOCK: tl.constexpr):
+    pid = tl.program_id(0)
+    idx = pid * BLOCK + tl.arange(0, BLOCK)
+    mask = idx < numel
+    vals = tl.load(x_ptr + idx, mask=mask, other=0.0)
+    vals = tl.minimum(tl.maximum(vals, clip_min), clip_max)
+    bin_idx = tl.floor((vals - clip_min) / (clip_max - clip_min) * bins).to(tl.int32)
+    bin_idx = tl.minimum(tl.maximum(bin_idx, 0), bins - 1)
+    hist = tl.zeros((bins,), dtype=tl.float32)
+    for b in tl.range(0, bins):
+        hist += tl.sum(tl.where(bin_idx == b, 1.0, 0.0))
+    tl.store(out_ptr + tl.arange(0, bins), hist)
+
+
+class ModelNew(nn.Module):
+    def __init__(self, clip_min, clip_max, bins):
+        super().__init__()
+        self.clip_min = clip_min
+        self.clip_max = clip_max
+        self.bins = bins
+
+    def forward(self, x):
+        x = x.contiguous()
+        numel = x.numel()
+        out = torch.empty(self.bins, dtype=torch.float32, device=x.device)
+        BLOCK = 1024
+        grid = ((numel + BLOCK - 1) // BLOCK,)
+        _clip_histc_kernel[grid](
+            x, out, self.clip_min, self.clip_max, numel,
+            bins=self.bins, BLOCK=BLOCK,
+        )
+        return out

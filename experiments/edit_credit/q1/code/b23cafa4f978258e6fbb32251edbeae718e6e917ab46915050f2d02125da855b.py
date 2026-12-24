@@ -1,0 +1,57 @@
+import torch
+import torch.nn as nn
+import triton
+import triton.language as tl
+
+
+@triton.jit
+def _relu_pad1d_kernel(
+    X,
+    Y,
+    L,
+    Lp,
+    PAD,
+    BLOCK_L: tl.constexpr,
+):
+    # Each program handles one full (b, c) row of length L -> Lp.
+    pid = tl.program_id(0)
+    r = tl.arange(0, BLOCK_L)
+
+    # Interior: out[r + PAD] = relu(in[r]) for r in [0, L)
+    in_mask = r < L
+    vals = tl.load(X + pid * L + r, mask=in_mask, other=0.0)
+    vals = tl.maximum(vals, 0.0)
+    tl.store(Y + pid * Lp + r + PAD, vals, mask=in_mask)
+
+    # Left pad: out[0 .. PAD-1] = 0
+    lr = tl.arange(0, PAD)
+    tl.store(Y + pid * Lp + lr, 0.0)
+
+    # Right pad: out[L .. Lp-1] = 0
+    rr = tl.arange(0, PAD)
+    tl.store(Y + pid * Lp + L + rr, 0.0)
+
+
+def _next_pow2(n: int) -> int:
+    p = 1
+    while p < n:
+        p *= 2
+    return p
+
+
+class ModelNew(nn.Module):
+    def __init__(self, in_channels: int):
+        super().__init__()
+        self.in_channels = in_channels
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = x.contiguous()
+        B, C, L = x.shape
+        PAD = 2
+        Lp = L + 2 * PAD
+        out = torch.empty((B, C, Lp), device=x.device, dtype=x.dtype)
+        rows = B * C
+        if rows > 0:
+            BLOCK_L = max(_next_pow2(L), 16)
+            _relu_pad1d_kernel[(rows,)](x, out, L, Lp, PAD, BLOCK_L=BLOCK_L)
+        return out

@@ -1,0 +1,28 @@
+Generate a new Ascend Triton candidate for this episode. Each rollout must
+write its own ModelNew. Do not paste a finished kernel from memory.
+
+Read INSTRUCTIONS_PATH once, then REFERENCE_PATH. Write OUTPUT_DIR/kernel_code.py.
+Pure PyTorch such as `return A * s` is a decoy and scores 0. You must use a
+real `@triton.jit` kernel with `tl.load` / `tl.store`.
+
+Required shape only (fill the compute yourself; do not copy a finished body):
+import torch, torch.nn as nn, triton, triton.language as tl
+@triton.jit
+def kernel(in_ptr, out_ptr, scalar, n_elements, BLOCK_SIZE: tl.constexpr):
+    pid = tl.program_id(0)
+    nprog = tl.num_programs(0)
+    # loop tiles with load/store; implement A * s here
+class ModelNew(nn.Module):
+    def forward(self, A, s):
+        source = A.contiguous()
+        output = torch.empty_like(source)
+        grid = (256,)
+        kernel[grid](source, output, s, source.numel(), BLOCK_SIZE=4096)
+        return output
+
+Do not import triton.module. Do not define __call__. No min() around the grid.
+After writing, run the KernelGYM command in INSTRUCTIONS.md and repair from the
+short JSON summary if decoy_kernel is true. Do not read .claude/skills.
+
+Legal domain for level1/2_ReLU.py: dtype ['float32'], layout contiguous, shape_mutable=True, element_cap=67108864. The implementation must be correct for every legal shape in this domain, not only the public example.
+Public example s0: x[192, 3072]:float32. init_args=[].
