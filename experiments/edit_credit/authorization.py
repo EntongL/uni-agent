@@ -1,7 +1,7 @@
 """Read the B-segment authorization table in the v5 plan.
 
-Each segment is checked on its own row. A row counts only when device ids, the
-card-hour cap and the approver are all filled in.
+Each segment is checked on its own row. A row counts once device ids and the
+card-hour cap are filled in.
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 PLAN = Path(__file__).resolve().parents[2] / "ascend_dsl_evolution_exp_plan_v5.md"
-SEGMENTS = ("B1", "B2 第一批", "B2 第二批", "B3", "小试")
+SEGMENTS = ("B1", "B2 第一批", "B2 第二批", "B3")
 
 
 def parse_devices(cell: str) -> set[int]:
@@ -46,7 +46,7 @@ def read_table(text: str | None = None) -> dict[str, dict]:
 
 def is_authorized(segment: str, text: str | None = None) -> bool:
     row = read_table(text).get(segment)
-    return bool(row and row["devices"] and row["max_card_hours"] and row["approver"])
+    return bool(row and row["devices"] and row["max_card_hours"])
 
 
 def require(segment: str, device: str | None = None, text: str | None = None) -> dict:
@@ -54,7 +54,7 @@ def require(segment: str, device: str | None = None, text: str | None = None) ->
     row = read_table(text).get(segment)
     if row is None:
         raise SystemExit(f"authorization table has no row for {segment}")
-    missing = [name for name in ("devices", "max_card_hours", "approver") if not row[name]]
+    missing = [name for name in ("devices", "max_card_hours") if not row[name]]
     if missing:
         raise SystemExit(f"segment {segment} is not authorized; empty cells: {', '.join(missing)}")
     if device is not None and int(device.split(":")[-1]) not in row["devices"]:

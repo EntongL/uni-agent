@@ -148,7 +148,6 @@ def pipeline(tmp_path, monkeypatch):
     monkeypatch.setattr(pilot_mod, "CODE_STORE", store)
     monkeypatch.setattr(pilot_mod, "BENCH", bench)
     monkeypatch.setattr(pilot_mod, "EDIT", tmp_path / "repo/experiments/edit_credit")
-    monkeypatch.setattr(pilot_mod.authorization, "require", lambda *a: {"max_card_hours": 8.0})
     real = pilot_mod.measure
     monkeypatch.setattr(pilot_mod, "measure", lambda *a, **k: real(*a, **k, backend="cpu"))
     # The contract subprocess needs the real repository as its working directory.
@@ -168,7 +167,7 @@ def test_end_to_end_finds_exactly_the_shape_bugs(pipeline):
     with pytest.raises(SystemExit, match="already frozen"):
         pilot_mod.prepare(Path("x"), {30}, set(), out)
 
-    summary = pilot_mod.run(out, "cpu", smoke=False)
+    summary = pilot_mod.run(out, "cpu")
     rows = {row["op_id"].split("/")[-1]: row for row in summary["rows"]}
     tail = ["plus1", "minus1", "plus17"]
     assert rows["good_relu"]["breaks"] is False
@@ -182,7 +181,7 @@ def test_end_to_end_finds_exactly_the_shape_bugs(pipeline):
     assert summary["decision"] == "INSUFFICIENT"
     # A second call reuses every stored result.
     stamp = {path: path.stat().st_mtime_ns for path in (out / "results").glob("*.json")}
-    pilot_mod.run(out, "cpu", smoke=False)
+    pilot_mod.run(out, "cpu")
     assert stamp == {path: path.stat().st_mtime_ns for path in (out / "results").glob("*.json")}
 
 
@@ -192,11 +191,11 @@ def test_wrong_control_stops_the_run(pipeline):
     jobs[0]["expected"] = "fail"
     with pytest.raises(SystemExit, match="changed after it was frozen"):
         (out / "jobs.jsonl").write_text("\n".join(json.dumps(job) for job in jobs) + "\n", encoding="utf-8")
-        pilot_mod.run(out, "cpu", smoke=True)
+        pilot_mod.run(out, "cpu")
     frozen = read_json(out / "frozen.json")
     write_json(out / "frozen.json", {**frozen, "jobs_sha256": sha256_file(out / "jobs.jsonl")})
     with pytest.raises(SystemExit, match="fix the harness first"):
-        pilot_mod.run(out, "cpu", smoke=True)
+        pilot_mod.run(out, "cpu")
 
 
 # --- verdict rules, no torch needed --------------------------------------------

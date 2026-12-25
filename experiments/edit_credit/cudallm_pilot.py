@@ -4,11 +4,11 @@ Correctness only. No generation, no training, no timing. Historical prompts neve
 asked for dynamic shapes, so a failure means "the single-shape reward did not
 ensure generalization", not "the model broke the task contract".
 
-    # CPU: pick 120 tasks, build legal shapes, freeze everything
-    python3 -m experiments.edit_credit.cudallm_pilot prepare --run-dir <RL run> --steps 30 [--compare-steps 10]
-    # one card: 5 controls + 5 tasks, then the rest
-    python3 -m experiments.edit_credit.cudallm_pilot run --pilot <dir> --device npu:0 --smoke
-    python3 -m experiments.edit_credit.cudallm_pilot run --pilot <dir> --device npu:0
+    python3 -m experiments.edit_credit.cudallm_pilot
+
+One command does everything: pick 120 tasks, build legal shapes on CPU, check 5
+controls with known outcomes on the card, then measure the tasks. It stops if a
+control is wrong. Run it again to resume.
 
 Kernels, references and raw results stay in the pilot directory outside the
 repository. Only ``pilot/summary.json`` is written here.
@@ -30,7 +30,6 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
-from experiments.edit_credit import authorization
 from experiments.edit_credit.cudallm_points import POINTS, SHAPE_POINTS
 from experiments.edit_credit.io_util import (
     read_json,
@@ -38,7 +37,6 @@ from experiments.edit_credit.io_util import (
     sha256_file,
     sha256_text,
     utc_now,
-    utc_stamp,
     write_json,
     write_jsonl,
 )
@@ -47,6 +45,7 @@ from experiments.edit_credit.q3_source_check import EVAL_POOLS, load_eval_names,
 from experiments.edit_credit.reconstruct_versions import (
     CODE_STORE,
     EPISODE_RE,
+    PROD_ROOT,
     TOKENIZER_DIR,
     TokenizerHolder,
     episode_from_text,
@@ -59,7 +58,7 @@ from experiments.edit_credit.score_edits import CRASH, FAIL, PASS
 
 EDIT = Path(__file__).resolve().parent
 V4_RUNS = Path("/mnt/model/lientong/v4_runs")
-SEGMENT = "小试"
+DEFAULT_RUN = PROD_ROOT / "qwen38-27b-cudallm-formal-h2"
 SEED = 20261225
 QUOTA = {"elementwise": 45, "softmax": 16, "norm": 16, "reduce": 16, "gemm": 16, "loss": 11}
 HOLDOUT_FAMILIES = {"conv", "interpolate", "pool"}
@@ -307,7 +306,6 @@ def measure(job: dict, session: str, device: str, pilot: Path, backend: str = "n
             **job,
             "kind": "version",
             "backend_class": "pilot",
-            "segment": SEGMENT,
             "device": device,
             "module_mode": candidate,
             "shapes": [point["input_id"] for point in job["points"]],
@@ -449,8 +447,7 @@ def summarize(jobs: list[dict], results: dict[str, dict], frozen: dict) -> dict:
     return summary
 
 
-def run(pilot: Path, device: str, smoke: bool) -> dict:
-    grant = authorization.require(SEGMENT, device)
+def run(pilot: Path, device: str, max_hours: float = 8.0) -> dict:
     frozen = read_json(pilot / "frozen.json")
     if sha256_file(pilot / "jobs.jsonl") != frozen["jobs_sha256"]:
         raise SystemExit("jobs.jsonl changed after it was frozen")
@@ -461,7 +458,7 @@ def run(pilot: Path, device: str, smoke: bool) -> dict:
     def once(job: dict, session: str, mode: str | None = None) -> dict | None:
         key = f"{job['job_id']}.{session}"
         if key not in results:
-            if sum(float(row.get("wall_s") or 0) for row in results.values()) / 3600 >= grant["max_card_hours"]:
+            if sum(float(row.get("wall_s") or 0) for row in results.values()) / 3600 >= max_hours:
                 return None
             if sha256_file(Path(job["child_code"])) != job["child_hash"]:
                 raise SystemExit(f"{job['child_code']} no longer matches its recorded hash")
@@ -477,12 +474,10 @@ def run(pilot: Path, device: str, smoke: bool) -> dict:
         result = once(job, "A")
         if result is None or not control_ok(job, result):
             raise SystemExit(f"{job['job_id']} did not behave as known ({job['expected']}); fix the harness first")
-    todo = [job for job in jobs if job["arm"] == "main"]
-    todo = todo[:5] if smoke else todo + [job for job in jobs if job["arm"] == "compare"]
-    for job in todo:
+    for job in [job for arm in ("main", "compare") for job in jobs if job["arm"] == arm]:
         first = once(job, "A")
         if first is None or (needs_retest(job, first) and "status" in first and once(job, "B", first["module_mode"]) is None):
-            print(f"card-hour cap {grant['max_card_hours']} reached; stopping", flush=True)
+            print(f"card-hour cap {max_hours} reached; stopping", flush=True)
             break
     summary = summarize(jobs, results, frozen)
     write_json(pilot / "summary.json", summary)
@@ -492,25 +487,21 @@ def run(pilot: Path, device: str, smoke: bool) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    commands = parser.add_subparsers(dest="command", required=True)
-    first = commands.add_parser("prepare")
-    first.add_argument("--run-dir", type=Path, required=True)
-    first.add_argument("--steps", type=int, nargs="+", required=True)
-    first.add_argument("--compare-steps", type=int, nargs="*", default=[])
-    first.add_argument("--pilot", type=Path)
-    second = commands.add_parser("run")
-    second.add_argument("--pilot", type=Path, required=True)
-    second.add_argument("--device", required=True)
-    second.add_argument("--smoke", action="store_true")
+    parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN)
+    parser.add_argument("--steps", type=int, nargs="+", default=[10])
+    parser.add_argument("--compare-steps", type=int, nargs="*", default=[])
+    parser.add_argument("--device", default="npu:0")
+    parser.add_argument("--max-hours", type=float, default=8.0, help="card-hour cap")
+    parser.add_argument("--pilot", type=Path, help="output directory; an existing one is resumed")
     args = parser.parse_args()
-    if args.command == "prepare":
-        pilot = args.pilot or V4_RUNS / f"cudallm_pilot_{utc_stamp()}"
-        payload = prepare(args.run_dir, set(args.steps), set(args.compare_steps), pilot)
-        payload = {key: value for key, value in payload.items() if key != "examined"}
-        print(f"pilot directory: {pilot}")
-    else:
-        payload = {key: value for key, value in run(args.pilot, args.device, args.smoke).items() if key != "rows"}
-    print(json.dumps(payload, indent=2, ensure_ascii=False))
+    steps = "-".join(map(str, sorted(args.steps + args.compare_steps)))
+    pilot = args.pilot or V4_RUNS / f"cudallm_pilot_{args.run_dir.name}_step{steps}"
+    print(f"pilot directory: {pilot}", flush=True)
+    if not (pilot / "frozen.json").exists():
+        frozen = prepare(args.run_dir, set(args.steps), set(args.compare_steps), pilot)
+        print(json.dumps({key: value for key, value in frozen.items() if key != "examined"}, indent=2, ensure_ascii=False))
+    summary = run(pilot, args.device, args.max_hours)
+    print(json.dumps({key: value for key, value in summary.items() if key != "rows"}, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

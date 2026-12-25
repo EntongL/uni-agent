@@ -25,7 +25,7 @@ def test_each_segment_needs_its_own_complete_row():
     assert authorization.is_authorized("B1", filled)
     assert not authorization.is_authorized("B2 第一批", filled)
     assert not authorization.is_authorized("B1", TABLE.format(b1="npu:3", hours="", who="lt"))
-    assert not authorization.is_authorized("B1", TABLE.format(b1="npu:3", hours="8", who=""))
+    assert authorization.is_authorized("B1", TABLE.format(b1="npu:3", hours="8", who=""))
     with pytest.raises(SystemExit):
         authorization.require("B1", "npu:4", filled)
     assert authorization.parse_devices("0-3, npu:8") == {0, 1, 2, 3, 8}

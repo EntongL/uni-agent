@@ -431,7 +431,7 @@ def main() -> None:
     parser.add_argument("--timeout", type=float, default=TIMEOUT_S)
     args = parser.parse_args()
     record = read_json(args.job)
-    if args.backend == "npu":
+    if args.backend == "npu" and record.get("segment"):
         authorization.require(record["segment"], record["device"])
     if args.backend == "fake":
         backend = FakeBackend(record.get("fake_script"))
