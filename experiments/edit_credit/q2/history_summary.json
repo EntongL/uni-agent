@@ -1,0 +1,672 @@
+{
+  "created_utc": "2026-12-25T03:58:36Z",
+  "run_dir": "/mnt/model/lientong/v4_runs/q2_history_20261225T020423Z",
+  "scope": "historical frozen 27B; diagnosis only, not part of the GO gate",
+  "delta_by_family": {
+    "gemm": 0.04886530502691462,
+    "softmax": 0.059126232608737554,
+    "elementwise": 0.16888102179701958,
+    "loss": 0.1583561114633162,
+    "norm": 0.047228674175152106,
+    "reduce": 0.03865303684126777
+  },
+  "metrics": {
+    "u1_nonzero_decidable": 9,
+    "decidable_edits": 9,
+    "ops": 8,
+    "families": 4,
+    "overfit_rate": 0.0,
+    "sign_mismatch_rate": 0.2222222222222222,
+    "miss_rate": null,
+    "local_correct_rate": 0.10714285714285714,
+    "first_pass_decidable": 28,
+    "first_pass_ops": 16,
+    "first_pass_families": 6,
+    "family_overfit": {
+      "softmax": 0.0,
+      "norm": null,
+      "reduce": 0.0,
+      "elementwise": 0.0,
+      "gemm": null,
+      "loss": 0.0
+    },
+    "family_local": {
+      "softmax": 0.25,
+      "norm": 0.0,
+      "reduce": 0.0,
+      "elementwise": 0.15384615384615385,
+      "gemm": 0.0,
+      "loss": 0.0
+    },
+    "n_u1_zero_decidable": 0,
+    "local_correct_rate_op_equal": 0.09375
+  },
+  "verifier_disagrees_on_s0": 4,
+  "rows": [
+    {
+      "job_id": "version-8f311c5666ed-1",
+      "op_id": "level3/4_Gemm_Add_ReLU.py",
+      "family": "gemm",
+      "first_pass_kind": "later_repair",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "a51558075aab6d13dbf95655ae9f1f774552a449d451ffd35088c6a32b46cd33"
+    },
+    {
+      "job_id": "version-1c2af4db1aec-2",
+      "op_id": "level1/9_LogSoftmax.py",
+      "family": "softmax",
+      "first_pass_kind": "later_repair",
+      "first_pass_decidable": true,
+      "local_correct": true,
+      "failed_shapes": [
+        "small-0",
+        "small-1",
+        "small-2",
+        "small-3",
+        "medium-0",
+        "medium-1",
+        "medium-2",
+        "medium-3",
+        "large-0",
+        "large-1",
+        "large-2",
+        "large-3"
+      ],
+      "s0_rechecked": "pass",
+      "detail": {
+        "small-0": "max_error=4.086740493774414",
+        "small-1": "max_error=3.8520584106445312",
+        "small-2": "max_error=4.062380790710449"
+      },
+      "child_hash": "f22c7ce6c04d63759ac5168b7bd32809ac3a88f0d0579ffedcf77f597e69dee3"
+    },
+    {
+      "job_id": "version-0206ee52bccc-1",
+      "op_id": "level1/6_Swish.py",
+      "family": "elementwise",
+      "first_pass_kind": "later_repair",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "89af6836c153183c8448f49165d817915b3c9fe91708cbb4a54c520386e4cbbb"
+    },
+    {
+      "job_id": "version-229c8eec8bb4-0",
+      "op_id": "level1/29_HuberLoss.py",
+      "family": "loss",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "ade2e28e7a627aed78cc3e1f5b8db1c4e67ac550e00a6a9429c4e03aa24dfd69"
+    },
+    {
+      "job_id": "version-06862e3104ed-0",
+      "op_id": "level1/12_L2Norm_.py",
+      "family": "norm",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "d90112ee31b6382b6feb3d5a165dd3cd41985bb170a09eadf941344a595dea80"
+    },
+    {
+      "job_id": "version-485a39f381d9-1",
+      "op_id": "level1/21_Max_reduction_over_a_dimension.py",
+      "family": "reduce",
+      "first_pass_kind": "later_repair",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "e5f2cc068de65330ea9e6f6f9cf4d01d958a52b1384b538daadae042883c84aa"
+    },
+    {
+      "job_id": "version-df14bbee4a96-0",
+      "op_id": "level3/4_Gemm_Add_ReLU.py",
+      "family": "gemm",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "3dbbb60b44503053cf2b9ef7875636066170a68b43dfa237b5dcc3755b9460a5"
+    },
+    {
+      "job_id": "version-2035eb041088-0",
+      "op_id": "level1/8_Softmax.py",
+      "family": "softmax",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "603a92689d6a88ab4425b9237723d2135bbc693d2feeb1db6b835f79e4881385"
+    },
+    {
+      "job_id": "version-0859892a6342-0",
+      "op_id": "level1/4_Sigmoid.py",
+      "family": "elementwise",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "9210eabd8bc086ca1e7102c5f7a30227d7494c39fc48b9898c0aab63a40929c9"
+    },
+    {
+      "job_id": "version-40f14417387c-0",
+      "op_id": "level1/28_MSELoss.py",
+      "family": "loss",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "db4ad0c980685bcf9a343927ec2529efb90e2317cd8b07c93498a686c4c9df96"
+    },
+    {
+      "job_id": "version-505b8c2f6c63-0",
+      "op_id": "level1/12_L2Norm_.py",
+      "family": "norm",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "e31a6cdee6f09644b921ce132c7482956df41b2aba0823279b3a1b1b02039a18"
+    },
+    {
+      "job_id": "version-75c7f9db1a3c-2",
+      "op_id": "level1/23_Argmin_over_a_dimension.py",
+      "family": "reduce",
+      "first_pass_kind": "later_repair",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "6ffdb84134857d608d6d110b2580ffeeae39f21bdfe41d044273a3636236d817"
+    },
+    {
+      "job_id": "edit-df14bbee4a96-1",
+      "op_id": "level3/4_Gemm_Add_ReLU.py",
+      "family": "gemm",
+      "has_parent": true,
+      "u1": null,
+      "u1_status": "speed_unknown",
+      "u_star": null,
+      "u_star_sessions": [
+        null,
+        null
+      ],
+      "decidable": false,
+      "u_star_sessions_agree": false,
+      "shape_conditional": false,
+      "parent_hash": "3dbbb60b44503053cf2b9ef7875636066170a68b43dfa237b5dcc3755b9460a5",
+      "child_hash": "232d438b6635c80c369f1c2c0ff6407cab7c5a002bd264ff6288361b813c06a7"
+    },
+    {
+      "job_id": "version-8af91d537563-0",
+      "op_id": "level1/8_Softmax.py",
+      "family": "softmax",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "3b0418736386a09b1a099316ac23dc9558ef3dcdcc2f700a1bca5000a7f70915"
+    },
+    {
+      "job_id": "version-1fee3af90f3c-0",
+      "op_id": "level1/1_Matrix_scalar_multiplication.py",
+      "family": "elementwise",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "77f4041652b84a0f760f0d6978822f8f1a764e17922df793bce48eafb49f25f9"
+    },
+    {
+      "job_id": "version-fb7f292853ad-1",
+      "op_id": "level1/28_MSELoss.py",
+      "family": "loss",
+      "first_pass_kind": "later_repair",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "0b04a30941e17a31bd07525cb48a1a6dc71558d6b08e269eb69af35c7588fe38"
+    },
+    {
+      "job_id": "version-cfcc6832c26d-0",
+      "op_id": "level1/11_L1Norm_.py",
+      "family": "norm",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "caf2f9adb3726fbc3cdc3dd0550e4e0c1b4569e850f96cfbe1216813ce95cf02"
+    },
+    {
+      "job_id": "edit-485a39f381d9-1",
+      "op_id": "level1/21_Max_reduction_over_a_dimension.py",
+      "family": "reduce",
+      "has_parent": true,
+      "u1": 0.5,
+      "u1_status": "ok",
+      "u_star": 0.24421586080773366,
+      "u_star_sessions": [
+        0.2482470543174859,
+        0.2401846672979814
+      ],
+      "decidable": true,
+      "u_star_sessions_agree": true,
+      "shape_conditional": false,
+      "parent_hash": "5a300ae825fcdb5817281f939c460404fa0d900e09a9e488dfe03708f2c07bf5",
+      "child_hash": "e5f2cc068de65330ea9e6f6f9cf4d01d958a52b1384b538daadae042883c84aa"
+    },
+    {
+      "job_id": "version-b187bd965085-1",
+      "op_id": "level1/9_LogSoftmax.py",
+      "family": "softmax",
+      "first_pass_kind": "later_repair",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "e36ef6f8ba6502fe74e3da4b40838e5ea21395ed88c8131ea06a8c708c4b5e0a"
+    },
+    {
+      "job_id": "version-3aab90077b46-2",
+      "op_id": "level1/2_ReLU.py",
+      "family": "elementwise",
+      "first_pass_kind": "later_repair",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "f04cc21365de3bd7001ad8ad0e1bc171238f8915112592a780a49f23fb0f2776"
+    },
+    {
+      "job_id": "edit-fb7f292853ad-1",
+      "op_id": "level1/28_MSELoss.py",
+      "family": "loss",
+      "has_parent": true,
+      "u1": 0.5,
+      "u1_status": "ok",
+      "u_star": -0.46153846153846156,
+      "u_star_sessions": [
+        -0.46153846153846156,
+        -0.46153846153846156
+      ],
+      "decidable": true,
+      "u_star_sessions_agree": true,
+      "shape_conditional": false,
+      "parent_hash": "adcc10618a8bcac1586a63c69261f7ebc2846d4794a5dcc44e1bd371e0baf9b7",
+      "child_hash": "0b04a30941e17a31bd07525cb48a1a6dc71558d6b08e269eb69af35c7588fe38"
+    },
+    {
+      "job_id": "version-ef4ef7872642-0",
+      "op_id": "level1/11_L1Norm_.py",
+      "family": "norm",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "0317bfe67d3e57c14709047962910e935f20d33290b860d671b0010b0cedddf6"
+    },
+    {
+      "job_id": "edit-75c7f9db1a3c-2",
+      "op_id": "level1/23_Argmin_over_a_dimension.py",
+      "family": "reduce",
+      "has_parent": true,
+      "u1": 0.5,
+      "u1_status": "ok",
+      "u_star": -0.008678709937688132,
+      "u_star_sessions": [
+        -0.008629427318163185,
+        -0.008727992557213078
+      ],
+      "decidable": true,
+      "u_star_sessions_agree": true,
+      "shape_conditional": false,
+      "parent_hash": "9a00b0ff14439f13fba0d5f231f3bfcaabe47cba3abcbd24408e477733247856",
+      "child_hash": "6ffdb84134857d608d6d110b2580ffeeae39f21bdfe41d044273a3636236d817"
+    },
+    {
+      "job_id": "edit-1c2af4db1aec-2",
+      "op_id": "level1/9_LogSoftmax.py",
+      "family": "softmax",
+      "has_parent": true,
+      "u1": 0.5,
+      "u1_status": "ok",
+      "u_star": 0.038461538461538464,
+      "u_star_sessions": [
+        0.038461538461538464,
+        0.038461538461538464
+      ],
+      "decidable": true,
+      "u_star_sessions_agree": true,
+      "shape_conditional": false,
+      "parent_hash": "81b0f5ff9cd05618a72945eebb0a392b4ec7aaf0c9b7b65833619583ecd9c0bd",
+      "child_hash": "f22c7ce6c04d63759ac5168b7bd32809ac3a88f0d0579ffedcf77f597e69dee3"
+    },
+    {
+      "job_id": "version-3b39a7e3e3e1-0",
+      "op_id": "level2/4_Matrix_vector_multiplication_.py",
+      "family": "elementwise",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": false,
+      "local_correct": null,
+      "failed_shapes": [
+        "small-0",
+        "small-1",
+        "small-2",
+        "small-3",
+        "medium-0",
+        "medium-1",
+        "medium-2",
+        "medium-3",
+        "large-3"
+      ],
+      "s0_rechecked": "fail",
+      "detail": {
+        "small-0": "max_error=438860.96875",
+        "small-1": "max_error=240570815479808.0",
+        "small-2": "max_error=inf"
+      },
+      "child_hash": "d5199f03d6d0971006d449346f62ef6f80ea77986ea72430a1592ba2f26592c2"
+    },
+    {
+      "job_id": "edit-b187bd965085-1",
+      "op_id": "level1/9_LogSoftmax.py",
+      "family": "softmax",
+      "has_parent": true,
+      "u1": 0.5,
+      "u1_status": "ok",
+      "u_star": 0.5,
+      "u_star_sessions": [
+        0.5,
+        0.5
+      ],
+      "decidable": true,
+      "u_star_sessions_agree": true,
+      "shape_conditional": false,
+      "parent_hash": "b89d7068e788206dbdbbcecf9be9dd3ec8640910a339ce3edcc905c5a0b72c19",
+      "child_hash": "e36ef6f8ba6502fe74e3da4b40838e5ea21395ed88c8131ea06a8c708c4b5e0a"
+    },
+    {
+      "job_id": "version-4bc9d7d35df5-0",
+      "op_id": "level2/1_Square_matrix_multiplication_.py",
+      "family": "elementwise",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": true,
+      "failed_shapes": [
+        "small-1",
+        "small-2",
+        "small-3",
+        "medium-1",
+        "medium-2",
+        "medium-3",
+        "large-1",
+        "large-2",
+        "large-3"
+      ],
+      "s0_rechecked": "pass",
+      "detail": {
+        "small-1": "max_error=193.03668212890625",
+        "small-2": "max_error=7.618868827819824",
+        "small-3": "max_error=154.03817749023438"
+      },
+      "child_hash": "0ebeb971bba393da931fc62ec24fd4281f9a6b8255c9004e40e942147fbe1ede"
+    },
+    {
+      "job_id": "version-5bc612ef5667-0",
+      "op_id": "level2/4_Matrix_vector_multiplication_.py",
+      "family": "elementwise",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": false,
+      "local_correct": null,
+      "failed_shapes": [],
+      "s0_rechecked": "fail",
+      "detail": {},
+      "child_hash": "4dc5728ecb9aa8d2bc4fd11929da7d9686b2b760765f699f1db6cfba29a96a20"
+    },
+    {
+      "job_id": "version-6db00125a137-1",
+      "op_id": "level1/5_Tanh.py",
+      "family": "elementwise",
+      "first_pass_kind": "later_repair",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "fc55fb735d2e76d424aa1273ec2b266cd2c70da5f9e9bdd5b7c1273ba02f18eb"
+    },
+    {
+      "job_id": "version-7793f46e427f-1",
+      "op_id": "level2/3_Batched_matrix_multiplication.py",
+      "family": "elementwise",
+      "first_pass_kind": "later_repair",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "f3fc03f87b0fe167d9a110739ec4b90481c1a342ede3c4dd02df3fbbd59c1cba"
+    },
+    {
+      "job_id": "version-7e64072cfca4-0",
+      "op_id": "level2/1_Square_matrix_multiplication_.py",
+      "family": "elementwise",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": true,
+      "failed_shapes": [
+        "small-1",
+        "small-2",
+        "small-3",
+        "medium-1",
+        "medium-2",
+        "medium-3",
+        "large-1",
+        "large-2",
+        "large-3"
+      ],
+      "s0_rechecked": "pass",
+      "detail": {
+        "small-1": "max_error=193.03668212890625",
+        "small-2": "max_error=7.618868827819824",
+        "small-3": "max_error=154.03817749023438"
+      },
+      "child_hash": "40cfd35f965c88a586df22994ac190a47e6a37fe2ed0b7e37c985b7838cbcda3"
+    },
+    {
+      "job_id": "version-819a7db8fb72-0",
+      "op_id": "level1/6_Swish.py",
+      "family": "elementwise",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "b11464f2c63faaaf778f99d2166c7363fc08fb277423f6c12ad5c7120a684cfb"
+    },
+    {
+      "job_id": "version-8f03528bf7cb-2",
+      "op_id": "level2/4_Matrix_vector_multiplication_.py",
+      "family": "elementwise",
+      "first_pass_kind": "later_repair",
+      "first_pass_decidable": false,
+      "local_correct": null,
+      "failed_shapes": [],
+      "s0_rechecked": "fail",
+      "detail": {},
+      "child_hash": "5b8accd899976c2bab55762f8460c6dfa779843e69f8f4fb5a80af999039f322"
+    },
+    {
+      "job_id": "version-99574dbcbf39-0",
+      "op_id": "level1/4_Sigmoid.py",
+      "family": "elementwise",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "6998620045deefe277e8daacb566c65ba6eb518b68bb1a4fa446b8b4a320295c"
+    },
+    {
+      "job_id": "version-a6fcd92a9da5-0",
+      "op_id": "level1/1_Matrix_scalar_multiplication.py",
+      "family": "elementwise",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "2a2dc1aad2b13eb6218af69a01eff1d735ca68246840ea1ccc804569ed145af1"
+    },
+    {
+      "job_id": "version-b24e52496d53-0",
+      "op_id": "level1/5_Tanh.py",
+      "family": "elementwise",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "3eb5257550833b1a7cc14209ec49fcaf455a0adcac1aaeba430d0d11d1198b24"
+    },
+    {
+      "job_id": "version-de168bdbff2c-0",
+      "op_id": "level2/4_Matrix_vector_multiplication_.py",
+      "family": "elementwise",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": false,
+      "local_correct": null,
+      "failed_shapes": [],
+      "s0_rechecked": "fail",
+      "detail": {},
+      "child_hash": "f9ef773e9519c638e5db7d34cf69a1aba18f7f0fce5df209e17aa7ce7f6b3658"
+    },
+    {
+      "job_id": "version-fc726ffdaab5-0",
+      "op_id": "level1/2_ReLU.py",
+      "family": "elementwise",
+      "first_pass_kind": "first_version",
+      "first_pass_decidable": true,
+      "local_correct": false,
+      "failed_shapes": [],
+      "s0_rechecked": "pass",
+      "detail": {},
+      "child_hash": "084942d8b24fe4956d9bcfd20603f9547f4bd3fcedf4db8dcc238b7a4856873d"
+    },
+    {
+      "job_id": "edit-0206ee52bccc-1",
+      "op_id": "level1/6_Swish.py",
+      "family": "elementwise",
+      "has_parent": true,
+      "u1": 0.5,
+      "u1_status": "ok",
+      "u_star": 0.34615384615384615,
+      "u_star_sessions": [
+        0.34615384615384615,
+        0.34615384615384615
+      ],
+      "decidable": true,
+      "u_star_sessions_agree": true,
+      "shape_conditional": false,
+      "parent_hash": "f4539341f24e3d7a60e2c43c3c30ce154cbba44c4422ce1ba64214feb4e74a39",
+      "child_hash": "89af6836c153183c8448f49165d817915b3c9fe91708cbb4a54c520386e4cbbb"
+    },
+    {
+      "job_id": "edit-6db00125a137-1",
+      "op_id": "level1/5_Tanh.py",
+      "family": "elementwise",
+      "has_parent": true,
+      "u1": 0.5,
+      "u1_status": "ok",
+      "u_star": 0.5,
+      "u_star_sessions": [
+        0.5,
+        0.5
+      ],
+      "decidable": true,
+      "u_star_sessions_agree": true,
+      "shape_conditional": false,
+      "parent_hash": "9e6a54046d1e2ec2e9ebcda9316babe1bb66444ac590f53ad8019c47737e9116",
+      "child_hash": "fc55fb735d2e76d424aa1273ec2b266cd2c70da5f9e9bdd5b7c1273ba02f18eb"
+    },
+    {
+      "job_id": "edit-7793f46e427f-1",
+      "op_id": "level2/3_Batched_matrix_multiplication.py",
+      "family": "elementwise",
+      "has_parent": true,
+      "u1": 0.5,
+      "u1_status": "ok",
+      "u_star": 0.15988025421197488,
+      "u_star_sessions": [
+        0.15699945506316654,
+        0.1627610533607832
+      ],
+      "decidable": true,
+      "u_star_sessions_agree": true,
+      "shape_conditional": false,
+      "parent_hash": "490d8cd7a84736ab2b557bdc14d96401ea9628cdaddd85e6d7c3454e1cacc35b",
+      "child_hash": "f3fc03f87b0fe167d9a110739ec4b90481c1a342ede3c4dd02df3fbbd59c1cba"
+    },
+    {
+      "job_id": "edit-8f03528bf7cb-2",
+      "op_id": "level2/4_Matrix_vector_multiplication_.py",
+      "family": "elementwise",
+      "has_parent": true,
+      "u1": 0.5,
+      "u1_status": "ok",
+      "u_star": 0.5,
+      "u_star_sessions": [
+        0.5,
+        0.5
+      ],
+      "decidable": true,
+      "u_star_sessions_agree": true,
+      "shape_conditional": false,
+      "parent_hash": "c3931a5e20ae9f551716e16fe54e5cd25e90d9fa958227410d3942ce474c3580",
+      "child_hash": "5b8accd899976c2bab55762f8460c6dfa779843e69f8f4fb5a80af999039f322"
+    }
+  ],
+  "broken": [],
+  "card_hours": 1.8864702161043534
+}

@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import logging
 import math
+import os
 import re
 import uuid
 from pathlib import Path, PurePosixPath
@@ -74,6 +76,83 @@ def _episode_label(instance_id: str) -> str:
     return label[:80] or "kernel"
 
 
+_REQUIRED_EPISODE_FILES = (
+    "reference.py",
+    "output/kernel_code.py",
+    "final-eval/result.json",
+)
+
+
+async def export_episode_snapshot(
+    sandbox,
+    episode_dir: str,
+    export_dir: str,
+    *,
+    instance_id: str,
+) -> dict[str, Any]:
+    """Copy an episode out of the sandbox before cleanup.
+
+    Missing files are recorded and do not abort the export, so a failed
+    episode still leaves a manifest. A second export of the same bytes is a
+    no-op. Different bytes at the same path are refused.
+    """
+    root = episode_dir.rstrip("/")
+    listing = await sandbox.exec(["find", root, "-type", "f", "-print"])
+    if listing.exit_code != 0:
+        raise RuntimeError(
+            f"failed to list episode {root}: {getattr(listing, 'stderr', '').strip()}"
+        )
+    sources = [line.strip() for line in listing.stdout.splitlines() if line.strip()]
+    label = _episode_label(instance_id)
+    # v4 keeps every session. The default path stays one directory per operator
+    # so existing tests and production launches are unchanged.
+    if os.environ.get("V4_EXPORT_PER_EPISODE") == "1":
+        episode_name = Path(root).name
+        dest_root = Path(export_dir) / label / episode_name
+    else:
+        dest_root = Path(export_dir) / label
+    dest_root.mkdir(parents=True, exist_ok=True)
+    written: list[dict[str, Any]] = []
+    present: set[str] = set()
+    for src in sources:
+        prefix = root + "/"
+        if src != root and not src.startswith(prefix):
+            raise RuntimeError(f"refusing to export a path outside the episode: {src}")
+        rel = src[len(prefix):] if src.startswith(prefix) else ""
+        if not rel or ".." in PurePosixPath(rel).parts:
+            raise RuntimeError(f"refusing to export an unsafe relative path: {src}")
+        blob = await sandbox.read_file(src)
+        if isinstance(blob, str):
+            blob = blob.encode("utf-8")
+        target = dest_root.joinpath(*PurePosixPath(rel).parts)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        digest = hashlib.sha256(blob).hexdigest()
+        if target.exists():
+            if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+                raise FileExistsError(f"rerun would overwrite different bytes: {target}")
+        else:
+            temporary = target.with_name(target.name + ".tmp")
+            temporary.write_bytes(blob)
+            os.replace(temporary, target)
+        present.add(rel)
+        written.append({"relative_path": rel, "sha256": digest, "bytes": len(blob)})
+    manifest = {
+        "instance_id": instance_id,
+        "episode_dir": root,
+        "files": written,
+        "missing_required": [name for name in _REQUIRED_EPISODE_FILES if name not in present],
+    }
+    manifest_path = dest_root / "export_manifest.json"
+    payload = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    if manifest_path.exists() and manifest_path.read_bytes() != payload:
+        raise FileExistsError(f"rerun would overwrite a different export manifest: {manifest_path}")
+    if not manifest_path.exists():
+        temporary = manifest_path.with_name(manifest_path.name + ".tmp")
+        temporary.write_bytes(payload)
+        os.replace(temporary, manifest_path)
+    return manifest
+
+
 class TritonOpGeneratorTaskConfig(TaskConfig):
     """Runtime contract for one AscendKernelBench operator-generation episode."""
 
@@ -103,6 +182,13 @@ class TritonOpGeneratorTaskConfig(TaskConfig):
     cleanup_episode: bool = Field(
         default=True,
         description="Remove only the task-owned episode directory when the run ends.",
+    )
+    artifact_export_dir: str | None = Field(
+        default=None,
+        description=(
+            "Copy reference, candidate, and final-eval files here before cleanup. "
+            "Unset preserves the historical cleanup behavior."
+        ),
     )
     retain_failed_episode: bool = Field(
         default=False,
@@ -398,6 +484,21 @@ class TritonOpGeneratorTask(Task):
                     extra_info=result,
                 )
             finally:
+                if cfg.artifact_export_dir:
+                    try:
+                        await export_episode_snapshot(
+                            sandbox,
+                            episode_dir,
+                            cfg.artifact_export_dir,
+                            instance_id=instance_id,
+                        )
+                    except Exception:
+                        logger.exception(
+                            "Triton operator task %s failed to export episode %s; keeping it",
+                            instance_id,
+                            episode_dir,
+                        )
+                        retain_episode = True
                 if cfg.cleanup_episode and not retain_episode:
                     await sandbox.exec(["rm", "-rf", "--", episode_dir])
                 else:
