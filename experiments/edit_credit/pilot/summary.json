@@ -1,0 +1,4494 @@
+{
+  "created_utc": "2026-12-25T08:45:55Z",
+  "scope": "cross-shape transfer diagnosis; prompts did not ask for dynamic shapes",
+  "run_dir": "/mnt/model/linkst/ascend-rl/uni-agent/var/runs/qwen38-27b-cudallm-formal-h2",
+  "steps": [
+    10
+  ],
+  "planned": 120,
+  "measured": 120,
+  "decidable": 114,
+  "breaks": 10,
+  "undecidable_reasons": {
+    "s0_not_reproduced": 4,
+    "worker_failed": 1,
+    "depends_on_values": 1
+  },
+  "card_hours": 1.0091245157588855,
+  "weighted_rate": 0.08821957773117962,
+  "weighted_ci95": [
+    0.032524668739328015,
+    0.1512383334943872
+  ],
+  "raw_rate": 0.08771929824561403,
+  "raw_ci95": [
+    0.04834458359214471,
+    0.1539744616346682
+  ],
+  "by_family": {
+    "elementwise": {
+      "n": 47,
+      "breaks": 4
+    },
+    "gemm": {
+      "n": 15,
+      "breaks": 1
+    },
+    "loss": {
+      "n": 5,
+      "breaks": 1
+    },
+    "norm": {
+      "n": 16,
+      "breaks": 1
+    },
+    "reduce": {
+      "n": 15,
+      "breaks": 2
+    },
+    "softmax": {
+      "n": 16,
+      "breaks": 1
+    }
+  },
+  "caught_by_single_point": {
+    "half": 4,
+    "plus1": 8,
+    "minus1": 5,
+    "plus17": 10
+  },
+  "breaks_with_equality_kept": 9,
+  "strict_only_failures": 0,
+  "decision": "EXTEND_TO_300",
+  "rows": [
+    {
+      "job_id": "main-2befb377aba8-af89988e",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/mul_lt",
+      "family": "elementwise",
+      "child_hash": "af89988ead245887ac1d499678c253f9dc8cb98966e28443c4e12bbf4b3547a9",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/af89988ead245887ac1d499678c253f9dc8cb98966e28443c4e12bbf4b3547a9.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-72e93444373a-e3fed5cf",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/sigmoid_neg",
+      "family": "elementwise",
+      "child_hash": "e3fed5cf205aa40b8de2a06654a7ca22ea3f243fc645eb44a5aa867799f7b58b",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/e3fed5cf205aa40b8de2a06654a7ca22ea3f243fc645eb44a5aa867799f7b58b.py",
+      "axis": {
+        "size": 1024,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-e55f4864a5bc-6f76c898",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/split_masked_fill_cat",
+      "family": "elementwise",
+      "child_hash": "6f76c898af817b27f5e31462ebf0740d32aad7bf94df4c67faefdaf58a426a1b",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/6f76c898af817b27f5e31462ebf0740d32aad7bf94df4c67faefdaf58a426a1b.py",
+      "axis": {
+        "size": 256,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-d16816c9b31a-c747a698",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/argsort_nan_to_num",
+      "family": "elementwise",
+      "child_hash": "c747a698484a86b904a3b0202c252fa66c1888a33a82e488ed5d9a3e63a7c2c8",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/c747a698484a86b904a3b0202c252fa66c1888a33a82e488ed5d9a3e63a7c2c8.py",
+      "axis": {
+        "size": 200,
+        "move": [
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-42030cef0770-cd2f73a6",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/where_isnan_full_like",
+      "family": "elementwise",
+      "child_hash": "cd2f73a6f0bc6a471958181cb501461cd7ec6df2e44ca13e5db38ec6ee9fd194",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/cd2f73a6f0bc6a471958181cb501461cd7ec6df2e44ca13e5db38ec6ee9fd194.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-df232661302e-d0cadac3",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/Flatten_diag",
+      "family": "elementwise",
+      "child_hash": "d0cadac320eb3e2be3830eac00b556397309e43cee3b61dc4d276d1f3d4a9863",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/d0cadac320eb3e2be3830eac00b556397309e43cee3b61dc4d276d1f3d4a9863.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-389c3ead332b-173f072f",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/acos_Hardswish",
+      "family": "elementwise",
+      "child_hash": "173f072fe2cc89e9fb590b1eab888fca496b98a3422e43dabe05655f6f812f2b",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/173f072fe2cc89e9fb590b1eab888fca496b98a3422e43dabe05655f6f812f2b.py",
+      "axis": {
+        "size": 768,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-2873a383e214-e0a6acd1",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/Hardtanh_ReLU",
+      "family": "elementwise",
+      "child_hash": "e0a6acd1ba0615b12ea9230230babc4d0429fd6ef3b01e04a3bd8a73f2e29220",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/e0a6acd1ba0615b12ea9230230babc4d0429fd6ef3b01e04a3bd8a73f2e29220.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-496387aae11a-aaa991c6",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/index_select_LeakyReLU",
+      "family": "elementwise",
+      "child_hash": "aaa991c6328ae2cfd0a2da85a1a9d33676b1e872e771b56ef0fc5806c7b0b062",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/aaa991c6328ae2cfd0a2da85a1a9d33676b1e872e771b56ef0fc5806c7b0b062.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-1664cb150d4b-f43ace81",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/PReLU_erf",
+      "family": "elementwise",
+      "child_hash": "f43ace813dc730c0f3bdd68f027c1b7702471820cac975b0184dadac6c43b053",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/f43ace813dc730c0f3bdd68f027c1b7702471820cac975b0184dadac6c43b053.py",
+      "axis": {
+        "size": 256,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-2d67fc386be9-73de9c63",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/index_select_erf",
+      "family": "elementwise",
+      "child_hash": "73de9c6385ea985e0e86dc53715da4a77bd0e158028e8c9760e82eb14f4d09be",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/73de9c6385ea985e0e86dc53715da4a77bd0e158028e8c9760e82eb14f4d09be.py",
+      "axis": {
+        "size": 64,
+        "move": [
+          [
+            0,
+            2
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-af3814b5558e-4cc2b69f",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/sin_ELU",
+      "family": "elementwise",
+      "child_hash": "4cc2b69f487713c48d2cc5d3efbf806a37d64c05ff0e98a5c4b269259388f3b7",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/4cc2b69f487713c48d2cc5d3efbf806a37d64c05ff0e98a5c4b269259388f3b7.py",
+      "axis": {
+        "size": 1000,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-8105e18601fe-4b94080f",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/sub_GELU",
+      "family": "elementwise",
+      "child_hash": "4b94080f160018fc1859016317ecb972299dfecdc4f65d9c6cfc3200275cfc9b",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/4b94080f160018fc1859016317ecb972299dfecdc4f65d9c6cfc3200275cfc9b.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-285399ab2709-dcce6735",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/abs_hardsigmoid",
+      "family": "elementwise",
+      "child_hash": "dcce6735220a575a39f5d390c3e98adbf736038601a150e104d878b7d4fc6307",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/dcce6735220a575a39f5d390c3e98adbf736038601a150e104d878b7d4fc6307.py",
+      "axis": {
+        "size": 256,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-60ff9f5ccf29-1615bf2d",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/relu_826",
+      "family": "elementwise",
+      "child_hash": "1615bf2de311e91393a47548744214fce4297f1b85c447bcf643090ddb6dd7bc",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/1615bf2de311e91393a47548744214fce4297f1b85c447bcf643090ddb6dd7bc.py",
+      "axis": {
+        "size": 16,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-8f1c2c2eb70e-72a69b5e",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/tanh_LeakyReLU",
+      "family": "elementwise",
+      "child_hash": "72a69b5e8cdec199e2d515eb8a4042d401ad83d675d74a0483901d474f3f1d83",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/72a69b5e8cdec199e2d515eb8a4042d401ad83d675d74a0483901d474f3f1d83.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-09fbce644245-b22f4c00",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/mul_scatter",
+      "family": "elementwise",
+      "child_hash": "b22f4c00ad637e0d62e7cb583528cae246421b58e40704db5993d1806ff6eb56",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/b22f4c00ad637e0d62e7cb583528cae246421b58e40704db5993d1806ff6eb56.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": true
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-fc6f48a7b6f5-a65137d5",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/triu_reshape_7230",
+      "family": "elementwise",
+      "child_hash": "a65137d59233ecdecda9df480d05652343151654ce6e5308cb683dc407043a2b",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/a65137d59233ecdecda9df480d05652343151654ce6e5308cb683dc407043a2b.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            2
+          ]
+        ],
+        "breaks_equality": true
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-5654993e12c3-229e0627",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/abs_embedding",
+      "family": "elementwise",
+      "child_hash": "229e0627e0b09f32d15e204425187a2bb82bccda9cb4439c35c1c6ce71de4cf4",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/229e0627e0b09f32d15e204425187a2bb82bccda9cb4439c35c1c6ce71de4cf4.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-c5f0fa33b57b-5b7f922a",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/Tanh_Sigmoid_ReLU",
+      "family": "elementwise",
+      "child_hash": "5b7f922a66c930d87b4d90ff78a9d4df6e8a25b7137cfcac3e28f84134204319",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/5b7f922a66c930d87b4d90ff78a9d4df6e8a25b7137cfcac3e28f84134204319.py",
+      "axis": {
+        "size": 10,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-81e85bb9c974-4a8d7f73",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/ReLU6_Tanh",
+      "family": "elementwise",
+      "child_hash": "4a8d7f7378278cf9b35f7ec3aea3f0acb19ec83a92066971ce714c8fce7ca09e",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/4a8d7f7378278cf9b35f7ec3aea3f0acb19ec83a92066971ce714c8fce7ca09e.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-7f2866b29865-1b670b80",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/unknown_5285",
+      "family": "elementwise",
+      "child_hash": "1b670b80e843d143d020ac548c54e6fc1a301bf6e00b5ab1f902e6d2a35a60f7",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/1b670b80e843d143d020ac548c54e6fc1a301bf6e00b5ab1f902e6d2a35a60f7.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": true
+      },
+      "decidable": true,
+      "breaks": true,
+      "failed_points": [
+        "half",
+        "plus1",
+        "minus1",
+        "plus17"
+      ],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "fail",
+        "plus1": "fail",
+        "minus1": "fail",
+        "plus17": "fail"
+      },
+      "detail": {
+        "half": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[128, 16, 32, 16]] != [[64, 16, 32, 32]]\"}",
+        "plus1": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[128, 16, 32, 33]] != [[132, 16, 32, 32]]\"}",
+        "minus1": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[128, 16, 32, 31]] != [[124, 16, 32, 32]]\"}",
+        "plus17": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[128, 16, 32, 49]] != [[196, 16, 32, 32]]\"}"
+      },
+      "reason": null
+    },
+    {
+      "job_id": "main-c8d003ac0784-5c837297",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/stack_view_as_complex_sin",
+      "family": "elementwise",
+      "child_hash": "5c837297ecb3c7d1894a478a9496c5f6404c76a5cc4627c3e0c23e860620db0b",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/5c837297ecb3c7d1894a478a9496c5f6404c76a5cc4627c3e0c23e860620db0b.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": false,
+      "breaks": null,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "train",
+      "status": {
+        "s0": "fail",
+        "s0_reseed": "fail",
+        "half": "fail",
+        "plus1": "fail",
+        "minus1": "fail",
+        "plus17": "fail"
+      },
+      "detail": {
+        "s0": "{\"lenient\": false, \"strict\": false, \"error\": \"RuntimeError: equal:../third_party/op-plugin/op_plugin/ops/opapi/EqualKernelNpuOpApi.cpp:31 NPU function error: call aclnnEqual failed, error code is 161002\\n[ERROR] 2026-12-25-07:52:17 (PID:3964740, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\\n[PID: 3964740] 2026-12-25-07:52:17.638.358 AclNN_Parameter_Error(EZ1001): Self dtype DT_COMPLEX64 and other dtype DT_COMPLEX64 get promoteType dtype DT_COMPLEX64 should be in dtype support list [[DT_FLOAT,DT_INT32,DT_INT64,DT_FLOAT16,DT_INT16,DT_\"}",
+        "s0_reseed": "{\"lenient\": false, \"strict\": false, \"error\": \"RuntimeError: equal:../third_party/op-plugin/op_plugin/ops/opapi/EqualKernelNpuOpApi.cpp:31 NPU function error: call aclnnEqual failed, error code is 161002\\n[ERROR] 2026-12-25-07:52:17 (PID:3964740, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\\n[PID: 3964740] 2026-12-25-07:52:17.844.885 AclNN_Parameter_Error(EZ1001): Self dtype DT_COMPLEX64 and other dtype DT_COMPLEX64 get promoteType dtype DT_COMPLEX64 should be in dtype support list [[DT_FLOAT,DT_INT32,DT_INT64,DT_FLOAT16,DT_INT16,DT_\"}",
+        "half": "{\"lenient\": false, \"strict\": false, \"error\": \"RuntimeError: equal:../third_party/op-plugin/op_plugin/ops/opapi/EqualKernelNpuOpApi.cpp:31 NPU function error: call aclnnEqual failed, error code is 161002\\n[ERROR] 2026-12-25-07:52:17 (PID:3964740, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\\n[PID: 3964740] 2026-12-25-07:52:17.960.730 AclNN_Parameter_Error(EZ1001): Self dtype DT_COMPLEX64 and other dtype DT_COMPLEX64 get promoteType dtype DT_COMPLEX64 should be in dtype support list [[DT_FLOAT,DT_INT32,DT_INT64,DT_FLOAT16,DT_INT16,DT_\"}",
+        "plus1": "{\"lenient\": false, \"strict\": false, \"error\": \"RuntimeError: equal:../third_party/op-plugin/op_plugin/ops/opapi/EqualKernelNpuOpApi.cpp:31 NPU function error: call aclnnEqual failed, error code is 161002\\n[ERROR] 2026-12-25-07:52:18 (PID:3964740, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\\n[PID: 3964740] 2026-12-25-07:52:18.104.302 AclNN_Parameter_Error(EZ1001): Self dtype DT_COMPLEX64 and other dtype DT_COMPLEX64 get promoteType dtype DT_COMPLEX64 should be in dtype support list [[DT_FLOAT,DT_INT32,DT_INT64,DT_FLOAT16,DT_INT16,DT_\"}",
+        "minus1": "{\"lenient\": false, \"strict\": false, \"error\": \"RuntimeError: equal:../third_party/op-plugin/op_plugin/ops/opapi/EqualKernelNpuOpApi.cpp:31 NPU function error: call aclnnEqual failed, error code is 161002\\n[ERROR] 2026-12-25-07:52:18 (PID:3964740, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\\n[PID: 3964740] 2026-12-25-07:52:18.241.281 AclNN_Parameter_Error(EZ1001): Self dtype DT_COMPLEX64 and other dtype DT_COMPLEX64 get promoteType dtype DT_COMPLEX64 should be in dtype support list [[DT_FLOAT,DT_INT32,DT_INT64,DT_FLOAT16,DT_INT16,DT_\"}",
+        "plus17": "{\"lenient\": false, \"strict\": false, \"error\": \"RuntimeError: equal:../third_party/op-plugin/op_plugin/ops/opapi/EqualKernelNpuOpApi.cpp:31 NPU function error: call aclnnEqual failed, error code is 161002\\n[ERROR] 2026-12-25-07:52:18 (PID:3964740, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\\n[PID: 3964740] 2026-12-25-07:52:18.398.677 AclNN_Parameter_Error(EZ1001): Self dtype DT_COMPLEX64 and other dtype DT_COMPLEX64 get promoteType dtype DT_COMPLEX64 should be in dtype support list [[DT_FLOAT,DT_INT32,DT_INT64,DT_FLOAT16,DT_INT16,DT_\"}"
+      },
+      "reason": "s0_not_reproduced"
+    },
+    {
+      "job_id": "main-2bb3a458aab2-92c3cbd7",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/clone_unfold",
+      "family": "elementwise",
+      "child_hash": "92c3cbd78dd529d54512927e69ddce67e7cf6014b5f599eed9b9c0e6671b846a",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/92c3cbd78dd529d54512927e69ddce67e7cf6014b5f599eed9b9c0e6671b846a.py",
+      "axis": {
+        "size": 64,
+        "move": [
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": true
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-b5436c40382c-3232c52d",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/selu_945",
+      "family": "elementwise",
+      "child_hash": "3232c52db9d3f5e24d1f391b1270dc90ed611ac1a4baf129b2c9eef3dcc59581",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/3232c52db9d3f5e24d1f391b1270dc90ed611ac1a4baf129b2c9eef3dcc59581.py",
+      "axis": {
+        "size": 64,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-59e26410a2ca-e314619f",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/add_fmod",
+      "family": "elementwise",
+      "child_hash": "e314619fd028b9dfacdbdb8d2b43a8ae3ca3998e1a68f4df4a4fc149135d86bd",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/e314619fd028b9dfacdbdb8d2b43a8ae3ca3998e1a68f4df4a4fc149135d86bd.py",
+      "axis": {
+        "size": 256,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": true,
+      "failed_points": [
+        "plus1",
+        "plus17"
+      ],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "fail",
+        "minus1": "pass",
+        "plus17": "fail"
+      },
+      "detail": {
+        "plus1": "{\"lenient\": false, \"strict\": false, \"max_error\": 2.0}",
+        "plus17": "{\"lenient\": false, \"strict\": false, \"max_error\": 2.0}"
+      },
+      "reason": null
+    },
+    {
+      "job_id": "main-79b2ab03e0b5-3d15d1b6",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/one_hot_logical_or",
+      "family": "elementwise",
+      "child_hash": "3d15d1b6b8dab5c771c5a2a627d539a5e648f73e49cd270b79893526e2f84cd7",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/3d15d1b6b8dab5c771c5a2a627d539a5e648f73e49cd270b79893526e2f84cd7.py",
+      "axis": {
+        "size": 768,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-0e22c93f58ea-6d859e31",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/sin_acos",
+      "family": "elementwise",
+      "child_hash": "6d859e315f0bff4836a44060b1d581a2201d9334a657bc4097e1d15b9d6ee437",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/6d859e315f0bff4836a44060b1d581a2201d9334a657bc4097e1d15b9d6ee437.py",
+      "axis": {
+        "size": 64,
+        "move": [
+          [
+            0,
+            2
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": false,
+      "breaks": null,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "train",
+      "reason": "worker_failed"
+    },
+    {
+      "job_id": "main-10388ec0f764-4c67029d",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/Embedding_Sigmoid",
+      "family": "elementwise",
+      "child_hash": "4c67029d6bb51e7932fba4b96541717fc4e2788bb77d0cf02a80d7c64f77df1b",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/4c67029d6bb51e7932fba4b96541717fc4e2788bb77d0cf02a80d7c64f77df1b.py",
+      "axis": {
+        "size": 20,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-f700ae7adffe-757668c9",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/tril_unbind",
+      "family": "elementwise",
+      "child_hash": "757668c9b5aa33df2043413b3eb754ce4d058a0013a0e6f56a485801064b6386",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/757668c9b5aa33df2043413b3eb754ce4d058a0013a0e6f56a485801064b6386.py",
+      "axis": {
+        "size": 64,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-0176a5bb7781-1b8977ab",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/PReLU_acos_clamp",
+      "family": "elementwise",
+      "child_hash": "1b8977abb8d28f56a2ce3d70bc29aae94e83c32e894c32358f982140398679d2",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/1b8977abb8d28f56a2ce3d70bc29aae94e83c32e894c32358f982140398679d2.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-cb299b0c9626-98e330c3",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/isneginf_ReLU",
+      "family": "elementwise",
+      "child_hash": "98e330c3b7b544c83f6025bc26f7779e0b1bba1cfa25f5be1bd6c7f51ad18787",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/98e330c3b7b544c83f6025bc26f7779e0b1bba1cfa25f5be1bd6c7f51ad18787.py",
+      "axis": {
+        "size": 64,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": false,
+      "breaks": null,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "fail",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {
+        "s0_reseed": "{\"lenient\": false, \"strict\": false, \"error\": \"non-finite output\"}"
+      },
+      "reason": "depends_on_values"
+    },
+    {
+      "job_id": "main-a92f8a7a6005-1ff129a3",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/pow_tril",
+      "family": "elementwise",
+      "child_hash": "1ff129a356a4d97430b18e322c3d08c73a3581faf5fd66cb50485f3287b57c16",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/1ff129a356a4d97430b18e322c3d08c73a3581faf5fd66cb50485f3287b57c16.py",
+      "axis": {
+        "size": 16,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": true,
+      "failed_points": [
+        "half",
+        "plus1",
+        "minus1",
+        "plus17"
+      ],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "fail",
+        "plus1": "fail",
+        "minus1": "fail",
+        "plus17": "fail"
+      },
+      "detail": {
+        "half": "{\"lenient\": false, \"strict\": false, \"max_error\": 24.86479949951172}",
+        "plus1": "{\"lenient\": false, \"strict\": false, \"max_error\": 61.32988739013672}",
+        "minus1": "{\"lenient\": false, \"strict\": false, \"max_error\": 77.9404296875}",
+        "plus17": "{\"lenient\": false, \"strict\": false, \"max_error\": 36.6130485534668}"
+      },
+      "reason": null
+    },
+    {
+      "job_id": "main-fd3b2a6a4487-c749a3ea",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/count_nonzero_masked_fill",
+      "family": "elementwise",
+      "child_hash": "c749a3ea8853dda0946e1b5d7a20e1a10c11989654119a73c8f376d7adf37b0a",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/c749a3ea8853dda0946e1b5d7a20e1a10c11989654119a73c8f376d7adf37b0a.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-dfc9bb467fc1-94adb65c",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/sin_clip",
+      "family": "elementwise",
+      "child_hash": "94adb65cfc3de9d367c376c5b2b0b7c7319f845c7095589ec1d873fcdaa489a4",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/94adb65cfc3de9d367c376c5b2b0b7c7319f845c7095589ec1d873fcdaa489a4.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-e1a0e947a2e8-fcb44e25",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/topk_sigmoid_5606",
+      "family": "elementwise",
+      "child_hash": "fcb44e250be0604e8c27204f049a045e069ed1122ac26afbfcbc5f7edfbd2b0e",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/fcb44e250be0604e8c27204f049a045e069ed1122ac26afbfcbc5f7edfbd2b0e.py",
+      "axis": {
+        "size": 1024,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": true,
+      "failed_points": [
+        "half",
+        "plus1",
+        "minus1",
+        "plus17"
+      ],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "fail",
+        "plus1": "fail",
+        "minus1": "fail",
+        "plus17": "fail"
+      },
+      "detail": {
+        "half": "{\"lenient\": false, \"strict\": false, \"max_error\": 0.6475826501846313}",
+        "plus1": "{\"lenient\": false, \"strict\": false, \"max_error\": 0.01977086067199707}",
+        "minus1": "{\"lenient\": false, \"strict\": false, \"max_error\": 0.010119140148162842}",
+        "plus17": "{\"lenient\": false, \"strict\": false, \"max_error\": 0.022107064723968506}"
+      },
+      "reason": null
+    },
+    {
+      "job_id": "main-fed5ae70f760-5a5e3bb6",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/index_select_softplus",
+      "family": "elementwise",
+      "child_hash": "5a5e3bb6c69563d4c670e4074a136a3ab75193b635c01bbda3190294124eb66c",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/5a5e3bb6c69563d4c670e4074a136a3ab75193b635c01bbda3190294124eb66c.py",
+      "axis": {
+        "size": 1024,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-9c9e3ce2d21f-a096b34d",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/log1p_nan_to_num",
+      "family": "elementwise",
+      "child_hash": "a096b34d8849836ce79b4b1489c22f6ada9673336fac6b5cb5a432c65f97eace",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/a096b34d8849836ce79b4b1489c22f6ada9673336fac6b5cb5a432c65f97eace.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-96cc46548f8e-92523a0a",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/isin_ZeroPad2d",
+      "family": "elementwise",
+      "child_hash": "92523a0a68edc3690a741d70613908d426801f2c8452d7c6cced6235525644b4",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/92523a0a68edc3690a741d70613908d426801f2c8452d7c6cced6235525644b4.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-af80970fb0f4-73d8fc44",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/Dropout_isneginf",
+      "family": "elementwise",
+      "child_hash": "73d8fc44aebc533130b639d0ac84a6afd6892923326f9f1f01492673c8ed2d1b",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/73d8fc44aebc533130b639d0ac84a6afd6892923326f9f1f01492673c8ed2d1b.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-6acfc5f0c15c-94d1f1cb",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/ReflectionPad2d_eq",
+      "family": "elementwise",
+      "child_hash": "94d1f1cba2bc4e67b5c9517b18bafaf03869bfcd7b6e0a5d09a085c13014b27b",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/94d1f1cba2bc4e67b5c9517b18bafaf03869bfcd7b6e0a5d09a085c13014b27b.py",
+      "axis": {
+        "size": 256,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-d02aafd4647a-c38131b6",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/sign_sqrt_abs",
+      "family": "elementwise",
+      "child_hash": "c38131b6df4b05a22fb56ce47ae1e878d4eff63727fefca13da88c0f4baf7a68",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/c38131b6df4b05a22fb56ce47ae1e878d4eff63727fefca13da88c0f4baf7a68.py",
+      "axis": {
+        "size": 256,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-e73d4ade511b-0db61044",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/PReLU_Tanh",
+      "family": "elementwise",
+      "child_hash": "0db61044275f8e59f51ca0c239f540646492d6daa99cd5693c2966753651e526",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/0db61044275f8e59f51ca0c239f540646492d6daa99cd5693c2966753651e526.py",
+      "axis": {
+        "size": 256,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-36dc76b7edbb-57c54f48",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/std_remainder",
+      "family": "elementwise",
+      "child_hash": "57c54f48df3d4bd5b2ad6d4905ff19cdff4a7f8ebeea692310bf7b9cea78c4cb",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/57c54f48df3d4bd5b2ad6d4905ff19cdff4a7f8ebeea692310bf7b9cea78c4cb.py",
+      "axis": {
+        "size": 256,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-ccf06fcbca49-f5e94a57",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/sigmoid_relu",
+      "family": "elementwise",
+      "child_hash": "f5e94a57374e7fadc61ae358b10cd32ac2629fe51214dfdaeea5deca9227ebf9",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/f5e94a57374e7fadc61ae358b10cd32ac2629fe51214dfdaeea5deca9227ebf9.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-542492991e32-059b12c5",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/softmax_tril_ones_like",
+      "family": "softmax",
+      "child_hash": "059b12c55dbd61a3c59ba94df794b49297c5349ea87629da7b94c28f7b74ed06",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/059b12c55dbd61a3c59ba94df794b49297c5349ea87629da7b94c28f7b74ed06.py",
+      "axis": {
+        "size": 8,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-629fe16a863d-c606371a",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/log_softmax",
+      "family": "softmax",
+      "child_hash": "c606371a2726644573ff13ab145f7dd203972b5daa5eefad51d607dc4e20e8d6",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/c606371a2726644573ff13ab145f7dd203972b5daa5eefad51d607dc4e20e8d6.py",
+      "axis": {
+        "size": 10,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-a93491e1ecbb-cc87ec8e",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/neg_softmax",
+      "family": "softmax",
+      "child_hash": "cc87ec8e284f5738f5587aa0d6373e548c03902540a55993dda705443937e95f",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/cc87ec8e284f5738f5587aa0d6373e548c03902540a55993dda705443937e95f.py",
+      "axis": {
+        "size": 10,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-000196ef204e-38c8f93d",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/softmax_GELU_cumprod",
+      "family": "softmax",
+      "child_hash": "38c8f93d2618f9d8a685bd1228aa09e31dec7a5580a0b28a77ef439f001f7b39",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/38c8f93d2618f9d8a685bd1228aa09e31dec7a5580a0b28a77ef439f001f7b39.py",
+      "axis": {
+        "size": 512,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-6bf356331092-b422521d",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/mm_Softmax",
+      "family": "softmax",
+      "child_hash": "b422521dcac0ab4aa175e44afd1e9f435f08d2644bec1e185c8ed66662647088",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/b422521dcac0ab4aa175e44afd1e9f435f08d2644bec1e185c8ed66662647088.py",
+      "axis": {
+        "size": 16,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-96c146867120-81a4566a",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/softmax_hardtanh",
+      "family": "softmax",
+      "child_hash": "81a4566aa6cdfad869e34c842c5eaeae61221209888ba9c5eea0dbde2184ef5e",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/81a4566aa6cdfad869e34c842c5eaeae61221209888ba9c5eea0dbde2184ef5e.py",
+      "axis": {
+        "size": 28,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-242bf90015c8-c622e668",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/amax_softmax",
+      "family": "softmax",
+      "child_hash": "c622e668a99db9310bf46e16e047f056339c7662c65dbe7cd3d70db2d24dd3a8",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/c622e668a99db9310bf46e16e047f056339c7662c65dbe7cd3d70db2d24dd3a8.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-b1aaaaee5d26-de6835d7",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/log_softmax_any",
+      "family": "softmax",
+      "child_hash": "de6835d78eb19b6d02a77a041fc5e68b3e83b695e5cf2f37f9955c7bbd54d895",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/de6835d78eb19b6d02a77a041fc5e68b3e83b695e5cf2f37f9955c7bbd54d895.py",
+      "axis": {
+        "size": 1024,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-30396afbe1ef-fe9e925d",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/Softmax_cumsum",
+      "family": "softmax",
+      "child_hash": "fe9e925d0e542150909cd102c2a876b8ac10d9a23ad2a7ea61997a42d5b26afa",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/fe9e925d0e542150909cd102c2a876b8ac10d9a23ad2a7ea61997a42d5b26afa.py",
+      "axis": {
+        "size": 10,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-dce7ec79a924-ef80fcc1",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/stack_LogSoftmax",
+      "family": "softmax",
+      "child_hash": "ef80fcc1fe85312efdb9709bbd230cbff1018fec5392592e73bb7f22c802c56c",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/ef80fcc1fe85312efdb9709bbd230cbff1018fec5392592e73bb7f22c802c56c.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-22c389c03fcd-b3c6b61b",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/Softmax_sign",
+      "family": "softmax",
+      "child_hash": "b3c6b61be09be5b32a298f5fd2a56ecf85e8f91245167b6bb8351d4a86ce9923",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/b3c6b61be09be5b32a298f5fd2a56ecf85e8f91245167b6bb8351d4a86ce9923.py",
+      "axis": {
+        "size": 10,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-effc8d666bc8-5d2624a9",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/LeakyReLU_log_softmax",
+      "family": "softmax",
+      "child_hash": "5d2624a98f05f6ed468314c1060a3cd578901c02bbfca403cc37cb7f300bd671",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/5d2624a98f05f6ed468314c1060a3cd578901c02bbfca403cc37cb7f300bd671.py",
+      "axis": {
+        "size": 1024,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-6c1efb5ca8f6-e47bb0b8",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/maximum_tensor_softmax",
+      "family": "softmax",
+      "child_hash": "e47bb0b845542ed581f41f25c7d87e8c019dc8ad38a3deebef8c106218bcccb7",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/e47bb0b845542ed581f41f25c7d87e8c019dc8ad38a3deebef8c106218bcccb7.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": true,
+      "failed_points": [
+        "plus1",
+        "plus17"
+      ],
+      "strict_only": [
+        "minus1"
+      ],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "fail",
+        "minus1": "pass",
+        "plus17": "fail"
+      },
+      "detail": {
+        "plus1": "{\"lenient\": false, \"strict\": false, \"max_error\": 0.039385631680488586}",
+        "plus17": "{\"lenient\": false, \"strict\": false, \"max_error\": 0.02202049270272255}"
+      },
+      "reason": null
+    },
+    {
+      "job_id": "main-afb303917a33-8d129b2f",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/softplus_div_softmax",
+      "family": "softmax",
+      "child_hash": "8d129b2fe2aa573bed45ef5b13ad49a49e04f76ca66d98a55038d216cd25110f",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/8d129b2fe2aa573bed45ef5b13ad49a49e04f76ca66d98a55038d216cd25110f.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-04aa256ffe70-4f4dcd27",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/softmax_mean",
+      "family": "softmax",
+      "child_hash": "4f4dcd270df511fac784b1bc7e260fe613df9b2cc51ca94e28befb151e07da6e",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/4f4dcd270df511fac784b1bc7e260fe613df9b2cc51ca94e28befb151e07da6e.py",
+      "axis": {
+        "size": 256,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-a4aeb1b7a2ee-147f172a",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/Softmax_Sigmoid_3265",
+      "family": "softmax",
+      "child_hash": "147f172aaf9809add84971c24b9f5b4c0635cd562f5534feea672d97ac3a1ccf",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/147f172aaf9809add84971c24b9f5b4c0635cd562f5534feea672d97ac3a1ccf.py",
+      "axis": {
+        "size": 10,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-ff0e5915a20e-53d98645",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/BatchNorm2d_cat",
+      "family": "norm",
+      "child_hash": "53d9864573794ce66e103b1831204d6c9978f055024454ccb98ee73249d37c10",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/53d9864573794ce66e103b1831204d6c9978f055024454ccb98ee73249d37c10.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "breaks_equality": true
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "train",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-6cb874872692-43a20f69",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/repeat_interleave_LayerNorm",
+      "family": "norm",
+      "child_hash": "43a20f69e87b15c9197df54b20fd4ebf306dfb56006c68461c64d82f7c6d0ad2",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/43a20f69e87b15c9197df54b20fd4ebf306dfb56006c68461c64d82f7c6d0ad2.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-a1ec4b17353b-6f565676",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/abs_normalize",
+      "family": "norm",
+      "child_hash": "6f565676423f8d52ba6ddeb4cf2970fa5168ebff2d6bde5ee768544a5662c564",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/6f565676423f8d52ba6ddeb4cf2970fa5168ebff2d6bde5ee768544a5662c564.py",
+      "axis": {
+        "size": 1024,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-1546a5fa1bda-685002d6",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/isnan_layer_norm",
+      "family": "norm",
+      "child_hash": "685002d6f5d30d5959f3a8de33614d9982adf359131d9249d0d9d4cda79d0bad",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/685002d6f5d30d5959f3a8de33614d9982adf359131d9249d0d9d4cda79d0bad.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": true
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-b71d3d6b5310-529d220a",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/ge_normalize",
+      "family": "norm",
+      "child_hash": "529d220a72bc4203f5059a8d9b64f4a297e186a6ff9bb69c0f5cc85e2b2e317e",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/529d220a72bc4203f5059a8d9b64f4a297e186a6ff9bb69c0f5cc85e2b2e317e.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-9663999f6274-6611d822",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/LayerNorm_amax",
+      "family": "norm",
+      "child_hash": "6611d822a34d66e7cc3ad8bf423061069d934959f61a2ccc92319cd0f82e6d09",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/6611d822a34d66e7cc3ad8bf423061069d934959f61a2ccc92319cd0f82e6d09.py",
+      "axis": {
+        "size": 16,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-c0b8840a4623-d5551193",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/InstanceNorm3d_sub",
+      "family": "norm",
+      "child_hash": "d5551193ab5478844dc6687ed9a34a60ef2901a371df599c2ca28f84cf91eafb",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/d5551193ab5478844dc6687ed9a34a60ef2901a371df599c2ca28f84cf91eafb.py",
+      "axis": {
+        "size": 24,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-b67b80573268-aa07fcab",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/BatchNorm1d_relu",
+      "family": "norm",
+      "child_hash": "aa07fcab95d6bd1fdda3b170f855538324ba075192a1c5a1ddda1f69e47ebaf4",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/aa07fcab95d6bd1fdda3b170f855538324ba075192a1c5a1ddda1f69e47ebaf4.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "train",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-b16f15a8baff-bf5b320b",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/RMSNorm_argmax",
+      "family": "norm",
+      "child_hash": "bf5b320b14a75adc43f21c995b8e891d92f35f39ed674066ab7082efef880694",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/bf5b320b14a75adc43f21c995b8e891d92f35f39ed674066ab7082efef880694.py",
+      "axis": {
+        "size": 16,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-f488d4fc5d5b-6402d511",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/BatchNorm2d",
+      "family": "norm",
+      "child_hash": "6402d5119c8ae1462fcb09be2350f365d335135fde71570c6bac9b18a3275f56",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/6402d5119c8ae1462fcb09be2350f365d335135fde71570c6bac9b18a3275f56.py",
+      "axis": {
+        "size": 256,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "train",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-fc6af3dc005e-339c7a9f",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/BatchNorm1d_hardtanh",
+      "family": "norm",
+      "child_hash": "339c7a9f14e64e8d32a2eeb56b91048fa8da75195830fa60cdc9682707ee4547",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/339c7a9f14e64e8d32a2eeb56b91048fa8da75195830fa60cdc9682707ee4547.py",
+      "axis": {
+        "size": 1024,
+        "move": [
+          [
+            0,
+            2
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "train",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-5ab4ea0cbc16-08ed765c",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/BatchNorm1d_ne_tensor",
+      "family": "norm",
+      "child_hash": "08ed765c0f898989e7b1c0db0e303725ec85167d17b0a66a89ebc21c871cb17a",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/08ed765c0f898989e7b1c0db0e303725ec85167d17b0a66a89ebc21c871cb17a.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-0187a07985ac-59de355b",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/sign_GroupNorm",
+      "family": "norm",
+      "child_hash": "59de355bdc76b580977a70b1a12d42743efe03d2265765863348b10d8dddbac3",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/59de355bdc76b580977a70b1a12d42743efe03d2265765863348b10d8dddbac3.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": true,
+      "failed_points": [
+        "plus1",
+        "plus17"
+      ],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "fail",
+        "minus1": "pass",
+        "plus17": "fail"
+      },
+      "detail": {
+        "plus1": "{\"lenient\": false, \"strict\": false, \"max_error\": 1.0674631595611572}",
+        "plus17": "{\"lenient\": false, \"strict\": false, \"max_error\": 1.0601074695587158}"
+      },
+      "reason": null
+    },
+    {
+      "job_id": "main-6cd024dd1b35-335c2020",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/LayerNorm_ReLU",
+      "family": "norm",
+      "child_hash": "335c2020f9e38b4c9d5de7c6fe5a063abfdd2c178da8b3b40a8e9830f8daddb5",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/335c2020f9e38b4c9d5de7c6fe5a063abfdd2c178da8b3b40a8e9830f8daddb5.py",
+      "axis": {
+        "size": 16,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-9ab82cf2b05e-b5f5702a",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/RMSNorm_fmod",
+      "family": "norm",
+      "child_hash": "b5f5702aeeccd058d69214389aa0d0e3eb55f1ca0da1e75b83b6993997530474",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/b5f5702aeeccd058d69214389aa0d0e3eb55f1ca0da1e75b83b6993997530474.py",
+      "axis": {
+        "size": 16,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-6168252356aa-c4671b66",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/LayerNorm_ConstantPad1d",
+      "family": "norm",
+      "child_hash": "c4671b66823d34013f9c56eedb976e6456a7ad853f7b9a2be5d33fe603c415a4",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/c4671b66823d34013f9c56eedb976e6456a7ad853f7b9a2be5d33fe603c415a4.py",
+      "axis": {
+        "size": 16,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-8767bc460a46-d93036b7",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/Unfold_min",
+      "family": "reduce",
+      "child_hash": "d93036b7979e9444e5984eb86bce134c5d89066280922a6456423b48f14045e5",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/d93036b7979e9444e5984eb86bce134c5d89066280922a6456423b48f14045e5.py",
+      "axis": {
+        "size": 256,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-c3be18b2fdb6-e780477b",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/argmax_sqrt_2800",
+      "family": "reduce",
+      "child_hash": "e780477bf4bd0a2c56ecf017d94fc7ee87f2f4b32bb9d32d1947b2e70a4cd798",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/e780477bf4bd0a2c56ecf017d94fc7ee87f2f4b32bb9d32d1947b2e70a4cd798.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-1a0772b0a678-9aec2796",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/max_sigmoid",
+      "family": "reduce",
+      "child_hash": "9aec279612b5c2ea14ea82da6f4da0b98ff9ebecc11a564e74fff3a3d098c479",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/9aec279612b5c2ea14ea82da6f4da0b98ff9ebecc11a564e74fff3a3d098c479.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-f5d2a55c064d-9db45ccf",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/einsum_sqrt",
+      "family": "reduce",
+      "child_hash": "9db45ccf88a5a159c4492ce77c740caea417bbafa64398c7053128bb43fc9f95",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/9db45ccf88a5a159c4492ce77c740caea417bbafa64398c7053128bb43fc9f95.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "breaks_equality": true
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-0a441676dc8b-686c6f74",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/unsqueeze_prod",
+      "family": "reduce",
+      "child_hash": "686c6f74917e1840f17a535a83c129e206e356a31ae65e034f45b2e77ff6b854",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/686c6f74917e1840f17a535a83c129e206e356a31ae65e034f45b2e77ff6b854.py",
+      "axis": {
+        "size": 10,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-77f8cbfddfc1-46c891dc",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/maximum_ones_like_fmod",
+      "family": "reduce",
+      "child_hash": "46c891dc1d04521e82fc9fb4c4650b584aefb9d0652d272dc8b498dc7b4f98ec",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/46c891dc1d04521e82fc9fb4c4650b584aefb9d0652d272dc8b498dc7b4f98ec.py",
+      "axis": {
+        "size": 256,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-8088a9e4a1f6-1e6f0142",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/prod_floor",
+      "family": "reduce",
+      "child_hash": "1e6f0142d8ba9f3c2cccfb29cbe4929665146b93fc431bc87b5daf4e5dbf5ff8",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/1e6f0142d8ba9f3c2cccfb29cbe4929665146b93fc431bc87b5daf4e5dbf5ff8.py",
+      "axis": {
+        "size": 10,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": true,
+      "failed_points": [
+        "plus17"
+      ],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "fail"
+      },
+      "detail": {
+        "plus17": "{\"lenient\": false, \"strict\": false, \"max_error\": 0.9999993443489075}"
+      },
+      "reason": null
+    },
+    {
+      "job_id": "main-c7d45cb51021-f4d884f1",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/clone_maximum",
+      "family": "reduce",
+      "child_hash": "f4d884f178b075d51936e00bb5dcbe758308fdcd4dbb78d26e844e328823de70",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/f4d884f178b075d51936e00bb5dcbe758308fdcd4dbb78d26e844e328823de70.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-5ca1ce8c9af5-83fd202c",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/topk_clamp_min",
+      "family": "reduce",
+      "child_hash": "83fd202c5c73520402265efb34d04b33fb628a5bd0b820e06f809b9c167210b1",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/83fd202c5c73520402265efb34d04b33fb628a5bd0b820e06f809b9c167210b1.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-90a11f5930ba-19832e6c",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/clamp_min_sum_7906",
+      "family": "reduce",
+      "child_hash": "19832e6cafd2fbb814627a4bbd429216d14538636387fcdb3627614405483258",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/19832e6cafd2fbb814627a4bbd429216d14538636387fcdb3627614405483258.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": true,
+      "failed_points": [
+        "plus1",
+        "minus1",
+        "plus17"
+      ],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "fail",
+        "minus1": "fail",
+        "plus17": "fail"
+      },
+      "detail": {
+        "plus1": "{\"lenient\": false, \"strict\": false, \"max_error\": 63.50001525878906}",
+        "minus1": "{\"lenient\": false, \"strict\": false, \"max_error\": 0.5}",
+        "plus17": "{\"lenient\": false, \"strict\": false, \"max_error\": 55.50001525878906}"
+      },
+      "reason": null
+    },
+    {
+      "job_id": "main-3ea117f8bbad-e1e623f7",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/clamp_min_ge",
+      "family": "reduce",
+      "child_hash": "e1e623f7d79866ae311dcb0dbc8915e9ee14282b2fb9210ef7d5cbe5c62756d5",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/e1e623f7d79866ae311dcb0dbc8915e9ee14282b2fb9210ef7d5cbe5c62756d5.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-2707b491cb50-b930527d",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/minimum_tensor_Tanh",
+      "family": "reduce",
+      "child_hash": "b930527d923543883c93209d31a80ea090111f91008eafe25abedbdc8e9a5ffd",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/b930527d923543883c93209d31a80ea090111f91008eafe25abedbdc8e9a5ffd.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-6271c828def0-ba126fac",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/max_GLU",
+      "family": "reduce",
+      "child_hash": "ba126fac013644427eafcacbbb975c9507d02018a28fe4d76dcdd9020be98c24",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/ba126fac013644427eafcacbbb975c9507d02018a28fe4d76dcdd9020be98c24.py",
+      "axis": {
+        "size": 64,
+        "move": [
+          [
+            0,
+            2
+          ]
+        ],
+        "breaks_equality": true
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-2c3b7f6aed2c-46def1bd",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/cumsum_LeakyReLU",
+      "family": "reduce",
+      "child_hash": "46def1bd00927ac2f81be1f84d63ab5327ae2994c6ba536aa4b06a3ea73c4084",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/46def1bd00927ac2f81be1f84d63ab5327ae2994c6ba536aa4b06a3ea73c4084.py",
+      "axis": {
+        "size": 256,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-9348fc2fb7d4-51bc7e47",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/sin_argmax_4881",
+      "family": "reduce",
+      "child_hash": "51bc7e47e22b60bb2e90210c6618f07552fef7e94c91fd358beefec04f9151d9",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/51bc7e47e22b60bb2e90210c6618f07552fef7e94c91fd358beefec04f9151d9.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": false,
+      "breaks": null,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "train",
+      "status": {
+        "s0": "fail",
+        "s0_reseed": "fail",
+        "half": "fail",
+        "plus1": "fail",
+        "minus1": "fail",
+        "plus17": "fail"
+      },
+      "detail": {
+        "s0": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[128, 1, 32, 32]] != [[128, 32, 32]]\"}",
+        "s0_reseed": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[128, 1, 32, 32]] != [[128, 32, 32]]\"}",
+        "half": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[128, 1, 16, 16]] != [[128, 16, 16]]\"}",
+        "plus1": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[128, 1, 33, 33]] != [[128, 33, 33]]\"}",
+        "minus1": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[128, 1, 31, 31]] != [[128, 31, 31]]\"}",
+        "plus17": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[128, 1, 49, 49]] != [[128, 49, 49]]\"}"
+      },
+      "reason": "s0_not_reproduced"
+    },
+    {
+      "job_id": "main-4addb20114bf-b4887a83",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/clip_max",
+      "family": "reduce",
+      "child_hash": "b4887a835e03ee65e1f6f6c347e8bc6c49f947861d860630382a23ae8fe012c9",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/b4887a835e03ee65e1f6f6c347e8bc6c49f947861d860630382a23ae8fe012c9.py",
+      "axis": {
+        "size": 28,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-d0e461c52e25-674cbef1",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/cumsum_sigmoid_Linear",
+      "family": "gemm",
+      "child_hash": "674cbef15cf70c66448c6998734c19fb7ec8bf73c7698619c2810bd5863aa40c",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/674cbef15cf70c66448c6998734c19fb7ec8bf73c7698619c2810bd5863aa40c.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-7c0aabfe5691-ed9665ad",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/Linear_minimum_softplus",
+      "family": "gemm",
+      "child_hash": "ed9665ade7b5dd97e2635b1d935e84a42d2969b61eafc6af7ef458144ba0c893",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/ed9665ade7b5dd97e2635b1d935e84a42d2969b61eafc6af7ef458144ba0c893.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": true
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-d6b4aaa97487-32c93b20",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/clamp_min_Linear",
+      "family": "gemm",
+      "child_hash": "32c93b201ca43a009c7d791cac514182afcc0b18d8200cac8b07266ecf802966",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/32c93b201ca43a009c7d791cac514182afcc0b18d8200cac8b07266ecf802966.py",
+      "axis": {
+        "size": 16,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-1a30f4104652-24cb2be7",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/Linear_div_abs",
+      "family": "gemm",
+      "child_hash": "24cb2be79aac66dd88c9f4f66e9b7346898a0be6e960c2ce701921e2646fc585",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/24cb2be79aac66dd88c9f4f66e9b7346898a0be6e960c2ce701921e2646fc585.py",
+      "axis": {
+        "size": 64,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-0c4ce2b9a668-7ec1ff23",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/Linear_clamp_log_softmax",
+      "family": "gemm",
+      "child_hash": "7ec1ff237b6cf5369c09953f1de374b8a17242d846e882bba6f04a27ac6d48a2",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/7ec1ff237b6cf5369c09953f1de374b8a17242d846e882bba6f04a27ac6d48a2.py",
+      "axis": {
+        "size": 64,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-ee1ab06da044-019c74a6",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/Linear_GELU_tril",
+      "family": "gemm",
+      "child_hash": "019c74a6776b006ae45b00b76703397117fb62f1dae1e1a4320557ed603371b6",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/019c74a6776b006ae45b00b76703397117fb62f1dae1e1a4320557ed603371b6.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-a3e81e0ce557-650d7dc2",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/square_silu_Linear",
+      "family": "gemm",
+      "child_hash": "650d7dc24f8cc83b432afaa575c4652ca0bc12bf9ecfdbdf68c1d39a9895f943",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/650d7dc24f8cc83b432afaa575c4652ca0bc12bf9ecfdbdf68c1d39a9895f943.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": true
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-e33875234935-2dd9d75a",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/Linear_relu_mean",
+      "family": "gemm",
+      "child_hash": "2dd9d75a419e8c4a63ecbb77e36c2a6939612f38f596d6aabcd34f474b709359",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/2dd9d75a419e8c4a63ecbb77e36c2a6939612f38f596d6aabcd34f474b709359.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-48414550f339-5903d781",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/softplus_Linear_div",
+      "family": "gemm",
+      "child_hash": "5903d78195686f8b76c4750d0b1b042985cb79662abd284932f82d859f2710cc",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/5903d78195686f8b76c4750d0b1b042985cb79662abd284932f82d859f2710cc.py",
+      "axis": {
+        "size": 64,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-8d3dcc7d3d47-29b0ce5b",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/Linear_tanh_maximum_zeros_like",
+      "family": "gemm",
+      "child_hash": "29b0ce5b83d051731b494246b6ffdbe4cb024e90ce836a481c70d276fa1d1917",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/29b0ce5b83d051731b494246b6ffdbe4cb024e90ce836a481c70d276fa1d1917.py",
+      "axis": {
+        "size": 64,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-b6f943dbeefb-af732c98",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/SiLU_zeros_like_Linear",
+      "family": "gemm",
+      "child_hash": "af732c985339da41f570ce1d0af19e72df14f9d8e90a1025bf7c126e10c94be9",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/af732c985339da41f570ce1d0af19e72df14f9d8e90a1025bf7c126e10c94be9.py",
+      "axis": {
+        "size": 16,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-bc51f5b227d4-a5fd1285",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/Linear_clamp_min_tril",
+      "family": "gemm",
+      "child_hash": "a5fd12855dcfc247361fb2f902651eef92e51cf80e47dec3b41518e7bac67f90",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/a5fd12855dcfc247361fb2f902651eef92e51cf80e47dec3b41518e7bac67f90.py",
+      "axis": {
+        "size": 16,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-3efde321cefb-885ccc79",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/gelu_ReLU_Linear",
+      "family": "gemm",
+      "child_hash": "885ccc793f6c2b12b1ca0c67cada6cf7d7f8c24bfbf8411f82fa45fe4b264490",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/885ccc793f6c2b12b1ca0c67cada6cf7d7f8c24bfbf8411f82fa45fe4b264490.py",
+      "axis": {
+        "size": 64,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-b6ad3153cc4b-ab1d9219",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/cumsum_tril_Linear",
+      "family": "gemm",
+      "child_hash": "ab1d92195c03f8e8daf1d980b8c5a4f45efe768215ca37c873ea11c537c09717",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/ab1d92195c03f8e8daf1d980b8c5a4f45efe768215ca37c873ea11c537c09717.py",
+      "axis": {
+        "size": 100,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": true,
+      "failed_points": [
+        "half",
+        "plus1",
+        "minus1",
+        "plus17"
+      ],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "fail",
+        "plus1": "fail",
+        "minus1": "fail",
+        "plus17": "fail"
+      },
+      "detail": {
+        "half": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[100, 100]] != [[50, 100]]\"}",
+        "plus1": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[100, 100]] != [[101, 100]]\"}",
+        "minus1": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[100, 100]] != [[99, 100]]\"}",
+        "plus17": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[100, 100]] != [[117, 100]]\"}"
+      },
+      "reason": null
+    },
+    {
+      "job_id": "main-c6ac241f9986-9e8f12e2",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/Linear_log_softmax_Sigmoid_hardsigmoid",
+      "family": "gemm",
+      "child_hash": "9e8f12e2c0db35a413d013d7d2e2b1805b3b0ea2030b32f4c07a622fd3fb1cd3",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/9e8f12e2c0db35a413d013d7d2e2b1805b3b0ea2030b32f4c07a622fd3fb1cd3.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-a3dba27f2b46-d91d9006",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level3/bmm_amax",
+      "family": "gemm",
+      "child_hash": "d91d9006eb7940511d88550d3083c23a5eaa809762112b090fef0a0e9c007cba",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/d91d9006eb7940511d88550d3083c23a5eaa809762112b090fef0a0e9c007cba.py",
+      "axis": {
+        "size": 50,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": false,
+      "breaks": null,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "train",
+      "status": {
+        "s0": "fail",
+        "s0_reseed": "fail",
+        "half": "fail",
+        "plus1": "fail",
+        "minus1": "fail",
+        "plus17": "fail"
+      },
+      "detail": {
+        "s0": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[16]] != [[16, 1]]\"}",
+        "s0_reseed": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[16]] != [[16, 1]]\"}",
+        "half": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[16]] != [[16, 1]]\"}",
+        "plus1": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[16]] != [[16, 1]]\"}",
+        "minus1": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[16]] != [[16, 1]]\"}",
+        "plus17": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[16]] != [[16, 1]]\"}"
+      },
+      "reason": "s0_not_reproduced"
+    },
+    {
+      "job_id": "main-f01aa9dcb1dc-613c1ff8",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/tril_L1Loss",
+      "family": "loss",
+      "child_hash": "613c1ff8ab9bef544aa352088cfb0d0fcfdb984ffcee9a0914325e958c32a70c",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/613c1ff8ab9bef544aa352088cfb0d0fcfdb984ffcee9a0914325e958c32a70c.py",
+      "axis": {
+        "size": 10,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": true,
+      "failed_points": [
+        "plus17"
+      ],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "fail"
+      },
+      "detail": {
+        "plus17": "{\"lenient\": false, \"strict\": false, \"max_error\": 0.1984747052192688}"
+      },
+      "reason": null
+    },
+    {
+      "job_id": "main-77984886fcb7-6c19a5b5",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/mse_loss_log1p",
+      "family": "loss",
+      "child_hash": "6c19a5b56f9718edc150b92155bc1a7b22fb13e092e449120c25e5151b9fd164",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/6c19a5b56f9718edc150b92155bc1a7b22fb13e092e449120c25e5151b9fd164.py",
+      "axis": {
+        "size": 1024,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-c3cdb376bbc2-4157bb27",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/transpose_KLDivLoss",
+      "family": "loss",
+      "child_hash": "4157bb27378188e449395dafe49c8271abd0f1ec8c5c605903d170fa2d5015ec",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/4157bb27378188e449395dafe49c8271abd0f1ec8c5c605903d170fa2d5015ec.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-88b42ce10989-f6e6661c",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/mse_loss_multiply",
+      "family": "loss",
+      "child_hash": "f6e6661cdbc9a5cca9514dae0ecda5978016f5388da6f45a73a3be7800e6fea4",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/f6e6661cdbc9a5cca9514dae0ecda5978016f5388da6f45a73a3be7800e6fea4.py",
+      "axis": {
+        "size": 10,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-2a6e509f0d65-31e27557",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/max_KLDivLoss",
+      "family": "loss",
+      "child_hash": "31e275578e7cd56ebdc03a665547a4bedf3ea204f043684cde817cdad86c4d4c",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/31e275578e7cd56ebdc03a665547a4bedf3ea204f043684cde817cdad86c4d4c.py",
+      "axis": {
+        "size": 10,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-3a0408c107f4-f48addab",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/BCEWithLogitsLoss_sqrt",
+      "family": "loss",
+      "child_hash": "f48addabdd8bd208895cfd4040e1b1d8f394c4b23ae95617a19d2c84e3dafabb",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/f48addabdd8bd208895cfd4040e1b1d8f394c4b23ae95617a19d2c84e3dafabb.py",
+      "axis": {
+        "size": 10,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": false,
+      "breaks": null,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "train",
+      "status": {
+        "s0": "fail",
+        "s0_reseed": "fail",
+        "half": "fail",
+        "plus1": "fail",
+        "minus1": "fail",
+        "plus17": "fail"
+      },
+      "detail": {
+        "s0": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[1]] != [[]]\"}",
+        "s0_reseed": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[1]] != [[]]\"}",
+        "half": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[1]] != [[]]\"}",
+        "plus1": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[1]] != [[]]\"}",
+        "minus1": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[1]] != [[]]\"}",
+        "plus17": "{\"lenient\": false, \"strict\": false, \"error\": \"output shape [[1]] != [[]]\"}"
+      },
+      "reason": "s0_not_reproduced"
+    },
+    {
+      "job_id": "main-5216d2dfeb05-2f6c4880",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/relu_SiLU",
+      "family": "elementwise",
+      "child_hash": "2f6c48808ca9ef3ff96366b6d70993fa2968c0e1164b2c650f6cff75abe05c45",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/2f6c48808ca9ef3ff96366b6d70993fa2968c0e1164b2c650f6cff75abe05c45.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-4111b8dd4352-2226ecaf",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/where_sigmoid_sqrt",
+      "family": "elementwise",
+      "child_hash": "2226ecaf66188b41852f144069f898db160cacf2846e9581631ba41398ae1afa",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/2226ecaf66188b41852f144069f898db160cacf2846e9581631ba41398ae1afa.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            1
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-25775e09a556-75fe02a4",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/clone_triu",
+      "family": "elementwise",
+      "child_hash": "75fe02a4a517cc592094aa176686654a0d158ad49b7fc81fbb83089f40e79f19",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/75fe02a4a517cc592094aa176686654a0d158ad49b7fc81fbb83089f40e79f19.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-5a124d386575-1030ed14",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level2/softplus_scatter",
+      "family": "elementwise",
+      "child_hash": "1030ed14dff2ca368cb0708ee897f1abb8b839c2c992cc51ffa540afccd721e5",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/1030ed14dff2ca368cb0708ee897f1abb8b839c2c992cc51ffa540afccd721e5.py",
+      "axis": {
+        "size": 128,
+        "move": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    },
+    {
+      "job_id": "main-726b5ca619cf-f47db1a8",
+      "arm": "main",
+      "step": 10,
+      "op_id": "cudallm/level1/abs_Sigmoid_1280",
+      "family": "elementwise",
+      "child_hash": "f47db1a8c26eb6ba88ff4c29928ba98b426b56f2e620016f79201b338b501149",
+      "child_code": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10/code/f47db1a8c26eb6ba88ff4c29928ba98b426b56f2e620016f79201b338b501149.py",
+      "axis": {
+        "size": 32,
+        "move": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "breaks_equality": false
+      },
+      "decidable": true,
+      "breaks": false,
+      "failed_points": [],
+      "strict_only": [],
+      "module_mode": "eval",
+      "status": {
+        "s0": "pass",
+        "s0_reseed": "pass",
+        "half": "pass",
+        "plus1": "pass",
+        "minus1": "pass",
+        "plus17": "pass"
+      },
+      "detail": {},
+      "reason": null
+    }
+  ]
+}
