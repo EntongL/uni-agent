@@ -433,7 +433,14 @@ def main() -> None:
     record = read_json(args.job)
     if args.backend == "npu":
         authorization.require(record["segment"], record["device"])
-    backend = FakeBackend(record.get("fake_script")) if args.backend == "fake" else TorchBackend(record["device"])
+    if args.backend == "fake":
+        backend = FakeBackend(record.get("fake_script"))
+    elif record.get("backend_class") == "pilot":
+        from experiments.edit_credit.cudallm_points import PilotBackend
+
+        backend = PilotBackend(record["device"])
+    else:
+        backend = TorchBackend(record["device"])
     progress = read_json(args.progress) if args.progress.is_file() else {}
     payload = measure_edit(
         record,

@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 PLAN = Path(__file__).resolve().parents[2] / "ascend_dsl_evolution_exp_plan_v5.md"
-SEGMENTS = ("B1", "B2 第一批", "B2 第二批", "B3")
+SEGMENTS = ("B1", "B2 第一批", "B2 第二批", "B3", "小试")
 
 
 def parse_devices(cell: str) -> set[int]:
