@@ -11,7 +11,7 @@ controls with known outcomes on the card, then measure the tasks. It stops if a
 control is wrong. Run it again to resume.
 
 Kernels, references and raw results stay in the pilot directory outside the
-repository. Only ``pilot/summary.json`` is written here.
+repository. Only ``pilot/<pilot directory name>.json`` is written here.
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ import json
 import math
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -88,10 +89,26 @@ def session_episode(session_dir: Path, tokenizer) -> str | None:
         path = session_dir / log
         if path.is_file():
             names.update(EPISODE_RE.findall(path.read_text(encoding="utf-8", errors="replace")))
+    names = {name for name in names if re.search(r"-[0-9a-f]{32}$", name)}  # agents also log "/episodes/..."
     if len(names) == 1:
         return names.pop()
     npz = session_dir / "trajectory.npz"
     return episode_from_text(tokenizer().decode_npz(npz)) if npz.is_file() else None
+
+
+def find_episode(run_dir: Path, episode_id: str | None) -> Path | None:
+    """Newer runs give each agent its own sandbox and nest the episode inside it."""
+    if not episode_id:
+        return None
+    flat = run_dir / "episodes" / episode_id
+    if flat.is_dir():
+        return flat
+    return nested_episodes(run_dir).get(episode_id)
+
+
+@lru_cache(maxsize=None)
+def nested_episodes(run_dir: Path) -> dict[str, Path]:
+    return {path.name: path for path in (run_dir / "episodes").glob("*/episodes/*")}
 
 
 def collect(run_dir: Path, steps: set[int], tokenizer) -> tuple[list[dict], Counter]:
@@ -101,8 +118,8 @@ def collect(run_dir: Path, steps: set[int], tokenizer) -> tuple[list[dict], Coun
         if step not in steps:
             continue
         episode_id = session_episode(session_dir, tokenizer)
-        episode = run_dir / "episodes" / (episode_id or "missing")
-        if not episode_id or not episode.is_dir():
+        episode = find_episode(run_dir, episode_id)
+        if episode is None:
             dropped["episode_missing"] += 1
             continue
         if episode_id in seen:
@@ -132,12 +149,17 @@ def collect(run_dir: Path, steps: set[int], tokenizer) -> tuple[list[dict], Coun
     return rows, dropped
 
 
+def bare_name(op_id: str) -> str:
+    """Drop dataset row ids: ``01810_GELU_1052`` and ``GELU_1052`` are both GELU."""
+    return re.sub(r"^\d{5}_|_\d+$", "", op_id.split("/")[-1])
+
+
 def drop_eval_overlap(rows: list[dict]) -> tuple[list[dict], list[str]]:
     names = load_eval_names()
     assert set(names) == EVAL_POOLS
     kept, removed = [], set()
     for row in rows:
-        hit = overlap_report(row["op_id"].split("/")[-1], names, HOLDOUT_FAMILIES)
+        hit = overlap_report(bare_name(row["op_id"]), names, HOLDOUT_FAMILIES)
         if hit["exact_eval"] or hit["holdout_family"] or hit["observation"]:
             removed.add(row["op_id"])
         else:
@@ -481,7 +503,7 @@ def run(pilot: Path, device: str, max_hours: float = 8.0) -> dict:
             break
     summary = summarize(jobs, results, frozen)
     write_json(pilot / "summary.json", summary)
-    write_json(EDIT / "pilot/summary.json", summary)
+    write_json(EDIT / "pilot" / f"{pilot.name}.json", summary)
     return summary
 
 

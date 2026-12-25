@@ -119,7 +119,7 @@ def _fake_run(root: Path, step: int = 30) -> Path:
         write_json(episode / "final-eval/result.json", {"compiled": True, "correctness": True, "decoy_kernel": False})
         session = root / f"agents/step_{step}/session-{index}"
         session.mkdir(parents=True)
-        (session / "task.log").write_text(f"writing /workspace/var/runs/x/episodes/{episode.name}/reference.py\n", encoding="utf-8")
+        (session / "task.log").write_text(f"writing /workspace/var/runs/x/episodes/{episode.name}/reference.py\nls /work/episodes/...\n", encoding="utf-8")
     decoy = root / "episodes" / f"cudallm_level1_decoy_relu-{99:032x}"
     for path in ("output/kernel_code.py", "reference.py"):
         (decoy / path).parent.mkdir(parents=True, exist_ok=True)
@@ -219,6 +219,32 @@ def test_judge_needs_s0_new_values_and_a_repeat():
     assert judge(JOB, _result(s0_reseed="fail"), None)["reason"] == "depends_on_values"
     assert judge(JOB, _result(half="unknown"), None)["reason"] == "point_unknown"
     assert judge(JOB, {"error": "hung"}, None)["reason"] == "worker_failed"
+
+
+def test_collect_finds_flat_and_nested_episodes(tmp_path):
+    root = _fake_run(tmp_path / "rl")
+    flat, dropped = pilot_mod.collect(root, {30}, None)
+    assert len(flat) == 6 and dropped == {"not_passed": 1}
+
+    nested = tmp_path / "nested"
+    nested.mkdir()
+    (root / "agents").rename(nested / "agents")
+    for index, episode in enumerate(sorted((root / "episodes").iterdir())):
+        target = nested / f"episodes/agent-{index}/episodes"
+        target.mkdir(parents=True)
+        episode.rename(target / episode.name)
+    rows, dropped = pilot_mod.collect(nested, {30}, None)
+    assert dropped == {"not_passed": 1}
+    assert [row["episode_id"] for row in rows] == [row["episode_id"] for row in flat]
+    assert all(Path(row["kernel"]).is_file() for row in rows)
+
+
+def test_row_ids_do_not_hide_eval_overlap(monkeypatch):
+    names = {pool: set() for pool in pilot_mod.EVAL_POOLS} | {"final_confirm": {"GELU"}}
+    monkeypatch.setattr(pilot_mod, "load_eval_names", lambda: names)
+    ops = ["cudallm/level1/GELU_1052", "cudallm-sow/level1/01810_GELU_1052", "cudallm-sow/level1/03029_mish_gelu"]
+    kept, removed = pilot_mod.drop_eval_overlap([{"op_id": op} for op in ops])
+    assert [row["op_id"] for row in kept] == ops[2:] and removed == sorted(ops[:2])
 
 
 def test_thresholds_and_weights():
