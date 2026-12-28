@@ -515,7 +515,19 @@ def main() -> None:
     parser.add_argument("--device", default="npu:0")
     parser.add_argument("--max-hours", type=float, default=8.0, help="card-hour cap")
     parser.add_argument("--pilot", type=Path, help="output directory; an existing one is resumed")
+    parser.add_argument("--extend-from", type=Path, help="read-only original pilot; freeze and measure unseen tasks")
+    parser.add_argument("--target-total", type=int, default=300)
+    parser.add_argument("--all-eligible", action="store_true", help="measure every CPU-legal task; no 120 quota")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--freeze-policies", action="store_true")
+    parser.add_argument("--extra-seed", action="store_true")
+    parser.add_argument("--backend", default="npu")
     args = parser.parse_args()
+    if args.extend_from or args.all_eligible or args.freeze_policies:
+        from experiments.edit_credit.cudallm_followup import main as followup_main
+
+        followup_main()
+        return
     steps = "-".join(map(str, sorted(args.steps + args.compare_steps)))
     pilot = args.pilot or V4_RUNS / f"cudallm_pilot_{args.run_dir.name}_step{steps}"
     print(f"pilot directory: {pilot}", flush=True)

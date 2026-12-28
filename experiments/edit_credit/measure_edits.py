@@ -363,6 +363,7 @@ def measure_edit(
         "timed_out": timed_out,
         "low_blocks": scored_record["low_blocks"],
         "elapsed_s": time.perf_counter() - started,
+        "point_times": getattr(backend, "point_times", None),
         "status": status,
         "detail": detail,
         "block_d": block_d,

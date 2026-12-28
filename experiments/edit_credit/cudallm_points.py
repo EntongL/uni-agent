@@ -18,6 +18,7 @@ import itertools
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -311,6 +312,18 @@ class PilotBackend(TorchBackend):
         return outputs
 
     def correctness(self, role: str) -> tuple[str, str]:
+        started = time.perf_counter()
+        try:
+            return self._correctness(role)
+        finally:
+            times = getattr(self, "point_times", None)
+            if times is None:
+                self.point_times = times = {}
+            point = (getattr(self, "point", None) or {}).get("input_id") or "unknown"
+            bucket = times.setdefault(point, {})
+            bucket[role] = bucket.get(role, 0.0) + (time.perf_counter() - started)
+
+    def _correctness(self, role: str) -> tuple[str, str]:
         if role == "reference":
             try:
                 self.expected = self._run("reference")

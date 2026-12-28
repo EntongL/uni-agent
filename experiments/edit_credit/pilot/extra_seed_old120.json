@@ -1,0 +1,197 @@
+{
+  "created_utc": "2026-12-25T11:22:53Z",
+  "n_selected": 15,
+  "n_done": 15,
+  "n_decidable": 15,
+  "n_breaks": 10,
+  "n_pending": 0,
+  "rows": [
+    {
+      "job_id": "main-8105e18601fe-4b94080f",
+      "seed_job": "main-8105e18601fe-4b94080f-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": false,
+      "reason": null,
+      "failed_points": [],
+      "decidable": true
+    },
+    {
+      "job_id": "main-7f2866b29865-1b670b80",
+      "seed_job": "main-7f2866b29865-1b670b80-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": true,
+      "reason": null,
+      "failed_points": [
+        "half",
+        "plus1",
+        "minus1",
+        "plus17"
+      ],
+      "decidable": true
+    },
+    {
+      "job_id": "main-59e26410a2ca-e314619f",
+      "seed_job": "main-59e26410a2ca-e314619f-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": true,
+      "reason": null,
+      "failed_points": [
+        "plus1",
+        "plus17"
+      ],
+      "decidable": true
+    },
+    {
+      "job_id": "main-a92f8a7a6005-1ff129a3",
+      "seed_job": "main-a92f8a7a6005-1ff129a3-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": true,
+      "reason": null,
+      "failed_points": [
+        "half",
+        "plus1",
+        "minus1",
+        "plus17"
+      ],
+      "decidable": true
+    },
+    {
+      "job_id": "main-e1a0e947a2e8-fcb44e25",
+      "seed_job": "main-e1a0e947a2e8-fcb44e25-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": true,
+      "reason": null,
+      "failed_points": [
+        "half",
+        "plus1",
+        "minus1",
+        "plus17"
+      ],
+      "decidable": true
+    },
+    {
+      "job_id": "main-e73d4ade511b-0db61044",
+      "seed_job": "main-e73d4ade511b-0db61044-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": false,
+      "reason": null,
+      "failed_points": [],
+      "decidable": true
+    },
+    {
+      "job_id": "main-6c1efb5ca8f6-e47bb0b8",
+      "seed_job": "main-6c1efb5ca8f6-e47bb0b8-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": true,
+      "reason": null,
+      "failed_points": [
+        "plus1",
+        "plus17"
+      ],
+      "decidable": true
+    },
+    {
+      "job_id": "main-a4aeb1b7a2ee-147f172a",
+      "seed_job": "main-a4aeb1b7a2ee-147f172a-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": false,
+      "reason": null,
+      "failed_points": [],
+      "decidable": true
+    },
+    {
+      "job_id": "main-0187a07985ac-59de355b",
+      "seed_job": "main-0187a07985ac-59de355b-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": true,
+      "reason": null,
+      "failed_points": [
+        "plus1",
+        "plus17"
+      ],
+      "decidable": true
+    },
+    {
+      "job_id": "main-8088a9e4a1f6-1e6f0142",
+      "seed_job": "main-8088a9e4a1f6-1e6f0142-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": true,
+      "reason": null,
+      "failed_points": [
+        "plus17"
+      ],
+      "decidable": true
+    },
+    {
+      "job_id": "main-90a11f5930ba-19832e6c",
+      "seed_job": "main-90a11f5930ba-19832e6c-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": true,
+      "reason": null,
+      "failed_points": [
+        "plus1",
+        "minus1",
+        "plus17"
+      ],
+      "decidable": true
+    },
+    {
+      "job_id": "main-ee1ab06da044-019c74a6",
+      "seed_job": "main-ee1ab06da044-019c74a6-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": false,
+      "reason": null,
+      "failed_points": [],
+      "decidable": true
+    },
+    {
+      "job_id": "main-b6ad3153cc4b-ab1d9219",
+      "seed_job": "main-b6ad3153cc4b-ab1d9219-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": true,
+      "reason": null,
+      "failed_points": [
+        "half",
+        "plus1",
+        "minus1",
+        "plus17"
+      ],
+      "decidable": true
+    },
+    {
+      "job_id": "main-f01aa9dcb1dc-613c1ff8",
+      "seed_job": "main-f01aa9dcb1dc-613c1ff8-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": true,
+      "reason": null,
+      "failed_points": [
+        "plus17"
+      ],
+      "decidable": true
+    },
+    {
+      "job_id": "main-2a6e509f0d65-31e27557",
+      "seed_job": "main-2a6e509f0d65-31e27557-seed2",
+      "s0": "pass",
+      "s0_reseed": "pass",
+      "breaks": false,
+      "reason": null,
+      "failed_points": [],
+      "decidable": true
+    }
+  ]
+}

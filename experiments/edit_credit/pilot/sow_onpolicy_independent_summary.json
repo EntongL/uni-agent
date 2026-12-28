@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-12-25T11:14:00Z",
+  "status": "blocked",
+  "scope": "independent review of qwen38-27b-cudallm-sow-onpolicy-grpo-20261221_035225; not merged with P1",
+  "planned_run": "/mnt/model/linkst/ascend-rl/uni-agent/var/runs/qwen38-27b-cudallm-sow-onpolicy-grpo-20261221_035225",
+  "steps": [2, 3, 4, 5, 6, 7],
+  "run_found": false,
+  "search": {
+    "planned_path": "missing",
+    "runs_root": "/mnt/model/linkst/ascend-rl/uni-agent/var/runs",
+    "nearby_sow_runs_not_used": [
+      "qwen38-27b-cudallm-sow-onpolicy-20261215_232158",
+      "qwen38-27b-cudallm-sow-onpolicy-20261216_022220",
+      "qwen38-27b-cudallm-sow-onpolicy-20261216_023017",
+      "qwen38-27b-cudallm-sow-onpolicy-20261216_084352",
+      "qwen38-27b-cudallm-sow-onpolicy-20261216_093214",
+      "qwen38-27b-cudallm-sow-onpolicy-20261216_100316",
+      "qwen38-27b-cudallm-sow-onpolicy-20261216_110733",
+      "qwen38-27b-cudallm-sow-onpolicy-20261216_130028",
+      "qwen38-27b-cudallm-sow-onpolicy-20261216_140927",
+      "sow-onpolicy-sync-n42-r3"
+    ],
+    "note": "Plan forbids substituting a different run. Nearby 2026-12-15/16 sow-onpolicy runs have only 1-2 steps and were not measured."
+  },
+  "n_eligible": 0,
+  "measured": 0,
+  "decidable": 0,
+  "breaks": 0,
+  "card_hours": 0.0,
+  "overlap_with_formal_h2": null,
+  "nonoverlap": null,
+  "raw_rate": null,
+  "weighted_rate": null,
+  "ci95": null,
+  "power_limited": true,
+  "p1_gate_unchanged": true,
+  "reason": "Source run directory is absent on this machine, so historical correct finals could not be frozen or measured. P2 remains blocked; no independent reproduction claim is made."
+}
