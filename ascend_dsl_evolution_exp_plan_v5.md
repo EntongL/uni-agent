@@ -2,7 +2,22 @@
 
 2026-12-22，12-23 第二次修订，12-24 按 A 段第一、二轮结果第三、四次修订 · uni-agent-dsl-demo · 基线 `a1c34df` · 取代 v4 的论文主张，保留 v4 的测量协议、R_cal 与审计脚本
 
-> **当前执行入口｜2026-12-28 修订（以第 14 节为准，优先于第 13 节及全部历史时间表）**
+> **当前执行入口｜2026-12-28 RR1 修订（以第 15 节为准，优先于第 14 节和全部历史时间表）**
+>
+> P2-R/P3-E/RR0 已完成，见 `experiments/edit_credit/reports/V5_P2_recovery_and_replay_readiness_20261228.md`（提交 `16fa0f87`）。P2 独立非重合集 83 题、81 可判、7 失败，加权 8.67%，`P2-SUPPORTIVE / low-power`；P3 固定边界仍与结构策略持平；RR0 有 78 个完整八成员组、15 个零优势组，冻结 24 组、192 候选。目前累计 2.8121 卡时，原 8 卡时额度剩余约 5.1879。
+>
+> 本轮重点是验证**同一个 rollout group 内，多 shape 量化奖励相对于原奖励和简单二元门控，能否产生更可信的组内排序及 GRPO 优势**。不把更多非零优势、更多测试点或更大的奖励方差本身当作学习收益。
+>
+> | 子阶段 | 内容 | 资源/启停条件 |
+> |---|---|---|
+> | RR1-A | 核查实际训练器、补齐组级合同、主测和独立 holdout、复用资格、代码/测试及冻结 manifest | CPU；可立即执行 |
+> | RR1-B | 冻结组中预选 4 组的真机冒烟，检验测量可靠性与实际卡时，不按新标签调方法 | 建议 `npu:0`；需负责人明确授权，累计 ≤1.5 卡时 |
+> | RR1-C | 对其余冻结组完成同协议测量、离线奖励重放、配对统计与 Gate | 同一设备；B 后成本和质量满足第 15 节条件，且 RR1 总授权足够方可继续 |
+> | RR2 | 多 shape 性能量化（正确性门控、跨 shape 性能、稳定性） | 仅保留后续研究分支，本轮不测、不自动执行 |
+>
+> RR1 建议在明确确认 `npu:0`、**本轮新增总上限 5.18 卡时（包含 RR1-B）** 后执行；不将原余额视为自动授权。若 B 实测外推不能完成目标组数，不降标准硬跑、不自行扩额度，交付成本估算后停。`GO-REPLAY` / `GO-QUANT` 等历史第 14.6 节主判据保留，第 15 节补充可执行定义、功效和停止规则。P1、P2、P3 不重跑；冻结 STRUCTURE 优化、Q1b/B2/B3、旧逐步信用、模型生成/加载与所有 RL 更新。完成 RR1 或出现明确阻塞后统一停在 `WAIT_OWNER_REVIEW`。
+
+> **历史执行入口｜2026-12-28 P2 恢复修订（已执行；保留原任务、预算及判据）**
 >
 > P1 已测完 300 题，284 可判、32 失败，加权 9.9715%（95% CI 6.68%–13.66%），正式判定仍为 `HOLD-SHAPE`；P2 因源 run 不在测试机原路径而 `BLOCKED`；P3 在新增确认集上固定边界与 STRUCTURE 同为 22/22，判定 `GO-BASELINE / HOLD-METHOD`。累计已消耗 2.307 卡时。负责人已提供 P2 归档的 NPU 环境位置：`/mnt/model/lientong/v4_runs/qwen38-27b-cudallm-sow-onpolicy-grpo-20261221_035225.tar.gz`。
 >
@@ -27,7 +42,7 @@
 >
 > 本轮冻结 Q1b/B2/B3、旧 Q3–Q7、逐步信用 E/E+V、v4 置信度优势估计、所有模型生成与 RL 更新；不启动 16 卡训练，不改变旧 C1 gate。旧第 1–12 节保留为历史依据和备用路线，**不得按旧时间表自动继续**。新工作假设是固定验证预算内，高信息量 shape 能提升奖励的可信度与区分度；尚未证实，不提前宣称论文结果。执行授权、可判口径、样本追加与交付见第 13 节。
 
-> **历史执行入口（2026-12-23 至 12-25 修订记录；本次执行以最上方当前入口和第 14 节为准）**
+> **历史执行入口（2026-12-23 至 12-25 修订记录；本次执行以最上方当前入口和第 15 节为准）**
 >
 > 1. **只执行 v5。** V4.5 的 S/C/J/V 各阶段都不再单独启动。只读引用两项已有产出：
 >    - Z 阶段：`experiments/verification_budget/reports/V45_Z.md`、`V45_Z_review_20261223.md`、`v45_z/`、`v45_export/`。
@@ -849,3 +864,166 @@ RR0 交付的必要条件：原奖励可核对并可复算真实组优势（记�
 - 更新 `pilot/v5_shape_state.json` 的新 `followup_20261228` 区块：当前 phase、archive_sha256、restored_run、P2 pilot/hash、P3 外部复核、RR0 结果、实际累计卡时、阻塞、`RR1: NOT_AUTHORIZED`；保留旧 P1/P2/P3 历史状态（原 P2 仍记首次 blocked，不覆盖成从未发生）。
 
 **停止规则：** P2-R、P3-E、RR0 都完成，或 P2-R 因数据/环境/预算部分完成后，即统一停在 `WAIT_OWNER_REVIEW`。如 P2 不可执行，仍可完成允许的 CPU 文档/离线 RR0（如可读取数据），然后交付阻塞。不自动启动 RR1、新 NPU 测点、历史逐步信用/旧 C1 验收、Q1b/B2/B3、模型生成、加载或 RL 更新。不得改动 `verl`、生产 run、归档、P1 原数据或冻结策略，也不自动 git commit；修正限于实验脚本和对应测试，回传精简数据及报告。
+
+## 15. RR1｜完整 rollout group 的可追溯量化奖励 Replay（2026-12-28 复审后执行版）
+
+本节是 P2-R/P3-E/RR0 已完成后的执行入口。第 14 节为历史记录，原 P1/P2/P3 gate 不变；第 14.6 节的主评分臂与 5/3 个百分点的事前门槛保留，本节补足可直接实现、审计和停止的定义。**只执行离线历史候选测量与评分，不生成新候选、不加载模型、不训练，不自动执行 RR2。**
+
+### 15.1 已有证据与本轮研究假设
+
+| 已验证事实（`16fa0f87`） | 对 RR1 的意义 |
+|---|---|
+| P1 284 可判，32 失败，weighted 9.9715%；P2 81 可判，7 失败，weighted 8.6684%；独立非重合且换 seed 7/7 复现 | 单 shape 验证存在跨合法 shape 迁移盲区；历史 prompt 不要求动态 shape，不能称其违反原任务合同 |
+| P1/P2 的 +17 分别捕获 32/32、7/7 个四点 oracle 失败；STRUCTURE 与 FIXED-BOUNDARY 持平 | 固定边界作强基线，冻结结构方法开发 |
+| P1 的 `+17/+1` 组合中两点全过/部分过/全失败为 252/3/29；P2 为 74/1/6 | 当前连续正确率与二元门控仅在 3/284、1/81 的候选上产生不同分数；连续量化收益是待检验假设，不因多 shape 有效即视为连续奖励有效 |
+| 800 个对齐历史会话中 78 个完整八成员组（624 个成员）；15/78 原终局奖励同分，零优势；RR0 冻结 24 组（7 同分、17 非同分），192 候选，原正确非 decoy 141 个 | 直接检验同组候选的真实奖励排序与优势，特别是零优势组是否出现有意义的区分。完整组内必须保留原失败/decoy 成员 |
+| 14 个原正确候选与 P2 的 child hash 匹配（3 个已知跨 shape 失败），最多可能复用；其余 127 个正确候选无主测覆盖 | 不能直接以 child hash 判定可复用。14 个候选仍需独立 holdout；所有 24 组尚需 CPU 合法合同与完整状态预检 |
+
+本轮分离两个假设：**H1（泛化奖励）** R1 或 R2 是否比生产 R0 提高独立 holdout 排序可信度；**H2（连续量化）** 在同一 K=2 点集和成本下，R2 是否比 R1 更有信息。H1 支持而 H2 不支持时，仍可能有性能维度的量化空间（15.8），不强行把简单门控包装成量化创新。仅四点池内的一致性是诊断证据，独立 holdout 仍为主证据；真正 RL 收益需后续训练对照。本轮不进行额外论文主张外推。
+
+### 15.2 授权与预算（硬停止，不因接近阈值追加）
+
+- 当前累计卡时为 `2.307085812248923 + 0.5049852449147471 = 2.812071057163670`，**剩余原总额度 5.187928943 卡时**。RR0 报告的 5.7 卡时用 254 main workers、254 holdout workers、5 controls，每 worker 40 秒；漏算了 14 个可能复用主测的候选仍需 holdout。按相同保守假设、141 原正确非 decoy 候选、127 未覆盖主测，修正估算 `(2*127 + 2*141 + 5)*40/3600 = 6.0111` 卡时；无复用约 6.32 卡时。均为粗估，不能据此承诺能在剩余额度内跑完；实际以 RR1-B 校准和严格复用清单为准。
+- 建议负责人在下发 RR1 时明确授权：**`npu:0`，RR1 新增总上限 5.18 卡时（包括 B、C、对照、A/B、必要启动/清理和失败重试），RR1-B 子上限 1.5 卡时。** A 全程 CPU，无需 NPU。未明确授权时仅执行 A；原 P2 额度不能充作新阶段授权。本轮不允许自动选卡、改用其他设备、停服务或杀掉其他用户的进程。若负责人明确给了不同总额度，记录其来源并按新授权，但不得自动增加原总额度。
+- 从首个控制开始记录真实 wall-card 秒，暂停/续跑使用同一冻结目录和累计账本，不重复支付已完成点或重置上限。启动每个 worker 前检查剩余 wall-clock 及可设置的 timeout；超时仅清理本实验 worker，保存 progress。安全/HBM/控制失败立即停；预算不足不得将未测记 PASS、缩减独立 holdout 或临时改 gate。
+- 用 B 的实测 standalone worker 启动/运行/重试时长、点级成本与实际组成员构成外推 C。预留至少 10% 的未执行预算风险余量（相对预测剩余费用），若 `已用 + 1.10*预测剩余` 超过授权，停在 `HOLD-REPLAY-BUDGET`；交付维持完整冻结组的预计总卡时和最小新增授权需求。不得为节省开销而根据 B 的新测量标签选择/放弃组。若能在同一测量协议下安全复用进程已完成的数据、或只对 A 失败/预注册的抽样通过做 B，可节省卡时；保持参考/候选独立进程复测和 point 判定不变。
+
+### 15.3 RR1-A｜前置审计、CPU 合同与全量冻结（立即执行；0 新卡时）
+
+#### A1. 路径、真实组和生产奖励审计
+
+使用已有恢复目录和原始 P2 pilot（全程只读）：
+
+```text
+RUN_DIR=/mnt/model/lientong/v4_runs/p2_restore_20261228T061143Z/qwen38-27b-cudallm-sow-onpolicy-grpo-20261221_035225
+P2_PILOT=/mnt/model/lientong/v4_runs/cudallm_pilot_sow_onpolicy_p2_20261228T062751Z_62fd06a4
+RR0_DIR=/mnt/model/lientong/v4_runs/rr0_20261228T071200Z
+```
+
+核对 `pilot/p2_recovery_manifest_20261228.json` 中归档 SHA `1ca7a0f5e532b0e843e2f1f25d81985c1196171da52b8343c8deecadf617962d`、P2 jobs SHA、RR0 冻结 JSON/JSONL，保存其实际 hash，不重复解包或覆盖原文件。目录不存在/哈希不符只寻找同 SHA 的真实副本，否则 `HOLD-REPLAY-DATA`。不回退其他 run。
+
+1. 用 `reward_replay.py` 现有 `collect_groups` / `load_member` 重建原始定位：每个 `(run, step, sample)` 组恰有 rollout 0–7，8 个成员同 prompt/task、reference hash、构造参数和原始 shape；核验 frozen RR0 ID/候选/参考 hash、logged reward 与原文件逐项相符。组内失败或 decoy 也保留，未授权运行候选。34 个不完整组仍排除（step 5 重启/retry 等），不拼接补足，不宣称结果代表整个 run。
+2. 核实生产 `correctness_speedup`、特殊 verifier protocol、原失败/decoy 分值（例如 0、0.05），重建 reward 与 logged reward 的误差 ≤1e-6。注意 `VERIFIER_PROTOCOL`/`eval_completed=false` 的假通过、无有效测速成员不得自动进入新 shape 奖励，保留经日志核定的生产分。测量对象应为实际生产正确、非 decoy、有效 final 的候选；保留组内其余所有成员。冻结 RR0 的 141 名清单，若有效性审核改变数量，逐项列原因、重新估算成本，不修改 RR0 历史。
+3. 读取 NPU 环境实际部署的 `verl`/GRPO 计算代码及训练配置，记录 commit/源码 hash、epsilon、std correction（population 或 sample）、grouping/归一化、常数组处理。RR0 独立 Python 实现目前使用总体标准差；不能未经核实就称为真实 trainer。用已存 advantage dump（若存在）或调用不依赖模型的实际纯函数验证至少 5 组（含同分组）。明确区分 reward 公式通过与 advantage 复算通过；若 trainer 公式不可验证，标记 `advantage_unverified`，可交付排序诊断但正式 RR1 GO gate 不成立，不能宣称准确复现训练优势。禁止改动 `verl`。
+4. RR0 严格非重合和评测排除不能缺省为 true；若 `load_p1_exclusion()` 缺失需停止核验。RR1 如复用评测/观察/holdout 题，严格外部结论必须单列，主研究清单排除已有评测保留池和观察题；未知 train/validation 来源仍标 unknown。
+
+#### A2. 冻结组、CPU 合同和候选补充顺序
+
+- 优先使用 `pilot/reward_replay_groups.jsonl` 已冻结的 24 组，每组 8 成员，保留原顺序、7 个同分组及各族/step 的覆盖。按组逐一用可信 reference 做 CPU contract（原 reference code、`get_inputs/get_init_inputs`、固定构造参数、状态复制、module mode、dtype/layout、联动轴、输出形状规律、元素/HBM 上限、至少两种固定输入种子下可执行且非随机/非有限问题）。组内所有候选必须共用同一 contract hash、原始输入和全部新 shape 描述。不得用候选的失败标签来挑选合同、轴、组或测试点。
+- 对与 P2 对应的组优先采用 P2 冻结的主合同（reference 和 s0 需一致）；未覆盖组使用 `cudallm_points.build_contract` 的确定性轴选择，先保证原四点池 `half/+1/-1/+17` 全部合法，再生成独立 holdout。只依据 CPU reference 和历史已冻结规则筛选，保存所有拒绝原因。候选代码不参与选点。
+- 如果 24 组中有因 CPU 合同/身份无法满足完整协议的组，可在**任何新 NPU 标签揭示前**从 RR0 既有 78 个完整组中按同一分层（tie/spread、算子族、重合、step）、seed `20261228` 的固定随机顺序选替补；先冻结候补顺序，优先同 stratum，最多仍为 24 个计划组。CPU 筛选条件统一，不能因为 P2 发现某个候选失败而加选。若有替换，保留原 24 组 ID、所有排除、候补顺序、各层实际 CPU 合法 frame 数与新入样概率；不能确定合法 frame 时主结果仅限冻结可测组，原权重不可直接继承并假称总体估计。建议先 CPU 审计全部 78 组的统一 eligibility，以便计算可解释权重。如果完整可测组仍少于 20，不启卡，记 `HOLD-REPLAY-DATA`。无 NPU 标签后的替换，包括 A/B 设施失败造成的缺组，禁止补取以凑 GO。
+- 对确实没有生产正确非 decoy 成员的完整组，保留原各臂分数（无新 candidate 测量必要），单列为 `no_eligible_member`，不把这种先天无泛化比较信息的组计作 ≥20 可判主 gate 的有效组。相同 reference/语义重复组应聚簇统计，不能当独立任务重复计权。
+
+#### A3. 主测 M 与独立 holdout H（必须在 B 前一次冻结）
+
+每组的输入计划分为共同锚点 `s0`、`s0_reseed`，主测 `M=(half,plus1,minus1,plus17)`，以及 4 个独立 holdout 点 `H=(h1,h2,h3,h4)`。M 沿用 P1/P2 的实际合法轴、种子和数值分布，K=1/2 固定顺序仍为 +17、+17/+1。H 只由同一 reference 的合法域决定，不能与主测、原 shape 或其他 H 点的实际输入 shape 签名重复；不能依据已有候选表现（含 P1/P2 的逐点标签）重新选择。
+
+建议采用下列确定性、与候选代码无关的最小 holdout 规则；将准确实现和顺序写进 manifest 并做单测后才访问新标签。设主轴原尺寸为 `n`，每个候选 size 由 reference CPU 验证（不得小于合法下限，且所有 tensor 联动和输出语义保持，超内存提前拒绝）。
+
+| H 点 | 首选及固定回退（取首个合法、不重复的尺寸/轴） |
+|---|---|
+| h1：保持对齐的尺度变化 | 在主合法轴尝试 `2*n, 3*n, n//4`（整数且保持已知约束） |
+| h2：新边界/尾块 | 同轴尝试 `n+7, n+31, n-7, n-31` |
+| h3：另一合法轴或另一尺度 | 以 `candidate_moves` 确定顺序尝试不同合法联动轴的 `2*m, m//2, m+7`；无可用第二轴时回退主轴 `3*n, n//4, 3*n//2` |
+| h4：其余边界/尺度 | 尝试不同合法轴的 `m+31, m-7, 3*m//2`，再主轴 `2*n+7, 2*n-7, n+31, n-31` |
+
+其中第二轴的原尺寸记 `m`；不得破坏 reference 已验证的语义等式（必要时联动改动各 tensor 的相应轴），对输出形状规律应按该轴单独通过类似原 build_contract 的 CPU 语义/数值检查。只支持已明确合法的单轴联动，不要求所有任务有多轴，也不为凑 H 点而放宽合法性。如任一 H 无合法不重复点，记录合同拒绝，该组不可作为完整独立 holdout 主组。H 使用预注册独立输入 seed（`20261228 +` 固定点序号，记录实际映射），相同输入 seed 给同组所有候选；必要的重复复核使用预注册 seed 偏移，不覆盖主结果。形状签名须包含所有 tensor 的形状/dtype/layout/联动映射、init args、mode、seed、实际 input 生成协议和 reference hash；重复 shape 签名以实际尺寸/轴、非名称或 seed 判断。点名称及完整尺寸留共享盘，agent 和训练端不接触 H 标签。
+
+#### A4. P2 复用、逐点真值及可执行 worker
+
+**14 个 child hash 命中只是候选复用上限。** 对每个拟复用的 M 点及锚点，逐项核对 P2 原始 `jobs.jsonl`/`results/*.json` 的 `child_hash`, `reference_hash`, `contract/point_hash`, shape/input seed、dtype/layout/构造参数、module mode、参考权重同步、正确性容差/隔离协议、实际完整 A/B 状态。只有全部相同且可判的点方可复用，记录来源结果 hash；任何不符、未决或点级 A/B 不完整须重新测。不得复用 H（H 是新参考）。同组参考 hash 一致也不能以一个候选的结果推断其他 7 个候选。复用比例只统计确证点，而非匹配候选数。
+
+现有 `cudallm_pilot.measure()`/`PilotBackend`/`measure_edits.launch_isolated()` 可以复用创建、隔离、状态装载与正确性能力；但 `cudallm_pilot.needs_retest()`、`judge()` 使用写死的 `POINTS/SHAPE_POINTS` 且主要回答是否任意 shape 失败，**不能直接作为 RR1 多点比例的最终判定**。实现 RR1 专用动态点表和逐点评分器（例如 `experiments/edit_credit/reward_replay_rr1.py`、`rr1_contract.py` 及测试），复用参考加载与设备隔离，不改原 P1/P2 judge 或生产评分。holdout 点可通过同样的 `materialize()` 表示，逐点列入通用 worker 的 `shapes`；注意原 shape/seed、参考与候选模式必须固定一致；状态同步、输出容差 `atol=1e-3, rtol=2^-13`、严容差诊断、输出形状、非有限检查与 P1/P2 相同。不能使用 `score_edit()` 的 edit 信用代替 RR1 终局奖励。
+
+逐点标签规则（对 M/H 一致，不把“任意失败”当完整标签）：原正确候选的 `s0` 与 `s0_reseed` 均须 PASS；A 进程每个点需 reference PASS + child PASS 或确定失败。一旦存在可复现待核查失败或由固定 hash 抽取的约 10% 通过候选，启动独立 B，使用同 mode/seed/contract。对每点判 `PASS`（A 通过，若 B 实测则也通过）、`FAIL`（参考通过，A 和 B 同一点均为候选固有且可复现的数值/shape/编译失败）、`UNKNOWN`（设施、OOM/超时/worker、参考异常、缺结果、冲突/翻转、待 B、不可确认）。如果 A 有某失败而其他点 UNKNOWN，不能把其余点作通过；若 B 复测全部通过或复测额外点新失败且未有重复证据，对应点 UNKNOWN。A/B 若 `s0` 或 reseed 不能复现，整候选标为不可判，并保留原分数审计；不赋假定新分。完成 4 个 M 和 4 个 H 的全点可判状态才允许主组评分。一个必要成员 UNKNOWN 会让整个组从共同主分母中排除，记录原因，保留所有可判点用于描述/保守敏感性（未知分别置全通/全失败的上下界），但不用于正式 GO。
+
+**代码/冻结产物：** 以 CLI 管理 prepare / measure / score 三段、同一 frozen 目录仅 resume；实际接口由测试实现后验证，可以采用下列命令模板。先在 CPU/FakeBackend 完成端到端小样；不能只写文档声称可执行。测试至少覆盖：真实八成员身份与共享合同，原失败/decoy/特殊分支保留，无 P2 hash/seed/mode/点状态匹配绝不复用，holdout 与 M 不重叠，动态点 A/B 逐点判定和 UNKNOWN/缺测整组处理，预算/对照/HBM/超时停止，确定性冻结/恢复、同分和常数 reference、分层配对统计、R1/R2 分歧、原 reward/advantage 复算、盲化及历史文件只读。
+
+```bash
+# 这是待实现并用 --help/单测/dry-run 验证的 RR1 CLI，非当前已存在命令；在 NPU 容器执行。
+RR1_DIR=/mnt/model/lientong/v4_runs/rr1_$(date -u +%Y%m%dT%H%M%SZ)_$(git rev-parse --short HEAD)
+python3 -m experiments.edit_credit.reward_replay_rr1 prepare \
+  --run-dir "$RUN_DIR" --p2-pilot "$P2_PILOT" --rr0-dir "$RR0_DIR" \
+  --out "$RR1_DIR" --device cpu --seed 20261228
+# 完成冻结、单测及显式授权后才允许 B/C：
+python3 -m experiments.edit_credit.reward_replay_rr1 measure \
+  --out "$RR1_DIR" --phase smoke --device npu:0 --max-hours 1.5 --total-cap 5.18
+python3 -m experiments.edit_credit.reward_replay_rr1 measure \
+  --out "$RR1_DIR" --phase remaining --device npu:0 --total-cap 5.18
+python3 -m experiments.edit_credit.reward_replay_rr1 score --out "$RR1_DIR"
+```
+
+实际接口名称如有变化，报告真实命令且保持等价约束。`prepare` 写 `rr1_frozen.json`、`rr1_groups.jsonl`、`rr1_contracts/`、`rr1_jobs.jsonl`、`rr1_reuse_ledger.jsonl`，记录原 RR0 hash、最终 groups/weights、M/H 点签名、候选/参考 hash、评分/代码 hash、pilot 组与剩余组顺序、控制和预算、主/holdout 标签隔离方式；完整私有文件留共享盘。完成 `--dry-run`/FakeBackend 验证、主有效候选组 ≥20、可用实际实现/复用清单、独立 H 冻结后记 `RR1-A-READY`；否则 `HOLD-REPLAY-DATA` 或 `HOLD-REPLAY-IMPLEMENTATION`，禁止启卡。
+
+### 15.4 RR1-B｜4 组盲化真机冒烟（只测可靠性与成本）
+
+1. 从最终冻结组按原奖励 tie/spread 分层且固定 seed，选 2 个同分、2 个非同分组（不足则按预先冻结回退顺序，记录原因），尽量覆盖不同算子族。只用 metadata、主合同规模和历史奖励，禁止根据 P2 跨 shape 失败选择冒烟组。先测 5 个 P1/P2 已知对照，核对结果和 module mode、设备空闲、权重状态、HBM/worker 隔离；不符立即 `STOP-REPLAY-HARNESS`，不进入 C。
+2. B 对 4 组采用与 C 完全相同的 M/H、A/B、复用协议；M/H 分开存储和控制结果访问，测量者只看设施错误/进度/安全与费用，不依据 R0/R1/R2/H 排序查看结果、调权重或调整样本。在此阶段不运行最终 `score`，不计算“哪种奖励赢”。新标签由新冻结目录只读存档；B 组是主实验的预定一部分，后续不重跑、不因效果差剔除。若业务需要看候选失败以判断设施问题，记录访问及原因，不修改实验设计。
+3. 统计四组中实际锚点通过/UNKNOWN、合法域和完整点数、候选 A/B/复用情况、过程启动时间、每点 reference/child 秒、每组墙钟卡时、复测与设施失败。预先设定技术通过：5 对照全部符合，完整可判组 ≥3/4，无系统性 reference、模式、状态同步、资源问题；把剩余计划中会用到的 worker 和各组规模代入测量成本模型，以 B 的观察分布（小样本采用保守上限/分层中位与较高值，说明不确定性）预测 C 费用及 10% 余量。主实验能保持 ≥20 个可能完整组且预算满足 15.2 才 `GO-RR1-C`。若 B 组点完整不足/设施异常，HOLD 并报告，不用降低标准修出效果；若需修改测量 bug，保留原结果、重新冻结协议并由负责人确认再执行，不能混合不同协议。
+4. B 子上限 1.5 卡时、本轮总上限 5.18（或负责人另行明确的总额度）。达到上限、预计超支或控制不符即停并提交 `rr1_smoke_cost.json` 和真实数据缺口；如果授权/技术条件及预测均满足，可继续同一冻结目录 RR1-C，不需重复 B 或重新抽样。
+
+### 15.5 RR1-C｜主测、holdout 与组级奖励重放
+
+在 B 技术/预算通过后，继续冻结列表中剩余组；对原始通过、非 decoy 且有有效奖励的成员，只补其未复用 M 点及全部 H，先锚点再测 M/H；其他原失败/decoy/特殊分支成员保留真实奖励。每个候选生成单独 `job_id`（含 group_id、rollout、候选/参考/contract hash），检查文件 hash；不要从 P2 每题一个终稿扩展成组内其他成员的推断结果。独立 M/H 结果可同次 worker 测完以节省初始化，但需独立标签记录、独立点签名、独立统计；任何 H 数据不用于 M 的选点、分数或调参。完整交付后才解封 H 进行一次冻结评分。
+
+#### 评分臂（保持 14.6 公式）
+
+令 `r0` 为真实 logged production reward，`q(S)=#PASS/|S|`，所有点须可判，`q_H` 对 4 个独立 holdout 计算。额外点只测正确性，速度部分保持原 `s0` 的生产奖励，不能称为跨 shape 性能测量。
+
+| 臂 | 对生产正确且非 decoy 候选的公式 | 作用 |
+|---|---|---|
+| R0 | `r0` | 原奖励 |
+| R1-K1 | `r0 * I(q({+17})=1)` | 低成本固定边界，次分析 |
+| R1-K2 | `r0 * I(q({+17,+1})=1)` | **主二元门控** |
+| R2-K2 | `r0 * q({+17,+1})` | **主连续量化**，与 R1-K2 完全同测点 |
+| R1/R2-RANDOM | 四点 M 枚举全部 6 个 K=2 无放回组合；同一组成员使用同一组合，各组合分别重建组优势和评价，再算组合期望（不可先平均 reward 再标准化） | 等 K 随机消融，次分析 |
+| R3-REF4 | `r0 * q(M)` | 四点更多信息诊断，不同预算，不是独立参考 |
+| R_H | `r0 * q(H)` | **独立 holdout 参考**，只用于评价，不参与任一臂的构造 |
+
+对于原生产失败/decoy/无法计入新奖励的核实特殊分支，所有臂和 R_H 保留其真实 `r0`。公式固定，不调 penalty、速度权重、epsilon 等。R_H 使用独立 shape 标签，但有意采用连续通过率的定义，属于选定的泛化效用而非唯一真值；同时做两种事前冻结敏感性参考：`r0*I(q(H)=1)` 的独立全通过门控，以及“先比较 H 通过点数，再比较相同通过数下的原 r0”的字典序（原失败/decoy 余下成员作为最低正确性层并保留真实分序）。分别报告全组与原正确有效候选子对，识别 `r0=0.05` 的原失败候选超过被完全降权正确候选等排序逆转；不得把任一事后发现更有利的参考替换主参考。
+
+**逐次 traceable score ledger：** 每个 `group_id/member_id/arm` 记录真实 `r0`、生产门控、M/H 点签名和逐点状态、各点成本/复用/复测来源、`q` 的分子分母、最终 reward、组均值/std/epsilon、advantage、独立参考 reward/排序、该臂相对 R0 的排名变化及原因（如 `boundary_fail`、`partial_pass` 或 `unchanged`）。同一候选不同 arm 可以逐项追溯其分值变化，而不是只给汇总表。`UNKNOWN` 明确阻断主评分，不被替换为 0/1；全组相同公式且完整才可参与同分母比较。
+
+### 15.6 结果指标、功效与判定（评分脚本须在测量前完成单测并冻结）
+
+1. 主指标使用 §14.6 的组级 pairwise concordance。为每组枚举 8 成员的无序对；`R_H` 异值的 pair 用其排序作为参考，预测同向得 1、预测反向得 0、预测并列得 0.5，参考并列不计入主分母。先算每组平均（不按 pair 数攒样本），再按冻结可解释 stratum weights 计算总体/可测 frame 加权平均；同时报告未加权平均。R0/R1/R2 使用完全相同的组与可比 pair；组内 R_H 全同分时记 `no_reference_order`，单独统计，不将其视为模型错误、100% 一致，或包装成有效比较样本。至少 20 个有全部必要测量的有效完整组，另要求至少 12 个具有非并列 R_H pair 的独立组才能进入正式 GO/STOP（新增、事前的低功效保护，不能拿所有成员对充当独立样本）；不足则 `HOLD-REPLAY`。如使用替补且目标 frame 权重不清，主按实际冻结可测组描述并说明外推限制。
+2. 两个预设主比较：`Δ1 = concordance(R1-K2)-concordance(R0)`，`Δ2 = concordance(R2-K2)-concordance(R0)`；量化的独立增益 `ΔQ = concordance(R2-K2)-concordance(R1-K2)`。按组/语义重复簇为单位进行固定 seed `20261228` 的 ≥5,000 次**配对、分层 bootstrap**（同一抽样索引给各臂；小层不足时明示区间局限），输出每个比较均值、95% CI 与原始有效组数/参考 pair 数；不要用候选总数或成对数作为独立 bootstrap 样本。为 R1/R2 分别过门槛，不能只挑最有利的 K、随机组合或参考；如需声称两个主比较任一显著，额外提供两比较 Bonferroni/Holm 控制的敏感性检验或同时区间，不在事后改主 gate。
+3. **量化有效样本审计**：逐候选统计 `q_K2∈{0,0.5,1}`，逐组统计 R1/R2 奖励不同、优势不同、实际排序不同和在独立 H 上产生可对照排序的组/候选/pair；明确 continuous arm 的有效分歧集，给出其条件性效果（仅诊断，不能代替全组主平均）。如新组几乎没有部分通过的候选，或有效分歧组过少导致置信区间不能代表其潜在效果，判 `HOLD-QUANT-LOW-CONTRAST`，解释为当前测点信息不足，不把无差异强行宣称等价。若充分可判且 CI 上界 <3pp，可以说明该固定 K2 条件下量化收益有限；不推广到所有多维量化奖励。
+4. GRPO 诊断：用 A1 核验的实际公式计算每臂组内 advantage，真实 reward/advantage 记录；报告零优势组（全部 reward 相等）、标准差分布、原零优势组中被正确区分的比例、原已区分组的正确/错误 ranking flips、相对 H 的排序、有意义的优势方向变化。`step6-sample9`（8 个原奖励均 1.0，有一个已知四点失败）、`step4-sample13`（一个 `+17` 失败且 `+1` 通过的候选，R1 0/R2 0.5）等预先已知案例只作 traceable 案例审计，不能据此选定 replay 组或改变评分。独立 H 测量若不能区分，同分状态不认为是病理。
+5. 次指标/安全：Kendall tau-b（常数/undefined 单列）；以 H 完全通过为参考，报告原高奖励候选（事前固定为组内最大 reward 或 `r0≥0.9`，两口径分开）的失败降权、原正确且 H 全通过成员的误惩罚。事前建议主要误惩罚指标为原 H 全通过成员被额外奖励降至 `r<r0` 的比例，并比较 R1/R2 的恢复程度；报告 `TP/FP/FN/TN`（预测“r<r0” vs H 是否出现失败）、净纠错 `TP-FP` 及其组级 bootstrap，明确各分母。GO 要求净纠错非负、错误高奖励被实际校正且无明显严重的反向惩罚；若与主 concordance 结果冲突交付 HOLD。各种定义和阈值事先写入 frozen config，不按数据换阈值。
+6. 计算成本：记 M/H/reference/candidate/重复/共享启动、对照、设施失败及全部实际 wall-card 秒。在同一测量树下分别给 R1-K1、R1/R2-K2、R3 的额外输入数/估算可分摊测量时间（必须标明回放估算而非在线端到端测量，固定开销不可丢），给每新增正确区分无序对的 card-second，及同实际时间预算下可比较策略的质量曲线（无法独立计时则记 `cost_unavailable`）。H 测量是此次评测开销，不是未来训练 reward 的必需开销，二者分开报告。不能只凭 K=2 是四点的一半声称卡时减半或训练加速。
+
+**Gate（保持既有主要 5pp/3pp 阈值；附加分母和诊断要求）：** 以下均以完整、盲化 H、A1 实际优势审计、预设共同分母、最低组数、成本可核查为前置。若任何前置不满足，则优先 `HOLD-REPLAY`（带原因），即便点估计很高也不作 GO。
+
+| 决策 | 条件 | 停止后的动作 |
+|---|---|---|
+| `GO-REPLAY` | R1-K2 或 R2-K2 相对 R0 提升 ≥5pp，配对 95% CI 下界 >0，净纠错不负、误惩罚审计无冲突，实测成本有记录（明确 CI 的含义与多比较敏感性） | 多 shape 改进支持继续研究，但不自动训练 |
+| `GO-QUANT` | R2-K2 满足 GO-REPLAY，且同 K 同点相比 R1-K2 提升 ≥3pp，CI 下界 >0；有效分歧及独立 H 的结果支持，非单纯由奖励方差或极少异常组导致 | 支持连续量化为有效方法，另行审议性能验证与最小 RL 对照 |
+| `GO-FIXED / HOLD-QUANT` | R1-K2 已满足 GO-REPLAY，R2 相对 R1 无可靠额外收益或有效分歧不足；按功效另标 `HOLD-QUANT-LOW-CONTRAST` 或该场景收益有限 | 保留 R1 作强基线；审议 RR2 多 shape 性能量化，不重开 STRUCTURE |
+| `HOLD-REPLAY` | 组数/参考排序/完整状态/优势审计/成本不足，CI 宽、效果冲突、仅 R3 池内参考可用，或 R2 收益证据不完整 | 列最小补证与已耗费，不为达显著性反复抽样 |
+| `STOP-REPLAY` | 在前置条件充分时，R1/R2 相对 R0 增益 CI 上界均 <5pp，或出现清晰净误惩罚/收益成本冲突；具体报告哪条触发 | 停止以当前正确率量化作为 RL 主方法；仍可评估 RR2 性能方向是否有独立数据依据，不自动投入 |
+
+`GO-REPLAY` 是问题/奖励可行性，`GO-QUANT` 才是连续量化较二元门控的额外证据；二者不能混淆。zero-advantage 减少本身不构成 GO，H 的定义也不是动态合同训练后真实泛化的充分证据。正式统计保留两主比较与独立量化比较，禁止将 B 结果作为独立确认集又在 C 重复计数。
+
+### 15.7 报告、回传及状态机（执行完即停）
+
+新脚本与测试进入 `experiments/edit_credit/`、`tests/experiments/`，不改 `verl`/生产任务/历史 P1 P2 P3 RR0 或原 `reward_replay_plan.json`。新产出均在独立 RR1 UTC/commit 目录中；仓库仅提交小型脱敏文件，全文/原候选/隐藏点尺寸/原始测量/合同放受控共享盘，并在回传报告列出确切路径和 SHA-256。若文件超过 1 MB 则共享盘留存，回传索引/哈希；禁止把私有代码或 holdout 尺寸提交给 agent。
+
+| 文件（相对 `experiments/edit_credit/`） | 内容 |
+|---|---|
+| `pilot/rr1_preflight_20261228.json` | 原 RR0 组、CPU 合同通过/拒绝及替补、精确复用、全部 M/H 非重复检查、trainer 公式/commit/A1 audit、测试与冻结 hash |
+| `pilot/rr1_smoke_cost.json` | 4 组真实技术结果及完整性、费用、复用/重试、C 外推和授权，GO/HOLD，不提前得分选方法 |
+| `pilot/rr1_summary.json` | 完整计划/测量/可判/不可判/未测组与候选/点、reference-order 组数、原点与 holdout 状态分布、各 arm 分数/零优势、加权/未加权主指标与配对 CI、H2 有效分歧、净纠错与成本、Gate |
+| `pilot/rr1_group_metrics.jsonl`、`pilot/rr1_member_rewards.jsonl` | 每匿名组的各臂 reward/advantage/主对指标/成本与逐候选 score ledger 脱敏索引；较大逐点证据清单可留共享盘 |
+| `reports/V5_RR1_reward_replay_20261228.md` | 首屏列 A/B/C 状态、结果、分母、真实卡时、GO/HOLD/STOP、局限，另列命令、路径与 hash、测试、未做事项、H1/H2 是否支持、RR2/RL 建议；使用实际执行 UTC 日期记录 |
+| `pilot/v5_shape_state.json` | 新 `rr1_followup` 区块（历史 P1/P2/P3/RR0 原字段不覆盖），阶段、冻结/授权、累计实际卡时、各 gate/原因与下一步；中断亦回传 |
+
+状态机：`RR1-A-PREPARE → RR1-A-READY → RR1-B-SMOKE → GO-RR1-C → RR1-C-MEASURE → RR1-SCORE → WAIT_OWNER_REVIEW`；任一数据、实现、资源/成本、设施问题以 `HOLD-REPLAY-*` 或 `STOP-REPLAY-HARNESS` 交付并停。RR1-A 通过但未获负责人明确设备/额度时停在 `WAIT_RR1_AUTHORIZATION`。B/C 预算耗尽不擅自增加额度；保存冻结进度并向负责人建议最小续跑额度。任何判定都禁止自动启动 RR2、RL、Q1b、B2/B3、模型生成/加载、训练端代码更改或重启服务，不自动 git commit。
+
+### 15.8 RR2 候选分支｜从二元正确率走向性能与稳定性的量化奖励（本轮只记录方向）
+
+若 RR1 的 H1 GO、H2 HOLD，尤其是固定 K2 的 `q=0.5` 很罕见，下一阶段最有价值的不是反复调 R2 权重，而是检验额外性能信息能否区分正确但同分的候选。在 RR1 有完整证据后，另写 RR2 授权和冻结，保持独立 H、新任务和同组 shared shapes；先测相同合法且正确的尺度/边界点的相对于可信 reference/eager 的加速比，报告真正计时的 warmup、交错配对 blocks、硬件噪声区间与失败 fallback，不使用 P1/P2 正确性 worker wall_s 冒充 kernel speedup。
+
+候选方法包括：单 shape 生产速度项（基线）、固定 K 多 shape 的二元正确性门控后等权 log-speedup（强基线）、正确性覆盖率与跨 shape 速度/最差性能/稳定性相结合的连续分数（量化候选）。严格区分正确性与性能；错误点不得用高速度补偿，不把 OOM/设施异常当作性能慢；只在可信、同输入、正确的点上测速度，先按 A/A 噪声校准做带外区分。比较同实际验证时间预算下的独立 holdout 排序保真度、单位卡时有效区分增益、对原来速度不同却饱和同分候选的可追溯纠错；结果先通过独立 Replay，再考虑真实 RL 训练。RR2 的具体点池、权重和 gate 需在见到 RR1 结果后、任何 RR2 新测量前由负责人决定并冻结，不将探索性设计混入 RR1。
+
+若 RR1 连 H1 都 STOP，则重新评估当前的 shape 泛化是否值得作为主要训练问题，优先考虑奖励饱和（同为 0.6/1.0）、性能测量信息不足、验证器保真度等已有证据；必要时提出 CPU 可行性分析，不自动扩大 NPU 消耗。**量化奖励作为更精确、可追溯、可学习的评估机制，不等同于多 shape 通过率；但任何新的量化维度必须以独立测量、收益和成本证据建立，而不是凭公式复杂度立论。**
