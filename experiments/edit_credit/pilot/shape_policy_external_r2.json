@@ -1,0 +1,888 @@
+{
+  "created_utc": "2026-12-28T07:05:08Z",
+  "historical_gate": "GO-BASELINE / HOLD-METHOD",
+  "historical_gate_unchanged": true,
+  "p2_external": {
+    "label": "p2_nonoverlap",
+    "n_rows": 83,
+    "n_decidable": 81,
+    "n_oracle_complete": 81,
+    "n_oracle_fail": 7,
+    "n_incomplete_points": 0,
+    "low_power": true,
+    "by_k": {
+      "1": {
+        "k": 1,
+        "policies": {
+          "RANDOM": {
+            "detected": 5.0,
+            "oracle_fail": 7,
+            "recall": 0.7142857142857143,
+            "miss_rate": 0.2857142857142857,
+            "by_family": {
+              "elementwise": {
+                "detected": 2.25,
+                "n": 3
+              },
+              "gemm": {
+                "detected": 0.25,
+                "n": 1
+              },
+              "norm": {
+                "detected": 0.75,
+                "n": 1
+              },
+              "reduce": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "softmax": {
+                "detected": 0.75,
+                "n": 1
+              }
+            }
+          },
+          "FIXED-SCALE": {
+            "detected": 2.0,
+            "oracle_fail": 7,
+            "recall": 0.2857142857142857,
+            "miss_rate": 0.7142857142857143,
+            "by_family": {
+              "elementwise": {
+                "detected": 1.0,
+                "n": 3
+              },
+              "gemm": {
+                "detected": 0.0,
+                "n": 1
+              },
+              "norm": {
+                "detected": 0.0,
+                "n": 1
+              },
+              "reduce": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "softmax": {
+                "detected": 0.0,
+                "n": 1
+              }
+            }
+          },
+          "FIXED-BOUNDARY": {
+            "detected": 7.0,
+            "oracle_fail": 7,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "by_family": {
+              "elementwise": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "gemm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "norm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "reduce": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "softmax": {
+                "detected": 1.0,
+                "n": 1
+              }
+            }
+          },
+          "STRUCTURE": {
+            "detected": 7.0,
+            "oracle_fail": 7,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "by_family": {
+              "elementwise": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "gemm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "norm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "reduce": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "softmax": {
+                "detected": 1.0,
+                "n": 1
+              }
+            }
+          }
+        },
+        "paired": {
+          "STRUCTURE_minus_RANDOM": {
+            "mean": 0.2857142857142857,
+            "ci95": [
+              0.10714285714285714,
+              0.4642857142857143
+            ],
+            "n": 7
+          },
+          "STRUCTURE_minus_FIXED-SCALE": {
+            "mean": 0.7142857142857143,
+            "ci95": [
+              0.2857142857142857,
+              1.0
+            ],
+            "n": 7
+          },
+          "STRUCTURE_minus_FIXED-BOUNDARY": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 7
+          }
+        }
+      },
+      "2": {
+        "k": 2,
+        "policies": {
+          "RANDOM": {
+            "detected": 6.333333333333333,
+            "oracle_fail": 7,
+            "recall": 0.9047619047619048,
+            "miss_rate": 0.09523809523809523,
+            "by_family": {
+              "elementwise": {
+                "detected": 2.8333333333333335,
+                "n": 3
+              },
+              "gemm": {
+                "detected": 0.5,
+                "n": 1
+              },
+              "norm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "reduce": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "softmax": {
+                "detected": 1.0,
+                "n": 1
+              }
+            }
+          },
+          "FIXED-SCALE": {
+            "detected": 6.0,
+            "oracle_fail": 7,
+            "recall": 0.8571428571428571,
+            "miss_rate": 0.1428571428571429,
+            "by_family": {
+              "elementwise": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "gemm": {
+                "detected": 0.0,
+                "n": 1
+              },
+              "norm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "reduce": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "softmax": {
+                "detected": 1.0,
+                "n": 1
+              }
+            }
+          },
+          "FIXED-BOUNDARY": {
+            "detected": 7.0,
+            "oracle_fail": 7,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "by_family": {
+              "elementwise": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "gemm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "norm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "reduce": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "softmax": {
+                "detected": 1.0,
+                "n": 1
+              }
+            }
+          },
+          "STRUCTURE": {
+            "detected": 7.0,
+            "oracle_fail": 7,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "by_family": {
+              "elementwise": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "gemm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "norm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "reduce": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "softmax": {
+                "detected": 1.0,
+                "n": 1
+              }
+            }
+          }
+        },
+        "paired": {
+          "STRUCTURE_minus_RANDOM": {
+            "mean": 0.09523809523809523,
+            "ci95": [
+              0.0,
+              0.23809523809523808
+            ],
+            "n": 7
+          },
+          "STRUCTURE_minus_FIXED-SCALE": {
+            "mean": 0.14285714285714285,
+            "ci95": [
+              0.0,
+              0.42857142857142855
+            ],
+            "n": 7
+          },
+          "STRUCTURE_minus_FIXED-BOUNDARY": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 7
+          }
+        }
+      },
+      "3": {
+        "k": 3,
+        "policies": {
+          "RANDOM": {
+            "detected": 6.75,
+            "oracle_fail": 7,
+            "recall": 0.9642857142857143,
+            "miss_rate": 0.0357142857142857,
+            "by_family": {
+              "elementwise": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "gemm": {
+                "detected": 0.75,
+                "n": 1
+              },
+              "norm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "reduce": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "softmax": {
+                "detected": 1.0,
+                "n": 1
+              }
+            }
+          },
+          "FIXED-SCALE": {
+            "detected": 6.0,
+            "oracle_fail": 7,
+            "recall": 0.8571428571428571,
+            "miss_rate": 0.1428571428571429,
+            "by_family": {
+              "elementwise": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "gemm": {
+                "detected": 0.0,
+                "n": 1
+              },
+              "norm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "reduce": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "softmax": {
+                "detected": 1.0,
+                "n": 1
+              }
+            }
+          },
+          "FIXED-BOUNDARY": {
+            "detected": 7.0,
+            "oracle_fail": 7,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "by_family": {
+              "elementwise": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "gemm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "norm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "reduce": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "softmax": {
+                "detected": 1.0,
+                "n": 1
+              }
+            }
+          },
+          "STRUCTURE": {
+            "detected": 7.0,
+            "oracle_fail": 7,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "by_family": {
+              "elementwise": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "gemm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "norm": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "reduce": {
+                "detected": 1.0,
+                "n": 1
+              },
+              "softmax": {
+                "detected": 1.0,
+                "n": 1
+              }
+            }
+          }
+        },
+        "paired": {
+          "STRUCTURE_minus_RANDOM": {
+            "mean": 0.03571428571428571,
+            "ci95": [
+              0.0,
+              0.10714285714285714
+            ],
+            "n": 7
+          },
+          "STRUCTURE_minus_FIXED-SCALE": {
+            "mean": 0.14285714285714285,
+            "ci95": [
+              0.0,
+              0.42857142857142855
+            ],
+            "n": 7
+          },
+          "STRUCTURE_minus_FIXED-BOUNDARY": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 7
+          }
+        }
+      }
+    }
+  },
+  "confirmation_replay": {
+    "label": "p1_extension",
+    "n_rows": 180,
+    "n_decidable": 170,
+    "n_oracle_complete": 170,
+    "n_oracle_fail": 22,
+    "n_incomplete_points": 0,
+    "low_power": false,
+    "by_k": {
+      "1": {
+        "k": 1,
+        "policies": {
+          "RANDOM": {
+            "detected": 16.25,
+            "oracle_fail": 22,
+            "recall": 0.7386363636363636,
+            "miss_rate": 0.26136363636363635,
+            "by_family": {
+              "elementwise": {
+                "detected": 2.5,
+                "n": 4
+              },
+              "gemm": {
+                "detected": 5.75,
+                "n": 7
+              },
+              "norm": {
+                "detected": 2.25,
+                "n": 3
+              },
+              "reduce": {
+                "detected": 3.0,
+                "n": 4
+              },
+              "softmax": {
+                "detected": 2.75,
+                "n": 4
+              }
+            }
+          },
+          "FIXED-SCALE": {
+            "detected": 9.0,
+            "oracle_fail": 22,
+            "recall": 0.4090909090909091,
+            "miss_rate": 0.5909090909090908,
+            "by_family": {
+              "elementwise": {
+                "detected": 1.0,
+                "n": 4
+              },
+              "gemm": {
+                "detected": 4.0,
+                "n": 7
+              },
+              "norm": {
+                "detected": 1.0,
+                "n": 3
+              },
+              "reduce": {
+                "detected": 1.0,
+                "n": 4
+              },
+              "softmax": {
+                "detected": 2.0,
+                "n": 4
+              }
+            }
+          },
+          "FIXED-BOUNDARY": {
+            "detected": 22.0,
+            "oracle_fail": 22,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "by_family": {
+              "elementwise": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "gemm": {
+                "detected": 7.0,
+                "n": 7
+              },
+              "norm": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "reduce": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "softmax": {
+                "detected": 4.0,
+                "n": 4
+              }
+            }
+          },
+          "STRUCTURE": {
+            "detected": 22.0,
+            "oracle_fail": 22,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "by_family": {
+              "elementwise": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "gemm": {
+                "detected": 7.0,
+                "n": 7
+              },
+              "norm": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "reduce": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "softmax": {
+                "detected": 4.0,
+                "n": 4
+              }
+            }
+          }
+        },
+        "paired": {
+          "STRUCTURE_minus_RANDOM": {
+            "mean": 0.26136363636363635,
+            "ci95": [
+              0.1590909090909091,
+              0.36363636363636365
+            ],
+            "n": 22
+          },
+          "STRUCTURE_minus_FIXED-SCALE": {
+            "mean": 0.5909090909090909,
+            "ci95": [
+              0.36363636363636365,
+              0.7727272727272727
+            ],
+            "n": 22
+          },
+          "STRUCTURE_minus_FIXED-BOUNDARY": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 22
+          }
+        }
+      },
+      "2": {
+        "k": 2,
+        "policies": {
+          "RANDOM": {
+            "detected": 20.333333333333332,
+            "oracle_fail": 22,
+            "recall": 0.9242424242424242,
+            "miss_rate": 0.0757575757575758,
+            "by_family": {
+              "elementwise": {
+                "detected": 3.3333333333333335,
+                "n": 4
+              },
+              "gemm": {
+                "detected": 6.666666666666666,
+                "n": 7
+              },
+              "norm": {
+                "detected": 2.8333333333333335,
+                "n": 3
+              },
+              "reduce": {
+                "detected": 3.8333333333333335,
+                "n": 4
+              },
+              "softmax": {
+                "detected": 3.666666666666667,
+                "n": 4
+              }
+            }
+          },
+          "FIXED-SCALE": {
+            "detected": 21.0,
+            "oracle_fail": 22,
+            "recall": 0.9545454545454546,
+            "miss_rate": 0.045454545454545414,
+            "by_family": {
+              "elementwise": {
+                "detected": 3.0,
+                "n": 4
+              },
+              "gemm": {
+                "detected": 7.0,
+                "n": 7
+              },
+              "norm": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "reduce": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "softmax": {
+                "detected": 4.0,
+                "n": 4
+              }
+            }
+          },
+          "FIXED-BOUNDARY": {
+            "detected": 22.0,
+            "oracle_fail": 22,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "by_family": {
+              "elementwise": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "gemm": {
+                "detected": 7.0,
+                "n": 7
+              },
+              "norm": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "reduce": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "softmax": {
+                "detected": 4.0,
+                "n": 4
+              }
+            }
+          },
+          "STRUCTURE": {
+            "detected": 22.0,
+            "oracle_fail": 22,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "by_family": {
+              "elementwise": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "gemm": {
+                "detected": 7.0,
+                "n": 7
+              },
+              "norm": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "reduce": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "softmax": {
+                "detected": 4.0,
+                "n": 4
+              }
+            }
+          }
+        },
+        "paired": {
+          "STRUCTURE_minus_RANDOM": {
+            "mean": 0.07575757575757575,
+            "ci95": [
+              0.030303030303030297,
+              0.12878787878787878
+            ],
+            "n": 22
+          },
+          "STRUCTURE_minus_FIXED-SCALE": {
+            "mean": 0.045454545454545456,
+            "ci95": [
+              0.0,
+              0.13636363636363635
+            ],
+            "n": 22
+          },
+          "STRUCTURE_minus_FIXED-BOUNDARY": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 22
+          }
+        }
+      },
+      "3": {
+        "k": 3,
+        "policies": {
+          "RANDOM": {
+            "detected": 21.75,
+            "oracle_fail": 22,
+            "recall": 0.9886363636363636,
+            "miss_rate": 0.011363636363636354,
+            "by_family": {
+              "elementwise": {
+                "detected": 3.75,
+                "n": 4
+              },
+              "gemm": {
+                "detected": 7.0,
+                "n": 7
+              },
+              "norm": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "reduce": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "softmax": {
+                "detected": 4.0,
+                "n": 4
+              }
+            }
+          },
+          "FIXED-SCALE": {
+            "detected": 21.0,
+            "oracle_fail": 22,
+            "recall": 0.9545454545454546,
+            "miss_rate": 0.045454545454545414,
+            "by_family": {
+              "elementwise": {
+                "detected": 3.0,
+                "n": 4
+              },
+              "gemm": {
+                "detected": 7.0,
+                "n": 7
+              },
+              "norm": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "reduce": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "softmax": {
+                "detected": 4.0,
+                "n": 4
+              }
+            }
+          },
+          "FIXED-BOUNDARY": {
+            "detected": 22.0,
+            "oracle_fail": 22,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "by_family": {
+              "elementwise": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "gemm": {
+                "detected": 7.0,
+                "n": 7
+              },
+              "norm": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "reduce": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "softmax": {
+                "detected": 4.0,
+                "n": 4
+              }
+            }
+          },
+          "STRUCTURE": {
+            "detected": 22.0,
+            "oracle_fail": 22,
+            "recall": 1.0,
+            "miss_rate": 0.0,
+            "by_family": {
+              "elementwise": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "gemm": {
+                "detected": 7.0,
+                "n": 7
+              },
+              "norm": {
+                "detected": 3.0,
+                "n": 3
+              },
+              "reduce": {
+                "detected": 4.0,
+                "n": 4
+              },
+              "softmax": {
+                "detected": 4.0,
+                "n": 4
+              }
+            }
+          }
+        },
+        "paired": {
+          "STRUCTURE_minus_RANDOM": {
+            "mean": 0.011363636363636364,
+            "ci95": [
+              0.0,
+              0.03409090909090909
+            ],
+            "n": 22
+          },
+          "STRUCTURE_minus_FIXED-SCALE": {
+            "mean": 0.045454545454545456,
+            "ci95": [
+              0.0,
+              0.13636363636363635
+            ],
+            "n": 22
+          },
+          "STRUCTURE_minus_FIXED-BOUNDARY": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 22
+          }
+        }
+      }
+    }
+  },
+  "low_power_external": true,
+  "structure_independent_replay": false,
+  "note": "P1 confirmation STRUCTURE rankings were not stored in the original freeze; they are recomputed from static code only. Fixed-boundary and RANDOM can be recomputed from failed_points."
+}

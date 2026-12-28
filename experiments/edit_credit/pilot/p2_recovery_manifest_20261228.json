@@ -1,0 +1,65 @@
+{
+  "created_utc": "2026-12-28T06:32:00Z",
+  "updated_utc": "2026-12-28T07:13:00Z",
+  "archive_path": "/mnt/model/lientong/v4_runs/qwen38-27b-cudallm-sow-onpolicy-grpo-20261221_035225.tar.gz",
+  "archive_size_bytes": 324454187,
+  "archive_sha256": "1ca7a0f5e532b0e843e2f1f25d81985c1196171da52b8343c8deecadf617962d",
+  "archive_members": 59080,
+  "archive_safety": {
+    "absolute_or_dotdot": 0,
+    "links": 0,
+    "special_devices": 0
+  },
+  "restore_root": "/mnt/model/lientong/v4_runs/p2_restore_20261228T061143Z",
+  "run_dir": "/mnt/model/lientong/v4_runs/p2_restore_20261228T061143Z/qwen38-27b-cudallm-sow-onpolicy-grpo-20261221_035225",
+  "run_name": "qwen38-27b-cudallm-sow-onpolicy-grpo-20261221_035225",
+  "sessions_per_step": {"2": 128, "3": 128, "4": 128, "5": 160, "6": 128, "7": 128},
+  "sessions_total": 800,
+  "aligned_sessions": 800,
+  "coverage": {
+    "passed_non_decoy": 610,
+    "not_passed": 186,
+    "decoy": 52,
+    "no_final_result": 4,
+    "unique_passed_ops_before_eval_filter": 113
+  },
+  "p1_hashes": {
+    "old_jobs": "039353bcafa6fa0df34138d05294753b37d7bb53b38cfe823bef7ebca01baefd",
+    "extend_jobs": "5d2225f5dc66247bd3aadf0cfb0897acdc8a32e48825e97943cc3d97f536d037",
+    "old_summary": "da99fb325bfb5b804aafd52b37c98834c89fbfb88f0b447204e655037ccda2e3"
+  },
+  "strict_exclusion": "stable task id OR original op_id OR reference hash against P1 old120 and extend180; eval/observation/holdout already dropped",
+  "dry_run": {
+    "pilot": "/mnt/model/lientong/v4_runs/cudallm_pilot_sow_onpolicy_p2_20261228T062751Z_62fd06a4",
+    "jobs_sha256": "189381bdba72927eab2bc839cf2b9fc8e7923da67edfb06f0461e3e92c92e9da",
+    "frozen_sha256": "5a85e61ffed0b0ac57fa08a64260b2459ba981c494abd838378e9bbb457a8300",
+    "rankings_sha256": "3a64aefd46d0788320fed34d537ffa736bcb7e8f20d4f273570fc2416218d81a",
+    "n_eligible": 83,
+    "controls": 5,
+    "eval_overlap_removed": 8,
+    "contract_rejected": {
+      "no_legal_axis": 20,
+      "reference_rejects_new_values": 1,
+      "s0_not_finite_or_not_deterministic": 1
+    },
+    "source_counts": {"unknown": 83},
+    "rankings_frozen_before_labels": true
+  },
+  "measurement": {
+    "complete": true,
+    "card_hours": 0.5049852449147471,
+    "n_eligible": 83,
+    "measured": 83,
+    "decidable": 81,
+    "breaks": 7,
+    "undecidable": 2,
+    "strict_nonoverlap": 83,
+    "overlap_any300": 0,
+    "interpretation": "P2-SUPPORTIVE",
+    "power_limited": true,
+    "summary_r2_sha256": "b830126e440ea6e58b3d73e45fee82a630b451f22c99eb55f219cc9c5a42158b",
+    "rows_r2_sha256": "9047039b6d7e9a99897331660cd398056039720758100cb1f3e42360a33b5bfa",
+    "extra_seed_sha256": "a61b2056eb6dde78cb83ebba09fe71a31226485050ce41883b64f350cc0ac00b"
+  },
+  "historical_p2_blocked_summary_preserved": true
+}

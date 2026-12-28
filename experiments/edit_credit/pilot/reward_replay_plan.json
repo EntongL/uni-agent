@@ -1,0 +1,140 @@
+{
+  "created_utc": "2026-12-28T07:12:26Z",
+  "status": "READY-FOR-OWNER",
+  "run_dir": "/mnt/model/lientong/v4_runs/p2_restore_20261228T061143Z/qwen38-27b-cudallm-sow-onpolicy-grpo-20261221_035225",
+  "run_name": "qwen38-27b-cudallm-sow-onpolicy-grpo-20261221_035225",
+  "steps": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "group_size": 8,
+  "trainer": {
+    "adv_estimator": "grpo",
+    "norm_adv_by_std_in_grpo": true,
+    "epsilon": 1e-06,
+    "rollout_n": 8,
+    "reward_mode": "correctness_speedup"
+  },
+  "audit": {
+    "n_sessions": 800,
+    "n_groups_seen": 112,
+    "n_complete": 78,
+    "n_incomplete": 34,
+    "dropped": {},
+    "reward_mismatch_members": 0,
+    "same_reward_groups": 15,
+    "zero_advantage_groups": 15
+  },
+  "incomplete_n": 34,
+  "incomplete_reasons": {
+    "missing_final": 1,
+    "size+missing_final+mixed_or_missing_op": 1,
+    "size+mixed_or_missing_op": 15,
+    "size": 15,
+    "size+missing_reward+missing_final": 1,
+    "missing_reward+missing_final": 1
+  },
+  "sample": {
+    "seed": 20261228,
+    "target": 24,
+    "n_available": 78,
+    "n_selected": 24,
+    "selected_ids": [
+      "step3-sample6",
+      "step2-sample10",
+      "step4-sample1",
+      "step3-sample12",
+      "step7-sample8",
+      "step6-sample8",
+      "step3-sample15",
+      "step6-sample10",
+      "step6-sample9",
+      "step7-sample3",
+      "step4-sample13",
+      "step7-sample12",
+      "step3-sample14",
+      "step7-sample4",
+      "step4-sample5",
+      "step4-sample11",
+      "step3-sample1",
+      "step7-sample11",
+      "step6-sample7",
+      "step6-sample3",
+      "step2-sample2",
+      "step2-sample4",
+      "step7-sample9",
+      "step6-sample13"
+    ],
+    "strata_available": {
+      "tie|elementwise|nonoverlap": 12,
+      "spread|elementwise|nonoverlap": 33,
+      "spread|reduce|nonoverlap": 9,
+      "tie|reduce|nonoverlap": 3,
+      "spread|gemm|nonoverlap": 14,
+      "spread|softmax|nonoverlap": 2,
+      "spread|norm|nonoverlap": 5
+    },
+    "strata_selected": {
+      "tie|elementwise|nonoverlap": 4,
+      "tie|reduce|nonoverlap": 3,
+      "spread|elementwise|nonoverlap": 4,
+      "spread|gemm|nonoverlap": 4,
+      "spread|norm|nonoverlap": 4,
+      "spread|reduce|nonoverlap": 3,
+      "spread|softmax|nonoverlap": 2
+    },
+    "stratum_weights": {
+      "tie|elementwise|nonoverlap": 3.0,
+      "spread|elementwise|nonoverlap": 8.25,
+      "spread|reduce|nonoverlap": 3.0,
+      "tie|reduce|nonoverlap": 1.0,
+      "spread|gemm|nonoverlap": 3.5,
+      "spread|softmax|nonoverlap": 1.0,
+      "spread|norm|nonoverlap": 1.25
+    },
+    "enriched_ties": true
+  },
+  "formulas": {
+    "R0": "logged production reward",
+    "R1_FIXED": "r0 * I(q_K == 1); K=1 plus17; K=2 plus17+plus1",
+    "R2": "r0 * q_K; K=2 primary; random K ablation enumerated",
+    "R3_REF4": "r0 * q_4 diagnostic, not equal cost",
+    "fail_or_decoy": "keep logged production score; do not revive",
+    "verifier_protocol": "VERIFIER_PROTOCOL or eval_completed=false with acc=0 or missing speedup keeps logged 0.0",
+    "holdout": "independent legal shapes frozen before labels; required for generalization claims",
+    "primary_k": 2,
+    "gates": [
+      "GO-REPLAY",
+      "GO-FIXED / HOLD-QUANT",
+      "GO-QUANT",
+      "HOLD-REPLAY",
+      "STOP-REPLAY"
+    ]
+  },
+  "coverage": {
+    "members": 192,
+    "reusable_p2_same_candidate": 14,
+    "must_measure_or_uncovered": 178,
+    "note": "P2 measured one production-correct final per task; other group members are uncovered unless the candidate hash matches.",
+    "reusable_pass_members": 14,
+    "uncovered_pass_members": 127
+  },
+  "cost": {
+    "assumed_seconds_per_worker": 40,
+    "controls": 5,
+    "main_workers": 254,
+    "holdout_workers": 254,
+    "holdout_points_per_member": 4,
+    "estimated_card_hours": 5.7,
+    "n_groups": 24,
+    "group_size": 8,
+    "note": "Estimate only. Shared init and retries are included coarsely; RR1 still needs owner-approved hours."
+  },
+  "rr1": "NOT_AUTHORIZED",
+  "candidate_code_executed": false,
+  "weights_loaded": false
+}

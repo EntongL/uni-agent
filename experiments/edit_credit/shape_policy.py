@@ -373,7 +373,11 @@ def analyze(dev_rows, confirm_rows, external_rows, frozen: dict, out: Path) -> d
     rankings = {row["job_id"]: row["ranking"] for row in frozen.get("tasks") or []}
     for row in list(dev_rows or []) + list(confirm_rows or []) + list(external_rows or []):
         job_id = row.get("job_id")
-        if job_id and job_id not in rankings and row.get("child_code"):
+        if not job_id or job_id in rankings:
+            continue
+        if row.get("ranking"):
+            rankings[job_id] = row["ranking"]
+        elif row.get("child_code"):
             rankings[job_id] = task_features(row)["ranking"]
     payload = {
         "created_utc": utc_now(),

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from experiments.edit_credit.shape_policy import (
     FIXED_BOUNDARY_ORDER,
+    analyze,
     analyze_split,
     decide_method,
     detected,
@@ -87,3 +88,20 @@ def test_confirmation_gate_needs_twenty_failures():
     report = analyze_split(rows, rankings, "tiny")
     assert report["low_power"] is True
     assert decide_method(report, None) == "HOLD-METHOD"
+
+
+def test_analyze_uses_precomputed_row_ranking(tmp_path):
+    rows = [{
+        "job_id": "ext-1",
+        "family": "elementwise",
+        "decidable": True,
+        "breaks": True,
+        "failed_points": ["minus1"],
+        "status": {point: "fail" if point == "minus1" else "pass" for point in ("half", "plus1", "minus1", "plus17")},
+        "ranking": {"order": ["minus1", "half", "plus1", "plus17"], "fallback": False},
+    }]
+    payload = analyze([], rows, None, {"tasks": [], "policies": {}}, tmp_path / "analysis.json")
+    structure = payload["confirmation"]["by_k"]["1"]["policies"]["STRUCTURE"]["recall"]
+    boundary = payload["confirmation"]["by_k"]["1"]["policies"]["FIXED-BOUNDARY"]["recall"]
+    assert structure == 1.0
+    assert boundary == 0.0

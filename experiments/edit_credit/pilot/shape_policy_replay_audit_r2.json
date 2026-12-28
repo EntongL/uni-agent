@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-12-28T07:05:07Z",
+  "historical_frozen_sha256": "ec924933a15f89093ce5ca8aa7c6cd446306bfcc372aed590919ee455ecbf1a9",
+  "historical_script_sha256_at_freeze": "6f251382b79227234ac1ab66d265093359b93eadfece82060a399a36737c13ba",
+  "current_script_sha256": "d12b9fa46780fa4097cf6cff9e8ad4a783abe7dffbd65ddf8fea519451beff72",
+  "dev_rankings_in_original_freeze": true,
+  "confirm_rankings_precomputed_before_p2": false,
+  "p2_rankings_frozen_before_labels": true,
+  "structure_replay_note": "P1 confirmation STRUCTURE rankings were not stored in the original freeze; they are recomputed from static code only. Fixed-boundary and RANDOM can be recomputed from failed_points.",
+  "dev_rows": 120,
+  "confirm_rows": 180,
+  "external_rows": 83,
+  "sources": {
+    "old_pilot": "/mnt/model/lientong/v4_runs/cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10",
+    "old_jobs_sha256": "039353bcafa6fa0df34138d05294753b37d7bb53b38cfe823bef7ebca01baefd",
+    "extend_pilot": "/mnt/model/lientong/v4_runs/cudallm_pilot_formal_h2_extend300_20261225T095224Z_079f1d82",
+    "extend_jobs_sha256": "5d2225f5dc66247bd3aadf0cfb0897acdc8a32e48825e97943cc3d97f536d037",
+    "p2_pilot": "/mnt/model/lientong/v4_runs/cudallm_pilot_sow_onpolicy_p2_20261228T062751Z_62fd06a4"
+  },
+  "shared_tables": {
+    "dev": "/mnt/model/lientong/v4_runs/p3_export_20261228T070800Z/p3_dev_replay_rows.jsonl",
+    "confirm": "/mnt/model/lientong/v4_runs/p3_export_20261228T070800Z/p3_confirm_replay_rows.jsonl",
+    "external": "/mnt/model/lientong/v4_runs/p3_export_20261228T070800Z/p3_external_replay_rows.jsonl",
+    "dev_sha256": "c5e7b7edb56dfaf2baee9739b44a8102225bfad41488a7be6ad08ae002f3c04d",
+    "confirm_sha256": "f6b1c5fc8606f8b64237730e4f960de32ea00627a7b0825b1a8b18dbbf8befc3",
+    "external_sha256": "3c25cd94aeecfcd73ee41526e05766c5ba0d9f50b67aeff80f55f74a465b9018"
+  },
+  "historical_analysis_sha256": "b4c578a3c499d550e43e803991970734299f9c0a68a5b1e1663e38352c6fe4af"
+}

@@ -1,0 +1,340 @@
+{
+  "created_utc": "2026-12-28T07:02:17Z",
+  "run_dir": "/mnt/model/lientong/v4_runs/p2_restore_20261228T061143Z/qwen38-27b-cudallm-sow-onpolicy-grpo-20261221_035225",
+  "steps": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "n_eligible": 83,
+  "planned": 83,
+  "card_hours": 0.5049852449147471,
+  "complete": true,
+  "all": {
+    "planned": 83,
+    "measured": 83,
+    "unmeasured": 0,
+    "decidable": 81,
+    "breaks": 7,
+    "undecidable": 2,
+    "retest_pending": 0,
+    "undecidable_reasons": {
+      "s0_not_reproduced": 1,
+      "depends_on_values": 1
+    },
+    "unweighted_fail_over_measured": 0.08433734939759036,
+    "unweighted_fail_plus_undecidable_over_measured": 0.10843373493975904,
+    "weighted_rate": 0.08668394508265621,
+    "weighted_ci95": [
+      0.03614457831325301,
+      0.14965676660128888
+    ],
+    "raw_rate": 0.08641975308641975,
+    "raw_ci95": [
+      0.04249204303723253,
+      0.1678010207427999
+    ],
+    "by_family": {
+      "elementwise": {
+        "n": 43,
+        "breaks": 3
+      },
+      "gemm": {
+        "n": 15,
+        "breaks": 1
+      },
+      "loss": {
+        "n": 1,
+        "breaks": 0
+      },
+      "norm": {
+        "n": 11,
+        "breaks": 1
+      },
+      "reduce": {
+        "n": 8,
+        "breaks": 1
+      },
+      "softmax": {
+        "n": 3,
+        "breaks": 1
+      }
+    },
+    "by_source": {
+      "train": {
+        "n": 0,
+        "breaks": 0
+      },
+      "validation": {
+        "n": 0,
+        "breaks": 0
+      },
+      "unknown": {
+        "n": 81,
+        "breaks": 7
+      }
+    },
+    "caught_by_single_point": {
+      "half": 2,
+      "plus1": 6,
+      "minus1": 5,
+      "plus17": 7
+    },
+    "weights": {
+      "reduce": 9.0,
+      "elementwise": 44.0,
+      "loss": 1.0,
+      "norm": 11.0,
+      "softmax": 3.0,
+      "gemm": 15.0
+    },
+    "weight_basis": "frozen_all_eligible_frame"
+  },
+  "overlap_old120": {
+    "planned": 0,
+    "measured": 0,
+    "unmeasured": 0,
+    "decidable": 0,
+    "breaks": 0,
+    "undecidable": 0,
+    "retest_pending": 0,
+    "undecidable_reasons": {},
+    "unweighted_fail_over_measured": null,
+    "unweighted_fail_plus_undecidable_over_measured": null,
+    "weights": {},
+    "weight_basis": "subset_family_counts"
+  },
+  "overlap_extend180": {
+    "planned": 0,
+    "measured": 0,
+    "unmeasured": 0,
+    "decidable": 0,
+    "breaks": 0,
+    "undecidable": 0,
+    "retest_pending": 0,
+    "undecidable_reasons": {},
+    "unweighted_fail_over_measured": null,
+    "unweighted_fail_plus_undecidable_over_measured": null,
+    "weights": {},
+    "weight_basis": "subset_family_counts"
+  },
+  "overlap_any300": {
+    "planned": 0,
+    "measured": 0,
+    "unmeasured": 0,
+    "decidable": 0,
+    "breaks": 0,
+    "undecidable": 0,
+    "retest_pending": 0,
+    "undecidable_reasons": {},
+    "unweighted_fail_over_measured": null,
+    "unweighted_fail_plus_undecidable_over_measured": null,
+    "weights": {},
+    "weight_basis": "subset_family_counts"
+  },
+  "strict_nonoverlap": {
+    "planned": 83,
+    "measured": 83,
+    "unmeasured": 0,
+    "decidable": 81,
+    "breaks": 7,
+    "undecidable": 2,
+    "retest_pending": 0,
+    "undecidable_reasons": {
+      "s0_not_reproduced": 1,
+      "depends_on_values": 1
+    },
+    "unweighted_fail_over_measured": 0.08433734939759036,
+    "unweighted_fail_plus_undecidable_over_measured": 0.10843373493975904,
+    "weighted_rate": 0.08668394508265621,
+    "weighted_ci95": [
+      0.03614457831325301,
+      0.14965676660128888
+    ],
+    "raw_rate": 0.08641975308641975,
+    "raw_ci95": [
+      0.04249204303723253,
+      0.1678010207427999
+    ],
+    "by_family": {
+      "elementwise": {
+        "n": 43,
+        "breaks": 3
+      },
+      "gemm": {
+        "n": 15,
+        "breaks": 1
+      },
+      "loss": {
+        "n": 1,
+        "breaks": 0
+      },
+      "norm": {
+        "n": 11,
+        "breaks": 1
+      },
+      "reduce": {
+        "n": 8,
+        "breaks": 1
+      },
+      "softmax": {
+        "n": 3,
+        "breaks": 1
+      }
+    },
+    "by_source": {
+      "train": {
+        "n": 0,
+        "breaks": 0
+      },
+      "validation": {
+        "n": 0,
+        "breaks": 0
+      },
+      "unknown": {
+        "n": 81,
+        "breaks": 7
+      }
+    },
+    "caught_by_single_point": {
+      "half": 2,
+      "plus1": 6,
+      "minus1": 5,
+      "plus17": 7
+    },
+    "weights": {
+      "elementwise": 44.0,
+      "gemm": 15.0,
+      "loss": 1.0,
+      "norm": 11.0,
+      "reduce": 9.0,
+      "softmax": 3.0
+    },
+    "weight_basis": "subset_family_counts"
+  },
+  "nonoverlap": {
+    "planned": 83,
+    "measured": 83,
+    "unmeasured": 0,
+    "decidable": 81,
+    "breaks": 7,
+    "undecidable": 2,
+    "retest_pending": 0,
+    "undecidable_reasons": {
+      "s0_not_reproduced": 1,
+      "depends_on_values": 1
+    },
+    "unweighted_fail_over_measured": 0.08433734939759036,
+    "unweighted_fail_plus_undecidable_over_measured": 0.10843373493975904,
+    "weighted_rate": 0.08668394508265621,
+    "weighted_ci95": [
+      0.03614457831325301,
+      0.14965676660128888
+    ],
+    "raw_rate": 0.08641975308641975,
+    "raw_ci95": [
+      0.04249204303723253,
+      0.1678010207427999
+    ],
+    "by_family": {
+      "elementwise": {
+        "n": 43,
+        "breaks": 3
+      },
+      "gemm": {
+        "n": 15,
+        "breaks": 1
+      },
+      "loss": {
+        "n": 1,
+        "breaks": 0
+      },
+      "norm": {
+        "n": 11,
+        "breaks": 1
+      },
+      "reduce": {
+        "n": 8,
+        "breaks": 1
+      },
+      "softmax": {
+        "n": 3,
+        "breaks": 1
+      }
+    },
+    "by_source": {
+      "train": {
+        "n": 0,
+        "breaks": 0
+      },
+      "validation": {
+        "n": 0,
+        "breaks": 0
+      },
+      "unknown": {
+        "n": 81,
+        "breaks": 7
+      }
+    },
+    "caught_by_single_point": {
+      "half": 2,
+      "plus1": 6,
+      "minus1": 5,
+      "plus17": 7
+    },
+    "weights": {
+      "elementwise": 44.0,
+      "gemm": 15.0,
+      "loss": 1.0,
+      "norm": 11.0,
+      "reduce": 9.0,
+      "softmax": 3.0
+    },
+    "weight_basis": "subset_family_counts"
+  },
+  "overlap": {
+    "old120": {
+      "n": 0,
+      "ids": []
+    },
+    "extend180": {
+      "n": 0,
+      "ids": []
+    },
+    "any300": {
+      "n": 0,
+      "ids": []
+    }
+  },
+  "p1_hashes": {
+    "old_jobs": "039353bcafa6fa0df34138d05294753b37d7bb53b38cfe823bef7ebca01baefd",
+    "extend_jobs": "5d2225f5dc66247bd3aadf0cfb0897acdc8a32e48825e97943cc3d97f536d037"
+  },
+  "source_counts": {
+    "unknown": 83
+  },
+  "rejected": {
+    "no_legal_axis": 20,
+    "reference_rejects_new_values": 1,
+    "s0_not_finite_or_not_deterministic": 1
+  },
+  "dropped_sessions": {
+    "not_passed": 186,
+    "no_final_result": 4
+  },
+  "power_limited": true,
+  "strict_power_limited": true,
+  "p1_gate_unchanged": true,
+  "interpretation": "P2-SUPPORTIVE",
+  "extra_seed": {
+    "created_utc": "2026-12-28T07:02:17Z",
+    "n_selected": 12,
+    "n_done": 12,
+    "n_decidable": 12,
+    "n_breaks": 7,
+    "n_pending": 0
+  }
+}

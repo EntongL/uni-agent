@@ -205,3 +205,97 @@ def test_scarce_family_topup_unit():
     )
     assert [row["op_id"] for row in accepted] == ["e0", "e1", "l0", "e2", "e3"]
     assert follow.remaining_quota(accepted, {"elementwise": 4, "loss": 3}) == {"elementwise": 0, "loss": 2}
+
+
+def test_explicit_run_does_not_fallback(tmp_path):
+    missing = tmp_path / "no-such-run"
+    assert follow.find_sow_run(missing) is None
+    other = tmp_path / "qwen38-27b-cudallm-sow-onpolicy-20261216_140927"
+    (other / "agents").mkdir(parents=True)
+    (other / "episodes").mkdir()
+    assert follow.find_sow_run(other) is None
+    with pytest.raises(SystemExit, match="does not match"):
+        follow.validate_explicit_run(other)
+
+
+def test_p1_overlap_and_strict_weights():
+    exclusion = {
+        "old_stable": {"cudallm/level1/GELU"},
+        "extend_stable": {"cudallm/level1/ReLU"},
+        "old_refs": {"ref-old"},
+        "extend_refs": {"ref-ext"},
+        "old_ops": {"cudallm/level1/GELU_1052"},
+        "extend_ops": {"cudallm/level1/ReLU_1"},
+    }
+    same_alias = follow.classify_p1_overlap({"op_id": "cudallm/level1/01810_GELU_1052", "reference_hash": "other"}, exclusion)
+    same_ref = follow.classify_p1_overlap({"op_id": "cudallm-sow/level1/new_op", "reference_hash": "ref-ext"}, exclusion)
+    fresh = follow.classify_p1_overlap({"op_id": "cudallm-sow/level1/unique_op", "reference_hash": "ref-new"}, exclusion)
+    assert same_alias["overlap_old120"] and same_alias["overlap_any300"] and not same_alias["strict_nonoverlap"]
+    assert same_ref["overlap_extend180"] and not same_ref["strict_nonoverlap"]
+    assert fresh["strict_nonoverlap"]
+    rows = [
+        {"family": "gemm", "decidable": True, "breaks": True, "reason": None, "measured": True},
+        {"family": "elementwise", "decidable": True, "breaks": False, "reason": None, "measured": True},
+        {"family": "elementwise", "decidable": False, "breaks": None, "reason": "unmeasured", "measured": False},
+    ]
+    block = follow.rate_block(rows, follow.subset_weights(rows), planned=3)
+    assert block["planned"] == 3
+    assert block["measured"] == 2
+    assert block["unmeasured"] == 1
+    assert block["decidable"] == 2
+    weights = follow.subset_weights([row for row in rows if row["family"] == "gemm"])
+    assert weights == {"gemm": 1.0}
+
+
+def test_unmeasured_and_missing_points_are_not_passes():
+    jobs = [{"job_id": "main-x", "arm": "main", "op_id": "o", "family": "elementwise", "child_hash": "h"}]
+    rows = follow.judge_jobs(jobs, {}, ("main",), include_unmeasured=True)
+    assert rows[0]["reason"] == "unmeasured" and rows[0]["decidable"] is False
+    pending = pilot_mod.judge(
+        {"job_id": "main-x", "arm": "main", "op_id": "o", "family": "elementwise", "axis": {}},
+        {"status": {"child": {"s0": "pass", "s0_reseed": "pass", "half": "unknown", "plus1": "pass", "minus1": "pass", "plus17": "pass"}},
+         "detail": {"child": {}}},
+        {"status": {"child": {"s0": "pass", "s0_reseed": "pass", "half": "unknown", "plus1": "pass", "minus1": "pass", "plus17": "pass"}}},
+    )
+    assert pending["decidable"] is False and pending["reason"] == "point_unknown"
+
+
+def test_all_eligible_resume_and_extra_seed_flag(extend_env):
+    out = extend_env["tmp"] / "all-resume"
+    first = follow.prepare_all_eligible(extend_env["root"], {10}, out)
+    jobs_hash = first["jobs_sha256"]
+    second = follow.prepare_all_eligible(extend_env["root"], {10}, out)
+    assert second["jobs_sha256"] == jobs_hash
+    assert (out / "p2_rankings_frozen.json").is_file()
+    jobs = read_jsonl(out / "jobs.jsonl")
+    follow.measure_jobs(jobs, out, "cpu", max_hours=8.0, backend="cpu", arms=("main",))
+    judged = follow.judge_jobs(jobs, follow.load_results(out / "results"), ("main",), include_unmeasured=True)
+    extra = follow.run_extra_seed(jobs, judged, out, "cpu", 8.0, "cpu")
+    assert extra["n_selected"] >= 0
+    assert (out / "extra_seed.json").is_file()
+    old_hash = sha256_file(extend_env["old"] / "jobs.jsonl")
+    follow.summarize_independent(out, [job for job in read_jsonl(extend_env["old"] / "jobs.jsonl") if job["arm"] == "main"])
+    assert sha256_file(extend_env["old"] / "jobs.jsonl") == old_hash
+    historical = follow.EDIT / "pilot" / "sow_onpolicy_independent_summary.json"
+    assert not historical.exists() or read_json(historical).get("status") in {None, "blocked"}
+
+
+def test_control_failure_stops(extend_env, monkeypatch):
+    out = extend_env["tmp"] / "all-control"
+    follow.prepare_all_eligible(extend_env["root"], {10}, out)
+    jobs = read_jsonl(out / "jobs.jsonl")
+    monkeypatch.setattr(pilot_mod, "control_ok", lambda job, result: False)
+    with pytest.raises(SystemExit, match="did not behave as known"):
+        follow.measure_jobs(jobs, out, "cpu", max_hours=8.0, backend="cpu", arms=("main",))
+
+
+def test_budget_stop_keeps_unmeasured(extend_env):
+    out = extend_env["tmp"] / "all-budget"
+    follow.prepare_all_eligible(extend_env["root"], {10}, out)
+    jobs = read_jsonl(out / "jobs.jsonl")
+    results = follow.measure_jobs(jobs, out, "cpu", max_hours=0.0, backend="cpu", arms=("main",))
+    assert results and all(key.startswith("control-") for key in results)
+    summary = follow.summarize_independent(out, [])
+    assert summary["all"]["unmeasured"] == summary["planned"]
+    assert summary["complete"] is False
+    assert summary["interpretation"] == "P2-PARTIAL"

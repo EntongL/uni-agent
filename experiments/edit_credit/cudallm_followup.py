@@ -25,7 +25,12 @@ from experiments.edit_credit.shape_policy import freeze_policies
 EDIT = Path(__file__).resolve().parent
 V4_RUNS = Path("/mnt/model/lientong/v4_runs")
 OLD_PILOT = V4_RUNS / "cudallm_pilot_qwen38-27b-cudallm-formal-h2_step10"
+P1_EXTEND_PILOT = V4_RUNS / "cudallm_pilot_formal_h2_extend300_20261225T095224Z_079f1d82"
 SOW_RUN = Path("/mnt/model/linkst/ascend-rl/uni-agent/var/runs/qwen38-27b-cudallm-sow-onpolicy-grpo-20261221_035225")
+SOW_RUN_NAME = "qwen38-27b-cudallm-sow-onpolicy-grpo-20261221_035225"
+OLD_JOBS_SHA256 = "039353bcafa6fa0df34138d05294753b37d7bb53b38cfe823bef7ebca01baefd"
+EXTEND_JOBS_SHA256 = "5d2225f5dc66247bd3aadf0cfb0897acdc8a32e48825e97943cc3d97f536d037"
+HISTORICAL_P2_SUMMARY = EDIT / "pilot" / "sow_onpolicy_independent_summary.json"
 QUOTA_300 = {"elementwise": 113, "softmax": 40, "norm": 40, "reduce": 40, "gemm": 40, "loss": 27}
 SUPPLEMENT_STEPS = (9, 11, 8, 12, 7, 13, 6, 14, 5, 15, 4, 3, 2, 1)
 OLD_CARD_HOURS = 1.0091245157588855
@@ -328,11 +333,82 @@ def prepare_extension(old: Path, pilot_dir: Path, target_total: int = 300, run_d
     return manifest
 
 
+def validate_explicit_run(run_dir: Path, expected_name: str | None = SOW_RUN_NAME, steps: set[int] | None = None) -> Path:
+    """Accept only an explicit, complete run directory. Never fall back to another run."""
+    path = Path(run_dir)
+    if not path.is_dir():
+        raise SystemExit(f"explicit run directory is missing: {path}")
+    if expected_name and path.name != expected_name:
+        raise SystemExit(f"explicit run name {path.name} does not match {expected_name}")
+    if not (path / "agents").is_dir() or not (path / "episodes").is_dir():
+        raise SystemExit(f"explicit run is missing agents/ or episodes/: {path}")
+    needed = steps or {2, 3, 4, 5, 6, 7}
+    missing = [step for step in sorted(needed) if not (path / "agents" / f"step_{step}").is_dir()]
+    if missing:
+        raise SystemExit(f"explicit run is missing steps {missing}: {path}")
+    return path
+
+
+def load_p1_exclusion() -> dict:
+    old_hash = sha256_file(OLD_PILOT / "jobs.jsonl")
+    extend_hash = sha256_file(P1_EXTEND_PILOT / "extension_jobs.jsonl")
+    if old_hash != OLD_JOBS_SHA256:
+        raise SystemExit("old 120 jobs.jsonl hash drifted")
+    if extend_hash != EXTEND_JOBS_SHA256:
+        raise SystemExit("P1 extension jobs hash drifted")
+    old_jobs = [job for job in read_jsonl(OLD_PILOT / "jobs.jsonl") if job.get("arm") == "main"]
+    extend_jobs = [job for job in read_jsonl(P1_EXTEND_PILOT / "extension_jobs.jsonl") if job.get("arm") == "extend"]
+    if len(old_jobs) != 120 or len(extend_jobs) != 180:
+        raise SystemExit(f"P1 exclusion expected 120+180 main jobs, got {len(old_jobs)}+{len(extend_jobs)}")
+    return {
+        "old_jobs": old_jobs,
+        "extend_jobs": extend_jobs,
+        "old_jobs_sha256": old_hash,
+        "extend_jobs_sha256": extend_hash,
+        "old_stable": {stable_task_id(job["op_id"]) for job in old_jobs},
+        "extend_stable": {stable_task_id(job["op_id"]) for job in extend_jobs},
+        "old_refs": {job.get("reference_hash") or sha256_file(Path(job["reference_path"])) for job in old_jobs if job.get("reference_path") or job.get("reference_hash")},
+        "extend_refs": {job.get("reference_hash") or sha256_file(Path(job["reference_path"])) for job in extend_jobs if job.get("reference_path") or job.get("reference_hash")},
+        "old_ops": {job["op_id"] for job in old_jobs},
+        "extend_ops": {job["op_id"] for job in extend_jobs},
+    }
+
+
+def job_reference_hash(job: dict) -> str | None:
+    if job.get("reference_hash"):
+        return job["reference_hash"]
+    path = job.get("reference_path")
+    return sha256_file(Path(path)) if path and Path(path).is_file() else None
+
+
+def classify_p1_overlap(job: dict, exclusion: dict) -> dict:
+    stable = job.get("task_id") or stable_task_id(job.get("op_id") or "")
+    ref = job_reference_hash(job)
+    old_hit = stable in exclusion["old_stable"] or job.get("op_id") in exclusion["old_ops"] or (ref in exclusion["old_refs"] if ref else False)
+    extend_hit = stable in exclusion["extend_stable"] or job.get("op_id") in exclusion["extend_ops"] or (ref in exclusion["extend_refs"] if ref else False)
+    return {
+        "task_id": stable,
+        "reference_hash": ref,
+        "overlap_old120": bool(old_hit),
+        "overlap_extend180": bool(extend_hit),
+        "overlap_any300": bool(old_hit or extend_hit),
+        "strict_nonoverlap": not (old_hit or extend_hit),
+    }
+
+
+def subset_weights(rows: list[dict]) -> dict[str, float]:
+    counts = Counter(row["family"] for row in rows)
+    return {family: float(count) for family, count in counts.items()}
+
+
 def prepare_all_eligible(run_dir: Path, steps: set[int], pilot_dir: Path) -> dict:
     if (pilot_dir / "frozen.json").exists():
         frozen = read_json(pilot_dir / "frozen.json")
         if sha256_file(pilot_dir / "jobs.jsonl") != frozen["jobs_sha256"]:
             raise SystemExit("jobs.jsonl changed after freeze")
+        if frozen.get("run_dir") and Path(frozen["run_dir"]).resolve() != Path(run_dir).resolve():
+            raise SystemExit("frozen run_dir does not match the explicit restore path")
+        freeze_p2_rankings(read_jsonl(pilot_dir / "jobs.jsonl"), pilot_dir)
         return frozen
     train_ids, val_ids = load_split_sets()
     tokenizer = tokenizer_holder()
@@ -378,13 +454,43 @@ def prepare_all_eligible(run_dir: Path, steps: set[int], pilot_dir: Path) -> dic
         "arms": dict(Counter(job["arm"] for job in jobs)),
         "min_decidable": 90,
         "n_eligible": len(accepted),
+        "planned_main": len(accepted),
     }
     write_json(pilot_dir / "frozen.json", frozen)
+    freeze_p2_rankings(jobs, pilot_dir)
     return frozen
+
+
+def freeze_p2_rankings(jobs: list[dict], pilot_dir: Path) -> dict:
+    out = pilot_dir / "p2_rankings_frozen.json"
+    if out.is_file():
+        return read_json(out)
+    payload = freeze_policies(jobs, out, extra={
+        "note": "P2 static rankings frozen after jobs freeze and before any P2 labels.",
+        "labels_used": False,
+    })
+    repo_out = EDIT / "pilot" / "p2_rankings_frozen_20261228.json"
+    light = {key: payload[key] for key in payload if key != "tasks"}
+    light["n_tasks"] = len(payload.get("tasks") or [])
+    light["pilot_rankings"] = str(out)
+    light["pilot_rankings_sha256"] = sha256_file(out)
+    write_json(repo_out, light)
+    return payload
 
 
 def spent_hours(results: dict[str, dict]) -> float:
     return sum(float(row.get("wall_s") or 0) for row in results.values()) / 3600
+
+
+def budget_allows(results: dict[str, dict], max_hours: float) -> bool:
+    spent = spent_hours(results)
+    if spent >= max_hours:
+        return False
+    walls = [float(row.get("wall_s") or 0) for row in results.values() if row.get("wall_s")]
+    if not walls:
+        return True
+    remaining_s = (max_hours - spent) * 3600
+    return remaining_s >= max(walls[-1], 1.0)
 
 
 def load_results(directory: Path) -> dict[str, dict]:
@@ -425,7 +531,7 @@ def measure_jobs(
     def once(job: dict, session: str, mode: str | None = None, enforce_cap: bool = True) -> dict | None:
         key = f"{job['job_id']}.{session}"
         if key not in results:
-            if enforce_cap and spent_hours(results) >= max_hours:
+            if enforce_cap and not budget_allows(results, max_hours):
                 return None
             if sha256_file(Path(job["child_code"])) != job["child_hash"]:
                 raise SystemExit(f"{job['child_code']} no longer matches its recorded hash")
@@ -455,13 +561,34 @@ def measure_jobs(
     return results
 
 
-def judge_jobs(jobs: list[dict], results: dict[str, dict], arms: tuple[str, ...]) -> list[dict]:
+def judge_jobs(jobs: list[dict], results: dict[str, dict], arms: tuple[str, ...], include_unmeasured: bool = False) -> list[dict]:
     rows = []
     for job in jobs:
-        if job["arm"] not in arms or f"{job['job_id']}.A" not in results:
+        if job["arm"] not in arms:
+            continue
+        if f"{job['job_id']}.A" not in results:
+            if include_unmeasured:
+                rows.append({
+                    "job_id": job["job_id"],
+                    "arm": job["arm"],
+                    "step": job.get("step"),
+                    "op_id": job.get("op_id"),
+                    "family": job.get("family"),
+                    "child_hash": job.get("child_hash"),
+                    "source": job.get("source"),
+                    "task_id": job.get("task_id") or stable_task_id(job.get("op_id") or ""),
+                    "session": job.get("session"),
+                    "decidable": False,
+                    "breaks": None,
+                    "failed_points": [],
+                    "reason": "unmeasured",
+                    "measured": False,
+                })
             continue
         row = pilot.judge(job, results[f"{job['job_id']}.A"], results.get(f"{job['job_id']}.B"))
         row.update({key: job.get(key) for key in ("source", "basis", "confidence", "task_id", "session")})
+        row["measured"] = True
+        row["task_id"] = row.get("task_id") or stable_task_id(job.get("op_id") or "")
         times = (results[f"{job['job_id']}.A"] or {}).get("point_times")
         if times:
             row["point_times"] = times
@@ -469,21 +596,26 @@ def judge_jobs(jobs: list[dict], results: dict[str, dict], arms: tuple[str, ...]
     return rows
 
 
-def rate_block(rows: list[dict], weights: dict[str, float], seed: int = pilot.SEED) -> dict:
-    decided = [row for row in rows if row.get("decidable")]
+def rate_block(rows: list[dict], weights: dict[str, float], seed: int = pilot.SEED, planned: int | None = None) -> dict:
+    measured_rows = [row for row in rows if row.get("reason") != "unmeasured" and row.get("measured", True)]
+    decided = [row for row in measured_rows if row.get("decidable")]
     broken = [row for row in decided if row.get("breaks")]
+    pending = [row for row in measured_rows if row.get("reason") == "retest_pending"]
     groups = defaultdict(list)
     for row in decided:
         groups[row["family"]].append(int(row["breaks"]))
+    planned_n = planned if planned is not None else len(rows)
     payload = {
-        "planned": len(rows),
-        "measured": len(rows),
+        "planned": planned_n,
+        "measured": len(measured_rows),
+        "unmeasured": max(planned_n - len(measured_rows), 0),
         "decidable": len(decided),
         "breaks": len(broken),
-        "undecidable": len(rows) - len(decided),
-        "undecidable_reasons": dict(Counter(row.get("reason") for row in rows if not row.get("decidable"))),
-        "unweighted_fail_over_measured": (len(broken) / len(rows)) if rows else None,
-        "unweighted_fail_plus_undecidable_over_measured": ((len(broken) + len(rows) - len(decided)) / len(rows)) if rows else None,
+        "undecidable": len(measured_rows) - len(decided),
+        "retest_pending": len(pending),
+        "undecidable_reasons": dict(Counter(row.get("reason") for row in measured_rows if not row.get("decidable"))),
+        "unweighted_fail_over_measured": (len(broken) / len(measured_rows)) if measured_rows else None,
+        "unweighted_fail_plus_undecidable_over_measured": ((len(broken) + len(measured_rows) - len(decided)) / len(measured_rows)) if measured_rows else None,
     }
     if not decided:
         return payload
@@ -589,35 +721,118 @@ def overlap_against(jobs: list[dict], others: list[dict]) -> dict:
     return {"n_left": len(left), "n_right": len(right), "n_overlap": len(left & right), "overlap_ids": sorted(left & right)}
 
 
-def summarize_independent(pilot_dir: Path, formal_jobs: list[dict]) -> dict:
+def interpret_p2(all_block: dict, strict_block: dict, complete: bool) -> str:
+    if not complete:
+        return "P2-PARTIAL"
+    decidable = all_block.get("decidable") or 0
+    rate = all_block.get("weighted_rate")
+    ci = all_block.get("weighted_ci95") or [None, None]
+    strict_breaks = strict_block.get("breaks") or 0
+    if rate is None:
+        return "P2-BLOCKED"
+    if decidable >= 90 and ci[1] is not None and ci[1] < 0.05:
+        return "P2-WEAKENED"
+    if rate >= 0.05 and strict_breaks > 0:
+        return "P2-SUPPORTIVE"
+    if rate < 0.05:
+        return "P2-INCONCLUSIVE"
+    return "P2-INCONCLUSIVE"
+
+
+def summarize_independent(pilot_dir: Path, formal_jobs: list[dict] | None = None) -> dict:
     frozen = read_json(pilot_dir / "frozen.json")
     jobs = read_jsonl(pilot_dir / "jobs.jsonl")
     results = load_results(pilot_dir / "results")
-    rows = judge_jobs(jobs, results, ("main",))
-    overlap = overlap_against(jobs, formal_jobs)
-    nonoverlap = [row for row in rows if stable_task_id(row["op_id"]) not in set(overlap["overlap_ids"])]
+    planned_jobs = [job for job in jobs if job.get("arm") == "main"]
+    rows = judge_jobs(jobs, results, ("main",), include_unmeasured=True)
+    exclusion = None
+    try:
+        exclusion = load_p1_exclusion()
+    except SystemExit:
+        exclusion = None
+    if exclusion is None and formal_jobs:
+        exclusion = {
+            "old_jobs": formal_jobs,
+            "extend_jobs": [],
+            "old_stable": {stable_task_id(job["op_id"]) for job in formal_jobs},
+            "extend_stable": set(),
+            "old_refs": {job_reference_hash(job) for job in formal_jobs if job_reference_hash(job)},
+            "extend_refs": set(),
+            "old_ops": {job["op_id"] for job in formal_jobs},
+            "extend_ops": set(),
+            "old_jobs_sha256": None,
+            "extend_jobs_sha256": None,
+        }
+    job_by_id = {job["job_id"]: job for job in planned_jobs}
+    for row in rows:
+        job = job_by_id.get(row["job_id"]) or {}
+        if exclusion:
+            row.update(classify_p1_overlap({**job, **row}, exclusion))
+        else:
+            row.update({"overlap_old120": False, "overlap_extend180": False, "overlap_any300": False, "strict_nonoverlap": True})
+    measured = [row for row in rows if row.get("reason") != "unmeasured"]
+    complete = len(measured) == len(planned_jobs) and not any(row.get("reason") == "retest_pending" for row in measured)
+    all_weights = frozen.get("weights") or subset_weights(planned_jobs)
+    subsets = {
+        "all": rows,
+        "overlap_old120": [row for row in rows if row.get("overlap_old120")],
+        "overlap_extend180": [row for row in rows if row.get("overlap_extend180")],
+        "overlap_any300": [row for row in rows if row.get("overlap_any300")],
+        "strict_nonoverlap": [row for row in rows if row.get("strict_nonoverlap")],
+    }
+    blocks = {}
+    for name, subset in subsets.items():
+        weights = all_weights if name == "all" else subset_weights(subset)
+        blocks[name] = rate_block(subset, weights, planned=len(subset))
+        blocks[name]["weights"] = weights
+        blocks[name]["weight_basis"] = "frozen_all_eligible_frame" if name == "all" else "subset_family_counts"
+    extra = read_json(pilot_dir / "extra_seed.json") if (pilot_dir / "extra_seed.json").is_file() else None
     summary = {
         "created_utc": utc_now(),
         "run_dir": frozen["run_dir"],
         "steps": frozen["steps"],
         "n_eligible": frozen.get("n_eligible"),
+        "planned": len(planned_jobs),
         "card_hours": spent_hours(results),
-        "all": rate_block(rows, frozen.get("weights") or {}),
-        "nonoverlap": rate_block(nonoverlap, frozen.get("weights") or {}),
-        "overlap": overlap,
+        "complete": complete,
+        "all": blocks["all"],
+        "overlap_old120": blocks["overlap_old120"],
+        "overlap_extend180": blocks["overlap_extend180"],
+        "overlap_any300": blocks["overlap_any300"],
+        "strict_nonoverlap": blocks["strict_nonoverlap"],
+        "nonoverlap": blocks["strict_nonoverlap"],
+        "overlap": {
+            "old120": {"n": len(subsets["overlap_old120"]), "ids": sorted({row.get("task_id") for row in subsets["overlap_old120"]})},
+            "extend180": {"n": len(subsets["overlap_extend180"]), "ids": sorted({row.get("task_id") for row in subsets["overlap_extend180"]})},
+            "any300": {"n": len(subsets["overlap_any300"]), "ids": sorted({row.get("task_id") for row in subsets["overlap_any300"]})},
+        },
+        "p1_hashes": {
+            "old_jobs": None if exclusion is None else exclusion.get("old_jobs_sha256"),
+            "extend_jobs": None if exclusion is None else exclusion.get("extend_jobs_sha256"),
+        },
         "source_counts": frozen.get("source_counts"),
         "rejected": frozen.get("rejected"),
-        "power_limited": (rate_block(rows, frozen.get("weights") or {}).get("decidable") or 0) < 90,
+        "dropped_sessions": frozen.get("dropped_sessions"),
+        "power_limited": (blocks["all"].get("decidable") or 0) < 90,
+        "strict_power_limited": (blocks["strict_nonoverlap"].get("decidable") or 0) < 90,
+        "p1_gate_unchanged": True,
+        "interpretation": interpret_p2(blocks["all"], blocks["strict_nonoverlap"], complete),
+        "extra_seed": None if extra is None else {key: extra[key] for key in extra if key != "rows"},
         "rows": [{k: row.get(k) for k in (
-            "job_id", "family", "source", "decidable", "breaks", "failed_points", "reason", "child_hash", "op_id"
+            "job_id", "family", "source", "decidable", "breaks", "failed_points", "reason", "child_hash",
+            "task_id", "overlap_old120", "overlap_extend180", "overlap_any300", "strict_nonoverlap", "measured"
         )} for row in rows],
     }
     write_json(pilot_dir / "summary.json", summary)
     light = {key: value for key, value in summary.items() if key != "rows"}
-    write_json(EDIT / "pilot" / "sow_onpolicy_independent_summary.json", light)
-    write_jsonl(EDIT / "pilot" / "sow_onpolicy_independent_rows.jsonl", [
-        {**row, "op_id": stable_task_id(row.get("op_id") or "")} for row in summary["rows"]
-    ])
+    write_json(EDIT / "pilot" / "sow_onpolicy_independent_summary_r2.json", light)
+    write_jsonl(EDIT / "pilot" / "sow_onpolicy_independent_rows_r2.jsonl", summary["rows"])
+    if extra is not None:
+        write_json(EDIT / "pilot" / "p2_extra_seed_r2.json", extra)
+    if HISTORICAL_P2_SUMMARY.is_file():
+        historical = read_json(HISTORICAL_P2_SUMMARY)
+        if historical.get("status") != "blocked" or historical.get("run_found") is not False:
+            raise SystemExit("historical P2 blocked summary was altered")
     return summary
 
 
@@ -635,7 +850,7 @@ def run_extra_seed(
     results = load_results(pilot_dir / "results")
     done = []
     for job in chosen:
-        if spent_hours(results) >= max_hours:
+        if not budget_allows(results, max_hours):
             break
         variant = reseed_job(job, pilot_dir)
         mode = (by_id.get(job["job_id"]) or {}).get("module_mode")
@@ -646,7 +861,7 @@ def run_extra_seed(
         key_b = f"{variant['job_id']}.B"
         second = results.get(key_b)
         if second is None and pilot.needs_retest(variant, results[key_a]):
-            if spent_hours(results) >= max_hours:
+            if not budget_allows(results, max_hours):
                 judged_seed = pilot.judge(variant, results[key_a], None)
                 done.append({
                     "job_id": job["job_id"],
@@ -685,24 +900,28 @@ def run_extra_seed(
 
 
 def find_sow_run(explicit: Path | None = None) -> Path | None:
-    candidates = []
-    if explicit:
-        candidates.append(explicit)
-    candidates.append(SOW_RUN)
-    root = Path("/mnt/model/linkst/ascend-rl/uni-agent/var/runs")
-    if root.is_dir():
-        candidates.extend(sorted(root.glob("*sow-onpolicy-grpo*")))
-        candidates.extend(sorted(root.glob("*20261221_035225*")))
-    for path in candidates:
-        if path and path.is_dir() and (path / "agents").exists():
-            return path
+    """Resolve the independent run. An explicit path never falls back to another run."""
+    if explicit is not None:
+        try:
+            return validate_explicit_run(explicit)
+        except SystemExit:
+            return None
+    if SOW_RUN.is_dir() and (SOW_RUN / "agents").exists():
+        return SOW_RUN
     return None
 
 
 def write_state(update: dict) -> dict:
     path = EDIT / "pilot" / "v5_shape_state.json"
     current = read_json(path) if path.is_file() else {"created_utc": utc_now()}
+    followup = dict(current.get("followup_20261228") or {})
+    if "followup_20261228" in update:
+        followup.update(update.pop("followup_20261228") or {})
+        current["followup_20261228"] = followup
+    historical_p2 = current.get("p2")
     current.update(update)
+    if historical_p2 is not None:
+        current["p2"] = historical_p2
     current["updated_utc"] = utc_now()
     write_json(path, current)
     return current
@@ -775,12 +994,18 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     if args.all_eligible:
-        run_dir = find_sow_run(args.run_dir)
-        if run_dir is None:
-            raise SystemExit("independent run directory not found")
+        if args.run_dir is None:
+            raise SystemExit("independent review requires an explicit --run-dir; refusing automatic fallback")
+        run_dir = validate_explicit_run(args.run_dir, steps=set(args.steps or [2, 3, 4, 5, 6, 7]))
         steps = set(args.steps or [2, 3, 4, 5, 6, 7])
         stamp = utc_stamp()
-        pilot_dir = args.pilot or V4_RUNS / f"cudallm_pilot_{run_dir.name}_all_eligible_{stamp}"
+        commit = "unknown"
+        try:
+            import subprocess
+            commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=EDIT.parents[1], text=True).strip()
+        except Exception:
+            pass
+        pilot_dir = args.pilot or V4_RUNS / f"cudallm_pilot_sow_onpolicy_p2_{stamp}_{commit}"
         print(f"independent directory: {pilot_dir}", flush=True)
         frozen = prepare_all_eligible(run_dir, steps, pilot_dir)
         print(json.dumps({key: frozen[key] for key in frozen if key != "examined"}, indent=2, ensure_ascii=False))
@@ -789,8 +1014,12 @@ def main(argv: list[str] | None = None) -> None:
         max_hours = args.max_hours if args.max_hours is not None else P2_NEW_HOURS
         jobs = read_jsonl(pilot_dir / "jobs.jsonl")
         measure_jobs(jobs, pilot_dir, args.device, max_hours, backend=args.backend, arms=("main",))
-        old = verify_old_pilot(OLD_PILOT)
-        summary = summarize_independent(pilot_dir, old["main"])
+        summary = summarize_independent(pilot_dir)
+        if args.extra_seed:
+            judged = [row for row in summary["rows"] if row.get("reason") != "unmeasured"]
+            extra = run_extra_seed(jobs, judged, pilot_dir, args.device, max_hours, args.backend)
+            write_json(EDIT / "pilot" / "p2_extra_seed_r2.json", extra)
+            summary = summarize_independent(pilot_dir)
         print(json.dumps({key: summary[key] for key in summary if key != "rows"}, indent=2, ensure_ascii=False))
         return
 

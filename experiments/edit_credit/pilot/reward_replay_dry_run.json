@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-12-28T07:12:26Z",
+  "status": "READY-FOR-OWNER",
+  "n_complete_groups": 78,
+  "n_selected": 24,
+  "reward_mismatch_members": 0,
+  "same_reward_groups": 15,
+  "coverage": {
+    "members": 192,
+    "reusable_p2_same_candidate": 14,
+    "must_measure_or_uncovered": 178,
+    "note": "P2 measured one production-correct final per task; other group members are uncovered unless the candidate hash matches.",
+    "reusable_pass_members": 14,
+    "uncovered_pass_members": 127
+  },
+  "cost": {
+    "assumed_seconds_per_worker": 40,
+    "controls": 5,
+    "main_workers": 254,
+    "holdout_workers": 254,
+    "holdout_points_per_member": 4,
+    "estimated_card_hours": 5.7,
+    "n_groups": 24,
+    "group_size": 8,
+    "note": "Estimate only. Shared init and retries are included coarsely; RR1 still needs owner-approved hours."
+  },
+  "formula_tolerance": 1e-06,
+  "tests": "tests/experiments/test_reward_replay.py",
+  "rr1": "NOT_AUTHORIZED"
+}
