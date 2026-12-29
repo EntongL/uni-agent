@@ -1,0 +1,333 @@
+{
+  "created_utc": "2026-12-28T12:44:49Z",
+  "n_planned_groups": 24,
+  "n_complete_groups": 20,
+  "n_reference_order_groups": 16,
+  "delta_r1": {
+    "mean": -0.00933604877659485,
+    "ci95": [
+      -0.04616476178047861,
+      0.015716210148181413
+    ],
+    "n": 16,
+    "unweighted_mean": -0.014449286579620406
+  },
+  "delta_r2": {
+    "mean": 0.00907830772534703,
+    "ci95": [
+      0.0024404053025126452,
+      0.015716210148181413
+    ],
+    "n": 16,
+    "unweighted_mean": 0.0019980818414322282
+  },
+  "delta_quant": {
+    "mean": 0.01841435650194188,
+    "ci95": [
+      0.0,
+      0.055243069505825644
+    ],
+    "n": 16,
+    "unweighted_mean": 0.016447368421052634
+  },
+  "n_quant_contrast_groups": 1,
+  "net_correction": 8,
+  "tp": 8,
+  "fp": 0,
+  "card_hours": 3.014460324871923,
+  "preconditions_ok": true,
+  "advantage_unverified": false,
+  "unweighted_concordance": {
+    "R0": 0.9578804347826086,
+    "R1-K2": 0.9434311482029882,
+    "R2-K2": 0.9598785166240409,
+    "R3-REF4": 0.9904891304347826
+  },
+  "gate": "STOP-REPLAY",
+  "status": "WAIT_OWNER_REVIEW",
+  "phase": "RR1-SCORE",
+  "gate_reason": "Preconditions met (20 complete groups, 16 reference-order groups, trainer audit verified). Both primary delta CI upper bounds are below 5pp, so STOP-REPLAY. R2 mean is +0.91pp with CI lower bound >0, but the 5pp GO threshold is not met. Quant contrast is 1 group / 1 partial q_K2 candidate, so H2 remains low-contrast.",
+  "n_incomplete_groups": 4,
+  "incomplete_groups": [
+    {
+      "group_id": "step7-sample8",
+      "n_measure": 4,
+      "family": "norm",
+      "reasons": [
+        "s0_not_reproduced"
+      ]
+    },
+    {
+      "group_id": "step4-sample7",
+      "n_measure": 8,
+      "family": "elementwise",
+      "reasons": [
+        "s0_not_reproduced"
+      ]
+    },
+    {
+      "group_id": "step7-sample9",
+      "n_measure": 8,
+      "family": "gemm",
+      "reasons": [
+        "s0_not_reproduced"
+      ]
+    },
+    {
+      "group_id": "step4-sample10",
+      "n_measure": 3,
+      "family": "reduce",
+      "reasons": [
+        "depends_on_values"
+      ]
+    }
+  ],
+  "n_no_reference_order_groups": 4,
+  "no_reference_order_groups": [
+    "step4-sample3",
+    "step3-sample0",
+    "step4-sample11",
+    "step2-sample0"
+  ],
+  "n_members": 192,
+  "n_measure_members": 144,
+  "n_kept_production": 48,
+  "n_decidable_members": 132,
+  "n_undecidable_members": 12,
+  "undecidable_reasons": {
+    "s0_not_reproduced": 11,
+    "depends_on_values": 1
+  },
+  "n_unmeasured_measure_jobs": 0,
+  "point_status_decidable": {
+    "s0": {
+      "pass": 132
+    },
+    "s0_reseed": {
+      "pass": 132
+    },
+    "half": {
+      "pass": 126,
+      "fail": 6
+    },
+    "plus1": {
+      "pass": 121,
+      "fail": 11
+    },
+    "minus1": {
+      "pass": 122,
+      "fail": 10
+    },
+    "plus17": {
+      "pass": 120,
+      "fail": 12
+    },
+    "h1": {
+      "pass": 124,
+      "fail": 8
+    },
+    "h2": {
+      "pass": 120,
+      "fail": 12
+    },
+    "h3": {
+      "pass": 131,
+      "fail": 1
+    },
+    "h4": {
+      "pass": 132
+    }
+  },
+  "q_k2": {
+    "1.0": 120,
+    "0.0": 11,
+    "0.5": 1
+  },
+  "q_h": {
+    "1.0": 120,
+    "0.75": 4,
+    "0.5": 7,
+    "0.25": 1
+  },
+  "n_partial_qk2": 1,
+  "weighted_concordance": {
+    "R0": 0.9551941586458679,
+    "R1-K1": 0.945858109869273,
+    "R1-K2": 0.945858109869273,
+    "R2-K2": 0.9642724663712148,
+    "R3-REF4": 0.99419183538002
+  },
+  "zero_advantage_complete_groups": {
+    "R0": 1,
+    "R1-K1": 0,
+    "R1-K2": 0,
+    "R2-K2": 0,
+    "R3-REF4": 0,
+    "R_H": 0
+  },
+  "random_k2": {
+    "R1-RANDOM": {
+      "unweighted_concordance": 0.9516548324135146,
+      "delta_vs_r0": {
+        "mean": -0.0001288705256239148,
+        "ci95": [
+          -0.018543227027565803,
+          0.015716210148181413
+        ],
+        "n": 16,
+        "unweighted_mean": -0.006225602369094092
+      }
+    },
+    "R2-RANDOM": {
+      "unweighted_concordance": 0.9763160699062233,
+      "delta_vs_r0": {
+        "mean": 0.02472944039879477,
+        "ci95": [
+          0.022516806257849974,
+          0.026942074539739565
+        ],
+        "n": 16,
+        "unweighted_mean": 0.018435635123614666
+      }
+    }
+  },
+  "sensitivity": {
+    "R1-K2_vs_R_H_GATE_unweighted": 1.0,
+    "R1-K2_vs_lex_H_unweighted": 0.9434311482029882
+  },
+  "primary_comparisons": {
+    "delta_r1": {
+      "mean": -0.00933604877659485,
+      "ci95": [
+        -0.04616476178047861,
+        0.015716210148181413
+      ],
+      "reaches_5pp": false,
+      "ci_upper_lt_5pp": true
+    },
+    "delta_r2": {
+      "mean": 0.00907830772534703,
+      "ci95": [
+        0.0024404053025126452,
+        0.015716210148181413
+      ],
+      "reaches_5pp": false,
+      "ci_upper_lt_5pp": true
+    },
+    "delta_quant": {
+      "mean": 0.01841435650194188,
+      "ci95": [
+        0.0,
+        0.055243069505825644
+      ],
+      "reaches_5pp": false,
+      "ci_upper_lt_5pp": false
+    },
+    "holm": "Neither primary comparison reached the 5pp GO threshold; Holm adjustment is reported as unused for a GO claim."
+  },
+  "changed_groups": [
+    {
+      "group_id": "step3-sample15",
+      "stratum": "spread|softmax|nonoverlap",
+      "smoke": false,
+      "concordance": {
+        "R0": 0.8260869565217391,
+        "R1-K1": 0.6521739130434783,
+        "R1-K2": 0.6521739130434783,
+        "R2-K2": 0.6521739130434783,
+        "R3-REF4": 0.8478260869565217
+      },
+      "delta_r1": -0.17391304347826086,
+      "delta_r2": -0.17391304347826086,
+      "delta_quant": 0.0,
+      "quant_contrast": false
+    },
+    {
+      "group_id": "step6-sample9",
+      "stratum": "tie|reduce|nonoverlap",
+      "smoke": false,
+      "concordance": {
+        "R0": 0.5,
+        "R1-K1": 0.7058823529411765,
+        "R1-K2": 0.7058823529411765,
+        "R2-K2": 0.7058823529411765,
+        "R3-REF4": 1.0
+      },
+      "delta_r1": 0.20588235294117652,
+      "delta_r2": 0.20588235294117652,
+      "delta_quant": 0.0,
+      "quant_contrast": false
+    },
+    {
+      "group_id": "step4-sample13",
+      "stratum": "spread|gemm|nonoverlap",
+      "smoke": true,
+      "concordance": {
+        "R0": 1.0,
+        "R1-K1": 0.7368421052631579,
+        "R1-K2": 0.7368421052631579,
+        "R2-K2": 1.0,
+        "R3-REF4": 1.0
+      },
+      "delta_r1": -0.26315789473684215,
+      "delta_r2": 0.0,
+      "delta_quant": 0.26315789473684215,
+      "quant_contrast": true
+    }
+  ],
+  "r0_weighted_ceiling_pp": 4.4805841354132125,
+  "h2_low_contrast": true,
+  "fn_r1": 0,
+  "tn_r1": 120,
+  "cost": {
+    "card_hours_total": 3.014460324871923,
+    "card_hours_controls": 0.023328834600656087,
+    "card_hours_smoke_jobs": 0.1099643460983902,
+    "card_hours_remaining_jobs": 2.881167144172877,
+    "card_hours_smoke_phase_including_controls": 0.12466976967051677,
+    "n_results": 191,
+    "n_b_retests": 39,
+    "hang_jobs": [
+      {
+        "key": "step7-sample9-r6-12d87d6b.A",
+        "wall_s": 4604.04991557193
+      },
+      {
+        "key": "step7-sample9-r6-12d87d6b.B",
+        "wall_s": 3408.569819051074
+      }
+    ],
+    "h_only_worker_hours": 0.09872451964946878,
+    "full_or_m_worker_hours": 2.8924069706217983,
+    "note": "H measurement is evaluation overhead, not a future training-reward cost. Worker wall_s is not kernel speedup."
+  },
+  "reuse": {
+    "n_reused_points": 126,
+    "n_reuse_rows": 1440,
+    "n_reused_rows": 126,
+    "n_mode_mismatch": 12,
+    "reasons": {
+      "no_p2_child": 726,
+      "holdout_never_reused": 576,
+      "reused": 126,
+      "mode_mismatch": 12
+    },
+    "holdout_reused": false
+  },
+  "budget": {
+    "device": "npu:0",
+    "smoke_cap_hours": 1.5,
+    "total_cap_hours": 5.18
+  },
+  "smoke_decision": "GO-RR1-C",
+  "device": "npu:0",
+  "out_dir": "/mnt/model/lientong/v4_runs/rr1_20261228T093858Z_f9e2d70d",
+  "not_started": [
+    "RR2",
+    "model generation",
+    "RL training",
+    "Q1b",
+    "B2",
+    "B3"
+  ]
+}

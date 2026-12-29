@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-12-28T09:50:48Z",
+  "controls_ok": true,
+  "smoke_groups": [
+    "step4-sample11",
+    "step7-sample12",
+    "step3-sample0",
+    "step4-sample13"
+  ],
+  "complete_smoke_groups": 4,
+  "n_smoke_measure_jobs": 23,
+  "n_decidable_smoke_jobs": 23,
+  "card_hours": 0.12466976967051677,
+  "smoke_cap_hours": 1.5,
+  "conservative_worker_s": 15.04796124692075,
+  "remaining_measure_jobs": 126,
+  "predicted_remaining_hours": 0.6311783745236204,
+  "projected_total_with_margin": 0.8189659816464993,
+  "total_cap_hours": 5.18,
+  "decision": "GO-RR1-C",
+  "needed_card_hours_if_hold": 0.8189659816464993,
+  "note": "Smoke scoring of reward arms is intentionally omitted.",
+  "n_controls": 5,
+  "n_b_retests_smoke": 7,
+  "n_decidable_smoke_members": 23,
+  "n_smoke_measure_members": 23,
+  "reuse_in_smoke_jobs": 4,
+  "facility_failures": 0,
+  "reward_arms_scored_during_b": false,
+  "samples_or_rewards_adjusted_after_b": false
+}

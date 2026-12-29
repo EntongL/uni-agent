@@ -1,6 +1,6 @@
 {
   "created_utc": "2026-12-25T09:45:00Z",
-  "updated_utc": "2026-12-28T07:13:00Z",
+  "updated_utc": "2026-12-28T12:48:00Z",
   "phase": "WAIT_OWNER_REVIEW",
   "status": "WAIT_OWNER_REVIEW",
   "commit": "079f1d82",
@@ -113,6 +113,59 @@
     "RR1": "NOT_AUTHORIZED",
     "not_started": ["RR1", "model generation", "RL training", "Q1b", "B2", "B3"],
     "report": "experiments/edit_credit/reports/V5_P2_recovery_and_replay_readiness_20261228.md",
+    "next": "WAIT_OWNER_REVIEW"
+  },
+  "rr1_followup": {
+    "phase": "WAIT_OWNER_REVIEW",
+    "status": "WAIT_OWNER_REVIEW",
+    "commit": "f9e2d70d",
+    "device": "npu:0",
+    "authorized_new_card_hours": 5.18,
+    "smoke_cap_hours": 1.5,
+    "out_dir": "/mnt/model/lientong/v4_runs/rr1_20261228T093858Z_f9e2d70d",
+    "jobs_sha256": "2b8e484aacf5f3930b2de59e15644a494f7c3a95e5440d79c754d7fcf7235a92",
+    "groups_sha256": "8032a304745178ebe30ad803d9e9be9e1547ef5c000ba674ff76667a7a6cacd5",
+    "reuse_sha256": "00fa054b08053c7977ac11cd3e198e6d6402eeecf87fce79bb8fab0ca79de23b",
+    "rr1_a": {
+      "status": "RR1-A-READY",
+      "n_complete_groups_run": 78,
+      "n_cpu_eligible": 55,
+      "n_selected": 24,
+      "n_replacements": 10,
+      "n_reused_points": 126,
+      "n_mode_mismatch_remeasured": 12,
+      "holdout_reused": false,
+      "trainer_advantage_unverified": false
+    },
+    "rr1_b": {
+      "status": "GO-RR1-C",
+      "controls_ok": true,
+      "complete_smoke_groups": 4,
+      "card_hours": 0.12466976967051677,
+      "reward_arms_scored": false,
+      "samples_or_rewards_adjusted": false
+    },
+    "rr1_c": {
+      "status": "complete",
+      "n_planned_groups": 24,
+      "n_complete_groups": 20,
+      "n_reference_order_groups": 16,
+      "n_measure_members": 144,
+      "n_decidable_members": 132,
+      "n_undecidable_members": 12,
+      "delta_r1_weighted": -0.00933604877659485,
+      "delta_r2_weighted": 0.00907830772534703,
+      "delta_quant_weighted": 0.01841435650194188,
+      "n_quant_contrast_groups": 1,
+      "net_correction": 8,
+      "gate": "STOP-REPLAY",
+      "h2": "HOLD-QUANT-LOW-CONTRAST"
+    },
+    "card_hours_rr1": 3.014460324871923,
+    "card_hours_total_including_history": 5.826531382035593,
+    "historical_p1_p2_p3_rr0_preserved": true,
+    "not_started": ["RR2", "model generation", "RL training", "Q1b", "B2", "B3"],
+    "report": "experiments/edit_credit/reports/V5_RR1_reward_replay_20261228.md",
     "next": "WAIT_OWNER_REVIEW"
   }
 }

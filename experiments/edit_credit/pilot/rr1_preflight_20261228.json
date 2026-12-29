@@ -1,0 +1,4361 @@
+{
+  "created_utc": "2026-12-28T09:41:50Z",
+  "status": "RR1-A-READY",
+  "seed": 20261228,
+  "inputs": {
+    "run_dir": "/mnt/model/lientong/v4_runs/p2_restore_20261228T061143Z/qwen38-27b-cudallm-sow-onpolicy-grpo-20261221_035225",
+    "p2_pilot": "/mnt/model/lientong/v4_runs/cudallm_pilot_sow_onpolicy_p2_20261228T062751Z_62fd06a4",
+    "rr0_dir": "/mnt/model/lientong/v4_runs/rr0_20261228T071200Z",
+    "archive_sha256": "1ca7a0f5e532b0e843e2f1f25d81985c1196171da52b8343c8deecadf617962d",
+    "p2_jobs_sha256": "189381bdba72927eab2bc839cf2b9fc8e7923da67edfb06f0461e3e92c92e9da",
+    "rr0_plan_sha256": "ac6ee7aec5ce2f6344b3995e182239c4374632a8d70526c5cf030deefa45dd45",
+    "rr0_groups_sha256": "b668bdd4dcfe3e53ad352fd3b2f17f91e8accfdd116659998c1808742ebeece9",
+    "p1_exclusion_ok": true,
+    "p1_old_jobs": "039353bcafa6fa0df34138d05294753b37d7bb53b38cfe823bef7ebca01baefd",
+    "historical": {
+      "pilot/reward_replay_plan.json": "ac6ee7aec5ce2f6344b3995e182239c4374632a8d70526c5cf030deefa45dd45",
+      "pilot/reward_replay_groups.jsonl": "b668bdd4dcfe3e53ad352fd3b2f17f91e8accfdd116659998c1808742ebeece9",
+      "pilot/sow_onpolicy_independent_summary.json": "715e63a87bbd13e1e4d0a086b9b2f59cd4accd53c6fd8c160bc2d5b1efd2b27e",
+      "pilot/shape_policy_analysis.json": "b4c578a3c499d550e43e803991970734299f9c0a68a5b1e1663e38352c6fe4af"
+    }
+  },
+  "n_complete_groups_run": 78,
+  "n_selected": 24,
+  "n_main_groups": 23,
+  "selected_ids": [
+    "step4-sample3",
+    "step4-sample4",
+    "step7-sample0",
+    "step3-sample12",
+    "step7-sample8",
+    "step2-sample6",
+    "step3-sample15",
+    "step3-sample0",
+    "step6-sample9",
+    "step2-sample1",
+    "step4-sample13",
+    "step7-sample12",
+    "step3-sample14",
+    "step7-sample4",
+    "step4-sample7",
+    "step4-sample11",
+    "step3-sample1",
+    "step6-sample14",
+    "step6-sample7",
+    "step6-sample3",
+    "step2-sample0",
+    "step2-sample4",
+    "step7-sample9",
+    "step4-sample10"
+  ],
+  "original_rr0_ids": [
+    "step3-sample6",
+    "step2-sample10",
+    "step4-sample1",
+    "step3-sample12",
+    "step7-sample8",
+    "step6-sample8",
+    "step3-sample15",
+    "step6-sample10",
+    "step6-sample9",
+    "step7-sample3",
+    "step4-sample13",
+    "step7-sample12",
+    "step3-sample14",
+    "step7-sample4",
+    "step4-sample5",
+    "step4-sample11",
+    "step3-sample1",
+    "step7-sample11",
+    "step6-sample7",
+    "step6-sample3",
+    "step2-sample2",
+    "step2-sample4",
+    "step7-sample9",
+    "step6-sample13"
+  ],
+  "replacements": [
+    {
+      "dropped": "step3-sample6",
+      "replacement": "step4-sample3",
+      "reason": "reference_rejects_new_values"
+    },
+    {
+      "dropped": "step2-sample10",
+      "replacement": "step4-sample4",
+      "reason": "no_legal_axis"
+    },
+    {
+      "dropped": "step4-sample1",
+      "replacement": "step7-sample0",
+      "reason": "eval_or_observation_overlap"
+    },
+    {
+      "dropped": "step6-sample8",
+      "replacement": "step2-sample6",
+      "reason": "eval_or_observation_overlap"
+    },
+    {
+      "dropped": "step6-sample10",
+      "replacement": "step3-sample0",
+      "reason": "no_legal_axis"
+    },
+    {
+      "dropped": "step7-sample3",
+      "replacement": "step2-sample1",
+      "reason": "no_legal_axis"
+    },
+    {
+      "dropped": "step4-sample5",
+      "replacement": "step4-sample7",
+      "reason": "eval_or_observation_overlap"
+    },
+    {
+      "dropped": "step7-sample11",
+      "replacement": "step6-sample14",
+      "reason": "eval_or_observation_overlap"
+    },
+    {
+      "dropped": "step2-sample2",
+      "replacement": "step2-sample0",
+      "reason": "s0_not_finite_or_not_deterministic"
+    },
+    {
+      "dropped": "step6-sample13",
+      "replacement": "step4-sample10",
+      "reason": "no_legal_axis"
+    }
+  ],
+  "backup_order": [
+    "step3-sample11",
+    "step6-sample15",
+    "step2-sample14",
+    "step6-sample2",
+    "step2-sample9",
+    "step3-sample4",
+    "step2-sample7",
+    "step3-sample5",
+    "step7-sample1",
+    "step4-sample2",
+    "step6-sample5",
+    "step4-sample6",
+    "step4-sample9",
+    "step3-sample9",
+    "step3-sample3",
+    "step2-sample8",
+    "step3-sample2",
+    "step3-sample13",
+    "step6-sample4",
+    "step4-sample14",
+    "step7-sample6",
+    "step2-sample12",
+    "step2-sample15",
+    "step7-sample2",
+    "step6-sample0",
+    "step7-sample13",
+    "step7-sample10",
+    "step6-sample6",
+    "step2-sample13",
+    "step4-sample8",
+    "step6-sample1",
+    "step4-sample12",
+    "step3-sample8",
+    "step6-sample11",
+    "step2-sample5",
+    "step7-sample7",
+    "step3-sample7",
+    "step4-sample0",
+    "step4-sample15",
+    "step7-sample5",
+    "step7-sample15",
+    "step6-sample12",
+    "step3-sample10",
+    "step2-sample11"
+  ],
+  "smoke_ids": [
+    "step4-sample11",
+    "step3-sample0",
+    "step4-sample13",
+    "step7-sample12"
+  ],
+  "stratum_weights": {
+    "tie|elementwise|nonoverlap": 1.5,
+    "spread|reduce|nonoverlap": 1.6,
+    "spread|elementwise|nonoverlap": 5.75,
+    "spread|gemm|nonoverlap": 2.75,
+    "spread|norm|nonoverlap": 1.0,
+    "spread|softmax|nonoverlap": 1.0,
+    "tie|reduce|nonoverlap": 1.0
+  },
+  "n_jobs": 197,
+  "n_measure_jobs": 144,
+  "n_reused_points": 126,
+  "n_reuse_rows": 1440,
+  "jobs_sha256": "2b8e484aacf5f3930b2de59e15644a494f7c3a95e5440d79c754d7fcf7235a92",
+  "groups_sha256": "8032a304745178ebe30ad803d9e9be9e1547ef5c000ba674ff76667a7a6cacd5",
+  "reuse_sha256": "00fa054b08053c7977ac11cd3e198e6d6402eeecf87fce79bb8fab0ca79de23b",
+  "formulas_frozen": true,
+  "holdout_rule": "v5-15.3-A3",
+  "primary_k": 2,
+  "k2_points": [
+    "plus17",
+    "plus1"
+  ],
+  "gates": [
+    "GO-REPLAY",
+    "GO-QUANT",
+    "GO-FIXED / HOLD-QUANT",
+    "HOLD-REPLAY",
+    "STOP-REPLAY"
+  ],
+  "budget": {
+    "device": "npu:0",
+    "smoke_cap_hours": 1.5,
+    "total_cap_hours": 5.18
+  },
+  "historical_readonly": true,
+  "candidate_code_executed": false,
+  "eligibility_counts": {
+    "ok": 55,
+    "s0_not_finite_or_not_deterministic": 1,
+    "no_legal_axis": 14,
+    "reference_rejects_new_values": 1,
+    "eval_or_observation_overlap": 7
+  },
+  "trainer_unverified": false,
+  "trainer_std": "torch.std unbiased sample std (n-1)",
+  "identity_ok": true,
+  "contracts_public": {
+    "step4-sample3": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 10,
+      "move": [
+        [
+          0,
+          1
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                1,
+                10
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                1,
+                10
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                1,
+                5
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 5
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                1,
+                11
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 11
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                1,
+                9
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 9
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                1,
+                27
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 27
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "c585a61f9f98ec01483ec1956443002c96a115631f1c93f87f427010aafa18f0"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "9c27b74e6f2b0580edf6c58e99164be1b34dcf3f037279797b0a8394026f8404"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "6543ce50546fd8274e9841ea067855397d3f8b083b01459f75096b4d2209b925"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "154325d10f9e9d1f72ba29623611f458ce6d09b8e3e92a432c4b2ba04ecb302f"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step4-sample4": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 128,
+      "move": [
+        [
+          0,
+          2
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                1024,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                1024,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                1024,
+                64
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ]
+          ],
+          "size": 64
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                1024,
+                129
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ]
+          ],
+          "size": 129
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                1024,
+                127
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ]
+          ],
+          "size": 127
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                1024,
+                145
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ]
+          ],
+          "size": 145
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "594d835220c47677f6c80e5fac72a3d74b751f7a4c8a5d8f51702eafc4400412"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "4f1b7f764a75f029c449474138d85bb5171135b508d811b00e824896852bd312"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "f25c92b96eb9970e201b75bca3b3c32601e50fb4092e85ab73017f5c8d98d026"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "d733e20b4d5db7a569d23e204ca715c3b26b22186d37a2a51e8bf6af7328930a"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step7-sample0": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 32,
+      "move": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                32,
+                32,
+                32
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                32,
+                32,
+                32
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                16,
+                16,
+                16
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 16
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                33,
+                33,
+                33
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 33
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                31,
+                31,
+                31
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 31
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                49,
+                49,
+                49
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 49
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "4857f5a7008c4bc5cb831d0328a43c7ad258762317095bd83077e18919f9c778"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "e01c17679c7babf1e98df97f5e357099f65eede9da1180f6b18ed9de9bd542be"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "390dcba64cfb9d3db0b6128ac453da537c38c73b4cfe02673faabce39a7d1432"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "37e2040673b55a860b9e752eaadf75902382d61dc63a228947734f7731ab5d42"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step3-sample12": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 16,
+      "move": [
+        [
+          0,
+          0
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                10
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                10
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                8,
+                10
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 8
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                17,
+                10
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 17
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                15,
+                10
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 15
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                33,
+                10
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 33
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "8cb1ac1e6f289a7d35e77fea9564ea3fc70ca7af1e77ea998bcbb7ae7f45220e"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "1744e1d0704427832c1d718035d1c05081e982b3d43e9635097a69a7a6454cad"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "067e87c30c90e405491300cbd0e142bdc47b4d6f33289835a1b9d83735673be7"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "d1b8534e40e784c25f76d0054b82e293cab9848fc1e3988e09254e9315857d85"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step7-sample8": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 128,
+      "move": [
+        [
+          0,
+          0
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                32
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                32
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                32
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 64
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                129,
+                32
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 129
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                127,
+                32
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 127
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                145,
+                32
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 145
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "c0d5f473d128ab18f6e61acd67d0c974e89b2e6ce1df8312b4be320b42529b4b"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "4fe6d72f3e9ea8e10d191de99d95dfcde3c2e0b6ba905612fd9b641d3f60e09b"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "890744dc913bad367b3e85670945fe90341ef49580d170763d85bdbbd7ef6385"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "ad8a0f4755b8e27c55bb6c8a2d1aca4a74e5d311ac9e2770354de2c8cb189644"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step2-sample6": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 32,
+      "move": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                3,
+                32,
+                32
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                3,
+                32,
+                32
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                3,
+                16,
+                16
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 16
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                3,
+                33,
+                33
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 33
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                3,
+                31,
+                31
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 31
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                3,
+                49,
+                49
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 49
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "ae34268f0636088959c1273bb1cc841efc7a858388b057e7ace0173cc1368b77"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "3613e610d79bba92c0cfa820407d4ded881d58f7d7ce92f9545c82aaafc934d1"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "40117a8e770e1983084621c6e080dc68ebadd93c1b179b2ee3557f6bb6929dea"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "3096bdf71b2938d7ed4ce73831af6d4c8dd1a2ace122a8f773184258e4545acd"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step3-sample15": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 32,
+      "move": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                32,
+                32,
+                32
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                32,
+                32,
+                32
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                16,
+                16,
+                16
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 16
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                33,
+                33,
+                33
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 33
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                31,
+                31,
+                31
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 31
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                49,
+                49,
+                49
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 49
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "4857f5a7008c4bc5cb831d0328a43c7ad258762317095bd83077e18919f9c778"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "e01c17679c7babf1e98df97f5e357099f65eede9da1180f6b18ed9de9bd542be"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "390dcba64cfb9d3db0b6128ac453da537c38c73b4cfe02673faabce39a7d1432"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "37e2040673b55a860b9e752eaadf75902382d61dc63a228947734f7731ab5d42"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step3-sample0": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 32,
+      "move": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                3,
+                32,
+                32
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                3,
+                32,
+                32
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                3,
+                16,
+                16
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 16
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                3,
+                33,
+                33
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 33
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                3,
+                31,
+                31
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 31
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                3,
+                49,
+                49
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 49
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "ae34268f0636088959c1273bb1cc841efc7a858388b057e7ace0173cc1368b77"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "3613e610d79bba92c0cfa820407d4ded881d58f7d7ce92f9545c82aaafc934d1"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "40117a8e770e1983084621c6e080dc68ebadd93c1b179b2ee3557f6bb6929dea"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "3096bdf71b2938d7ed4ce73831af6d4c8dd1a2ace122a8f773184258e4545acd"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step6-sample9": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 32,
+      "move": [
+        [
+          0,
+          1
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                32
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                32
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                16
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 16
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                33
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 33
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                31
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 31
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                49
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 49
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "1ad6dabb363de656089639fea3b4c3171c2272e5517f9055c2961e44a02dc8bc"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "61fd0d4de780884da6c0fe2b9aac04ca734108f211e31af04bf19c1d58a1fb2f"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "d789da7a552b444bcbfca92f05770c2854cac7783ccdac762da5bef4fa292b6e"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "0609cc4d26684e8c5ce106eb1f57156c1f7b537c6029208c61a2ee20d3c71dc4"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step2-sample1": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 50,
+      "move": [
+        [
+          0,
+          1
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                50
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                50
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                25
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 25
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                51
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 51
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                49
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 49
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                67
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 67
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "ec477389fd0a3228d7995fc12c34d1b79c9385959aea77a9bddb615a90e69d90"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "cdaf65aafaebd4e039107bf6050badc60a460714d06ce5bc9a4804fee6821dc5"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "5a33fc024db4058641c5149066ad24e7aa3d8aa6cb2f8cc22745043586f11c18"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "0d0a815cd82bda529992a19526c8ed798825fd70d37431d482179668a815a91a"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step4-sample13": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 10,
+      "move": [
+        [
+          0,
+          1
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                32,
+                10,
+                20
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                32,
+                10,
+                20
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                32,
+                5,
+                20
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 5
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                32,
+                11,
+                20
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 11
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                32,
+                9,
+                20
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 9
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                32,
+                27,
+                20
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 27
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "0c35c4c26b0e6eaaec4acb54bdafd38c9453e8e4a79ad0eabfa12b63aa5ebb26"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "13a476148509b611254ad26ea5ecfe314217908be25b8ef85d8d81830bcdd964"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "e8a0dbbc9aa81a7133aa4dac8642a571bad78e8d4ee490b265ae9f53a1867456"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "c745bcd2c813167873e3b0250a26ab208b05a3aa937beae902d4e851309ec815"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step7-sample12": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 10,
+      "move": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                10,
+                10
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                10,
+                10
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                5,
+                5
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 5
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                11,
+                11
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 11
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                9,
+                9
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 9
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                27,
+                27
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 27
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "2155b20efb28430c1b7ccf26daa094cd77b6948d11e03fb1ae6b89939cc1361d"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "40caef57ef170efffabe71eb8ed9b1255081e107d6642e763a7cca08ce7a096a"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "7a20ddfaa700a554319cfa2fbfb508e8425a0a23128a729c71602f23a3201f8c"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "a7868c715f7facad916c55689f6b4917b233fb8bcce708048a87973c6aff48a0"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step3-sample14": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 128,
+      "move": [
+        [
+          0,
+          1
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                64
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 64
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                129
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 129
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                127
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 127
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                145
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 145
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "5fe7fc4ef41c2cd509114e077de230e8341304986f8e2ed1c608b7d390ec01a7"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "1dd589e459a9f1693149bb22d8c46b766966d833da2cde59d50c122c46671b66"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "3f423b50f14e36074a884a8db18d57f6543950c24fa1771e0f939cf576d93f18"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "38f6049f03d30b1db8ccdbf2c8a6db5fbc08f8f5510d3a90b05176d070532834"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step7-sample4": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 1024,
+      "move": [
+        [
+          0,
+          1
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                1024
+              ]
+            },
+            {
+              "shape": [
+                4
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                1024
+              ]
+            },
+            {
+              "shape": [
+                4
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                512
+              ]
+            },
+            {
+              "shape": [
+                4
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 512
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                1025
+              ]
+            },
+            {
+              "shape": [
+                4
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 1025
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                1023
+              ]
+            },
+            {
+              "shape": [
+                4
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 1023
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                1041
+              ]
+            },
+            {
+              "shape": [
+                4
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 1041
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "2b38bc4d59131148234c88b10883a4ad4a747152f38b6fb66854f1c3d4707545"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "c365cb65d22a25269b692177bd294ba0d85cf29729dcf20ea38ae52f1b72721b"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "8b572c1cf4070a0a4e660d223f46e7d3b75e100ee8591b8bc53455d5475a7ebc"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "d8bc2ec00d4c6312a52bcdc78edcb1bacb638376e48fa23b9967fc3d74c99e89"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step4-sample7": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 128,
+      "move": [
+        [
+          0,
+          1
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                64
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 64
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                129
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 129
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                127
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 127
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                145
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 145
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "5fe7fc4ef41c2cd509114e077de230e8341304986f8e2ed1c608b7d390ec01a7"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "1dd589e459a9f1693149bb22d8c46b766966d833da2cde59d50c122c46671b66"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "3f423b50f14e36074a884a8db18d57f6543950c24fa1771e0f939cf576d93f18"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "38f6049f03d30b1db8ccdbf2c8a6db5fbc08f8f5510d3a90b05176d070532834"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step4-sample11": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 64,
+      "move": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                1,
+                64,
+                64
+              ]
+            },
+            {
+              "shape": [
+                128,
+                1,
+                64,
+                64
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                1,
+                64,
+                64
+              ]
+            },
+            {
+              "shape": [
+                128,
+                1,
+                64,
+                64
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                1,
+                32,
+                32
+              ]
+            },
+            {
+              "shape": [
+                128,
+                1,
+                32,
+                32
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "size": 32
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                1,
+                65,
+                65
+              ]
+            },
+            {
+              "shape": [
+                128,
+                1,
+                65,
+                65
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "size": 65
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                1,
+                63,
+                63
+              ]
+            },
+            {
+              "shape": [
+                128,
+                1,
+                63,
+                63
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "size": 63
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                1,
+                81,
+                81
+              ]
+            },
+            {
+              "shape": [
+                128,
+                1,
+                81,
+                81
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "size": 81
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "394d35ada9e4b698eef3620b1b24d935604b34fe5cbe5e1b7930645dc88d5419"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "9fe4c7d44a3637b23cccfda791c8fa7d7895353cd46681953fb1d832c5124deb"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "f1914c235c3cc5070c7cced8491b82e3eba40440d2b15a1e41b520569eae9f75"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "c392e9020570893cd91318ad84e71e28b55a59a279f8ecb299f6368c7f37f936"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step3-sample1": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 128,
+      "move": [
+        [
+          0,
+          1
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                64
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 64
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                129
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 129
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                127
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 127
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                145
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 145
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "5fe7fc4ef41c2cd509114e077de230e8341304986f8e2ed1c608b7d390ec01a7"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "1dd589e459a9f1693149bb22d8c46b766966d833da2cde59d50c122c46671b66"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "3f423b50f14e36074a884a8db18d57f6543950c24fa1771e0f939cf576d93f18"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "38f6049f03d30b1db8ccdbf2c8a6db5fbc08f8f5510d3a90b05176d070532834"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step6-sample14": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 64,
+      "move": [
+        [
+          0,
+          0
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                32,
+                128
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 32
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                65,
+                128
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 65
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                63,
+                128
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 63
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                81,
+                128
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 81
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "3f423b50f14e36074a884a8db18d57f6543950c24fa1771e0f939cf576d93f18"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "3d16a71210887022624c1d7821419080e4aad0037b5efa6ca24a95298f909aff"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "2756937482ddc3ab646ca1161ee6380e2117e79d26a2e88a81c9cb13531d8faf"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "417b5c4ccfde118315c5b91c41c8acfc5da1b068bcaa015a3bdd9aa10a590342"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step6-sample7": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 64,
+      "move": [
+        [
+          0,
+          0
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                32,
+                128
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 32
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                65,
+                128
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 65
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                63,
+                128
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 63
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                81,
+                128
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 81
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "3f423b50f14e36074a884a8db18d57f6543950c24fa1771e0f939cf576d93f18"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "3d16a71210887022624c1d7821419080e4aad0037b5efa6ca24a95298f909aff"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "2756937482ddc3ab646ca1161ee6380e2117e79d26a2e88a81c9cb13531d8faf"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "417b5c4ccfde118315c5b91c41c8acfc5da1b068bcaa015a3bdd9aa10a590342"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step6-sample3": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 1024,
+      "move": [
+        [
+          0,
+          2
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                64,
+                1024
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                64,
+                1024
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                64,
+                512
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ]
+          ],
+          "size": 512
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                64,
+                1025
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ]
+          ],
+          "size": 1025
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                64,
+                1023
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ]
+          ],
+          "size": 1023
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                128,
+                64,
+                1041
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ]
+          ],
+          "size": 1041
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "afb737fe9feed5282b2ae54269ae4676e8020129df7ffbf384479837bb662ccd"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "a0619eca8e177cfb3293a3c79935b0c4d28e97bf31828f96121bc91d7bc68fd9"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "48b719f33f1b587c6ab79c22fcb09cc5d114425a246ac574f288958e6a79064b"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "c6bdc3ce9755e648a19432464c6dcbfa4b441e81caced796c5870cf54521187c"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step2-sample0": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 128,
+      "move": [
+        [
+          0,
+          1
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                128
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                64
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 64
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                129
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 129
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                127
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 127
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                145
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              1
+            ]
+          ],
+          "size": 145
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "5fe7fc4ef41c2cd509114e077de230e8341304986f8e2ed1c608b7d390ec01a7"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "1dd589e459a9f1693149bb22d8c46b766966d833da2cde59d50c122c46671b66"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "3f423b50f14e36074a884a8db18d57f6543950c24fa1771e0f939cf576d93f18"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "38f6049f03d30b1db8ccdbf2c8a6db5fbc08f8f5510d3a90b05176d070532834"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step2-sample4": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 8,
+      "move": [
+        [
+          0,
+          0
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                8,
+                100
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                8,
+                100
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                4,
+                100
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 4
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                9,
+                100
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 9
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                7,
+                100
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 7
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                25,
+                100
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 25
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "dc40df4e753605a3b00def153d03af7cf0f05811fb5695eb5d2e0b3f7f7b9545"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "ce81e315eb6cedd13478c1741e141ce0b04a494c45e5344c3e9080addbb90a9a"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "97a4470f454a1b8fde216f321dd2c30d11f99d3592e441f87c24dd362725c1d1"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "01d7796b7d10d71d42d38b9992e35212d23c7ec0788743567ae49141932d7c62"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step7-sample9": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 64,
+      "move": [
+        [
+          0,
+          0
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                1024
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                64,
+                1024
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                32,
+                1024
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 32
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                65,
+                1024
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 65
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                63,
+                1024
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 63
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                81,
+                1024
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              0
+            ]
+          ],
+          "size": 81
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "f14f239d8d21a9a08b3e479c7a935fbf405a593c8b4f854e0826b210580abd65"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "cbda635d2dd1fcb24e21965cc45c8b66f0a8132cd478e6ba4e7e21bd8a9462ff"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "3d2a98354e27181a09b392cec3637ff5d3133a079599808a1ca30d1849fcb3ec"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "179ddab93e3ecb3afcd9de77fb7aff6e43d59ecfb30ed381b166bb332da9521d"
+        }
+      ],
+      "min_axis": 8
+    },
+    "step4-sample10": {
+      "ok": true,
+      "holdout_ok": true,
+      "reason": null,
+      "modes": [
+        "eval",
+        "train"
+      ],
+      "size": 64,
+      "move": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "breaks_equality": false,
+      "n_points": 10,
+      "points": [
+        {
+          "input_id": "s0",
+          "seed": 20261225,
+          "resample": false,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                128,
+                64,
+                64
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "s0_reseed",
+          "seed": 20261226,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                128,
+                64,
+                64
+              ]
+            }
+          ],
+          "move": [],
+          "size": 0
+        },
+        {
+          "input_id": "half",
+          "seed": 20261227,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                128,
+                32,
+                32
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 32
+        },
+        {
+          "input_id": "plus1",
+          "seed": 20261228,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                128,
+                65,
+                65
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 65
+        },
+        {
+          "input_id": "minus1",
+          "seed": 20261229,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                128,
+                63,
+                63
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 63
+        },
+        {
+          "input_id": "plus17",
+          "seed": 20261230,
+          "resample": true,
+          "tensors": [
+            {
+              "shape": [
+                16,
+                128,
+                81,
+                81
+              ]
+            }
+          ],
+          "move": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "size": 81
+        },
+        {
+          "input_id": "h1",
+          "seed": 20261229,
+          "resample": true,
+          "shape_sha256": "a6a85e3641ada5cd94b7a4b6781dedf2a2677adcad3e6a68389e53e42c5903db"
+        },
+        {
+          "input_id": "h2",
+          "seed": 20261230,
+          "resample": true,
+          "shape_sha256": "e5c6743f2587bfdab0ee104d483c11a0471b352620c9d7fa5c1fe4d10b106a0a"
+        },
+        {
+          "input_id": "h3",
+          "seed": 20261231,
+          "resample": true,
+          "shape_sha256": "7985207924a483fc6e7ac20f44891a2c8e25561d6f44fad343d6067fddfdfe91"
+        },
+        {
+          "input_id": "h4",
+          "seed": 20261232,
+          "resample": true,
+          "shape_sha256": "0cd315a4f11d2dcefa7675930a1579111da43e6eb2e91e3246c570b952807251"
+        }
+      ],
+      "min_axis": 8
+    }
+  },
+  "return_utc": "2026-12-28T12:47:06Z",
+  "tests": {
+    "file": "tests/experiments/test_rr1.py",
+    "passed": 13,
+    "failed": 0
+  },
+  "reuse_audit": {
+    "n_reused_points": 126,
+    "n_reuse_jobs": 21,
+    "n_reuse_rows": 1440,
+    "n_reused_rows": 126,
+    "n_mode_mismatch": 12,
+    "reasons": {
+      "no_p2_child": 726,
+      "holdout_never_reused": 576,
+      "reused": 126,
+      "mode_mismatch": 12
+    },
+    "holdout_reused": false,
+    "identity_ok": true
+  },
+  "out_dir": "/mnt/model/lientong/v4_runs/rr1_20261228T093858Z_f9e2d70d",
+  "frozen_sha256": "b023a52d79db724f2cb44e03658a1e154eb83c76aa6ee5a8b87c2206054e7b1e"
+}
