@@ -5,6 +5,7 @@ import json
 import math
 import os
 import platform
+import re
 import secrets
 import subprocess
 import tempfile
@@ -22,6 +23,8 @@ SPEC = importlib.util.spec_from_file_location("v6_kernelgym", CLIENT)
 KG = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(KG)
 EXPERIMENT = Path(__file__).parent
+MAX_OUTPUT = 4096
+MAX_CONTEXT = 26112
 
 
 def read(path):
@@ -47,6 +50,7 @@ def binding():
 
 def frozen():
     return {
+        "revision": "v6.1", "max_output_tokens": MAX_OUTPUT, "max_context_tokens": MAX_CONTEXT,
         "model": MODEL, "jobs": schedule(), "services_sha": digest(canonical(binding())),
         "public_sha": {op: digest(reference(op)) for op in SPECS},
         "sources": {f.name: digest(f.read_text(encoding="utf-8"))
@@ -101,6 +105,30 @@ def check_services(run):
     write(path, current)
 
 
+def output_exhausted(data, result):
+    """A server rejection or exhausted trajectory is not a completed short response."""
+    error = data.get("error") or {}
+    if not isinstance(error, dict):
+        error = {"message": str(error)}
+    flags = {str(x).lower() for x in (data.get("subtype"), data.get("stop_reason"),
+                                      error.get("type"), error.get("code"), data.get("api_error_status"))}
+    failed = result.returncode or data.get("is_error") or error
+    message = " ".join(str(s) for s in (data.get("result"), error.get("message"), result.stderr)).lower()
+    if failed and (flags & {"invalid_request_error", "authentication_error", "rate_limit_error"}
+                   or data.get("api_error_status") or re.search(r"\b(?:api error:|http)\s*[45]\d\d\b", message)
+                   or any(hint in message for hint in ("trajectory limit", "trajectory capacity", "prompt_length",
+                                                      "context length", "context window", "context_length",
+                                                      "prompt is too long", "prompt too long", "invalid_request",
+                                                      "invalid request", "unauthorized", "connection refused"))):
+        raise RuntimeError(f"Claude service/context rejection (exit={result.returncode}). Check backend logs.")
+    if flags & {"max_output_tokens", "error_max_output_tokens", "max_tokens"}:
+        return True
+    return bool(failed and re.search(
+        r"\bmax_output_tokens\b|output token maximum|output token limit|response exceeded .{0,30}output tokens",
+        message,
+    ))
+
+
 def generate(folder, text):
     """Single fresh Claude Code session. Only the public input is available for feedback."""
     policy, _ = binding()
@@ -108,13 +136,13 @@ def generate(folder, text):
     env.update(ANTHROPIC_BASE_URL=policy, ANTHROPIC_MODEL=MODEL,
                ANTHROPIC_AUTH_TOKEN=os.getenv("MODEL_API_KEY", "EMPTY"),
                CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1", CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS="1",
-               CLAUDE_CODE_MAX_CONTEXT_TOKENS="26112", CLAUDE_CODE_MAX_OUTPUT_TOKENS="2048",
+               CLAUDE_CODE_MAX_CONTEXT_TOKENS=str(MAX_CONTEXT), CLAUDE_CODE_MAX_OUTPUT_TOKENS=str(MAX_OUTPUT),
                CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT="1", CLAUDE_CODE_MAX_RETRIES="0", IS_SANDBOX="1",
                CLAUDE_CODE_DISABLE_BACKGROUND_TASKS="1")
     env.pop("ANTHROPIC_API_KEY", None)
     cmd = ["claude", "-p", text, "--model", MODEL, "--permission-mode", "dontAsk",
            "--tools", "Read,Write", "--allowedTools", "Read,Write", "--disable-slash-commands",
-           "--max-turns", "12", "--output-format", "json", "--system-prompt",
+           "--effort", "xhigh", "--max-turns", "12", "--output-format", "json", "--system-prompt",
            "Implement the operator in the current working directory. Only use Read and Write. "
            "Do not read skills, history or other directories. Stop after writing the implementation."]
     start = time.monotonic()
@@ -122,15 +150,19 @@ def generate(folder, text):
     try:
         data = json.loads(result.stdout)
     except ValueError:
-        raise RuntimeError(f"Claude CLI exit {result.returncode}, no JSON result. Check the endpoint.") from None
+        data = {"result": result.stdout}
+        if not result.returncode or not output_exhausted(data, result):
+            raise RuntimeError(f"Claude CLI exit {result.returncode}, no JSON result. Check the endpoint.") from None
     turn_limit = data.get("subtype") == "error_max_turns"
-    if (result.returncode or data.get("is_error")) and not turn_limit:
-        raise RuntimeError("Claude reported a session error")
+    output_limit = output_exhausted(data, result)
+    if (result.returncode or data.get("is_error") or data.get("error")) and not (turn_limit or output_limit):
+        raise RuntimeError(f"Unclassified Claude session error (exit={result.returncode}); check backend logs.")
     usage = data.get("usage") or {}
     tokens = {k: usage.get(k) for k in ("input_tokens", "output_tokens", "cache_read_input_tokens",
                                         "cache_creation_input_tokens")}
     return {"wall_s": time.monotonic() - start, "usage": tokens, "turns": data.get("num_turns"),
-            "prompt_sha": digest(text), "turn_limit": turn_limit}
+            "prompt_sha": digest(text), "turn_limit": turn_limit, "output_limit": output_limit,
+            "exit_code": result.returncode, "max_output_tokens": MAX_OUTPUT}
 
 
 def classify(raw):
@@ -314,6 +346,8 @@ def run_stage(run, action, limit):
             if len(records) > saved:
                 write(generation, records)
             print(job["id"], row["public"], flush=True)
+            if any(a.get("output_limit") for a in row["attempts"]):
+                print(job["id"], "output_limit", MAX_OUTPUT, "file_present", bool(row["code_sha"]), flush=True)
             if len(records) >= 4 and all(not r["code_sha"] for r in records[-4:]):
                 raise RuntimeError("Four consecutive missing outputs. Preserve run for diagnosis.")
         if action == "smoke":

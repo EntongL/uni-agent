@@ -49,6 +49,10 @@ def arm_stats(rows):
     hashes = {(r["op"], r["code_sha"]) for r in rows if r["code_sha"]}
     return {
         "n": len(rows), "public_pass": len(rows) - counts["public_fail"],
+        "output_limit_slots": sum(any(a.get("output_limit") for a in r["attempts"]) for r in rows),
+        "output_limit_calls": sum(bool(a.get("output_limit")) for r in rows for a in r["attempts"]),
+        "output_limit_no_file": sum(r["public"] == "no_output" and bool(r["attempts"][0].get("output_limit"))
+                                    for r in rows),
         "no_output": sum(r["public"] == "no_output" for r in rows), "distinct_per_task_total": len(hashes),
         "robust": counts["robust"], "transfer_fail": counts["transfer_fail"],
         "unstable": counts["unstable"], "unknown": counts["unknown"], "stable_decidable": stable,
