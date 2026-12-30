@@ -45,6 +45,7 @@ def test_verdict():
 def test_cli_protocol(monkeypatch, tmp_path):
     def fake_cli(cmd, **options):
         assert cmd[cmd.index("--tools") + 1] == "Read,Write"
+        assert cmd[cmd.index("--effort") + 1] == "xhigh"
         assert options["env"]["ANTHROPIC_BASE_URL"] == "http://127.0.0.1:8000"
         assert options["cwd"] == tmp_path
         return driver.subprocess.CompletedProcess(cmd, 1, '{"subtype":"error_max_turns","is_error":true}')

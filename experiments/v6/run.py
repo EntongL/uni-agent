@@ -114,7 +114,7 @@ def generate(folder, text):
     env.pop("ANTHROPIC_API_KEY", None)
     cmd = ["claude", "-p", text, "--model", MODEL, "--permission-mode", "dontAsk",
            "--tools", "Read,Write", "--allowedTools", "Read,Write", "--disable-slash-commands",
-           "--max-turns", "12", "--output-format", "json", "--system-prompt",
+           "--effort", "xhigh", "--max-turns", "12", "--output-format", "json", "--system-prompt",
            "Implement the operator in the current working directory. Only use Read and Write. "
            "Do not read skills, history or other directories. Stop after writing the implementation."]
     start = time.monotonic()
